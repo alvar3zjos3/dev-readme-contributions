@@ -1,31 +1,11 @@
 {
-  "name": "GitHub Readme Streak Stats",
-  "description": "🔥 Stay motivated and show off your contribution streak! 🌟 Display your total contributions, current streak, and longest streak on your GitHub profile README.",
-  "repository": "https://github.com/DenverCoder1/github-readme-streak-stats/",
-  "logo": "https://i.imgur.com/Z4bDOxC.png",
-  "keywords": ["github", "dynamic", "readme", "contributions", "streak", "stats"],
-  "addons": [],
+  "name": "Dev Readme Contributions",
+  "description": "Tarjetas de actividad de GitHub para tu README.",
+  "repository": "https://github.com/alvar3zjos3/dev-readme-contributions",
   "env": {
-    "TOKEN": {
-      "description": "GitHub personal access token obtained from https://github.com/settings/tokens/new",
-      "required": true
-    }
+    "NODE_ENV": { "value": "production" },
+    "TOKEN": { "description": "Token privado de GitHub con acceso de lectura.", "required": true },
+    "WHITELIST": { "description": "Perfiles admitidos, separados por comas.", "required": false }
   },
-  "formation": {
-    "web": {
-      "quantity": 1,
-      "size": "basic"
-    }
-  },
-  "buildpacks": [
-    {
-      "url": "https://github.com/heroku/heroku-buildpack-apt"
-    },
-    {
-      "url": "https://github.com/DenverCoder1/heroku-buildpack-fonts-segoe-ui"
-    },
-    {
-      "url": "heroku/php"
-    }
-  ]
+  "buildpacks": [{ "url": "heroku/nodejs" }]
 }

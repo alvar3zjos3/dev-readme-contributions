@@ -1,11 +1,8 @@
 ---
-name: Question
-about: I have a question about GitHub Streak Stats
-title: ""
+
+name: Hacer una consulta
+about: Indica qué quieres conseguir y qué pasos has probado. No compartas secretos.
 labels: "question"
-assignees: ""
 ---
 
-**Description**
-
-A brief description of the question or issue:
+Indica qué quieres conseguir y qué pasos has probado. No compartas secretos.

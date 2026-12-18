@@ -1,188 +1,29 @@
-## Contributing Guidelines
+# Cómo contribuir
 
-Contributions are welcome! Feel free to open an issue or submit a pull request if you have a way to improve this project.
+Usa Node.js 26 LTS, npm y una rama creada desde `master`. Mantén en español las etiquetas, los errores, las instrucciones y las pruebas.
 
-Make sure your request is meaningful and you have tested the app locally before submitting a pull request.
-
-This documentation contains a set of guidelines to help you during the contribution process.
-
-### Need some help regarding the basics?
-
-You can refer to the following articles on the basics of Git and GitHub in case you are stuck:
-
-- [Forking a Repo](https://help.github.com/en/github/getting-started-with-github/fork-a-repo)
-- [Cloning a Repo](https://docs.github.com/en/repositories/creating-and-managing-repositories/cloning-a-repository)
-- [How to create a Pull Request](https://opensource.com/article/19/7/create-pull-request-github)
-- [Getting started with Git and GitHub](https://towardsdatascience.com/getting-started-with-git-and-github-6fcd0f2d4ac6)
-- [Learn GitHub from Scratch](https://github.com/githubtraining/introduction-to-github)
-
-### Installing Requirements
-
-#### Requirements
-
-- [PHP 8.2+](https://www.apachefriends.org/index.html)
-- [Composer](https://getcomposer.org)
-- [Inkscape](https://inkscape.org) (for PNG rendering)
-
-#### Linux
-
-```bash
-sudo apt-get install php
-sudo apt-get install php-curl
-sudo apt-get install composer
-sudo apt-get install inkscape
+```sh
+git clone https://github.com/alvar3zjos3/dev-readme-contributions.git
+cd dev-readme-contributions
+npm ci --ignore-scripts
+npm run build
+npm start
 ```
 
-#### Windows
+Abre `http://localhost:3000`. El formulario se abre sin credenciales. Para recompilar y reiniciar al guardar usa `npm run dev`. Para consultar GitHub, copia `.env.example` como `.env` y configura las variables solo en tu equipo. Reinicia el servidor si cambian.
 
-Install PHP from [XAMPP](https://www.apachefriends.org/index.html) or [php.net](https://windows.php.net/download)
+Ejecuta `npm run check` y `npm audit` antes de abrir un PR. Para la prueba del navegador instala Chromium con `npx playwright install chromium` o define `CHROMIUM_PATH` con la ruta del ejecutable. Ejecuta `npm run test:browser`. Las pruebas usan datos simulados y no necesitan secretos.
 
-[▶ How to install and run PHP using XAMPP (Windows)](https://www.youtube.com/watch?v=K-qXW9ymeYQ)
+Para cambiar el catálogo edita `src/themes.json` y ejecuta `npm run docs`. Comprueba la tarjeta en pantalla estrecha y ancha. Describe qué resolviste, cómo lo probaste y cualquier incompatibilidad. Revisa el [código de conducta](CODE_OF_CONDUCT.md) y la [guía de seguridad](SECURITY.md).
 
-[📥 Download Composer](https://getcomposer.org/download/)
+## Integración y versiones
 
-### Clone the repository
+Usa commits convencionales (`feat`, `fix`, `docs`, `test` o `ci`) y explica cualquier cambio incompatible. Actualiza [el historial](CHANGELOG.md). La CI comprueba las ramas propuestas a `master`. Configura los controles de calidad, seguridad y contenedor como obligatorios en las reglas de la rama. Revisa las propuestas de Dependabot y los SHA antes de integrar.
 
-```
-git clone https://github.com/DenverCoder1/github-readme-streak-stats.git
-cd github-readme-streak-stats
-```
+Para una publicación, una persona autorizada crea una etiqueta estable `vX.Y.Z` sobre un commit de `master`. El flujo valida de nuevo la matriz y la relación de la etiqueta con la rama antes de crear las notas en GitHub. Protege las etiquetas mediante reglas del repositorio. La publicación no mueve etiquetas mayores ni despliega servicios con credenciales personales.
 
-### Authorization
+### Verificación adicional
 
-To get the GitHub API to run locally you will need to provide a token.
+`npm run test:coverage` exige un mínimo del 93 % de líneas, 85 % de ramas y 92 % de funciones en el motor y el cliente de revalidación. El generador se ejercita aparte con Chromium.
 
-1. Visit [this link](https://github.com/settings/tokens/new?description=GitHub%20Readme%20Streak%20Stats) to create a new Personal Access Token
-2. Scroll to the bottom and click **"Generate token"**
-3. **Make a copy** of the `.env.example` named `.env` in the root directory and add **your token** after `TOKEN=`.
-
-```php
-TOKEN=<your-token>
-```
-
-### Install dependencies
-
-Run the following command to install all the required dependencies to work on this project.
-
-```bash
-composer install
-```
-
-### Running the app locally
-
-```bash
-composer start
-```
-
-Open http://localhost:8000/?user=DenverCoder1 to run the project locally
-
-Open http://localhost:8000/demo/ to run the demo site
-
-### Running the tests
-
-Run the following command to run the PHPUnit test script which will verify that the tested functionality is still working.
-
-```bash
-composer test
-```
-
-## Linting
-
-This project uses Prettier for formatting PHP, Markdown, JavaScript and CSS files.
-
-```bash
-# Run prettier and show the files that need to be fixed
-composer lint
-
-# Run prettier and fix the files
-composer lint-fix
-```
-
-## Submitting Contributions 👨‍💻
-
-Below you will find the process and workflow used to review and merge your changes.
-
-### Step 0 : Find an issue
-
-- Take a look at the existing issues or create your **own** issues!
-
-![issues tab](https://user-images.githubusercontent.com/63443481/136185624-24447858-de8d-4b0a-bb6b-2528d9031196.PNG)
-
-### Step 1 : Fork the Project
-
-- Fork this repository. This will create a copy of this repository on your GitHub profile.
-  Keep a reference to the original project in the `upstream` remote.
-
-```bash
-git clone https://github.com/<your-username>/github-readme-streak-stats.git
-cd github-readme-streak-stats
-git remote add upstream https://github.com/DenverCoder1/github-readme-streak-stats.git
-```
-
-![fork button](https://user-images.githubusercontent.com/63443481/136185816-0b6770d7-0b00-4951-861a-dd15e3954918.PNG)
-
-- If you have already forked the project, update your copy before working.
-
-```bash
-git remote update
-git checkout <branch-name>
-git rebase upstream/<branch-name>
-```
-
-### Step 2 : Branch
-
-Create a new branch. Use its name to identify the issue you're addressing.
-
-```bash
-# Creates a new branch with the name feature_name and switches to it
-git checkout -b feature_name
-```
-
-### Step 3 : Work on the issue assigned
-
-- Work on the issue(s) assigned to you.
-- Make all the necessary changes to the codebase.
-- After you've made changes or made your contribution to the project, add changes to the branch you've just created using:
-
-```bash
-# To add all new files to the branch
-git add .
-
-# To add only a few files to the branch
-git add <some files (with path)>
-```
-
-### Step 4 : Commit
-
-- Commit a descriptive message using:
-
-```bash
-# This message will get associated with all files you have changed
-git commit -m "message"
-```
-
-### Step 5 : Work Remotely
-
-- Now you are ready to your work on the remote repository.
-- When your work is ready and complies with the project conventions, upload your changes to your fork:
-
-```bash
-# To push your work to your remote repository
-git push -u origin Branch_Name
-```
-
-- Here is how your branch will look.
-
-  ![forked branch](https://user-images.githubusercontent.com/63443481/136186235-204f5c7a-1129-44b5-af20-89aa6a68d952.PNG)
-
-### Step 6 : Pull Request
-
-- Go to your forked repository in your browser and click on "Compare and pull request". Then add a title and description to your pull request that explains your contribution.
-
-<img width="700" alt="compare and pull request" src="https://user-images.githubusercontent.com/63443481/136186304-c0a767ea-1fd2-4b0c-b5a8-3e366ddc06a3.PNG">
-
-<img width="882" alt="opening pull request" src="https://user-images.githubusercontent.com/63443481/136186322-bfd5f333-136a-4d2f-8891-e8f97c379ba8.PNG">
-
-- Voila! Your Pull Request has been submitted and it's ready to be merged.🥳
-
-#### Happy Contributing!
+Para reproducir el control de Vercel, instala la CLI aislada mediante `npm ci --prefix tools/vercel --ignore-scripts` y ejecuta `npm run test:vercel`. Solo se instala el binario compatible con el sistema. Se utiliza un directorio temporal con ajustes locales equivalentes y sin vincular cuentas ni desplegar. La actualización de sus binarios es independiente del paquete de producción.

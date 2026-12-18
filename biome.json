@@ -1,0 +1,6 @@
+{
+  "files": { "includes": ["**", "!!**/dist", "!!**/.vercel", "!!**/node_modules", "!!**/package-lock.json"] },
+  "formatter": { "indentStyle": "space", "lineWidth": 110 },
+  "linter": { "rules": { "preset": "recommended" } },
+  "javascript": { "formatter": { "semicolons": "asNeeded" } }
+}

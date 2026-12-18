@@ -1,0 +1,673 @@
+{
+  "en": [
+    "Total Contributions",
+    "Current Streak",
+    "Longest Streak",
+    "Week Streak",
+    "Longest Week Streak",
+    "Excluding {days}",
+    ", ",
+    ""
+  ],
+  "am": [
+    "ጠቅላላ አስተዋጽዖዎች",
+    "የአሁን ድግግሞሽ",
+    "በጣም ረጅሙ ድግግሞሽ",
+    "የሳምንት ድግግሞሽ",
+    "በጣም ረጅሙ የሳምንት ድግግሞሽ",
+    "ሳይጨምር {days}",
+    ", ",
+    ""
+  ],
+  "ar": [
+    "إجمالي المساهمات",
+    "السلسلة المتتالية الحالية",
+    "أُطول سلسلة متتالية",
+    "السلسلة المتتالية الأُسبوعية",
+    "أُطول سلسلة متتالية أُسبوعية",
+    "باستثناء {days}",
+    "، ",
+    ""
+  ],
+  "as": [
+    "মুঠ বৰঙণি",
+    "বৰ্তমান ষ্ট্ৰীক",
+    "দীৰ্ঘতম ষ্ট্ৰীক",
+    "সপ্তাহ ষ্ট্ৰীক",
+    "দীৰ্ঘতম সপ্তাহ ষ্ট্ৰীক",
+    "{days} বাদ দি",
+    ", ",
+    ""
+  ],
+  "bg": [
+    "Общ принос",
+    "Дневна серия",
+    "Най-дълга дневна серия",
+    "Седмична серия",
+    "Най-дълга седмична серия",
+    "− {days}",
+    ", ",
+    ""
+  ],
+  "bho": [
+    "कुल योगदान",
+    "चालू रोजाना योगदान",
+    "सबसे लंबा रोजाना योगदान",
+    "साप्ताहिक योगदान",
+    "सबसे लंबा साप्ताहिक योगदान",
+    "{days} के छोड़ के",
+    ", ",
+    ""
+  ],
+  "bn": [
+    "মোট অবদান",
+    "বর্তমান স্ট্রিক",
+    "দীর্ঘতম স্ট্রিক",
+    "সপ্তাহ স্ট্রিক",
+    "দীর্ঘতম সপ্তাহ স্ট্রিক",
+    "{days} বাদে",
+    ", ",
+    ""
+  ],
+  "ca": [
+    "Aportacions totals",
+    "Ratxa actual",
+    "Ratxa més llarga",
+    "Ratxa setmanal",
+    "Ratxa setmanal més llarga",
+    "Excloent {days}",
+    ", ",
+    ""
+  ],
+  "ceb": [
+    "Kinatibuk-ang Kontribusyon",
+    "Kasamtangan nga Streak",
+    "Pinakataas nga Streak",
+    "Sinemana nga Streak",
+    "Pinakataas nga Semana nga Streak",
+    "Wala'y Labot {days}",
+    ", ",
+    ""
+  ],
+  "da": [
+    "Samlet antal bidrag",
+    "Bidrag i træk",
+    "Flest bidrag i træk",
+    "Ugentlige bidrag i træk",
+    "Flest ugentlige bidrag i træk",
+    "Ekskluderer {days}",
+    ", ",
+    ""
+  ],
+  "de": [
+    "Gesamte Beiträge",
+    "Aktuelle Serie",
+    "Längste Serie",
+    "Wochenserie",
+    "Längste Wochenserie",
+    "Ausgenommen {days}",
+    ", ",
+    ""
+  ],
+  "el": [
+    "Συνολικές Συνεισφορές",
+    "Τρέχουσα Σειρά",
+    "Μεγαλύτερη Σειρά",
+    "Εβδομαδιαία Σειρά",
+    "Μεγαλύτερη Εβδομαδιαία Σειρά",
+    "Εξαιρούνται {days}",
+    ", ",
+    ""
+  ],
+  "es": [
+    "Contribuciones",
+    "Racha actual",
+    "Mejor racha",
+    "Racha semanal",
+    "Mejor racha semanal",
+    "Descanso: {days}",
+    ", ",
+    "j M[ Y]"
+  ],
+  "et": [
+    "Panuseid kokku",
+    "Praegune seeria",
+    "Pikim seeria",
+    "Nädala seeria",
+    "Pikim nädala seeria",
+    "Välja arvatud {days}",
+    ", ",
+    ""
+  ],
+  "fa": [
+    "مجموع مشارکت ها",
+    "پی‌رفت فعلی",
+    "طولانی ترین پی‌رفت",
+    "پی‌رفت هفته",
+    "طولانی ترین پی‌رفت هفته",
+    "{days} مستثنی کردن",
+    "، ",
+    ""
+  ],
+  "fi": [
+    "Kaikki julkaisut yhteensä",
+    "Nykyinen sarja",
+    "Pisin sarja",
+    "Viikon sarja",
+    "Pisin viikon sarja",
+    "Pois lukien {days}",
+    ", ",
+    ""
+  ],
+  "fil": [
+    "Kabuuang Kontribusyon",
+    "Kasalukuyang Sunod-sunod",
+    "Pinakamahabang Sunod-sunod",
+    "Linggong Sunod-sunod",
+    "Pinakamahabang Linggong Sunod-sunod",
+    "Hindi Kasama {days}",
+    ", ",
+    ""
+  ],
+  "fil-ph": [
+    "Kabuuang Kontribusyon",
+    "Kasalukuyang Streak",
+    "Pinakamahabang Streak",
+    "Linggong Streak",
+    "Pinakamahabang Linggong Streak",
+    "Hindi Kasama {days}",
+    ", ",
+    ""
+  ],
+  "fr": [
+    "Contributions totales",
+    "Séquence actuelle",
+    "Plus longue séquence",
+    "Séquence de la semaine",
+    "Plus longue séquence hebdomadaire",
+    "À l'exclusion de {days}",
+    ", ",
+    ""
+  ],
+  "gu": [
+    "કુલ યોગદાન",
+    "સતત દૈનિક યોગદાન",
+    "સૌથી લાંબુ દૈનિક યોગદાન",
+    "અઠવાડીક યોગદાન",
+    "સૌથી લાંબુ અઠવાડીક યોગદાન",
+    "સિવાય {days}",
+    ", ",
+    ""
+  ],
+  "he": [
+    "סכום התרומות",
+    "רצף נוכחי",
+    "רצף הכי ארוך",
+    "רצף שבועי",
+    "רצף שבועי הכי ארוך",
+    "לא כולל {days}",
+    ", ",
+    ""
+  ],
+  "hi": [
+    "कुल योगदान",
+    "निरंतर दैनिक योगदान",
+    "सबसे लंबा दैनिक योगदान",
+    "साप्ताहिक योगदान",
+    "सबसे लंबा साप्ताहिक योगदान",
+    "{days} को छोड़कर",
+    ", ",
+    ""
+  ],
+  "ht": [
+    "kontribisyon total",
+    "tras aktyèl",
+    "tras ki pi long",
+    "tras semèn",
+    "pi long tras semèn",
+    "− {days}",
+    ", ",
+    ""
+  ],
+  "hu": [
+    "Összes hozzájárulás",
+    "Jelenlegi sorozat",
+    "Leghosszabb sorozat",
+    "Heti sorozat",
+    "Leghosszabb heti sorozat",
+    "Kivéve {days}",
+    ", ",
+    ""
+  ],
+  "hy": [
+    "Ընդհանուր ներդրումը",
+    "Ընթացիկ շարք",
+    "Ամենաերկար շարք",
+    "Ընթացիկ շաբաթների շարք",
+    "Ամենաերկար շաբաթների շարք",
+    "− {days}",
+    ", ",
+    ""
+  ],
+  "id": [
+    "Total Kontribusi",
+    "Aksi Saat Ini",
+    "Aksi Terpanjang",
+    "Aksi Mingguan",
+    "Aksi Mingguan Terpanjang",
+    "Kecuali {days}",
+    ", ",
+    ""
+  ],
+  "it": [
+    "Contributi Totali",
+    "Serie Corrente",
+    "Serie più Lunga",
+    "Serie Settimanale",
+    "Serie Settimanale più Lunga",
+    "Escludendo {days}",
+    ", ",
+    ""
+  ],
+  "ja": [
+    "総ｺﾝﾄﾘﾋﾞｭｰｼｮﾝ数",
+    "現在のストリーク",
+    "最長のストリーク",
+    "週間ストリーク",
+    "最長の週間ストリーク",
+    "{days}を除く",
+    "・",
+    "[Y.]n.j"
+  ],
+  "jv": [
+    "Total Kontribusi",
+    "Tumindak Saiki",
+    "Tumindak Paling Dawa",
+    "Tumindak Saben Minggu",
+    "Tumindak Saben Minggu Paling Dawa",
+    "Ora kelebu {days}",
+    ", ",
+    ""
+  ],
+  "kk": [
+    "Жалпы үлес",
+    "Ағымдағы серия",
+    "Ең ұзақ серия",
+    "Апталық серия",
+    "Ең ұзақ апталық серия",
+    "{days} қоспағанда",
+    ", ",
+    ""
+  ],
+  "kn": [
+    "ಒಟ್ಟು ಕೊಡುಗೆ",
+    "ಪ್ರಸ್ತುತ ಸ್ಟ್ರೀಕ್",
+    "ಅತ್ಯಧಿಕ ಸ್ಟ್ರೀಕ್",
+    "ವಾರದ ಸ್ಟ್ರೀಕ್",
+    "ಅತ್ಯಧಿಕ ವಾರದ ಸ್ಟ್ರೀಕ್",
+    "ಹೊರತುಪಡಿಸಿ {days}",
+    ", ",
+    ""
+  ],
+  "ko": [
+    "총 기여 수",
+    "현재 연속 기여 수",
+    "최장 연속 기여 수",
+    "주간 연속 기여 수",
+    "최장 주간 연속 기여 수",
+    "{days}를 제외하고",
+    ", ",
+    "[Y.]n.j"
+  ],
+  "mai": [
+    "कुल योगदान",
+    "वर्तमान योगदान क्रम",
+    "सभसँ लम्बा योगदान क्रम",
+    "साप्ताहिक योगदान क्रम",
+    "सभसँ लम्बा साप्ताहिक योगदान क्रम",
+    "{days} कए छोड़िकय",
+    ", ",
+    ""
+  ],
+  "mal": [
+    "മൊത്തം സംഭാവനകൾ",
+    "നിലവിലെ സ്ട്രീക്ക്",
+    "ഏറ്റവും ദൈർഘ്യമേറിയ സ്ട്രീക്ക്",
+    "പ്രതിവാര സ്ട്രീക്ക്",
+    "ദൈർഘ്യമേറിയ ആഴ്ച സ്‌ട്രീക്ക്",
+    "{days} ഒഴികെ",
+    "、",
+    ""
+  ],
+  "mi": [
+    "Tapeke Tākoha",
+    "Raupapa Nāianei",
+    "Raupapa Roa Rawa",
+    "Raupapa Wiki",
+    "Raupapa Wiki Roa Rawa",
+    "Haunga {ngā rā}",
+    ", ",
+    ""
+  ],
+  "mr": [
+    "एकूण योगदान",
+    "साध्यकालीन सातत्यता",
+    "दीर्घकालीन सातत्यता",
+    "साप्ताहिक सातत्यता",
+    "दीर्घकालीन साप्ताहिक सातत्यता",
+    "वगळून {days}",
+    ", ",
+    ""
+  ],
+  "ms": [
+    "Jumlah Sumbangan",
+    "Tindakan Semasa",
+    "Tindakan Terpanjang",
+    "Tindakan Setiap Minggu",
+    "Tindakan Setiap Minggu Terpanjang",
+    "Kecuali {days}",
+    ", ",
+    ""
+  ],
+  "ms-id": [
+    "Total Kontribusi",
+    "Rangkaian Saat Ini",
+    "Rangkaian Terpanjang",
+    "Rangkaian Mingguan",
+    "Rangkaian Mingguan Terpanjang",
+    "Tidak termasuk {days}",
+    ", ",
+    ""
+  ],
+  "my": [
+    "စုစုပေါင်း ပံ့ပိုးမှုများ",
+    "ယနေ့ထိ မပျက်မကွက် ပံ့ပိုးမှုရက်ပေါင်း",
+    "အကြာဆုံးမပျက်မကွက် ပံ့ပိုးမှုရက်ပေါင်း",
+    "အပတ်စဉ် ပံ့ပိုးမှု",
+    "အကြာဆုံးမပျက်မကွက် ပံ့ပိုးမှုအပတ်ပေါင်း",
+    "{days} မှလွဲ၍",
+    ", ",
+    ""
+  ],
+  "ne": [
+    "कुल योगदान",
+    "हालको दैनिक योगदान",
+    "सबैभन्दा लामो दैनिक योगदान",
+    "सप्ताहिक योगदान",
+    "सबैभन्दा लामो साप्ताहिक योगदान",
+    "बाहेक {days}",
+    ", ",
+    ""
+  ],
+  "nl": [
+    "Totale Bijdrage",
+    "Huidige Serie",
+    "Langste Serie",
+    "Week Serie",
+    "Langste Week Serie",
+    "Exclusief {days}",
+    ", ",
+    ""
+  ],
+  "no": [
+    "Totalt Antall Bidrag",
+    "Nåværende Bidragsrekke",
+    "Lengste Bidragsrekke",
+    "Ukentlig Bidragsrekke",
+    "Lengste Ukentlige Bidragsrekke",
+    "Ekskluderer {days}",
+    ", ",
+    ""
+  ],
+  "pa": [
+    "ਕੁੱਲ ਯੋਗਦਾਨ",
+    "ਮੌਜੂਦਾ ਲਗਾਤਾਰ ਦਿਨ",
+    "ਸਭ ਤੋਂ ਲੰਬੀ ਲਗਾਤਾਰ ਸਿਰੀਂ",
+    "ਹਫ਼ਤਾ ਲਗਾਤਾਰ ਸਿਰੀਂ",
+    "ਸਭ ਤੋਂ ਲੰਬੀ ਹਫ਼ਤਾਵਾਰੀ ਸਿਰੀਂ",
+    "{days} ਨੂੰ ਛੱਡ ਕੇ",
+    ", ",
+    ""
+  ],
+  "pl": [
+    "Suma Kontrybucji",
+    "Aktualna Seria",
+    "Najdłuższa Seria",
+    "Seria Tygodni",
+    "Najdłuższa Seria Tygodni",
+    "Wykluczono {days}",
+    ", ",
+    ""
+  ],
+  "ps": [
+    "ټولې ونډې",
+    "اوسنی پرمختګ",
+    "تر ټولو اوږد پرمختګ",
+    "د اونۍ پرمختګ",
+    "د اونۍ تر ټولو اوږد پرمختګ",
+    "پرته {days}",
+    "، ",
+    ""
+  ],
+  "pt": [
+    "Contribuições Totais",
+    "Sequência Atual",
+    "Maior Sequência",
+    "Sequência da Semana",
+    "Maior Sequência da Semana",
+    "Excluindo {days}",
+    ", ",
+    ""
+  ],
+  "pt-br": [
+    "Total de Contribuições",
+    "Sequência Atual",
+    "Maior Sequência",
+    "Sequência Semanal",
+    "Maior Sequência Semanal",
+    "Exceto {days}",
+    ", ",
+    ""
+  ],
+  "ro": [
+    "Contribuții totale",
+    "Perioada curentă",
+    "Cea mai lungă perioadă",
+    "Perioada săptămânală",
+    "Cea mai lungă perioadă săptămânală",
+    "Excludând {days}",
+    ", ",
+    ""
+  ],
+  "ru": [
+    "Общий вклад",
+    "Текущая серия",
+    "Самая длинная серия",
+    "Текущая серия недель",
+    "Самая длинная серия недель",
+    "Не включая {days}",
+    ", ",
+    ""
+  ],
+  "rw": [
+    "Imisanzu yose",
+    "Igihe gishize ntaguhagarara",
+    "Igihe cyirecyire cyashize ntaguhagarara",
+    "Igihe gishize ntaguhagarara mu cyumweru",
+    "Igihe cyirecyire cyashize ntaguhagarara mu byumweru",
+    "− {days}",
+    ", ",
+    ""
+  ],
+  "sa": [
+    "कुल योगदानम्",
+    "क्रमशः दिवसान् चालयन्तु",
+    "दीर्घतमाः क्रमशः दिवसाः",
+    "निरन्तरसप्ताहाः",
+    "दीर्घतमाः निरन्तरसप्ताहाः",
+    "बहिष्करणम् {days}",
+    ", ",
+    ""
+  ],
+  "sd-pk": [
+    "کل حصہ داری",
+    "موجوده سلسلو",
+    "تمام پري جو سلسلو",
+    "ھفتي جو سلسلو",
+    "تمام پري جو ھفتيوار سلسلو",
+    "نڪتل {days}",
+    "، ",
+    ""
+  ],
+  "sr-cyrl": [
+    "Укупно доприноса",
+    "Тренутна серија",
+    "Најдужа серија",
+    "Недељна серија",
+    "Најдужа недељна серија",
+    "Искључујући {days}",
+    ", ",
+    ""
+  ],
+  "sr-latn": [
+    "Ukupno doprinosa",
+    "Trenutna serija",
+    "Najduža serija",
+    "Nedeljna serija",
+    "Najduža nedeljna serija",
+    "Isključujući {days}",
+    ", ",
+    ""
+  ],
+  "su": [
+    "Total Kontribusi",
+    "Aksi Ayeuna",
+    "Aksi Pangpanjangna",
+    "Aksi Unggal Minggon",
+    "Aksi Unggal Minggon Pangpanjangna",
+    "Teu Kaasup {days}",
+    ", ",
+    ""
+  ],
+  "sv": [
+    "Totalt antal uppladningar",
+    "Dagar uppladdat i rad just nu",
+    "Längst antal dagar uppladdat i rad",
+    "Antal veckor i rad",
+    "Längst antal veckor i rad",
+    "Utom {dagar}",
+    ", ",
+    ""
+  ],
+  "sw": [
+    "Jumla ya Michango",
+    "Mfululizo wa sasa",
+    "Mfululizo mrefu zaidi",
+    "Mfululizo wa wiki",
+    "Mfululizo mrefu zaidi wa wiki",
+    "Ukiondoa {days}",
+    ", ",
+    ""
+  ],
+  "ta": [
+    "மொத்த பங்களிப்புகள்",
+    "மிக சமீபத்திய பங்களிப்புகள்",
+    "நீண்ட பங்களிப்புகள்",
+    "வார பங்களிப்புகள்",
+    "நீண்ட வார பங்களிப்புகள்",
+    "{days} தவிர",
+    ", ",
+    ""
+  ],
+  "tcy": ["ಒಟ್ಟು ಕೊಡುಗೆ", "ಪ್ರಸ್ತುತ ಸ್ಟ್ರೀಕ್", "ಅತ್ಯಧಿಕ ಸ್ಟ್ರೀಕ್", "ವಾರದ ಸ್ಟ್ರೀಕ್", "ಅತ್ಯಧಿಕ ವಾರದ ಸ್ಟ್ರೀಕ್", "{days} ಬುಡ್ದು", ", ", ""],
+  "te": [
+    "మొత్తం సహకారం",
+    "ప్రస్తుత సహకారం",
+    "అత్యధిక సహకారం",
+    "వారపు సహకారం",
+    "అత్యధిక వారపు సహకారం",
+    "{days} మినహా",
+    ", ",
+    ""
+  ],
+  "th": [
+    "คอนทริบิ้วต์ทั้งหมด",
+    "สตรีคปัจจุบัน",
+    "สตรีคที่ยาวนานที่สุด",
+    "สตรีคประจำสัปดาห์",
+    "สตรีคประจำสัปดาห์ ที่ยาวนานที่สุด",
+    "ยกเว้น {days}",
+    ", ",
+    ""
+  ],
+  "tr": [
+    "Toplam Katkı",
+    "Güncel Seri",
+    "En Uzun Seri",
+    "Haftalık Seri",
+    "En Uzun Haftalık Seri",
+    "Hariç {days}",
+    ", ",
+    ""
+  ],
+  "uk": [
+    "Загальний вклад",
+    "Поточна діяльність",
+    "Найдовша діяльність",
+    "Діяльність за тиждень",
+    "Найбільша к-сть тижнів",
+    "Виключаючи {days}",
+    ", ",
+    ""
+  ],
+  "ur-pk": [
+    "کل حصہ داری",
+    "موجودہ تسلسل",
+    "طویل ترین تسلسل",
+    "ہفتہ وار تسلسل",
+    "طویل ترین ہفتہ وار تسلسل",
+    " خارج کردہ دن :۔ {days}",
+    "، ",
+    ""
+  ],
+  "vi": [
+    "Tổng số đóng góp",
+    "Chuỗi đóng góp hiện tại",
+    "Chuỗi đóng góp lớn nhất",
+    "Chuỗi tuần",
+    "Chuỗi tuần lớn nhất",
+    "Ngoại trừ {days}",
+    ", ",
+    ""
+  ],
+  "yo": [
+    "Lapapọ ilowosi",
+    "ṣiṣan lọwọlọwọ",
+    "ṣiṣan ti o gun julọ",
+    "ṣiṣan ọsẹ",
+    "gunjulo ọsẹ ṣiṣan",
+    "Yato si {days}",
+    ", ",
+    ""
+  ],
+  "zh-hans": [
+    "合计贡献",
+    "目前连续贡献",
+    "最长连续贡献",
+    "周连续贡献",
+    "最长周连续贡献",
+    "除外 {days}",
+    "、",
+    ""
+  ],
+  "zh-hant": [
+    "合計貢獻",
+    "目前連續貢獻",
+    "最長連續貢獻",
+    "周連續貢獻",
+    "最長周連續貢獻",
+    "除外 {days}",
+    "、",
+    ""
+  ]
+}

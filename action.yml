@@ -1,46 +1,36 @@
-name: GitHub Readme Streak Stats Action
-description: Generate a GitHub Readme Streak Stats SVG in GitHub Actions.
-author: DenverCoder1
+name: Dev Readme Contributions
+description: Genera una tarjeta SVG con las contribuciones reales de GitHub.
+author: alvar3zjos3
 inputs:
-    options:
-        description: Card options as a query string or JSON object.
-        required: false
-        default: ""
-    path:
-        description: Output path for the SVG file.
-        required: false
-        default: "profile/streak.svg"
-    token:
-        description: GitHub token (PAT or GITHUB_TOKEN).
-        required: false
-        default: ""
+  options:
+    description: Parámetros en formato de consulta o de objeto JSON.
+    default: ""
+  path:
+    description: Ruta relativa del archivo SVG.
+    default: profile/streak.svg
+  token:
+    description: Token de lectura de GitHub.
+    required: false
 outputs:
-    path:
-        description: Path where the SVG file was written.
-        value: ${{ steps.generate.outputs.path }}
+  path:
+    description: Ruta del archivo guardado.
+    value: ${{ steps.generate.outputs.path }}
 runs:
-    using: composite
-    steps:
-        - name: Setup PHP
-          uses: shivammathur/setup-php@f3e473d116dcccaddc5834248c87452386958240 # 2.37.2
-          with:
-              php-version: "8.3"
-              extensions: intl, curl
-              coverage: none
-
-        - name: Install dependencies
-          run: composer install --no-dev --no-interaction --prefer-dist --optimize-autoloader
-          shell: bash
-          working-directory: ${{ github.action_path }}
-
-        - name: Generate streak card
-          id: generate
-          run: php ${{ github.action_path }}/bin/generate-card.php
-          shell: bash
-          env:
-              INPUT_OPTIONS: ${{ inputs.options }}
-              INPUT_PATH: ${{ inputs.path }}
-              TOKEN: ${{ inputs.token || github.token }}
+  using: composite
+  steps:
+    - name: Preparar Node.js
+      uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+      with:
+        node-version-file: ${{ github.action_path }}/.nvmrc
+        package-manager-cache: false
+    - name: Guardar tarjeta
+      id: generate
+      shell: pwsh
+      env:
+        INPUT_OPTIONS: ${{ inputs.options }}
+        INPUT_PATH: ${{ inputs.path }}
+        TOKEN: ${{ inputs.token || github.token }}
+      run: node (Join-Path $env:GITHUB_ACTION_PATH 'src/cli.ts')
 branding:
-    icon: activity
-    color: orange
+  icon: activity
+  color: green

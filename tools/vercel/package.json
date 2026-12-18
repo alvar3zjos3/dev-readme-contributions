@@ -1,0 +1,15 @@
+{
+  "name": "verificacion-local-vercel",
+  "private": true,
+  "description": "Binarios oficiales de la CLI para validar el paquete sin credenciales.",
+  "optionalDependencies": {
+    "@vercel/vc-native-linux-x64": "69.5.0",
+    "@vercel/vc-native-linux-arm64": "69.5.0",
+    "@vercel/vc-native-linux-x64-musl": "69.5.0",
+    "@vercel/vc-native-linux-arm64-musl": "69.5.0",
+    "@vercel/vc-native-darwin-arm64": "69.5.0",
+    "@vercel/vc-native-darwin-x64": "69.5.0",
+    "@vercel/vc-native-win32-x64": "69.5.0",
+    "@vercel/vc-native-win32-arm64": "69.5.0"
+  }
+}
