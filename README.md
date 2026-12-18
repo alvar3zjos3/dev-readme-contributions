@@ -19,7 +19,7 @@ Muestra tus contribuciones, tu racha actual y tu mejor marca en el README de tu 
 
 ## Usar la tarjeta
 
-Abre el [generador](https://dev-readme-contributions.vercel.app/), escribe tu usuario sin arroba y elige uno de los **ocho diseños**. En **Ver todos** puedes buscar entre **454 temas**. Prueba la tarjeta sobre fondo claro u oscuro y copia el código para tu README.
+Abre el [generador](https://dev-readme-contributions.vercel.app/), escribe tu usuario sin arroba y elige uno de los **16 diseños**. En **Ver todos** puedes buscar entre **454 temas**. Prueba la tarjeta sobre fondo claro u oscuro y copia el código para tu README.
 
 Si prefieres editar el enlace, cambia `alvar3zjos3` por tu usuario. Si alojas tu propia instancia, el generador usa el dominio que tienes abierto.
 
@@ -47,7 +47,19 @@ El español es el idioma predeterminado. Puedes indicar `locale=es` si ya lo usa
 | [**Terminal · Tinta**](https://dev-readme-contributions.vercel.app/generador?user=alvar3zjos3&layout=terminal&theme=tinta) | [**Relieve · Órbita**](https://dev-readme-contributions.vercel.app/generador?user=alvar3zjos3&layout=relieve)                |
 | ![Métricas con aspecto de consola](docs/terminal.svg)                                                                      | ![Cuatro filas de siete bloques de actividad](docs/relieve.svg)                                                              |
 
-Las ocho tarjetas de ejemplo usan los mismos datos del 18 de diciembre de 2026. Puedes combinar cualquier diseño con los temas del [catálogo](docs/themes.md), incluidas las **276 paletas de Dev Readme Stats**. Los temas anteriores conservan sus identificadores. Si prefieres los colores de la versión anterior, añade `&theme=pulso`.
+**¿Qué quieres destacar?** Con Radar puedes ver qué días de la semana concentran más contribuciones. Fases muestra la constancia y Balance permite comparar los últimos 14 días con los 14 anteriores. [Aprende a leer cada gráfico](docs/faq.md#cómo-leo-el-gráfico).
+
+| [**Radar · Cobalto**](https://dev-readme-contributions.vercel.app/generador?user=alvar3zjos3&layout=radar&theme=cobalto)   | [**Fases · Órbita**](https://dev-readme-contributions.vercel.app/generador?user=alvar3zjos3&layout=fases)                                |
+| -------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------- |
+| ![Contribuciones agrupadas de lunes a domingo](docs/radar.svg)                                                             | ![Cuatro lunas con los días activos de cada semana](docs/fases.svg)                                                                      |
+| [**Ruta · Nube**](https://dev-readme-contributions.vercel.app/generador?user=alvar3zjos3&layout=ruta&theme=nube)           | [**Ascenso · Ocaso**](https://dev-readme-contributions.vercel.app/generador?user=alvar3zjos3&layout=ascenso&theme=ocaso)                 |
+| ![Recorrido de 28 días hasta el círculo de hoy](docs/ruta.svg)                                                             | ![Contribuciones acumuladas en escalones](docs/ascenso.svg)                                                                              |
+| [**Billete · Cobre**](https://dev-readme-contributions.vercel.app/generador?user=alvar3zjos3&layout=billete&theme=cobre)   | [**Panel · Tinta**](https://dev-readme-contributions.vercel.app/generador?user=alvar3zjos3&layout=panel&theme=tinta)                     |
+| ![Entrada con una barra por día y la racha destacada](docs/billete.svg)                                                    | ![Marcador de cifras con pestañas mecánicas](docs/panel.svg)                                                                             |
+| [**Medallas · Lirio**](https://dev-readme-contributions.vercel.app/generador?user=alvar3zjos3&layout=medallas&theme=lirio) | [**Balance · Stats Dracula**](https://dev-readme-contributions.vercel.app/generador?user=alvar3zjos3&layout=balance&theme=stats-dracula) |
+| ![Insignias para las contribuciones y las dos rachas](docs/medallas.svg)                                                   | ![Comparación de dos periodos de 14 días](docs/balance.svg)                                                                              |
+
+Las 16 tarjetas de ejemplo usan los mismos datos del 18 de diciembre de 2026. Puedes combinar cualquier diseño con los temas del [catálogo](docs/themes.md), incluidas las **276 paletas de Dev Readme Stats**. Los temas anteriores conservan sus identificadores. Si prefieres los colores de la versión anterior, añade `&theme=pulso`.
 
 [Ver el editor en escritorio](docs/generador.png) · [Ver el editor en móvil](docs/movil.png) · [Iconos](docs/identidad.svg)
 
@@ -55,14 +67,14 @@ Las ocho tarjetas de ejemplo usan los mismos datos del 18 de diciembre de 2026. 
 
 En **Colores y diseño → Textos de la tarjeta** puedes cambiar los tres títulos. En **Colores**, elige el tono de cada elemento o escribe su valor hexadecimal. [Prueba «La mejor racha» en color coral](https://dev-readme-contributions.vercel.app/generador?user=alvar3zjos3&longest_label=La+mejor+racha&sideLabels=FFA277).
 
-Los ocho diseños llevan animaciones en SVG. Para una versión fija, marca **Desactivar animaciones** o añade `&disable_animations=true`. El generador respeta la preferencia del dispositivo de reducir el movimiento. Las imágenes PNG son estáticas.
+Los 16 diseños llevan animaciones en SVG. Para una versión fija, marca **Desactivar animaciones** o añade `&disable_animations=true`. El generador respeta la preferencia del dispositivo de reducir el movimiento. Las imágenes PNG son estáticas.
 
 ### Opciones
 
 | Parámetro                                                                                 | Uso                                                                                                                                          |
 | ----------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------- |
 | `user`                                                                                    | Usuario de GitHub, sin arroba. Sin usuario se abre el generador en `/`.                                                                      |
-| `layout`                                                                                  | `panorama` (predeterminado), `mosaico`, `lista`, `compacta`, `anillo`, `horizonte`, `terminal` o `relieve`.                                  |
+| `layout`                                                                                  | Nombre del [diseño](#personaliza-el-diseño) en minúsculas, por ejemplo `layout=fases`. Por defecto se usa `panorama`.                        |
 | `mode`                                                                                    | `daily` por días o `weekly` por semanas desde el domingo.                                                                                    |
 | `starting_year`                                                                           | Primer año incluido desde 2005 hasta el año en curso. Por defecto se usa todo el historial disponible.                                       |
 | `timezone`                                                                                | Zona IANA que determina el día actual. Por defecto se usa UTC. Ejemplo `Europe/Madrid`.                                                      |

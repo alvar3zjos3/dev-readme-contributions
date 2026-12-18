@@ -5,8 +5,9 @@ import { test } from "node:test"
 import { type Icon, icon, icons } from "../src/icons.ts"
 import labels from "../src/labels.json" with { type: "json" }
 import { authorize, Failure, layoutIds, parse } from "../src/options.ts"
-import { escapeXml, render } from "../src/render.ts"
+import { render } from "../src/render.ts"
 import { calculate, shift } from "../src/streak.ts"
+import { escapeXml } from "../src/svg.ts"
 import { collection, themeName, themes } from "../src/themes.ts"
 import { clock } from "./fixture.ts"
 
@@ -191,4 +192,60 @@ test("Los textos de las tres métricas son independientes de los colores y de ot
   assert.throws(() => opts("&longest_label=+++"), Failure)
   assert.throws(() => opts("&current_label=%EF%BF%BE"), Failure)
   assert.equal(opts("&background=45,300,%20aabbcc").palette.background, "45,#300,#aabbcc")
+})
+
+test("Radar, Fases, Ascenso y Balance respetan el cambio de año y los extremos de los 28 días", () => {
+  const counts = new Map([
+    ["2025-12-12", 1000],
+    ["2025-12-13", 2],
+    ["2025-12-19", 1],
+    ["2025-12-26", 7],
+    ["2025-12-27", 5],
+    ["2026-01-02", 4],
+    ["2026-01-03", 8],
+    ["2026-01-09", 2],
+    ["2026-01-10", 1000],
+  ])
+  for (const mode of ["weekly", "daily"]) {
+    const card = (layout: string) => {
+      const o = parse(
+        new URLSearchParams({ user: "ana", layout, mode, date_format: "d/m/Y" }),
+        new Date("2026-01-09T15:00:00Z"),
+      )
+      return render(calculate(counts, o), o)
+    }
+    assert.match(card("radar"), /lun 0, mar 0, mié 0, jue 0, vie 14, sáb 15, dom 0/)
+    assert.ok(card("fases").includes("Días activos · 2/7, 1/7, 2/7, 2/7"))
+    assert.ok(card("balance").includes("13/12/2025 – 26/12/2025 · 10. 27/12/2025 – 09/01/2026 · 19"))
+    assert.match(card("ascenso"), /Últimos 28 días · 29/)
+    assert.match(card("ascenso"), /H467V53/)
+  }
+})
+test("Las fases llenas y vacías cuentan días, independientemente de cuántos aportes haya", () => {
+  const o = opts("&layout=fases")
+  const counts = new Map(Array.from({ length: 14 }, (_, i) => [shift(o.today, -i), i + 2] as const))
+  const svg = render(calculate(counts, o), o)
+  assert.ok(svg.includes("0/7, 0/7, 7/7, 7/7"))
+  assert.equal(svg.split('fill="url(#luna)"').length - 1, 2)
+})
+test("Cada diseño admite una única métrica y omite la serie cuando se oculta el total", () => {
+  const flags = ["hide_total_contributions", "hide_current_streak", "hide_longest_streak"]
+  for (const layout of layoutIds) {
+    for (const visible of [0, 1, 2]) {
+      const hidden = flags
+        .filter((_, i) => i !== visible)
+        .map((k) => `&${k}=true`)
+        .join("")
+      const o = opts(
+        `&layout=${layout}${hidden}&current_label=Mi+racha&longest_label=Récord&short_numbers=true`,
+      )
+      const stats = calculate(activity, o)
+      const svg = render(stats, o)
+      assert.doesNotMatch(svg, unsafe)
+      const detail = svg.match(/<desc id="detalle">(.+?)<\/desc>/)?.[1] ?? ""
+      for (const [i, label] of o.text.slice(0, 3).entries())
+        assert.equal(detail.includes(label), i === visible, layout)
+      if (visible !== 0) assert.equal(render({ ...stats, recent: Array(28).fill(321) }, o), svg, layout)
+    }
+  }
 })

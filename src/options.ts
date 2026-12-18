@@ -41,6 +41,14 @@ export const layoutIds = [
   "horizonte",
   "terminal",
   "relieve",
+  "radar",
+  "fases",
+  "ruta",
+  "ascenso",
+  "billete",
+  "panel",
+  "medallas",
+  "balance",
 ] as const
 const allowed = new Set([
   "total_label",

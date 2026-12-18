@@ -8,6 +8,19 @@ Se suma el calendario de contribuciones que devuelve GitHub para el usuario. Inc
 
 Panorama, Mosaico, Horizonte y Relieve representan 28 días consecutivos, también cuando eliges una racha semanal. El número junto a «Últimos 28 días» es la suma del periodo. En Mosaico se lee de izquierda a derecha y de arriba abajo. El último día está abajo a la derecha. La altura de la curva, las barras y los bloques y la intensidad de las casillas usan la raíz cuadrada del recuento relativo al máximo para que se distingan los días con poca actividad. Consulta `type=json` para ver cada recuento exacto en `recent`.
 
+Estos otros seis diseños también usan los últimos 28 días, incluido hoy. El modo semanal solo cambia las rachas.
+
+| Diseño    | Cómo leerlo                                                                                                                                                                                                          |
+| --------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `radar`   | Cada eje suma los aportes de un día de la semana, empezando por el lunes arriba y siguiendo en sentido horario. El día con más aportes llega al borde. El barrido es decorativo.                                     |
+| `fases`   | Cada luna representa siete días seguidos. Se leen de izquierda a derecha, del bloque más antiguo al más reciente. Una luna con 3/7 indica actividad en tres días, aunque en uno de ellos hayas hecho muchos aportes. |
+| `ruta`    | Sigue la flecha de izquierda a derecha y vuelve por la segunda fila. El tamaño de cada punto refleja los aportes de ese día. El círculo del final marca hoy.                                                         |
+| `ascenso` | La altura indica la suma acumulada desde el inicio del periodo. Un tramo horizontal indica que el total se mantuvo. La cifra junto al gráfico es la suma de esos 28 días.                                            |
+| `billete` | El código de barras se lee de izquierda a derecha. Las líneas finas indican días sin aportes. Cuanto más ancha es la barra, mayor fue la actividad.                                                                  |
+| `balance` | La barra superior suma los primeros 14 días y la inferior los 14 más recientes. Ambas usan la misma escala y muestran sus fechas y cifras exactas por defecto.                                                       |
+
+**Panel** presenta las cifras en un marcador mecánico y **Medallas** muestra una insignia por métrica. Los efectos de movimiento dejan los valores intactos. Con **Ocultar total y gráfico** se retira también el historial reciente.
+
 En Anillo, el arco interior indica cuánto representa la racha actual respecto a la mejor. Si ocultas una de esas métricas o aún no hay una marca, el arco de progreso desaparece. El borde exterior es decorativo.
 
 ## ¿Dónde escribo «La mejor racha»?
