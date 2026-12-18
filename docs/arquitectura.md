@@ -1,0 +1,67 @@
+# Arquitectura y operación
+
+## Contrato de la aplicación
+
+El paquete de producción se genera en `.vercel/output`. El servidor local, Heroku y Docker cargan el mismo controlador y los mismos recursos estáticos. La función de Node.js responde a GET y HEAD. El cliente recibe HTML en español y módulos de JavaScript. No hay un proceso permanente por visitante en Vercel.
+
+| Ruta                           | Resultado                                                                                                                                                                                                          |
+| ------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `/` o `/generador`             | Formulario. En `/generador?user=alvar3zjos3` el navegador carga el perfil solicitado.                                                                                                                              |
+| `/?user=alvar3zjos3`           | Tarjeta SVG. También se conserva `/index.php?user=alvar3zjos3` como URL compatible.                                                                                                                                |
+| `/?user=alvar3zjos3&type=png`  | Imagen PNG generada en memoria mediante WebAssembly con fuentes locales.                                                                                                                                           |
+| `/?user=alvar3zjos3&type=json` | `totalContributions`, `firstContribution`, `currentStreak` y `longestStreak` con inicio, fin y longitud, `mode`, `excludedDays` y `recent` con los 28 recuentos en orden cronológico. Una fecha ausente es `null`. |
+| `/health`                      | Estado del proceso y presencia de configuración. No consume cuota ni verifica la validez del token.                                                                                                                |
+
+La [referencia de parámetros](../README.md#opciones) recoge colores y formatos. Los errores HTTP incluyen `error` en español y `code` numérico. Un 400 indica parámetros inválidos, un 403 un perfil no permitido, un 404 una ruta o perfil inexistente y un 405 un método no admitido. Los códigos 429, 502, 503 y 504 indican cuota agotada, error de origen, configuración o acceso inválidos y tiempo agotado, respectivamente.
+
+## Del calendario a la tarjeta
+
+1. El servidor valida el perfil, las opciones y la lista de acceso antes de consultar la API GraphQL de GitHub. Solo usa el destino fijo de GitHub y rechaza redirecciones.
+2. Una consulta recupera el año actual y los años con actividad. El calendario se divide en ventanas anuales, sin cursor. Se solicitan hasta cuatro años por página y dos páginas simultáneas. Se valida cada día, los rangos y la identidad temporal de la cuenta. Cualquier página incompleta invalida el conjunto.
+3. En cada solicitud se recalculan también los años antiguos. Los cambios importan aunque el total sea el mismo. Las peticiones simultáneas con el mismo usuario, corte y año inicial comparten la lectura en curso. El presupuesto total de red es de 10 segundos y cada página admite hasta 500 000 bytes. La función de Vercel declara 20 segundos.
+4. La respuesta incluye `ETag` del contenido, `X-Synced-At` en UTC, `X-Data-Status: actual` y `Cache-Control: private, no-store`. El cliente guarda la etiqueta solo en memoria y la envía en `If-None-Match`. Un 304 renueva la hora tras consultar GitHub. No ahorra la consulta de origen.
+5. Con el perfil abierto se espera 60 segundos tras cada éxito. Un cambio del formulario se agrupa durante 400 ms. Se cancelan consultas anteriores y se comprueba la imagen antes de sustituir la visible. Se pausa al ocultar la página o perder la conexión y se reanuda al volver. El plazo del navegador es de 15 segundos.
+
+La espera tras fallos crece de 5 a 120 segundos y respeta plazos superiores de `Retry-After`. No hay garantía sobre la indexación de GitHub, la red ni la caché del proxy de imágenes de GitHub. Una imagen de un README no ejecuta el cliente del generador. El archivo de la Action cambia solo al volver a generarlo.
+
+## Resiliencia y capacidad
+
+El navegador usa `X-Actualizacion: 1` para recibir el fallo real y conservar la imagen anterior del mismo perfil con un aviso. Al cambiar de usuario se descarta la imagen anterior. Para peticiones directas, si falla temporalmente el origen, una instancia caliente puede devolver una representación íntegra previa de la misma consulta con `X-Data-Status: anterior`, `X-Upstream-Status` y la fecha original. Se guardan como máximo 64 respuestas y 8 MiB en memoria por instancia durante 30 minutos. Una instancia fría sin copia responde con un error. No hay almacenamiento persistente compartido.
+
+Cada proceso limita las consultas a 120 por minuto y 12 lecturas simultáneas de calendarios distintos. Un límite de GitHub detiene nuevas lecturas hasta que venza la espera. En una instalación pública configura además el cortafuegos de la plataforma, cuotas por IP y alertas de consumo. Usa `WHITELIST` siempre que puedas. No se confía en cabeceras de IP enviadas por clientes.
+
+## Variables
+
+| Variable       | Dónde y para qué                                                                                                                                                       |
+| -------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `TOKEN`        | Solo servidor. Token de GitHub con lectura mínima. Nunca debe incluirse en enlaces, archivos versionados o variables de cliente. Las consultas necesitan credenciales. |
+| `WHITELIST`    | Lista opcional de usuarios separados por comas. Vacía permite consultas públicas.                                                                                      |
+| `PORT`         | Puerto del servidor persistente, 3000 si no se define. Heroku lo asigna.                                                                                               |
+| `NODE_ENV`     | En `production` el servidor persistente exige `TOKEN` antes de escuchar.                                                                                               |
+| `GITHUB_TOKEN` | Alternativa de la línea de comandos. La Action usa el token del trabajo por defecto.                                                                                   |
+
+## Local y producción
+
+Sigue la [guía de contribución](../CONTRIBUTING.md). Para generar un archivo ejecuta `npm run card -- --options="user=alvar3zjos3&theme=papel" --path=profile/contribuciones.svg`. La ruta debe ser relativa, sin enlaces simbólicos ni segmentos ocultos. La Action admite opciones en JSON o en formato de consulta. Si falta el usuario se usa el propietario del repositorio. La escritura temporal y el cambio de nombre ocurren en el mismo directorio.
+
+En producción persistente instala también las herramientas de compilación con `npm ci --include=dev --ignore-scripts`, ejecuta `npm run build` y arranca con `node scripts/serve.ts`. El servidor escucha en todas las interfaces. Pon TLS y límites de tráfico en el proxy frontal. Los registros JSON del proceso omiten consultas, cabeceras y tokens. Al recibir SIGTERM o SIGINT deja de admitir solicitudes y cierra conexiones pendientes en 12 segundos.
+
+## Vercel
+
+Importa el repositorio con los [ajustes del README](../README.md#desplegar-en-vercel). El [contrato de salida v3](https://vercel.com/docs/build-output-api) incluye archivos estáticos y una función Node.js con el renderizador y dos fuentes. No exige Docker, extensiones de PHP, escritura local ni un dominio fijo.
+
+- [ ] Configura el token y la lista de usuarios por entorno. No compartas credenciales de producción con ramas externas.
+- [ ] Verifica la compilación, el commit y la rama asociados al despliegue. Anota en el registro de operación el dominio de producción de **Settings → Domains**, el SHA, la fecha y el responsable.
+- [ ] Comprueba HTTPS, `/health`, el generador y los tres formatos desde una sesión sin autenticar. Un control de acceso de Vercel puede impedir que GitHub muestre la imagen.
+- [ ] Comprueba que dos consultas iguales devuelvan 200 y 304 al repetir la etiqueta. Observa el avance de `X-Synced-At`. Tras una contribución, verifica primero el calendario de GitHub y después el generador.
+- [ ] Copia la URL del dominio de producción al README y confirma la imagen desde GitHub. Supervisa los errores 429 y 5xx. Conserva el despliegue anterior para poder restaurarlo.
+
+## Docker
+
+Ejecuta `docker build -t contribuciones .` y `docker run --rm --read-only --cap-drop=ALL --env-file .env -p 3000:3000 contribuciones`. La imagen final usa un usuario sin privilegios y un control de salud HTTP. Para cambiar el puerto usa, por ejemplo, `-e PORT=3400 -p 3400:3400`. La prueba `npm run test:docker` requiere un motor de contenedores Linux, incluido Docker Desktop si usas Windows o macOS.
+
+## Heroku
+
+Crea una aplicación con el paquete de construcción de Node.js. Configura `TOKEN` y `WHITELIST` en las variables de la aplicación y usa `NODE_ENV=production`. Mantén disponibles las dependencias de desarrollo durante la compilación. Heroku ejecuta `heroku-postbuild` y después puede eliminarlas. El [Procfile](../Procfile) inicia el proceso web en `PORT`. Comprueba los registros, el estado del proceso, `/health` y la URL de imagen del dominio asignado. Ante una regresión, restaura la versión anterior de la aplicación.
+
+[Volver al inicio](../README.md)

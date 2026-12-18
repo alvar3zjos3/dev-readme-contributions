@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Generador de contribuciones de GitHub · Dev Readme Contributions</title>
+<meta property="og:title" content="Dev Readme Contributions"><meta property="og:description" content="Comparte tus contribuciones y rachas de GitHub en español."><meta property="og:type" content="website">
+<meta name="description" content="Personaliza una tarjeta de contribuciones y rachas de GitHub para tu README.">
+<link rel="icon" href="/icon.svg"><link rel="stylesheet" href="/app.css"><script type="module" src="/app.js"></script>
+</head>
+<body>
+<header><nav><a class="brand" href="/"><img src="/icon.svg" width="32" height="32" alt="">Dev Readme <span>Contributions</span></a>
+<a href="https://github.com/alvar3zjos3/dev-readme-contributions" class="repo" aria-label="Ver el código en GitHub"><!-- REPOSITORIO --><span>Repositorio</span></a></nav></header>
+<main>
+<h1>Tu actividad en GitHub<span>.</span></h1>
+<p>Personaliza tu tarjeta de contribuciones y llévala a tu README.</p>
+<div class="layout">
+<form id="settings" autocomplete="off">
+<div class="row"><h2>Configurar tarjeta</h2><button type="reset" class="link">Restablecer</button></div>
+<label>Usuario de GitHub<span class="field"><b>@</b><input name="user" aria-label="Usuario de GitHub" maxlength="39" placeholder="Tu usuario" autocapitalize="off" spellcheck="false"></span></label>
+<fieldset><legend>Frecuencia de la racha</legend><div class="switch">
+<label><input name="mode" type="radio" value="daily" checked>Diaria</label><label><input name="mode" type="radio" value="weekly">Semanal</label></div></fieldset>
+<label>Tema<select name="theme"><!-- TEMAS --></select></label>
+<fieldset id="swatches" aria-label="Temas destacados"><!-- PALETAS --></fieldset>
+<details><summary>Colores y diseño</summary>
+<div class="pair"><label>Ancho<input name="card_width" type="number" min="300" max="1200" placeholder="495"></label><label>Alto<input name="card_height" type="number" min="150" max="500" placeholder="195"></label></div>
+<label>Radio del borde<input name="border_radius" type="number" min="0" max="248" step=".5" placeholder="4.5"></label>
+<!-- COLORES -->
+<label><input type="checkbox" name="hide_border">Ocultar borde</label>
+<label><input type="checkbox" name="disable_animations">Desactivar animación</label>
+<label><input type="checkbox" name="short_numbers">Abreviar números</label>
+<label><input type="checkbox" name="hide_total_contributions">Ocultar total y gráfico</label>
+<label><input type="checkbox" name="hide_current_streak">Ocultar racha actual</label>
+<label><input type="checkbox" name="hide_longest_streak">Ocultar mejor racha</label>
+</details>
+<details><summary>Calendario y fechas</summary>
+<label>Desde el año<input name="starting_year" type="number" min="2005" placeholder="Todo el historial"></label>
+<label>Zona horaria<input name="timezone" placeholder="UTC" maxlength="64"></label>
+<label>Descansos semanales<input name="exclude_days" placeholder="sáb,dom"></label>
+<label>Idioma de la tarjeta<select name="locale"><!-- IDIOMAS --></select></label><label>Formato de fecha<input name="date_format" placeholder="j M[ Y]" maxlength="24"></label>
+</details>
+</form>
+<section class="result">
+<div class="row"><h2>Tu tarjeta</h2><button type="button" class="link" id="refresh"><!-- SINCRONIZAR -->Actualizar</button></div>
+<div class="stage"><div id="empty"><!-- VACIO --><strong>Tu tarjeta aparecerá aquí</strong><span>Escribe tu usuario para consultar GitHub.</span></div><img id="card" alt="Vista previa de la tarjeta de contribuciones" hidden></div>
+<div class="state"><span id="status" role="status">Sin consulta activa</span><time id="sync"></time></div>
+<div class="export">
+<div class="row"><h2>Insertar en tu perfil</h2><select id="format" aria-label="Formato del código"><option>Markdown</option><option>HTML</option><option>URL</option></select></div>
+<textarea id="code" rows="3" aria-label="Código para tu perfil" readonly placeholder="Escribe tu usuario para generar el código."></textarea>
+<div class="row"><a href="/" hidden id="open" target="_blank" rel="noopener noreferrer">Abrir SVG</a><button type="button" id="copy" disabled>Copiar código</button></div>
+</div></section>
+</div>
+<footer><span>Dev Readme Contributions</span><a href="https://github.com/alvar3zjos3/dev-readme-contributions/blob/master/docs/faq.md">Cómo se calcula la racha</a></footer>
+</main></body></html>

@@ -1,2 +1,2 @@
-# Auto detect text files and perform LF normalization
+# Normalizar los archivos de texto al final de línea de Unix
 * text=auto eol=lf

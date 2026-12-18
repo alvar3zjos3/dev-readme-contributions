@@ -1,9 +1,37 @@
 {
+  "name": "dev-readme-contributions",
+  "private": true,
+  "type": "module",
+  "description": "Tarjetas de contribuciones y rachas de GitHub para tu README",
+  "license": "MIT",
   "engines": {
-    "node": "22.x"
+    "node": "26.x"
+  },
+  "packageManager": "npm@12.2.3",
+  "scripts": {
+    "build": "node scripts/clean.ts && tsc -p tsconfig.build.json && node scripts/build.ts",
+    "start": "node --env-file-if-exists=.env scripts/serve.ts",
+    "typecheck": "tsc --noEmit",
+    "lint": "biome check --error-on-warnings .",
+    "format": "biome check --write .",
+    "docs": "node scripts/docs.ts && biome format --write docs/themes.md",
+    "test": "node --test tests/*.test.ts",
+    "test:browser": "node --test tests/browser.ts",
+    "check": "npm run lint && npm run typecheck && npm run check:docs && npm run build && npm test",
+    "heroku-postbuild": "npm run build",
+    "dev": "node scripts/dev.ts",
+    "card": "node --env-file-if-exists=.env src/cli.ts",
+    "test:docker": "node scripts/container.ts",
+    "check:docs": "node scripts/verify-docs.ts"
+  },
+  "dependencies": {
+    "@resvg/resvg-wasm": "2.6.2",
+    "dejavu-fonts-ttf": "2.37.3"
   },
   "devDependencies": {
-    "@prettier/plugin-php": "^0.24.0",
-    "prettier": "^3.6.2"
+    "@biomejs/biome": "2.6.11",
+    "@types/node": "26.6.12",
+    "playwright": "1.66.1",
+    "typescript": "7.1.2"
   }
 }

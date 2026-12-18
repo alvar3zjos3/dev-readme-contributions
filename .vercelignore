@@ -1,23 +1,13 @@
-# Generated files
-vendor/
+.env*
+!.env.example
+.git/
+.github/
 node_modules/
+dist/
+.vercel/
+coverage/
 *.log
-composer.phar
-
-# Cache directory
-cache/
-
-# Local Configuration
-.DS_Store
-
-# Environment
-.env
-.php-version
-DOCKER_ENV
-docker_tag
+tests/
+docs/
 Dockerfile
-.devcontainer/
-
-# IDE
-.vscode/
-.idea/
+Procfile
