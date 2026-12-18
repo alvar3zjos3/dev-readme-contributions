@@ -166,7 +166,13 @@ function schedule(delay = 0) {
   excluded.disabled = new FormData(form).get("mode") === "weekly"
   el("theme-name").textContent = theme.selectedOptions[0].text
   const height = form.elements.namedItem("card_height") as HTMLInputElement
-  height.placeholder = new FormData(form).get("layout") === "compacta" ? "112" : "195"
+  const layout = form.querySelector<HTMLInputElement>("input[name=layout]:checked")
+  height.placeholder = layout?.value === "compacta" ? "112" : "195"
+  const tip = el("layout-tip")
+  const description = form.querySelector("[name=hide_total_contributions]:checked")
+    ? "El total y la actividad de los últimos 28 días están ocultos."
+    : (layout?.dataset.tip ?? "")
+  if (tip.textContent !== description) tip.textContent = description
   for (const button of document.querySelectorAll<HTMLButtonElement>("#swatches button"))
     button.setAttribute("aria-pressed", String(theme.value === button.value))
   const current = form.elements.namedItem("current_label") as HTMLInputElement

@@ -109,14 +109,21 @@ test("Generador en Chromium, sin credenciales ni datos de prueba en producción"
       value,
     )
   await hasOption("theme=stats-tokyonight")
-  for (const name of ["mosaico", "anillo", "horizonte", "terminal", "relieve", "lista", "compacta"]) {
+  assert.equal(await page.locator("input[name=layout]").count(), layoutIds.length)
+  for (const name of layoutIds.slice(1)) {
     await page.locator(`[name=layout][value=${name}]`).check()
     await hasOption(`layout=${name}`)
+    assert.equal(
+      await page.locator("#layout-tip").innerText(),
+      await page.locator("input[name=layout]:checked").getAttribute("data-tip"),
+    )
     assert.equal(
       await image.evaluate((node) => (node as HTMLImageElement).naturalHeight),
       name === "compacta" ? 112 : 195,
     )
   }
+  await page.locator("[name=layout][value=compacta]").check()
+  await hasOption("layout=compacta")
   await page.locator("#format").getByText("URL", { exact: true }).click()
   assert.match(await page.locator("#code").inputValue(), /^http:.*layout=compacta/)
   await page.locator("#browse").click()
@@ -205,7 +212,7 @@ test("Generador en Chromium, sin credenciales ni datos de prueba en producción"
   assert.doesNotMatch(await readCard(), /@keyframes/)
   assert.deepEqual(errors, [])
 })
-test("Los ocho SVG cambian de fotograma en el navegador y respetan la reducción de movimiento", async (t) => {
+test("Todos los SVG cambian de fotograma en el navegador y respetan la reducción de movimiento", async (t) => {
   const api = await listen(
     handler({ clock, token: "privado", transport: mock({ "2026-03-07": 5, "2026-03-06": 2 }) }),
   )
@@ -213,7 +220,7 @@ test("Los ocho SVG cambian de fotograma en el navegador y respetan la reducción
   const browser = await chromium.launch({ executablePath: process.env.CHROMIUM_PATH })
   t.after(() => browser.close())
   const page = await browser.newPage({
-    viewport: { width: 1000, height: 840 },
+    viewport: { width: 1000, height: 195 * Math.ceil(layoutIds.length / 2) },
     reducedMotion: "no-preference",
   })
   const images = (paused: boolean) =>

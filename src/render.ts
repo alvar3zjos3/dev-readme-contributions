@@ -1,46 +1,12 @@
 import { dial, mosaic, panorama, relief, skyline } from "./charts.ts"
-import { type Icon, icon } from "./icons.ts"
+import type { Icon } from "./icons.ts"
 import { motionCss } from "./motion.ts"
 import type { Options } from "./options.ts"
+import { renderFeature } from "./showcase.ts"
 import type { Stats } from "./streak.ts"
+import { center, date, escapeXml, symbol, text } from "./svg.ts"
+import { period } from "./trends.ts"
 
-export function escapeXml(value: string) {
-  return value
-    .replaceAll("&", "&amp;")
-    .replaceAll("<", "&lt;")
-    .replaceAll(">", "&gt;")
-    .replaceAll('"', "&quot;")
-    .replaceAll("'", "&apos;")
-}
-function date(value: string, o: Options) {
-  const [year, month, day] = value.split("-")
-  const same = year === o.today.slice(0, 4)
-  const local = (options: Intl.DateTimeFormatOptions) =>
-    new Intl.DateTimeFormat(o.locale, { ...options, timeZone: "UTC" }).format(new Date(value))
-  if (!o.format) return local({ day: "numeric", month: "short", year: same ? undefined : "numeric" })
-  const parts: Record<string, string> = {
-    Y: year,
-    y: year.slice(-2),
-    m: month,
-    n: String(+month),
-    d: day,
-    j: String(+day),
-    F: local({ month: "long" }),
-    M: local({ month: "short" }).replace(".", ""),
-  }
-  return o.format.replace(/\[([^\]]+)\]/, same ? "" : "$1").replace(/[YymndjFM]/g, (key) => parts[key])
-}
-function fit(value: string, limit: number, size: number) {
-  return Array.from(value).length * size * 0.62 > limit
-    ? `textLength="${limit}" lengthAdjust="spacingAndGlyphs"`
-    : ""
-}
-function text(value: string, x: number, y: number, color: string, size: number, limit: number, weight = 400) {
-  return `<text x="${x}" y="${y}" fill="${color}" font-size="${size}" font-weight="${weight}" ${fit(value, limit, size)}>${escapeXml(value)}</text>`
-}
-function symbol(name: Icon, x: number, y: number, color: string, size = 20) {
-  return `<g transform="translate(${x} ${y})" color="${color}">${icon(name, size)}</g>`
-}
 export function render(s: Stats, o: Options, previous?: string) {
   const p = o.palette
   const [angle, ...stops] = p.background.split(",")
@@ -70,13 +36,14 @@ export function render(s: Stats, o: Options, previous?: string) {
     { label: o.text[weekly ? 3 : 1], value: s.currentStreak.length, detail: range(s.currentStreak) },
     { label: o.text[weekly ? 4 : 2], value: s.longestStreak.length, detail: range(s.longestStreak) },
   ]
-  const desc = rows
+  let desc = rows
     .filter((_, i) => !o.hidden[i])
     .map((c) => `${c.label}: ${c.value}, ${c.detail}`)
     .join(". ")
   const compact = o.layout === "compacta"
   const height = (compact ? 112 : 195) + (s.excludedDays.length ? 19 : 0)
-  const recentTotal = format.format(s.recent.reduce((n, x) => n + x, 0))
+  const recent = period(s.recent, o, format)
+  const { span, total: recentTotal } = recent
   const moving = o.animate && o.type === "svg"
   const style = moving ? `<style>${motionCss(o.layout)}</style>` : ""
   const stamp = previous
@@ -95,20 +62,10 @@ export function render(s: Stats, o: Options, previous?: string) {
   const hue = (i: number) => (i === 1 ? p.ring : p.fire)
   const labelColor = (i: number) => (i === 1 ? p.currStreakLabel : p.sideLabels)
   const numberColor = (i: number) => (i === 1 ? p.currStreakNum : p.sideNums)
-  const span = spanish ? "Últimos 28 días" : "28 d"
   const line = (x: number, y: number, x2: number, y2: number) =>
     `<path stroke="${p.stroke}" stroke-width="1" opacity=".8" d="M${x} ${y}L${x2} ${y2}"/>`
   const badge = (i: number, x: number, y: number) => symbol(mark(i), x, y, hue(i), 18)
-  const center = (
-    value: string,
-    x: number,
-    y: number,
-    color: string,
-    size: number,
-    limit: number,
-    weight = 400,
-  ) => `<g text-anchor="middle">${text(value, x, y, color, size, limit, weight)}</g>`
-  if (compact) {
+  if (o.layout === "compacta") {
     const step = 457 / selected.length
     body += line(21, 43, 474, 43)
     if (moving)
@@ -211,7 +168,7 @@ export function render(s: Stats, o: Options, previous?: string) {
         text(span, start, baseline, p.dates, 11, 116) +
         text(recentTotal, start + 133, baseline, p.ring, 13, 57, 700)
     }
-  } else {
+  } else if (o.layout === "panorama") {
     if (!o.hidden[0]) {
       const t = rows[0]
       if (selected.length === 1) body += '<g transform="translate(0 29)">'
@@ -240,6 +197,20 @@ export function render(s: Stats, o: Options, previous?: string) {
         text(n, x + 49, y + 17, numberColor(i), 18, offset - 6, 700) +
         text(detail, x + 49 + offset, y + 16, p.dates, 10, 162 - offset)
     })
+  } else {
+    const metrics = selected.map(({ i, label, value, detail }) => ({
+      i,
+      label,
+      detail,
+      number: format.format(value),
+      mark: mark(i),
+      hue: hue(i),
+      title: labelColor(i),
+      ink: numberColor(i),
+    }))
+    const feature = renderFeature(o.layout, metrics, recent, o)
+    body += feature.svg
+    if (feature.summary) desc += `. ${feature.summary}`
   }
 
   const excluded = o.excluded.map((n) =>

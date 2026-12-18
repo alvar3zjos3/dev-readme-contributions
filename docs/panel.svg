@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="495" height="195" role="img" aria-labelledby="titulo detalle" lang="es">
+  <title id="titulo">Contribuciones · @alvar3zjos3</title><desc id="detalle">Contribuciones: 587, Desde 30 jul 2025. Racha actual: 2, 17 dic – 18 dic. Mejor racha: 11, 15 jun – 25 jun</desc><style>@media (prefers-reduced-motion:no-preference){
+ .emblema{animation:respirar 3s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
+ @keyframes respirar{0%,100%{transform:scale(.91)}50%{transform:scale(1.13)}}
+ .solapa{transform-box:fill-box;transform-origin:bottom;animation:voltear 3.4s ease-in-out infinite}
+ @keyframes voltear{0%,46%,100%{transform:scaleY(1);opacity:.18}23%{transform:scaleY(-1);opacity:.38}}.d0{animation-delay:-1800ms}.d1{animation-delay:-1620ms}.d2{animation-delay:-1440ms}.d3{animation-delay:-1260ms}.d4{animation-delay:-1080ms}.d5{animation-delay:-900ms}.d6{animation-delay:-720ms}.d7{animation-delay:-540ms}.d8{animation-delay:-360ms}.d9{animation-delay:-180ms}
+}</style>
+  <rect x=".5" y=".5" width="494" height="194" rx="14" fill="#0E1018" stroke="#303344"/>
+  <svg aria-hidden="true" width="100%" height="100%" viewBox="0 0 495 195" font-family="DejaVu Sans, Arial, sans-serif"><g class="emblema"><g transform="translate(21 13)" color="#CFD7FF"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" fill-rule="evenodd" stroke="none" aria-hidden="true"><path d="M2 14a2 2 0 0 1 4 0v5a2 2 0 0 1-4 0ZM10 5a2 2 0 0 1 4 0v14a2 2 0 0 1-4 0ZM18 10a2 2 0 0 1 4 0v9a2 2 0 0 1-4 0Z"/></svg></g></g><text x="49" y="28" fill="#F7F9FF" font-size="14" font-weight="700" >@alvar3zjos3</text><text x="376" y="28" fill="#A3ABC2" font-size="11" font-weight="400" >18 dic</text><g text-anchor="middle"><text x="95.16666666666667" y="62" fill="#F7F9FF" font-size="12" font-weight="600" >Contribuciones</text></g><g transform="translate(42.16666666666667 77)">
+        <rect width="34" height="57" rx="5" fill="#A7B2D3" opacity=".12"/>
+        <rect width="34" height="28" rx="4" fill="#A7B2D3" class="solapa d0" opacity=".18"/>
+        <g text-anchor="middle"><text x="17" y="40" fill="#F7F9FF" font-size="33" font-weight="700" >5</text></g>
+        <path d="M0 28H34" stroke="#292B3B" stroke-width="1.5"/>
+        <path d="M1 26v4m32 0v-4" stroke="#A3ABC2" stroke-width="1.5"/>
+      </g><g transform="translate(78.16666666666667 77)">
+        <rect width="34" height="57" rx="5" fill="#A7B2D3" opacity=".12"/>
+        <rect width="34" height="28" rx="4" fill="#A7B2D3" class="solapa d1" opacity=".18"/>
+        <g text-anchor="middle"><text x="17" y="40" fill="#F7F9FF" font-size="33" font-weight="700" >8</text></g>
+        <path d="M0 28H34" stroke="#292B3B" stroke-width="1.5"/>
+        <path d="M1 26v4m32 0v-4" stroke="#A3ABC2" stroke-width="1.5"/>
+      </g><g transform="translate(114.16666666666667 77)">
+        <rect width="34" height="57" rx="5" fill="#A7B2D3" opacity=".12"/>
+        <rect width="34" height="28" rx="4" fill="#A7B2D3" class="solapa d2" opacity=".18"/>
+        <g text-anchor="middle"><text x="17" y="40" fill="#F7F9FF" font-size="33" font-weight="700" >7</text></g>
+        <path d="M0 28H34" stroke="#292B3B" stroke-width="1.5"/>
+        <path d="M1 26v4m32 0v-4" stroke="#A3ABC2" stroke-width="1.5"/>
+      </g><g text-anchor="middle"><text x="95.16666666666667" y="159" fill="#A3ABC2" font-size="10.5" font-weight="400" >Desde 30 jul 2025</text></g><g text-anchor="middle"><text x="247.5" y="62" fill="#F7F9FF" font-size="12" font-weight="600" >Racha actual</text></g><g transform="translate(230.5 77)">
+        <rect width="34" height="57" rx="5" fill="#CFD7FF" opacity=".12"/>
+        <rect width="34" height="28" rx="4" fill="#CFD7FF" class="solapa d3" opacity=".18"/>
+        <g text-anchor="middle"><text x="17" y="40" fill="#CFD7FF" font-size="33" font-weight="700" >2</text></g>
+        <path d="M0 28H34" stroke="#292B3B" stroke-width="1.5"/>
+        <path d="M1 26v4m32 0v-4" stroke="#A3ABC2" stroke-width="1.5"/>
+      </g><g text-anchor="middle"><text x="247.5" y="159" fill="#A3ABC2" font-size="10.5" font-weight="400" >17 dic – 18 dic</text></g><g text-anchor="middle"><text x="399.83333333333337" y="62" fill="#F7F9FF" font-size="12" font-weight="600" >Mejor racha</text></g><g transform="translate(364.83333333333337 77)">
+        <rect width="34" height="57" rx="5" fill="#A7B2D3" opacity=".12"/>
+        <rect width="34" height="28" rx="4" fill="#A7B2D3" class="solapa d6" opacity=".18"/>
+        <g text-anchor="middle"><text x="17" y="40" fill="#F7F9FF" font-size="33" font-weight="700" >1</text></g>
+        <path d="M0 28H34" stroke="#292B3B" stroke-width="1.5"/>
+        <path d="M1 26v4m32 0v-4" stroke="#A3ABC2" stroke-width="1.5"/>
+      </g><g transform="translate(400.83333333333337 77)">
+        <rect width="34" height="57" rx="5" fill="#A7B2D3" opacity=".12"/>
+        <rect width="34" height="28" rx="4" fill="#A7B2D3" class="solapa d7" opacity=".18"/>
+        <g text-anchor="middle"><text x="17" y="40" fill="#F7F9FF" font-size="33" font-weight="700" >1</text></g>
+        <path d="M0 28H34" stroke="#292B3B" stroke-width="1.5"/>
+        <path d="M1 26v4m32 0v-4" stroke="#A3ABC2" stroke-width="1.5"/>
+      </g><g text-anchor="middle"><text x="399.83333333333337" y="159" fill="#A3ABC2" font-size="10.5" font-weight="400" >15 jun – 25 jun</text></g></svg>
+</svg>
