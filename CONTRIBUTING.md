@@ -21,3 +21,9 @@ Para cambiar el catálogo edita `src/themes.json` y ejecuta `npm run docs`. Comp
 Usa commits convencionales (`feat`, `fix`, `docs`, `test` o `ci`) y explica cualquier cambio incompatible. Actualiza [el historial](CHANGELOG.md). La CI comprueba las ramas propuestas a `master`. Configura los controles de calidad, seguridad y contenedor como obligatorios en las reglas de la rama. Revisa las propuestas de Dependabot y los SHA antes de integrar.
 
 Para una publicación, una persona autorizada crea una etiqueta estable `vX.Y.Z` sobre un commit de `master`. El flujo valida de nuevo la matriz y la relación de la etiqueta con la rama antes de crear las notas en GitHub. Protege las etiquetas mediante reglas del repositorio. La publicación no mueve etiquetas mayores ni despliega servicios con credenciales personales.
+
+### Verificación adicional
+
+`npm run test:coverage` exige un mínimo del 93 % de líneas, 85 % de ramas y 92 % de funciones en el motor y el cliente de revalidación. El generador se ejercita aparte con Chromium.
+
+Para reproducir el control de Vercel, instala la CLI aislada mediante `npm ci --prefix tools/vercel --ignore-scripts` y ejecuta `npm run test:vercel`. Solo se instala el binario compatible con el sistema. Se utiliza un directorio temporal con ajustes locales equivalentes y sin vincular cuentas ni desplegar. La actualización de sus binarios es independiente del paquete de producción.

@@ -115,8 +115,10 @@ export function handler(config: Config) {
       res.setHeader("X-Synced-At", synced)
       res.setHeader("X-Data-Status", "actual")
       forget(key)
-      backup.set(key, { body, type, synced })
-      bytes += Buffer.byteLength(body)
+      // Marcamos el respaldo sin alterar la representación actual ni su ETag.
+      const saved = o.type === "json" ? body : render(stats, o, synced)
+      backup.set(key, { body: saved, type, synced })
+      bytes += Buffer.byteLength(saved)
       while (backup.size > 64 || bytes > 8 * 1024 * 1024) {
         const oldest = backup.keys().next()
         if (oldest.done) break
@@ -142,6 +144,26 @@ export function handler(config: Config) {
         res.setHeader("X-Data-Status", "anterior")
         res.setHeader("X-Upstream-Status", failure.status)
         res.setHeader("Content-Security-Policy", "default-src 'none'; frame-ancestors 'none'; sandbox")
+        if (prev.type === "image/png" && typeof prev.body === "string") {
+          try {
+            const png = await (await import("./png.ts")).png(prev.body)
+            if (
+              backup.get(key) === prev &&
+              bytes + png.byteLength <= 8 * 1024 * 1024 &&
+              typeof prev.body === "string"
+            ) {
+              bytes += png.byteLength - Buffer.byteLength(prev.body)
+              prev.body = png
+            }
+            return send(200, prev.type, png)
+          } catch {
+            return send(
+              failure.status,
+              json,
+              JSON.stringify({ error: failure.message, code: failure.status }),
+            )
+          }
+        }
         return send(200, prev.type, prev.body)
       }
       send(failure.status, json, JSON.stringify({ error: failure.message, code: failure.status }))

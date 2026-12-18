@@ -4,6 +4,8 @@ import { refresh, retryDelay } from "../client/live.ts"
 import { fetchCalendar } from "../src/github.ts"
 import { handler } from "../src/http.ts"
 import { parse } from "../src/options.ts"
+import { render } from "../src/render.ts"
+import { calculate } from "../src/streak.ts"
 import { clock, listen, mock, payload } from "./fixture.ts"
 
 const token = "valor-reservado"
@@ -190,7 +192,12 @@ test("Un fallo de paginación jamás reemplaza el último resultado íntegro ni 
   fail = true
   const saved = await fetch(url)
   assert.equal(saved.headers.get("x-data-status"), "anterior")
-  assert.equal(await saved.text(), original)
+  const restored = await saved.text()
+  assert.match(restored, /Sin actualizar/)
+  assert.match(restored, /2026-03-08 12:00 UTC/)
+  assert.ok(
+    restored.includes(original.slice(original.indexOf("Contribuciones: 1"), original.indexOf("</desc>"))),
+  )
   assert.equal((await fetch(`${app.base}/?user=otro`)).status, 502)
   assert.equal((await fetch(url, { headers: { "X-Actualizacion": "1" } })).status, 502)
   date = new Date(+date + 1800001)
@@ -247,4 +254,59 @@ test("Cliente condicional, espera incremental y sincronización sin borrar la im
   assert.equal(retryDelay(null, 2), 20000)
   assert.equal(retryDelay(null, 30), 120000)
   assert.equal(retryDelay("Thu, 01 Jan 1970 00:01:00 GMT", 1, 0), 60000)
+})
+
+test("El respaldo PNG señala una caída y el JSON conserva las cifras", async (t) => {
+  let down = false
+  const app = await listen(
+    handler({
+      clock,
+      token,
+      transport: async (url, init) =>
+        down ? new Response(null, { status: 500 }) : mock({ "2026-03-07": 5 })(url, init),
+    }),
+  )
+  t.after(app.close)
+  const png = `${app.base}/?user=ana&type=png`,
+    json = `${app.base}/?user=ana&type=json`
+  const good = Buffer.from(await (await fetch(png)).arrayBuffer())
+  const stats = await (await fetch(json)).json()
+  down = true
+  const saved = await fetch(png)
+  assert.equal(saved.headers.get("x-data-status"), "anterior")
+  const next = Buffer.from(await saved.arrayBuffer())
+  assert.equal(next.readUInt32BE(), 0x89504e47)
+  assert.notDeepEqual(next, good)
+  assert.deepEqual(Buffer.from(await (await fetch(png)).arrayBuffer()), next)
+  assert.deepEqual(await (await fetch(json)).json(), stats)
+})
+
+test("El límite del proceso acota la carga incluso con cabeceras de origen variables", async (t) => {
+  let calls = 0
+  const app = await listen(
+    handler({
+      clock,
+      token,
+      transport: async () => {
+        calls++
+        return new Response(null, { status: 500 })
+      },
+    }),
+  )
+  t.after(app.close)
+  for (let i = 0; i < 121; i++) {
+    const response = await fetch(`${app.base}/?user=ana`, { headers: { "X-Forwarded-For": `192.0.2.${i}` } })
+    assert.equal(response.status, i === 120 ? 429 : 502)
+    await response.text()
+  }
+  assert.equal(calls, 120)
+})
+
+test("Los días de descanso y la paleta elegida quedan en el SVG", () => {
+  const custom = parse(new URLSearchParams("user=ana&exclude_days=Sat,Sun&theme=papel"), clock())
+  assert.equal(custom.palette.background, "#F6F9FC")
+  assert.deepEqual(custom.excluded, [6, 0])
+  const svg = render(calculate(new Map(), custom), custom)
+  assert.match(svg, /Descanso: sáb.*dom/)
+  assert.match(svg, /#F6F9FC/)
 })

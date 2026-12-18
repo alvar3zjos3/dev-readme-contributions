@@ -39,7 +39,7 @@ function text(value: string, x: number, y: number, color: string, size: number, 
 function symbol(name: Icon, x: number, y: number, color: string) {
   return `<g transform="translate(${x} ${y})" stroke="${color}">${icon(name)}</g>`
 }
-export function render(s: Stats, o: Options) {
+export function render(s: Stats, o: Options, previous?: string) {
   const p = o.palette
   const [angle, ...stops] = p.background.split(",")
   const background = stops.length ? "url(#degradado)" : p.background
@@ -82,7 +82,13 @@ export function render(s: Stats, o: Options) {
     .join("")
   const animation =
     o.animate && o.type === "svg" ? '<animate attributeName="opacity" from=".5" to="1" dur=".3s"/>' : ""
-  let body = `${symbol(s.totalContributions ? "aportes" : "vacio", 21, 13, p.ring)}${text(`@${o.user}`, 49, 28, p.sideLabels, 14, 310, 700)}${text(date(o.today, o), 376, 28, p.dates, 11, 100)}`
+  const stamp = previous
+    ? `${spanish ? "Sin actualizar · " : ""}${previous.slice(0, 16).replace("T", " ")} UTC`
+    : ""
+  const header = previous
+    ? symbol("error", 240, 13, p.ring) + text(stamp, 268, 28, p.dates, 11, 205)
+    : text(date(o.today, o), 376, 28, p.dates, 11, 100)
+  let body = `${symbol(s.totalContributions ? "aportes" : "vacio", 21, 13, p.ring)}${text(`@${o.user}`, 49, 28, p.sideLabels, 14, previous ? 180 : 310, 700)}${header}`
   if (!o.hidden[0]) {
     const total = rows[0]
     body +=
@@ -112,7 +118,7 @@ export function render(s: Stats, o: Options) {
   if (excluded.length)
     body += text(o.text[5].replace("{days}", excluded.join(o.text[6])), 22, 198, p.excludeDaysLabel, 12, 446)
   return `<svg xmlns="http://www.w3.org/2000/svg" width="${o.width}" height="${o.height}" role="img" aria-labelledby="titulo detalle" lang="${escapeXml(o.locale)}">
-  <title id="titulo">${escapeXml(o.text[0])} · @${escapeXml(o.user)}</title><desc id="detalle">${escapeXml(desc)}</desc>${gradient}
+  <title id="titulo">${escapeXml(o.text[0])} · @${escapeXml(o.user)}</title><desc id="detalle">${escapeXml(stamp ? `${stamp}. ${desc}` : desc)}</desc>${gradient}
   <rect x=".5" y=".5" width="${o.width - 1}" height="${o.height - 1}" rx="${o.radius}" fill="${background}" stroke="${o.border ? p.border : "none"}"/>
   <svg aria-hidden="true" width="100%" height="100%" viewBox="0 0 495 ${height}" font-family="DejaVu Sans, Arial, sans-serif">${body}</svg>
 </svg>`

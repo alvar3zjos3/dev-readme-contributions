@@ -37,6 +37,14 @@ jobs:
         run: |
           npm run docs
           git diff --exit-code -- docs
+      - name: Comprobar la cobertura del motor
+        if: runner.os == 'Linux'
+        run: npm run test:coverage
+      - name: Verificar la compilación local con la CLI de Vercel
+        if: runner.os == 'Linux'
+        run: |
+          npm ci --prefix tools/vercel --ignore-scripts --no-audit
+          npm run test:vercel
       - name: Preparar y probar el generador con Chromium
         if: runner.os == 'Linux'
         run: |
@@ -59,6 +67,7 @@ jobs:
           package-manager-cache: false
       - run: npm audit
       - run: npm audit --omit=dev
+      - run: npm audit --prefix tools/vercel
       - name: Verificar y ejecutar Actionlint y Gitleaks
         run: node scripts/security.ts
   docker:
