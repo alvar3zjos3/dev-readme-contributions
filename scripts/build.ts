@@ -1,9 +1,10 @@
 import { copyFileSync, cpSync, mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs"
 import { join } from "node:path"
-import { icon } from "../src/icons.ts"
+import { type Icon, icon } from "../src/icons.ts"
 import labels from "../src/labels.json" with { type: "json" }
-import { colorNames } from "../src/options.ts"
-import themes from "../src/themes.json" with { type: "json" }
+import { colorNames, paletteFor } from "../src/options.ts"
+import { collection, names as highlights, themeName, themes } from "../src/themes.ts"
+import { layouts, relief } from "./design.ts"
 
 const output = join(".vercel", "output")
 const fn = join(output, "functions", "index.func")
@@ -16,7 +17,7 @@ json(join(output, "config.json"), {
   version: 3,
   routes: [
     {
-      src: "^/(app[.]js|live[.]js|app[.]css|icon[.]svg)$",
+      src: "^/(app[.]js|live[.]js|app[.]css|icon[.]svg|fuente[.]woff2|fuente[.]txt)$",
       headers: {
         "X-Content-Type-Options": "nosniff",
         "Cache-Control": "public, max-age=0, must-revalidate",
@@ -39,6 +40,13 @@ json(join(fn, "package.json"), { type: "module", private: true })
 cpSync("dist/src", join(fn, "src"), { recursive: true })
 for (const file of ["app.js", "live.js"]) copyFileSync(join("dist", "client", file), join(assets, file))
 for (const file of ["app.css", "icon.svg"]) copyFileSync(join("public", file), join(assets, file))
+copyFileSync("licenses/dev-readme-stats.txt", join(fn, "licencia-temas.txt"))
+const fontDir = join("node_modules", "@fontsource-variable", "plus-jakarta-sans")
+copyFileSync(
+  join(fontDir, "files", "plus-jakarta-sans-latin-wght-normal.woff2"),
+  join(assets, "fuente.woff2"),
+)
+copyFileSync(join(fontDir, "LICENSE"), join(assets, "fuente.txt"))
 const modulePath = join("node_modules", "@resvg", "resvg-wasm")
 cpSync(modulePath, join(fn, modulePath), {
   recursive: true,
@@ -55,21 +63,31 @@ const locales = [
     .filter((x) => x !== "es")
     .sort(),
 ]
-const paletas = (["pulso", "papel", "contraste", "radical", "tokyonight", "dracula", "gruvbox"] as const).map(
-  (key) => {
-    const theme = themes[key]
-    return `<button type="button" value="${key}" title="${key}" aria-label="Tema ${key}"><svg viewBox="0 0 24 24" aria-hidden="true"><rect width="24" height="24" fill="${theme.background}"/><path d="M24 0v24H0Z" fill="${theme.ring}"/></svg></button>`
-  },
-)
+const colors = (id: string) => {
+  if (!/^[a-z0-9-]+$/.test(id)) throw new Error("Identificador de tema no válido.")
+  const t = paletteFor(new URLSearchParams({ theme: id }))
+  return [
+    t.background.includes(",") ? `#${t.background.split(",")[1].replace("#", "")}` : t.background,
+    t.fire,
+    t.ring,
+  ]
+}
+const paletas = Object.keys(highlights).map((key) => {
+  const [a, b, c] = colors(key)
+  return `<button type="button" value="${key}" title="${themeName(key)}" aria-label="Tema ${themeName(key)}"><svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" fill="${a}"/><path d="M32 0v32H0Z" fill="${b}"/><path d="M32 17v15H17Z" fill="${c}"/></svg></button>`
+})
 const html = readFileSync("public/index.html", "utf8")
-  .replace("<!-- REPOSITORIO -->", icon("repositorio"))
-  .replace("<!-- SINCRONIZAR -->", icon("sincronizar", 16))
-  .replace("<!-- VACIO -->", icon("aportes", 40))
+  .replace(/<!-- i:(\w+) -->/g, (_, name) => icon(name as Icon, 18))
+  .replace("<!-- RELIEVE -->", relief())
+  .replace("<!-- DISENOS -->", layouts())
   .replace("<!-- PALETAS -->", paletas.join(""))
   .replace(
     "<!-- TEMAS -->",
     Object.keys(themes)
-      .map((k) => `<option value="${k}">${k}</option>`)
+      .map(
+        (k) =>
+          `<option value="${k}" data-palette="${colors(k).join(" ")}" data-source="${collection.has(k) ? "stats" : "local"}">${themeName(k)}</option>`,
+      )
       .join(""),
   )
   .replace(

@@ -32,6 +32,7 @@
   },
   "devDependencies": {
     "@biomejs/biome": "2.6.11",
+    "@fontsource-variable/plus-jakarta-sans": "5.3.1",
     "@types/node": "26.6.12",
     "playwright": "1.66.1",
     "typescript": "7.1.2"

@@ -8,15 +8,34 @@ const form = el<HTMLFormElement>("settings"),
 const copy = el<HTMLButtonElement>("copy"),
   open = el<HTMLAnchorElement>("open"),
   output = el<HTMLTextAreaElement>("code"),
-  format = el<HTMLSelectElement>("format")
+  copyText = el("copy-text"),
+  save = el<HTMLAnchorElement>("save"),
+  png = el<HTMLAnchorElement>("png"),
+  expand = el<HTMLButtonElement>("expand"),
+  zoom = el<HTMLDialogElement>("zoom"),
+  large = el<HTMLImageElement>("large")
+let format = "Markdown"
 const empty = el("empty")
 const theme = form.elements.namedItem("theme") as HTMLSelectElement
 const excluded = form.elements.namedItem("exclude_days") as HTMLInputElement
 const original = new URLSearchParams(location.search)
+const login = form.elements.namedItem("user") as HTMLInputElement
+// Solo el dominio del proyecto abre el perfil público de su autor.
+if (!original.has("user") && location.hostname === "dev-readme-contributions.vercel.app") {
+  login.value = "alvar3zjos3"
+  login.addEventListener("focus", () => login.select(), { once: true })
+}
 for (const field of form.querySelectorAll("input,select")) {
   if (!(field instanceof HTMLInputElement || field instanceof HTMLSelectElement)) continue
-  const val = original.get(field.name)
+  let val = original.get(field.name)
   if (!val) continue
+  if (field.name === "theme" || field.name === "locale") val = val.toLowerCase().replaceAll("_", "-")
+  if (
+    field instanceof HTMLInputElement &&
+    field.type === "radio" &&
+    !form.querySelector(`input[name="${field.name}"][value="${CSS.escape(val)}"]`)
+  )
+    continue
   if (field instanceof HTMLInputElement && field.type === "checkbox") field.checked = val === "true"
   else if (field instanceof HTMLInputElement && field.type === "radio") field.checked = val === field.value
   else if (field instanceof HTMLInputElement || [...field.options].some((o) => o.value === val))
@@ -35,19 +54,31 @@ function display(text: string, kind = "") {
 }
 function code() {
   open.hidden = !link
+  png.hidden = save.hidden = expand.disabled = !link
+  if (!link) {
+    save.removeAttribute("href")
+    png.removeAttribute("href")
+    if (!last) zoom.close()
+  }
   open.removeAttribute("href")
   copy.disabled = !link
-  copy.textContent = "Copiar código"
+  copyText.textContent = "Copiar código"
   if (!link) {
     output.value = ""
     return
   }
   open.href = link
+  png.href = `${link}&type=png`
+  if (last) {
+    save.href = last.src
+    save.download = `contribuciones-${user}.svg`
+    large.src = last.src
+  }
   const safe = link.replaceAll("&", "&amp;")
   output.value =
-    format.value === "Markdown"
+    format === "Markdown"
       ? `![Racha de ${user}](${link})`
-      : format.value === "HTML"
+      : format === "HTML"
         ? `<img src="${safe}" alt="Racha de ${user}">`
         : link
 }
@@ -57,6 +88,9 @@ function schedule(delay = 0) {
   link = ""
   code()
   excluded.disabled = new FormData(form).get("mode") === "weekly"
+  el("theme-name").textContent = theme.selectedOptions[0].text
+  const height = form.elements.namedItem("card_height") as HTMLInputElement
+  height.placeholder = new FormData(form).get("layout") === "compacta" ? "112" : "195"
   for (const button of document.querySelectorAll<HTMLButtonElement>("#swatches button"))
     button.setAttribute("aria-pressed", String(theme.value === button.value))
   const q = new URLSearchParams()
@@ -66,7 +100,8 @@ function schedule(delay = 0) {
       v &&
       !(key === "locale" && v === "es") &&
       !(key === "mode" && v === "daily") &&
-      !(key === "theme" && v === "pulso")
+      !(key === "layout" && v === "panorama") &&
+      !(key === "theme" && v === "orbita")
     )
       q.set(key, v === "on" && form.querySelector(`input[type="checkbox"][name="${key}"]`) ? "true" : v)
   }
@@ -74,6 +109,7 @@ function schedule(delay = 0) {
   if (next !== user) {
     if (last) URL.revokeObjectURL(last.src)
     last = undefined
+    zoom.close()
     image.hidden = true
     sync.textContent = ""
     user = next
@@ -87,7 +123,7 @@ function schedule(delay = 0) {
   if (last?.url === address(q)) {
     link = last.url
     code()
-  }
+  } else if (delay) display("Actualizando…")
   if (document.hidden || !navigator.onLine) {
     display(navigator.onLine ? "Actualización en pausa" : "Sin conexión. Se reintentará al volver.", "error")
     return
@@ -129,7 +165,8 @@ async function load(q: URLSearchParams) {
     code()
     display("Al día", "ok")
     sync.dateTime = next.synced
-    sync.textContent = `Última sincronización · ${new Date(next.synced).toLocaleString("es-ES")}`
+    sync.title = `Última sincronización · ${new Date(next.synced).toLocaleString("es-ES")}`
+    sync.textContent = `Actualizado a las ${new Date(next.synced).toLocaleTimeString("es-ES")}`
     timer = window.setTimeout(() => schedule(), 60000)
   } catch (error) {
     if (controller.signal.aborted) return
@@ -145,7 +182,7 @@ async function load(q: URLSearchParams) {
       }
       link = ""
       code()
-      display(message, "error")
+      display(last ? `${message} Se conserva la última tarjeta.` : message, "error")
       return
     }
     const delay = retryDelay(err?.retry ?? null, failures++)
@@ -165,7 +202,74 @@ form.addEventListener("submit", (e) => {
   schedule()
 })
 form.addEventListener("reset", () => setTimeout(() => schedule(), 0))
-format.addEventListener("change", code)
+const formats = document.querySelectorAll<HTMLButtonElement>("#format button")
+for (const tab of formats)
+  tab.onclick = () => {
+    format = tab.textContent
+    for (const item of formats) item.setAttribute("aria-pressed", String(tab === item))
+    code()
+  }
+const dark = el("dark")
+dark.onclick = () => {
+  const selected = dark.getAttribute("aria-pressed") !== "true"
+  dark.setAttribute("aria-pressed", String(selected))
+  for (const stage of document.querySelectorAll(".stage")) stage.classList.toggle("night", selected)
+}
+expand.onclick = () => zoom.showModal()
+for (const button of document.querySelectorAll<HTMLButtonElement>("dialog .close")) {
+  button.onclick = () => button.closest("dialog")?.close()
+}
+const gallery = el<HTMLDialogElement>("gallery"),
+  search = el<HTMLInputElement>("search"),
+  source = el<HTMLSelectElement>("source"),
+  choices = el("choices")
+function normalize(value: string) {
+  return value
+    .toLowerCase()
+    .normalize("NFD")
+    .replace(/\p{M}|[_ -]/gu, "")
+}
+function showThemes() {
+  const query = normalize(search.value)
+  const fragment = document.createDocumentFragment()
+  for (const item of theme.options) {
+    if (source.value && source.value !== item.dataset.source) continue
+    if (!normalize(item.text).includes(query) && !normalize(item.value).includes(query)) continue
+    const button = document.createElement("button")
+    button.type = "button"
+    button.value = item.value
+    button.title = item.value
+    button.setAttribute("aria-pressed", String(theme.value === item.value))
+    const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg")
+    svg.setAttribute("viewBox", "0 0 90 18")
+    svg.setAttribute("aria-hidden", "true")
+    for (const [i, tone] of (item.dataset.palette ?? "").split(" ").entries()) {
+      const rect = document.createElementNS(svg.namespaceURI, "rect")
+      rect.setAttribute("x", String(30 * i))
+      rect.setAttribute("width", "30")
+      rect.setAttribute("height", "18")
+      rect.setAttribute("fill", tone)
+      svg.append(rect)
+    }
+    button.append(svg, item.text)
+    button.onclick = () => {
+      theme.value = item.value
+      gallery.close()
+      schedule()
+    }
+    fragment.append(button)
+  }
+  const total = fragment.childElementCount
+  el("count").textContent = total ? `${total} ${total === 1 ? "tema" : "temas"}` : "Sin resultados"
+  choices.replaceChildren(fragment)
+  choices.scrollTop = 0
+}
+el("browse").onclick = () => {
+  showThemes()
+  gallery.showModal()
+  search.focus()
+}
+search.oninput = source.onchange = showThemes
 el("refresh").onclick = () => schedule()
 for (const button of document.querySelectorAll<HTMLButtonElement>("#swatches button")) {
   button.onclick = () => {
@@ -176,10 +280,10 @@ for (const button of document.querySelectorAll<HTMLButtonElement>("#swatches but
 copy.onclick = async () => {
   try {
     await navigator.clipboard.writeText(output.value)
-    copy.textContent = "¡Copiado!"
+    copyText.textContent = "¡Copiado!"
   } catch {
     output.select()
-    copy.textContent = "Copia el texto seleccionado"
+    copyText.textContent = "Copia el texto seleccionado"
   }
 }
 for (const event of ["online", "offline"]) window.addEventListener(event, () => schedule())

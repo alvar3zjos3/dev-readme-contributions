@@ -8,22 +8,27 @@
 <link rel="icon" href="/icon.svg"><link rel="stylesheet" href="/app.css"><script type="module" src="/app.js"></script>
 </head>
 <body>
-<header><nav><a class="brand" href="/"><img src="/icon.svg" width="32" height="32" alt="">Dev Readme <span>Contributions</span></a>
-<a href="https://github.com/alvar3zjos3/dev-readme-contributions" class="repo" aria-label="Ver el código en GitHub"><!-- REPOSITORIO --><span>Repositorio</span></a></nav></header>
+<header><nav>
+<a class="brand" href="/"><img src="/icon.svg" width="36" height="36" alt="">Dev Readme <span>Contributions</span></a>
+<a class="guide" href="https://github.com/alvar3zjos3/dev-readme-contributions#readme"><!-- i:guia -->Guía</a>
+<a class="repo" href="https://github.com/alvar3zjos3/dev-readme-contributions" aria-label="Ver el código en GitHub"><!-- i:repositorio --><span>GitHub</span><!-- i:salir --></a>
+</nav></header>
 <main>
-<h1>Tu actividad en GitHub<span>.</span></h1>
-<p>Personaliza tu tarjeta de contribuciones y llévala a tu README.</p>
+<div class="intro"><div><h1>Tu tarjeta de <span>actividad</span></h1>
+<p>Personaliza tus contribuciones y rachas de GitHub para tu README.</p></div><!-- RELIEVE --></div>
 <div class="layout">
-<form id="settings" autocomplete="off">
-<div class="row"><h2>Configurar tarjeta</h2><button type="reset" class="link">Restablecer</button></div>
-<label>Usuario de GitHub<span class="field"><b>@</b><input name="user" aria-label="Usuario de GitHub" maxlength="39" placeholder="Tu usuario" autocapitalize="off" spellcheck="false"></span></label>
+<form class="panel" id="settings" autocomplete="off">
+<div class="row"><h2><!-- i:ajustes -->Personalizar</h2><button type="reset" class="link"><!-- i:limpiar -->Restablecer</button></div>
+<label>Usuario de GitHub<span class="field"><!-- i:usuario --><input name="user" aria-label="Usuario de GitHub" maxlength="39" placeholder="Tu usuario" autocapitalize="off" spellcheck="false"></span></label>
 <fieldset><legend>Frecuencia de la racha</legend><div class="switch">
 <label><input name="mode" type="radio" value="daily" checked>Diaria</label><label><input name="mode" type="radio" value="weekly">Semanal</label></div></fieldset>
-<label>Tema<select name="theme"><!-- TEMAS --></select></label>
+<fieldset><legend>Diseño</legend><div class="layouts"><!-- DISENOS --></div></fieldset>
+<select hidden aria-label="Tema" name="theme"><!-- TEMAS --></select>
+<div class="row themes"><span>Tema <b id="theme-name"></b></span><button type="button" class="link" id="browse" aria-haspopup="dialog">Ver todos<!-- i:salir --></button></div>
 <fieldset id="swatches" aria-label="Temas destacados"><!-- PALETAS --></fieldset>
-<details><summary>Colores y diseño</summary>
-<div class="pair"><label>Ancho<input name="card_width" type="number" min="300" max="1200" placeholder="495"></label><label>Alto<input name="card_height" type="number" min="150" max="500" placeholder="195"></label></div>
-<label>Radio del borde<input name="border_radius" type="number" min="0" max="248" step=".5" placeholder="4.5"></label>
+<details><summary><!-- i:paleta -->Colores y diseño<!-- i:flecha --></summary>
+<div class="pair"><label>Ancho<input name="card_width" type="number" min="300" max="1200" placeholder="495"></label><label>Alto<input name="card_height" type="number" min="100" max="500" placeholder="195"></label></div>
+<label>Radio del borde<input name="border_radius" type="number" min="0" max="248" step=".01" placeholder="14"></label>
 <!-- COLORES -->
 <label><input type="checkbox" name="hide_border">Ocultar borde</label>
 <label><input type="checkbox" name="disable_animations">Desactivar animación</label>
@@ -32,22 +37,44 @@
 <label><input type="checkbox" name="hide_current_streak">Ocultar racha actual</label>
 <label><input type="checkbox" name="hide_longest_streak">Ocultar mejor racha</label>
 </details>
-<details><summary>Calendario y fechas</summary>
+<details><summary><!-- i:calendario -->Calendario y fechas<!-- i:flecha --></summary>
 <label>Desde el año<input name="starting_year" type="number" min="2005" placeholder="Todo el historial"></label>
 <label>Zona horaria<input name="timezone" placeholder="UTC" maxlength="64"></label>
 <label>Descansos semanales<input name="exclude_days" placeholder="sáb,dom"></label>
 <label>Idioma de la tarjeta<select name="locale"><!-- IDIOMAS --></select></label><label>Formato de fecha<input name="date_format" placeholder="j M[ Y]" maxlength="24"></label>
 </details>
+
 </form>
-<section class="result">
-<div class="row"><h2>Tu tarjeta</h2><button type="button" class="link" id="refresh"><!-- SINCRONIZAR -->Actualizar</button></div>
-<div class="stage"><div id="empty"><!-- VACIO --><strong>Tu tarjeta aparecerá aquí</strong><span>Escribe tu usuario para consultar GitHub.</span></div><img id="card" alt="Vista previa de la tarjeta de contribuciones" hidden></div>
-<div class="state"><span id="status" role="status">Sin consulta activa</span><time id="sync"></time></div>
-<div class="export">
-<div class="row"><h2>Insertar en tu perfil</h2><select id="format" aria-label="Formato del código"><option>Markdown</option><option>HTML</option><option>URL</option></select></div>
-<textarea id="code" rows="3" aria-label="Código para tu perfil" readonly placeholder="Escribe tu usuario para generar el código."></textarea>
-<div class="row"><a href="/" hidden id="open" target="_blank" rel="noopener noreferrer">Abrir SVG</a><button type="button" id="copy" disabled>Copiar código</button></div>
-</div></section>
+<div class="result">
+<section class="panel preview">
+<div class="row"><h2><!-- i:ojo -->Vista previa</h2>
+<div class="actions"><span id="status" role="status">Sin consulta activa</span><button type="button" class="square" id="refresh" title="Actualizar datos" aria-label="Actualizar datos"><!-- i:sincronizar --></button></div></div>
+<div class="stage" id="stage">
+<div id="empty"><img src="/icon.svg" alt="" width="50" height="50"><strong>Tu tarjeta aparecerá aquí</strong><span>Escribe tu usuario para consultar GitHub.</span></div>
+<img id="card" alt="Vista previa de la tarjeta de contribuciones" hidden>
 </div>
-<footer><span>Dev Readme Contributions</span><a href="https://github.com/alvar3zjos3/dev-readme-contributions/blob/master/docs/faq.md">Cómo se calcula la racha</a></footer>
-</main></body></html>
+<div class="row toolbar">
+<div class="actions"><button type="button" class="square" id="dark" aria-pressed="false" title="Fondo oscuro" aria-label="Fondo oscuro"><!-- i:luna --><!-- i:sol --></button><button type="button" class="square" id="expand" title="Ampliar tarjeta" aria-label="Ampliar tarjeta" disabled><!-- i:ampliar --></button><time id="sync"></time></div>
+<div class="actions"><a href="/" id="save" download hidden><!-- i:descarga -->SVG</a><a href="/" id="png" target="_blank" rel="noopener noreferrer" hidden>PNG<!-- i:salir --></a></div>
+</div>
+</section>
+<section class="panel export">
+<div class="row"><h2><!-- i:codigo -->Añadir al README</h2>
+<div class="switch" id="format"><button type="button" aria-pressed="true">Markdown</button><button type="button" aria-pressed="false">HTML</button><button type="button" aria-pressed="false">URL</button></div></div>
+<textarea id="code" rows="3" aria-label="Código para tu perfil" readonly placeholder="Escribe tu usuario para generar el código."></textarea>
+<div class="row"><a href="/" hidden id="open" target="_blank" rel="noopener noreferrer">Abrir SVG<!-- i:salir --></a><button type="button" id="copy" disabled><!-- i:copiar --><span id="copy-text" aria-live="polite">Copiar código</span></button></div>
+</section>
+</div></div>
+<footer><span>Dev Readme Contributions</span><a href="https://github.com/alvar3zjos3/dev-readme-contributions/blob/master/docs/faq.md">Cómo se calcula la racha<!-- i:salir --></a></footer>
+</main>
+<dialog id="gallery" aria-labelledby="gallery-title">
+<div class="row"><h2 id="gallery-title"><!-- i:paleta -->Temas</h2><button class="square close" type="button" aria-label="Cerrar temas"><!-- i:cerrar --></button></div>
+<label class="field"><!-- i:buscar --><input type="search" id="search" placeholder="Buscar por nombre o identificador" aria-label="Buscar tema"></label>
+<div class="row filters"><label>Colección<select id="source"><option value="">Todas</option><option value="stats">Dev Readme Stats</option><option value="local">Contributions</option></select></label><span id="count" role="status"></span></div>
+<div id="choices"></div>
+</dialog>
+<dialog id="zoom" aria-labelledby="zoom-title">
+<div class="row"><h2 id="zoom-title">Vista ampliada</h2><button type="button" class="square close" aria-label="Cerrar vista ampliada"><!-- i:cerrar --></button></div>
+<div class="stage"><img id="large" alt="Tarjeta ampliada"></div>
+</dialog>
+</body></html>

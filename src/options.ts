@@ -1,6 +1,6 @@
 import colors from "./colors.json" with { type: "json" }
 import labels from "./labels.json" with { type: "json" }
-import themes from "./themes.json" with { type: "json" }
+import { themes } from "./themes.ts"
 
 export class Failure extends Error {
   status: number
@@ -34,6 +34,7 @@ const keys = Object.keys(colorNames) as (keyof typeof colorNames)[]
 const allowed = new Set([
   "user",
   "mode",
+  "layout",
   "theme",
   "type",
   "timezone",
@@ -63,6 +64,13 @@ function color(value: string, gradient = false): string {
   if (colors.includes(value.toLowerCase())) return value.toLowerCase()
   throw invalid()
 }
+export function paletteFor(params: URLSearchParams) {
+  const theme = (params.get("theme") ?? "orbita").toLowerCase().replaceAll("_", "-")
+  if (!Object.hasOwn(themes, theme)) throw new Failure(400, "Elige un tema del catálogo.")
+  const palette = { ...themes[theme as keyof typeof themes] }
+  for (const k of keys) palette[k] = color(params.get(k) ?? palette[k], k === "background")
+  return palette
+}
 export function parse(params: URLSearchParams, now: Date) {
   if (params.toString().length > 2048) throw invalid()
   for (const [key, value] of params)
@@ -87,6 +95,7 @@ export function parse(params: URLSearchParams, now: Date) {
   const flag = (k: string) => one(k, ["false", "true"]) === "true"
   const user = get("user").toLowerCase()
   if (!login.test(user)) throw new Failure(400, "Escribe un usuario de GitHub válido, sin arroba.")
+  const layout = one("layout", ["panorama", "mosaico", "lista", "compacta"])
   const mode = one("mode", ["daily", "weekly"])
   const type = one("type", ["svg", "png", "json"])
   const requested = get("locale", "es").toLowerCase().replaceAll("_", "-")
@@ -104,10 +113,7 @@ export function parse(params: URLSearchParams, now: Date) {
   } catch {
     throw invalid()
   }
-  const theme = get("theme", "pulso").toLowerCase().replaceAll("_", "-")
-  if (!Object.hasOwn(themes, theme)) throw new Failure(400, "Elige un tema del catálogo.")
-  const palette = { ...themes[theme as keyof typeof themes] }
-  for (const k of keys) palette[k] = color(get(k, palette[k]), k === "background")
+  const palette = paletteFor(params)
   const zone = get("timezone", "UTC")
   if (zone.length > 64 || !/^[-A-Za-z0-9+_/]+$/.test(zone)) throw invalid()
   let today: string
@@ -149,12 +155,13 @@ export function parse(params: URLSearchParams, now: Date) {
   )
     throw invalid()
   const hidden = [flag("hide_total_contributions"), flag("hide_current_streak"), flag("hide_longest_streak")]
-  if (hidden.every(Boolean)) throw new Failure(400, "Deja visible al menos una columna.")
+  if (hidden.every(Boolean)) throw new Failure(400, "Deja visible al menos una métrica.")
   return {
     user,
     locale,
     text,
     mode,
+    layout,
     type,
     palette,
     today,
@@ -163,8 +170,8 @@ export function parse(params: URLSearchParams, now: Date) {
     format,
     hidden,
     width: num("card_width", 495, 300, 1200),
-    height: num("card_height", 195, 150, 500),
-    radius: num("border_radius", 4.5, 0, 248),
+    height: num("card_height", layout === "compacta" ? 112 : 195, 100, 500),
+    radius: num("border_radius", 14, 0, 248),
     border: !flag("hide_border"),
     animate: !flag("disable_animations"),
     short: flag("short_numbers"),

@@ -26,12 +26,18 @@ test("Paquete de Vercel v3, recursos, rutas y función ejecutable", async (t) =>
   assert.match(html, /lang="es"/)
   assert.ok(!html.includes("privado"))
   assert.equal((await (await fetch(`${api.base}/health`)).json()).estado, "disponible")
-  const response = await fetch(`${api.base}/?user=ana&type=png`)
-  assert.equal(response.status, 200)
-  assert.equal(response.headers.get("content-type"), "image/png")
+  assert.ok(existsSync(join(fn, "licencia-temas.txt")))
+  for (const layout of ["panorama", "mosaico", "lista", "compacta"]) {
+    const response = await fetch(`${api.base}/?user=ana&type=png&layout=${layout}&theme=stats-dracula`)
+    assert.equal(response.status, 200)
+    assert.equal(response.headers.get("content-type"), "image/png")
+    const data = Buffer.from(await response.arrayBuffer())
+    assert.equal(data.readUInt32BE(16), 495)
+    assert.equal(data.readUInt32BE(20), layout === "compacta" ? 112 : 195)
+  }
   const files = readdirSync(output, { recursive: true, encoding: "utf8" })
   assert.ok(!files.some((s) => /\.env|\.test\.|fixture|cli\.js|\.php$/.test(s)))
-  for (const name of ["app.js", "live.js", "icon.svg", "app.css"])
+  for (const name of ["app.js", "live.js", "icon.svg", "app.css", "fuente.woff2", "fuente.txt"])
     assert.ok(existsSync(join(output, "static", name)))
 })
 test("Arranque de producción con el Procfile, puerto dinámico y cierre", async (t) => {

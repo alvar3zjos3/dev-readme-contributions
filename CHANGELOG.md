@@ -3,7 +3,8 @@
 ## Pendiente de publicación
 
 - Migración a Node.js 26 LTS, TypeScript y una función para Vercel. Se eliminan PHP, Apache, Inkscape y los archivos de caché.
-- Nueva tarjeta con la actividad de 28 días, jerarquía por filas y tres diseños propios. El generador inicia vacío y exige datos de GitHub para dibujar la tarjeta.
+- Rediseño del generador en violeta con nuevos iconos, buscador de temas, ampliación, prueba sobre fondo oscuro y descarga SVG. El dominio del proyecto abre el perfil real del autor. Las instalaciones propias empiezan vacías.
+- Cuatro diseños con `layout` y 454 temas, incluidos 276 de Dev Readme Stats. Los enlaces sin tema pasan a Órbita. Para conservar la paleta anterior usa `theme=pulso`.
 - Actualización condicional, límites de tiempo y recuperación de la última respuesta válida. Salida de la Action mediante sustitución atómica.
 - Español predeterminado, validación estricta de opciones y matriz de pruebas para Linux, macOS y Windows.
 

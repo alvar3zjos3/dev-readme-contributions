@@ -25,6 +25,7 @@ try {
     "tsconfig.json",
     "tsconfig.build.json",
     "vercel.json",
+    "licenses",
     "src",
     "client",
     "public",
@@ -62,6 +63,7 @@ try {
   assert.equal(JSON.parse(readFileSync(join(out, "config.json"), "utf8")).version, 3)
   assert.ok(existsSync(join(out, "functions", "index.func", "src", "http.js")))
   assert.ok(existsSync(join(out, "static", "app.js")))
+  assert.ok(existsSync(join(out, "static", "fuente.woff2")))
   console.log("Compilación de producción verificada con la CLI de Vercel.")
 } finally {
   rmSync(dir, { recursive: true, force: true })

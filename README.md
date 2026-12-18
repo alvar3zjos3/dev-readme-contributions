@@ -7,46 +7,59 @@
 Muestra tus contribuciones, tu racha actual y tu mejor marca en el README de tu perfil.
 
 [![Pruebas](https://github.com/alvar3zjos3/dev-readme-contributions/actions/workflows/ci.yml/badge.svg)](https://github.com/alvar3zjos3/dev-readme-contributions/actions/workflows/ci.yml)
-[![Licencia MIT](https://img.shields.io/badge/licencia-MIT-00866a)](LICENSE)
+[![Licencia MIT](https://img.shields.io/badge/licencia-MIT-6848ef)](LICENSE)
 
 ![Tarjeta de actividad de alvar3zjos3](docs/tarjeta.svg)
 
-<sub>Captura real del 18 de diciembre de 2026. Abre tu generador para consultar los datos actuales.</sub>
+<sub>Captura real del 18 de diciembre de 2026. Abre el generador para consultar las cifras actuales.</sub>
 
-[Usar la tarjeta](#usar-la-tarjeta) · [Temas](docs/themes.md) · [Vercel](#desplegar-en-vercel) · [Preguntas frecuentes](docs/faq.md)
+[**Abrir el generador**](https://dev-readme-contributions.vercel.app/) · [Diseños](#personaliza-el-diseño) · [Temas](docs/themes.md) · [Vercel](#desplegar-en-vercel) · [Preguntas frecuentes](docs/faq.md)
 
 </div>
 
 ## Usar la tarjeta
 
-Abre el generador en la raíz de tu despliegue. Escribe tu usuario, elige uno de los **170 temas** y copia el Markdown. El generador usa el dominio que tienes abierto. Sustituye el dominio y el usuario de este ejemplo.
+Abre el [generador](https://dev-readme-contributions.vercel.app/), escribe tu usuario sin arroba y elige uno de los **cuatro diseños**. En **Ver todos** puedes buscar entre **454 temas**. Prueba la tarjeta sobre fondo claro u oscuro y copia el código para tu README.
+
+Si prefieres editar el enlace, cambia `alvar3zjos3` por tu usuario. Si alojas tu propia instancia, el generador usa el dominio que tienes abierto.
 
 ```md
-![Mi racha en GitHub](https://tu-dominio.vercel.app/?user=alvar3zjos3&theme=papel)
+![Mi racha en GitHub](https://dev-readme-contributions.vercel.app/?user=alvar3zjos3)
 ```
 
 El español es el idioma predeterminado. Puedes indicar `locale=es` si ya lo usas en tus enlaces. La tarjeta SVG se puede abrir directamente. Para consultar las cifras, añade `&type=json`. También puedes exportar a PNG con `&type=png`.
 
 ### Personaliza el diseño
 
-**Pulso** combina un fondo oscuro con detalles verdes y turquesa. **Papel** prioriza la lectura en fondos claros y **Contraste** separa las cifras con amarillo y cian sobre negro. También puedes combinar los colores del [catálogo completo](docs/themes.md).
+**Panorama** con el tema **Órbita** es la vista inicial. La curva muestra los últimos 28 días. Cada punto indica que hubo contribuciones ese día. Puedes [abrir Panorama](https://dev-readme-contributions.vercel.app/generador?user=alvar3zjos3) o elegir otro diseño.
 
-![Sistema de iconos de contribuciones, cambios, propuestas, repositorio, actividad, marca, sincronización, error y estado vacío](docs/identidad.svg)
+| [Mosaico · Nube](https://dev-readme-contributions.vercel.app/generador?user=alvar3zjos3&layout=mosaico&theme=nube) | [Lista · Ocaso](https://dev-readme-contributions.vercel.app/generador?user=alvar3zjos3&layout=lista&theme=ocaso) |
+| ------------------------------------------------------------------------------------------------------------------ | ---------------------------------------------------------------------------------------------------------------- |
+| ![Los últimos 28 días en una cuadrícula](docs/mosaico.svg)                                                         | ![Las métricas junto a sus fechas](docs/lista.svg)                                                               |
+
+[**Compacta · Stats Dracula**](https://dev-readme-contributions.vercel.app/generador?user=alvar3zjos3&layout=compacta&theme=stats-dracula) reúne las cifras en 112 píxeles de alto.
+
+![Vista compacta de las contribuciones](docs/compacta.svg)
+
+Las cuatro capturas usan los mismos datos del 18 de diciembre de 2026. Puedes combinar cualquier diseño con los temas del [catálogo](docs/themes.md), incluidas las **276 paletas de Dev Readme Stats**. Los temas anteriores conservan sus identificadores. Si prefieres los colores de la versión anterior, añade `&theme=pulso`.
+
+[Ver el editor en escritorio](docs/generador.png) · [Ver el editor en móvil](docs/movil.png) · [Iconos](docs/identidad.svg)
 
 ### Opciones
 
 | Parámetro                                                                                 | Uso                                                                                                                           |
 | ----------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------- |
 | `user`                                                                                    | Usuario de GitHub, sin arroba. Sin usuario se abre el generador en `/`.                                                       |
+| `layout`                                                                                  | `panorama` (predeterminado), `mosaico`, `lista` o `compacta`.                                                                 |
 | `mode`                                                                                    | `daily` por días o `weekly` por semanas desde el domingo.                                                                     |
 | `starting_year`                                                                           | Primer año incluido desde 2005 hasta el año en curso. Por defecto se usa todo el historial disponible.                        |
 | `timezone`                                                                                | Zona IANA que determina el día actual. Por defecto se usa UTC. Ejemplo `Europe/Madrid`.                                       |
 | `exclude_days`                                                                            | En modo diario, separa con comas los días de descanso, por ejemplo `sáb,dom` o `Sat,Sun`.                                     |
-| `theme`                                                                                   | Identificador del [catálogo](docs/themes.md). Por defecto se usa `pulso`.                                                     |
+| `theme`                                                                                   | Identificador del [catálogo](docs/themes.md). Por defecto se usa `orbita`.                                                    |
 | `background`                                                                              | Color o degradado de dos a cinco colores con ángulo en grados, por ejemplo `45,112233,334455`.                                |
 | `border`, `stroke`, `ring`, `fire`                                                        | Borde, separadores, iconos principales y gráfico de actividad.                                                                |
 | `currStreakNum`, `sideNums`, `currStreakLabel`, `sideLabels`, `dates`, `excludeDaysLabel` | Colores de cifras, títulos, fechas y descansos. Se admiten nombres CSS y hexadecimales de 3, 4, 6 u 8 cifras sin almohadilla. |
-| `card_width`, `card_height`, `border_radius`                                              | Ancho 300–1200, alto 150–500 y radio 0–248 en píxeles.                                                                        |
+| `card_width`, `card_height`, `border_radius`                                              | Ancho 300–1200, alto 100–500 y radio 0–248 en píxeles. Por defecto, 495 × 195 (495 × 112 en Compacta) y radio 14.             |
 | `hide_border`, `disable_animations`, `short_numbers`                                      | Usa `true` o `false` para ocultar el borde, desactivar la animación o abreviar las cifras.                                    |
 | `hide_total_contributions`, `hide_current_streak`, `hide_longest_streak`                  | Ocultan bloques de métricas. Deja uno visible como mínimo.                                                                    |
 | `date_format`                                                                             | Por ejemplo `d/m/Y` o `j M[ Y]`. Se omite la parte entre corchetes para el año actual. [Más detalles](docs/faq.md).           |
@@ -84,4 +97,4 @@ Desde otro repositorio sustituye `./` por `alvar3zjos3/dev-readme-contributions@
 
 [Guía de contribución](CONTRIBUTING.md) · [Conducta](CODE_OF_CONDUCT.md) · [Seguridad](SECURITY.md)
 
-La aplicación funciona de forma independiente. La [licencia MIT](LICENSE) conserva la atribución de los datos de compatibilidad a Jonah Lawrence.
+La aplicación funciona de forma independiente. Las [paletas de Dev Readme Stats](licenses/dev-readme-stats.txt) y la [fuente Plus Jakarta Sans](licenses/plus-jakarta-sans.txt) se sirven localmente. La [licencia MIT](LICENSE) conserva la atribución de los datos de compatibilidad a Jonah Lawrence.

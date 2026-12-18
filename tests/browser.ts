@@ -59,7 +59,7 @@ test("Generador en Chromium, sin credenciales ni datos de prueba en producción"
   assert.equal(await image.isVisible(), false)
   assert.equal(requests, 0)
   assert.equal(await page.locator("html").getAttribute("lang"), "es")
-  assert.equal(await page.locator("select[name=theme] option").count(), 170)
+  assert.equal(await page.locator("select[name=theme] option").count(), 454)
   await page.getByLabel("Usuario de GitHub").fill("ana")
   await ready()
   assert.equal(await page.locator("#code").inputValue(), `![Racha de ana](${base}/?user=ana)`)
@@ -80,11 +80,47 @@ test("Generador en Chromium, sin credenciales ni datos de prueba en producción"
   await reload()
   await ready()
   assert.notEqual(await image.getAttribute("src"), first)
-  await page.locator("select[name=theme]").selectOption("papel")
+  await page.locator("#dark").click()
+  assert.match((await page.locator("#stage").getAttribute("class")) ?? "", /night/)
+  await page.locator("#expand").click()
+  assert.equal(await page.locator("#large").getAttribute("src"), await image.getAttribute("src"))
+  await page.keyboard.press("Escape")
+  const download = page.waitForEvent("download")
+  await page.locator("#save").click()
+  assert.equal((await download).suggestedFilename(), "contribuciones-ana.svg")
+  assert.equal(await page.locator("#png").getAttribute("href"), `${base}/?user=ana&type=png`)
+  await page.locator("#browse").click()
+  assert.equal(await page.locator("#choices button").count(), 454)
+  await page.locator("#source").selectOption("stats")
+  assert.equal(await page.locator("#choices button").count(), 276)
+  await page.locator("#search").fill("sin_resultados")
+  assert.equal(await page.locator("#count").textContent(), "Sin resultados")
+  await page.locator("#search").fill("stats_tokyonight")
+  await page.locator("#choices button").click()
+  const hasOption = async (value: string) =>
+    page.waitForFunction(
+      (v) => document.querySelector<HTMLTextAreaElement>("#code")?.value.includes(v),
+      value,
+    )
+  await hasOption("theme=stats-tokyonight")
+  for (const name of ["mosaico", "lista", "compacta"]) {
+    await page.locator(`[name=layout][value=${name}]`).check()
+    await hasOption(`layout=${name}`)
+    assert.equal(
+      await image.evaluate((node) => (node as HTMLImageElement).naturalHeight),
+      name === "compacta" ? 112 : 195,
+    )
+  }
+  await page.locator("#format").getByText("URL", { exact: true }).click()
+  assert.match(await page.locator("#code").inputValue(), /^http:.*layout=compacta/)
+  await page.locator("#browse").click()
+  await page.locator("#source").selectOption("local")
+  await page.locator("#search").fill("papel")
+  await page.locator("#choices button[value=papel]").click()
   await page.waitForFunction(() =>
     document.querySelector<HTMLTextAreaElement>("#code")?.value.includes("theme=papel"),
   )
-  await page.locator("#format").selectOption("HTML")
+  await page.getByRole("button", { name: "HTML" }).click()
   assert.match(await page.locator("#code").inputValue(), /&amp;theme=papel/)
   const good = await image.getAttribute("src")
   await page.setViewportSize({ width: 375, height: 815 })
@@ -112,5 +148,18 @@ test("Generador en Chromium, sin credenciales ni datos de prueba en producción"
   await page.getByRole("button", { name: "Restablecer" }).click()
   await page.getByText("Sin consulta activa").waitFor()
   assert.ok(await image.isHidden())
+  mode = 200
+  await page.goto(`${base}/generador?user=ana&theme=STATS_DRACULA&layout=compacta&locale=es`)
+  await ready()
+  assert.equal(
+    await page.locator("#code").inputValue(),
+    `![Racha de ana](${base}/?user=ana&layout=compacta&theme=stats-dracula)`,
+  )
+  assert.equal(await page.locator("#theme-name").textContent(), "Stats Dracula")
+  await page.getByRole("button", { name: "Tema Órbita" }).click()
+  await hasOption("layout=compacta)")
+  await page.getByText("Semanal", { exact: true }).click()
+  await hasOption("mode=weekly")
+  assert.equal(await page.locator("[name=exclude_days]").isDisabled(), true)
   assert.deepEqual(errors, [])
 })

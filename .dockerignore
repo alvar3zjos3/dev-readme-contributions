@@ -10,5 +10,8 @@
 !public/**
 !scripts/
 !scripts/build.ts
+!scripts/design.ts
+!licenses/
+!licenses/**
 !scripts/serve.ts
 !LICENSE
