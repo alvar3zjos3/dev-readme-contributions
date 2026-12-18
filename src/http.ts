@@ -2,7 +2,8 @@ import { createHash } from "node:crypto"
 import { readFileSync } from "node:fs"
 import type { IncomingMessage, ServerResponse } from "node:http"
 import { fetchCalendar } from "./github.ts"
-import { authorize, Failure, type Options, parse } from "./options.ts"
+import { motionCss } from "./motion.ts"
+import { authorize, Failure, layoutIds, type Options, parse } from "./options.ts"
 import { render } from "./render.ts"
 import { type Calendar, calculate } from "./streak.ts"
 
@@ -13,9 +14,13 @@ type Config = {
   clock?: () => Date
   timeout?: number
 }
+// La CSP solo admite las animaciones constantes, nunca estilos procedentes de la consulta.
+const styleHashes = layoutIds
+  .map((layout) => `'sha256-${createHash("sha256").update(motionCss(layout)).digest("base64")}'`)
+  .join(" ")
+const imagePolicy = `default-src 'none'; style-src ${styleHashes}; frame-ancestors 'none'; sandbox`
 const safeHeaders = {
-  "Content-Security-Policy":
-    "default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' blob:; connect-src 'self'; base-uri 'none'; frame-ancestors 'none'; form-action 'none'",
+  "Content-Security-Policy": `default-src 'none'; script-src 'self'; style-src 'self' ${styleHashes}; font-src 'self'; img-src 'self' blob:; connect-src 'self'; base-uri 'none'; frame-ancestors 'none'; form-action 'none'`,
   "X-Content-Type-Options": "nosniff",
   "Referrer-Policy": "no-referrer",
   "X-Frame-Options": "DENY",
@@ -124,7 +129,7 @@ export function handler(config: Config) {
         if (oldest.done) break
         forget(oldest.value)
       }
-      res.setHeader("Content-Security-Policy", "default-src 'none'; frame-ancestors 'none'; sandbox")
+      res.setHeader("Content-Security-Policy", imagePolicy)
       const match = req.headers["if-none-match"]
         ?.split(",")
         .some((s) => s.trim().replace(/^W\//, "") === tag || s.trim() === "*")
@@ -143,7 +148,7 @@ export function handler(config: Config) {
         res.setHeader("X-Synced-At", prev.synced)
         res.setHeader("X-Data-Status", "anterior")
         res.setHeader("X-Upstream-Status", failure.status)
-        res.setHeader("Content-Security-Policy", "default-src 'none'; frame-ancestors 'none'; sandbox")
+        res.setHeader("Content-Security-Policy", imagePolicy)
         if (prev.type === "image/png" && typeof prev.body === "string") {
           try {
             const png = await (await import("./png.ts")).png(prev.body)

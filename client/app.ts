@@ -1,3 +1,4 @@
+import { colorValue, validTitle } from "../src/fields.js"
 import { refresh, retryDelay, type State, UpdateError } from "./live.js"
 
 const el = <T extends HTMLElement>(id: string) => document.getElementById(id) as T
@@ -19,6 +20,13 @@ const empty = el("empty")
 const theme = form.elements.namedItem("theme") as HTMLSelectElement
 const excluded = form.elements.namedItem("exclude_days") as HTMLInputElement
 const original = new URLSearchParams(location.search)
+const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)")
+const disableMotion = form.elements.namedItem("disable_animations") as HTMLInputElement
+disableMotion.defaultChecked = reducedMotion.matches
+reducedMotion.addEventListener("change", () => {
+  disableMotion.defaultChecked = disableMotion.checked = reducedMotion.matches
+  schedule()
+})
 const login = form.elements.namedItem("user") as HTMLInputElement
 // Solo el dominio del proyecto abre el perfil público de su autor.
 if (!original.has("user") && location.hostname === "dev-readme-contributions.vercel.app") {
@@ -82,17 +90,89 @@ function code() {
         ? `<img src="${safe}" alt="Racha de ${user}">`
         : link
 }
+const names = el("tones").dataset.names?.split(" ") ?? []
+const colorControls = Array.from(form.querySelectorAll<HTMLInputElement>("[data-picker]"), (picker) => {
+  const key = picker.dataset.picker ?? ""
+  const input = el<HTMLInputElement>(key)
+  const clear = input.nextElementSibling as HTMLButtonElement
+  picker.oninput = () => {
+    input.value = picker.value
+  }
+  clear.onclick = () => {
+    input.value = ""
+    schedule()
+  }
+  return { picker, input, clear, hint: el(`hint-${key}`) }
+})
+const context = document.createElement("canvas").getContext("2d")
+function validateFields() {
+  const tones = theme.selectedOptions[0].dataset.tones?.split(" ") ?? []
+  let valid = true
+  colorControls.forEach(({ input, picker, clear, hint }, i) => {
+    const raw = input.value.trim()
+    const background = input.name === "background"
+    const color = raw ? colorValue(raw, names, background) : tones[i]
+    const bad = !color
+    if (bad) valid = false
+    input.placeholder = background ? "Color del tema" : tones[i]
+    clear.disabled = !raw
+    input.setAttribute("aria-invalid", String(bad))
+    hint.textContent = bad
+      ? background
+        ? "Usa #A78BFA o un degradado como 45,15142A,4A3180."
+        : "Usa un color como #A78BFA. Puedes cambiar el texto en «Textos de la tarjeta»."
+      : ""
+    if (context && color) {
+      context.fillStyle = color.split(",")[1] ?? color
+      const rgb = context.fillStyle
+      const normalized = rgb.startsWith("#")
+        ? rgb
+        : `#${rgb
+            .match(/\d+/g)
+            ?.slice(0, 3)
+            .map((n) => Number(n).toString(16).padStart(2, "0"))
+            .join("")}`
+      if (picker.value !== normalized) picker.value = normalized
+    }
+  })
+  for (const title of form.querySelectorAll<HTMLInputElement>(".titles input")) {
+    const value = title.value.trim()
+    const bad = Boolean(value && !validTitle(value))
+    title.setCustomValidity(bad ? "Escribe hasta 32 caracteres y evita los controles de texto." : "")
+    el(`hint-${title.name}`).textContent = title.validationMessage
+    if (bad) valid = false
+  }
+  for (const field of form.querySelectorAll<HTMLInputElement>('#sizes input[type="number"]')) {
+    const bad =
+      !field.validity.valid ||
+      Boolean(
+        field.value && !(field.name === "border_radius" ? /^\d+(?:\.\d{1,2})?$/ : /^\d+$/).test(field.value),
+      )
+    el(`hint-${field.name}`).textContent = bad
+      ? `Usa un valor entre ${field.min} y ${field.max}${field.step ? " con hasta dos decimales" : " sin decimales"}.`
+      : ""
+    field.setAttribute("aria-invalid", String(bad))
+    if (bad) valid = false
+  }
+  const hideAll = ["hide_total_contributions", "hide_current_streak", "hide_longest_streak"].every(
+    (key) => (form.elements.namedItem(key) as HTMLInputElement).checked,
+  )
+  el("visibility-error").textContent = hideAll ? "Deja visible al menos una métrica." : ""
+  return valid && !hideAll
+}
 function schedule(delay = 0) {
   clearTimeout(timer)
   active?.abort()
-  link = ""
-  code()
   excluded.disabled = new FormData(form).get("mode") === "weekly"
   el("theme-name").textContent = theme.selectedOptions[0].text
   const height = form.elements.namedItem("card_height") as HTMLInputElement
   height.placeholder = new FormData(form).get("layout") === "compacta" ? "112" : "195"
   for (const button of document.querySelectorAll<HTMLButtonElement>("#swatches button"))
     button.setAttribute("aria-pressed", String(theme.value === button.value))
+  const current = form.elements.namedItem("current_label") as HTMLInputElement
+  const best = form.elements.namedItem("longest_label") as HTMLInputElement
+  current.placeholder = excluded.disabled ? "Racha semanal" : "Racha actual"
+  best.placeholder = excluded.disabled ? "Mejor racha semanal" : "Mejor racha"
   const q = new URLSearchParams()
   for (const [key, val] of new FormData(form)) {
     const v = String(val).trim()
@@ -116,8 +196,18 @@ function schedule(delay = 0) {
     empty.hidden = false
     failures = 0
   }
-  if (!user) {
-    display("Sin consulta activa")
+  const valid = validateFields()
+  if (!valid) el("tones").closest("details")?.setAttribute("open", "")
+  if (!valid && last) {
+    link = last.url
+    code()
+    display("Última tarjeta válida")
+    return
+  }
+  link = ""
+  code()
+  if (!user || !valid) {
+    display(valid ? "Sin consulta activa" : "Revisa «Colores y diseño»")
     return
   }
   if (last?.url === address(q)) {

@@ -4,7 +4,7 @@ import { readFileSync } from "node:fs"
 import { test } from "node:test"
 import { type Icon, icon, icons } from "../src/icons.ts"
 import labels from "../src/labels.json" with { type: "json" }
-import { authorize, Failure, parse } from "../src/options.ts"
+import { authorize, Failure, layoutIds, parse } from "../src/options.ts"
 import { escapeXml, render } from "../src/render.ts"
 import { calculate, shift } from "../src/streak.ts"
 import { collection, themeName, themes } from "../src/themes.ts"
@@ -141,15 +141,23 @@ test("Las paletas locales conservan sus identificadores y las importadas son dis
   assert.equal(opts().layout, "panorama")
   assert.match(render(calculate(activity, opts()), opts("&background=191831")), /fill="#191831"/)
 })
-for (const layout of ["panorama", "mosaico", "lista", "compacta"])
+for (const layout of layoutIds)
   test(`Estructura y métricas de ${layout}`, () => {
     const o = opts(`&layout=${layout}`)
     const svg = render(calculate(activity, o), o)
     assert.doesNotMatch(svg, unsafe)
     assert.match(svg, /Contribuciones: 6.*Racha actual: 1.*Mejor racha: 2/)
+    assert.match(svg, /@media \(prefers-reduced-motion:no-preference\)/)
+    assert.match(svg, /@keyframes/)
+    for (const flags of ["type=png", "disable_animations=true"]) {
+      const still = opts(`&layout=${layout}&${flags}`)
+      assert.doesNotMatch(render(calculate(activity, still), still), /<style|<animate|@keyframes/)
+    }
+    const single = opts(`&layout=${layout}&hide_current_streak=true&hide_longest_streak=true`)
+    assert.doesNotMatch(render(calculate(activity, single), single), /Racha actual|Mejor racha/)
     assert.equal(o.height, layout === "compacta" ? 112 : 195)
     assert.equal(svg.includes('id="area"'), layout === "panorama")
-    assert.equal(svg.match(/width="16" height="14"/g)?.length ?? 0, layout === "mosaico" ? 28 : 0)
+    assert.equal(svg.match(/class="celda d/g)?.length ?? 0, layout === "mosaico" ? 28 : 0)
     for (const flags of ["hide_total_contributions", "hide_longest_streak", "hide_current_streak"]) {
       const custom = opts(`&layout=${layout}&${flags}=true&exclude_days=dom&card_height=110`)
       const result = render(calculate(new Map(), custom), custom)
@@ -159,3 +167,28 @@ for (const layout of ["panorama", "mosaico", "lista", "compacta"])
         assert.doesNotMatch(result, /Últimos 28 días|id="area"|Racha semanal/)
     }
   })
+test("Los textos de las tres métricas son independientes de los colores y de otros perfiles", () => {
+  const custom = new URLSearchParams({
+    total_label: "Aportes ✨",
+    current_label: "La mejor racha",
+    longest_label: '<svg>&"⭐',
+    currStreakLabel: "#aabbcc",
+  })
+  for (const mode of ["weekly", "daily"]) {
+    for (const layout of layoutIds) {
+      const o = opts(`&layout=${layout}&mode=${mode}&${custom}`)
+      const result = render(calculate(activity, o), o)
+      assert.match(result, /fill="#aabbcc"[^>]*>La mejor racha<\/text>/)
+      assert.match(result, /Aportes ✨/)
+      assert.match(result, /&lt;svg&gt;&amp;&quot;⭐/)
+      assert.doesNotMatch(result, unsafe)
+    }
+  }
+  assert.equal(opts().text[1], "Racha actual")
+  assert.throws(() => opts("&currStreakLabel=La+mejor+racha"), /color del título.*current_label/)
+  assert.throws(() => opts("&current_label=%E2%80%AEtexto"), Failure)
+  assert.throws(() => opts(`&total_label=${"a".repeat(33)}`), Failure)
+  assert.throws(() => opts("&longest_label=+++"), Failure)
+  assert.throws(() => opts("&current_label=%EF%BF%BE"), Failure)
+  assert.equal(opts("&background=45,300,%20aabbcc").palette.background, "45,#300,#aabbcc")
+})

@@ -1,6 +1,6 @@
 // Relieve decorativo de la cabecera. Los niveles representan alturas de las piezas.
 export function relief() {
-  const tones = ["#e5e3fc", "#d5d0ff", "#b7afff", "#9687ff", "#7657f6", "#583ddc", "#ffac91"]
+  const tones = ["#393358", "#504778", "#6f60b0", "#8d7ce9", "#aa97ff", "#8465ff", "#ff9f87"]
   const levels = [
     "   000001020000   ",
     "  00120102321000  ",
@@ -37,6 +37,18 @@ export function layouts() {
       "Compacta",
       '<rect x="2" y="6" width="40" height="16" rx="3"/><path d="M9 14h3m8 0h3m8 0h3"/>',
     ],
+    [
+      "anillo",
+      "Anillo",
+      '<circle cx="22" cy="14" r="11" stroke-dasharray="55 15"/><circle cx="22" cy="14" r="5" stroke-dasharray="17 15"/>',
+    ],
+    ["horizonte", "Horizonte", '<path d="M4 23v-6m6 6V12m6 11V4m6 19V9m6 14v-8m6 8V7m6 16v-9"/>'],
+    [
+      "terminal",
+      "Terminal",
+      '<rect x="2" y="2" width="40" height="24" rx="4"/><path d="m9 9 5 5-5 5m10 0h9"/>',
+    ],
+    ["relieve", "Relieve", '<path d="m3 10 19-8 19 8-19 8ZM3 17l19 8 19-8M22 18v7M13 6l18 8m-18 0 17-8"/>'],
   ]
   return rows
     .map(
