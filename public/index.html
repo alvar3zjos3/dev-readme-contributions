@@ -2,6 +2,7 @@
 <html lang="es">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark"><meta name="theme-color" content="#0d0e18">
 <title>Generador de contribuciones de GitHub · Dev Readme Contributions</title>
 <meta property="og:title" content="Dev Readme Contributions"><meta property="og:description" content="Comparte tus contribuciones y rachas de GitHub en español."><meta property="og:type" content="website">
 <meta name="description" content="Personaliza una tarjeta de contribuciones y rachas de GitHub para tu README.">
@@ -26,16 +27,27 @@
 <select hidden aria-label="Tema" name="theme"><!-- TEMAS --></select>
 <div class="row themes"><span>Tema <b id="theme-name"></b></span><button type="button" class="link" id="browse" aria-haspopup="dialog">Ver todos<!-- i:salir --></button></div>
 <fieldset id="swatches" aria-label="Temas destacados"><!-- PALETAS --></fieldset>
+<label class="motion"><input type="checkbox" name="disable_animations">Desactivar animaciones <span>SVG</span></label>
+<p class="reduced">El dispositivo tiene activada la reducción de movimiento.</p>
 <details><summary><!-- i:paleta -->Colores y diseño<!-- i:flecha --></summary>
-<div class="pair"><label>Ancho<input name="card_width" type="number" min="300" max="1200" placeholder="495"></label><label>Alto<input name="card_height" type="number" min="100" max="500" placeholder="195"></label></div>
-<label>Radio del borde<input name="border_radius" type="number" min="0" max="248" step=".01" placeholder="14"></label>
+<fieldset class="titles"><legend>Textos de la tarjeta</legend>
+<label>Título del total<input name="total_label" aria-describedby="hint-total_label" maxlength="32" placeholder="Contribuciones"><small id="hint-total_label" role="status"></small></label>
+<label>Título de la racha actual<input name="current_label" aria-describedby="hint-current_label" maxlength="32" placeholder="Racha actual"><small id="hint-current_label" role="status"></small></label>
+<label>Título de la mejor racha<input name="longest_label" aria-describedby="hint-longest_label" maxlength="32" placeholder="Mejor racha"><small id="hint-longest_label" role="status"></small></label>
+</fieldset>
+<fieldset id="tones" data-names="NOMBRES_CSS"><legend>Colores</legend>
+<p>Usa el selector o escribe un color como #A78BFA. Para un degradado de fondo, prueba 45,15142A,4A3180.</p>
 <!-- COLORES -->
+</fieldset>
+<fieldset id="sizes"><legend>Tamaño y contenido</legend>
+<div class="pair"><label>Ancho<input name="card_width" type="number" min="300" max="1200" placeholder="495" aria-describedby="hint-card_width"><small id="hint-card_width" role="status"></small></label><label>Alto<input name="card_height" type="number" min="100" max="500" placeholder="195" aria-describedby="hint-card_height"><small id="hint-card_height" role="status"></small></label></div>
+<label>Radio del borde<input name="border_radius" type="number" min="0" max="248" step=".01" placeholder="14" aria-describedby="hint-border_radius"><small id="hint-border_radius" role="status"></small></label>
 <label><input type="checkbox" name="hide_border">Ocultar borde</label>
-<label><input type="checkbox" name="disable_animations">Desactivar animación</label>
+
 <label><input type="checkbox" name="short_numbers">Abreviar números</label>
 <label><input type="checkbox" name="hide_total_contributions">Ocultar total y gráfico</label>
 <label><input type="checkbox" name="hide_current_streak">Ocultar racha actual</label>
-<label><input type="checkbox" name="hide_longest_streak">Ocultar mejor racha</label>
+<label><input type="checkbox" name="hide_longest_streak">Ocultar mejor racha</label><small id="visibility-error" role="status"></small></fieldset>
 </details>
 <details><summary><!-- i:calendario -->Calendario y fechas<!-- i:flecha --></summary>
 <label>Desde el año<input name="starting_year" type="number" min="2005" placeholder="Todo el historial"></label>
@@ -49,12 +61,12 @@
 <section class="panel preview">
 <div class="row"><h2><!-- i:ojo -->Vista previa</h2>
 <div class="actions"><span id="status" role="status">Sin consulta activa</span><button type="button" class="square" id="refresh" title="Actualizar datos" aria-label="Actualizar datos"><!-- i:sincronizar --></button></div></div>
-<div class="stage" id="stage">
+<div class="stage night" id="stage">
 <div id="empty"><img src="/icon.svg" alt="" width="50" height="50"><strong>Tu tarjeta aparecerá aquí</strong><span>Escribe tu usuario para consultar GitHub.</span></div>
 <img id="card" alt="Vista previa de la tarjeta de contribuciones" hidden>
 </div>
 <div class="row toolbar">
-<div class="actions"><button type="button" class="square" id="dark" aria-pressed="false" title="Fondo oscuro" aria-label="Fondo oscuro"><!-- i:luna --><!-- i:sol --></button><button type="button" class="square" id="expand" title="Ampliar tarjeta" aria-label="Ampliar tarjeta" disabled><!-- i:ampliar --></button><time id="sync"></time></div>
+<div class="actions"><button type="button" class="square" id="dark" aria-pressed="true" title="Alternar fondo de la tarjeta" aria-label="Fondo oscuro de la vista previa"><!-- i:luna --><!-- i:sol --></button><button type="button" class="square" id="expand" title="Ampliar tarjeta" aria-label="Ampliar tarjeta" disabled><!-- i:ampliar --></button><time id="sync"></time></div>
 <div class="actions"><a href="/" id="save" download hidden><!-- i:descarga -->SVG</a><a href="/" id="png" target="_blank" rel="noopener noreferrer" hidden>PNG<!-- i:salir --></a></div>
 </div>
 </section>
@@ -75,6 +87,6 @@
 </dialog>
 <dialog id="zoom" aria-labelledby="zoom-title">
 <div class="row"><h2 id="zoom-title">Vista ampliada</h2><button type="button" class="square close" aria-label="Cerrar vista ampliada"><!-- i:cerrar --></button></div>
-<div class="stage"><img id="large" alt="Tarjeta ampliada"></div>
+<div class="stage night"><img id="large" alt="Tarjeta ampliada"></div>
 </dialog>
 </body></html>

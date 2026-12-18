@@ -10,6 +10,7 @@ const assets = new Map([
   ["/fuente.txt", "text/plain"],
   ["/icon.svg", "image/svg+xml"],
   ["/app.js", "text/javascript"],
+  ["/src/fields.js", "text/javascript"],
   ["/live.js", "text/javascript"],
 ])
 const log = (evento: string, info: Record<string, string | number> = {}) =>

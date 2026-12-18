@@ -19,7 +19,7 @@ Muestra tus contribuciones, tu racha actual y tu mejor marca en el README de tu 
 
 ## Usar la tarjeta
 
-Abre el [generador](https://dev-readme-contributions.vercel.app/), escribe tu usuario sin arroba y elige uno de los **cuatro diseños**. En **Ver todos** puedes buscar entre **454 temas**. Prueba la tarjeta sobre fondo claro u oscuro y copia el código para tu README.
+Abre el [generador](https://dev-readme-contributions.vercel.app/), escribe tu usuario sin arroba y elige uno de los **ocho diseños**. En **Ver todos** puedes buscar entre **454 temas**. Prueba la tarjeta sobre fondo claro u oscuro y copia el código para tu README.
 
 Si prefieres editar el enlace, cambia `alvar3zjos3` por tu usuario. Si alojas tu propia instancia, el generador usa el dominio que tienes abierto.
 
@@ -41,28 +41,41 @@ El español es el idioma predeterminado. Puedes indicar `locale=es` si ya lo usa
 
 ![Vista compacta de las contribuciones](docs/compacta.svg)
 
-Las cuatro capturas usan los mismos datos del 18 de diciembre de 2026. Puedes combinar cualquier diseño con los temas del [catálogo](docs/themes.md), incluidas las **276 paletas de Dev Readme Stats**. Los temas anteriores conservan sus identificadores. Si prefieres los colores de la versión anterior, añade `&theme=pulso`.
+| [Anillo · Lirio](https://dev-readme-contributions.vercel.app/generador?user=alvar3zjos3&layout=anillo&theme=lirio)         | [Horizonte · Cobalto](https://dev-readme-contributions.vercel.app/generador?user=alvar3zjos3&layout=horizonte&theme=cobalto) |
+| -------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------- |
+| ![La racha actual respecto a la mejor marca](docs/anillo.svg)                                                              | ![Las contribuciones diarias en barras](docs/horizonte.svg)                                                                  |
+| [**Terminal · Tinta**](https://dev-readme-contributions.vercel.app/generador?user=alvar3zjos3&layout=terminal&theme=tinta) | [**Relieve · Órbita**](https://dev-readme-contributions.vercel.app/generador?user=alvar3zjos3&layout=relieve)                |
+| ![Métricas con aspecto de consola](docs/terminal.svg)                                                                      | ![Cuatro filas de siete bloques de actividad](docs/relieve.svg)                                                              |
+
+Las ocho tarjetas de ejemplo usan los mismos datos del 18 de diciembre de 2026. Puedes combinar cualquier diseño con los temas del [catálogo](docs/themes.md), incluidas las **276 paletas de Dev Readme Stats**. Los temas anteriores conservan sus identificadores. Si prefieres los colores de la versión anterior, añade `&theme=pulso`.
 
 [Ver el editor en escritorio](docs/generador.png) · [Ver el editor en móvil](docs/movil.png) · [Iconos](docs/identidad.svg)
 
+### Cambia los títulos y sus colores
+
+En **Colores y diseño → Textos de la tarjeta** puedes cambiar los tres títulos. En **Colores**, elige el tono de cada elemento o escribe su valor hexadecimal. [Prueba «La mejor racha» en color coral](https://dev-readme-contributions.vercel.app/generador?user=alvar3zjos3&longest_label=La+mejor+racha&sideLabels=FFA277).
+
+Los ocho diseños llevan animaciones en SVG. Para una versión fija, marca **Desactivar animaciones** o añade `&disable_animations=true`. El generador respeta la preferencia del dispositivo de reducir el movimiento. Las imágenes PNG son estáticas.
+
 ### Opciones
 
-| Parámetro                                                                                 | Uso                                                                                                                           |
-| ----------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------- |
-| `user`                                                                                    | Usuario de GitHub, sin arroba. Sin usuario se abre el generador en `/`.                                                       |
-| `layout`                                                                                  | `panorama` (predeterminado), `mosaico`, `lista` o `compacta`.                                                                 |
-| `mode`                                                                                    | `daily` por días o `weekly` por semanas desde el domingo.                                                                     |
-| `starting_year`                                                                           | Primer año incluido desde 2005 hasta el año en curso. Por defecto se usa todo el historial disponible.                        |
-| `timezone`                                                                                | Zona IANA que determina el día actual. Por defecto se usa UTC. Ejemplo `Europe/Madrid`.                                       |
-| `exclude_days`                                                                            | En modo diario, separa con comas los días de descanso, por ejemplo `sáb,dom` o `Sat,Sun`.                                     |
-| `theme`                                                                                   | Identificador del [catálogo](docs/themes.md). Por defecto se usa `orbita`.                                                    |
-| `background`                                                                              | Color o degradado de dos a cinco colores con ángulo en grados, por ejemplo `45,112233,334455`.                                |
-| `border`, `stroke`, `ring`, `fire`                                                        | Borde, separadores, iconos principales y gráfico de actividad.                                                                |
-| `currStreakNum`, `sideNums`, `currStreakLabel`, `sideLabels`, `dates`, `excludeDaysLabel` | Colores de cifras, títulos, fechas y descansos. Se admiten nombres CSS y hexadecimales de 3, 4, 6 u 8 cifras sin almohadilla. |
-| `card_width`, `card_height`, `border_radius`                                              | Ancho 300–1200, alto 100–500 y radio 0–248 en píxeles. Por defecto, 495 × 195 (495 × 112 en Compacta) y radio 14.             |
-| `hide_border`, `disable_animations`, `short_numbers`                                      | Usa `true` o `false` para ocultar el borde, desactivar la animación o abreviar las cifras.                                    |
-| `hide_total_contributions`, `hide_current_streak`, `hide_longest_streak`                  | Ocultan bloques de métricas. Deja uno visible como mínimo.                                                                    |
-| `date_format`                                                                             | Por ejemplo `d/m/Y` o `j M[ Y]`. Se omite la parte entre corchetes para el año actual. [Más detalles](docs/faq.md).           |
+| Parámetro                                                                                 | Uso                                                                                                                                          |
+| ----------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------- |
+| `user`                                                                                    | Usuario de GitHub, sin arroba. Sin usuario se abre el generador en `/`.                                                                      |
+| `layout`                                                                                  | `panorama` (predeterminado), `mosaico`, `lista`, `compacta`, `anillo`, `horizonte`, `terminal` o `relieve`.                                  |
+| `mode`                                                                                    | `daily` por días o `weekly` por semanas desde el domingo.                                                                                    |
+| `starting_year`                                                                           | Primer año incluido desde 2005 hasta el año en curso. Por defecto se usa todo el historial disponible.                                       |
+| `timezone`                                                                                | Zona IANA que determina el día actual. Por defecto se usa UTC. Ejemplo `Europe/Madrid`.                                                      |
+| `exclude_days`                                                                            | En modo diario, separa con comas los días de descanso, por ejemplo `sáb,dom` o `Sat,Sun`.                                                    |
+| `theme`                                                                                   | Identificador del [catálogo](docs/themes.md). Por defecto se usa `orbita`.                                                                   |
+| `background`                                                                              | Color o degradado de dos a cinco colores con ángulo en grados, por ejemplo `45,112233,334455`.                                               |
+| `border`, `stroke`, `ring`, `fire`                                                        | Borde, separadores, iconos principales y gráfico de actividad.                                                                               |
+| `total_label`, `current_label`, `longest_label`                                           | Títulos del total, la racha actual y la mejor racha. Hasta 32 caracteres cada uno.                                                           |
+| `currStreakNum`, `sideNums`, `currStreakLabel`, `sideLabels`, `dates`, `excludeDaysLabel` | Colores de cifras, títulos, fechas y descansos. Usa nombres CSS o hexadecimales de 3, 4, 6 u 8 cifras. En una URL omite `#` o escribe `%23`. |
+| `card_width`, `card_height`, `border_radius`                                              | Ancho 300–1200, alto 100–500 y radio 0–248 en píxeles. Por defecto, 495 × 195 (495 × 112 en Compacta) y radio 14.                            |
+| `hide_border`, `disable_animations`, `short_numbers`                                      | Usa `true` o `false` para ocultar el borde, desactivar la animación o abreviar las cifras.                                                   |
+| `hide_total_contributions`, `hide_current_streak`, `hide_longest_streak`                  | Ocultan bloques de métricas. Deja uno visible como mínimo.                                                                                   |
+| `date_format`                                                                             | Por ejemplo `d/m/Y` o `j M[ Y]`. Se omite la parte entre corchetes para el año actual. [Más detalles](docs/faq.md).                          |
 
 ## Desplegar en Vercel
 

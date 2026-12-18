@@ -1,4 +1,5 @@
 import colors from "./colors.json" with { type: "json" }
+import { colorValue, validTitle } from "./fields.ts"
 import labels from "./labels.json" with { type: "json" }
 import { themes } from "./themes.ts"
 
@@ -18,20 +19,33 @@ const login = /^[a-z0-9](?:[a-z0-9]|-(?=[a-z0-9])){0,38}$/i
 export const week = ["dom", "lun", "mar", "mié", "jue", "vie", "sáb"]
 const aliases = ["sun", "mon", "tue", "wed", "thu", "fri", "sat"]
 export const colorNames = {
-  background: "Fondo",
-  border: "Borde",
-  stroke: "Separadores",
-  ring: "Iconos principales",
-  fire: "Gráfico y mejor marca",
-  currStreakNum: "Cifra de la racha actual",
-  sideNums: "Total y mejor marca",
-  currStreakLabel: "Título de la racha actual",
-  sideLabels: "Títulos del total y la mejor marca",
-  dates: "Fechas",
-  excludeDaysLabel: "Días de descanso",
+  background: "del fondo",
+  border: "del borde",
+  stroke: "de los separadores",
+  ring: "de los iconos principales",
+  fire: "del gráfico y la mejor marca",
+  currStreakNum: "de la cifra de la racha actual",
+  sideNums: "del total y la mejor marca",
+  currStreakLabel: "del título de la racha actual",
+  sideLabels: "de los títulos del total y la mejor marca",
+  dates: "de las fechas",
+  excludeDaysLabel: "de los días de descanso",
 }
 const keys = Object.keys(colorNames) as (keyof typeof colorNames)[]
+export const layoutIds = [
+  "panorama",
+  "mosaico",
+  "lista",
+  "compacta",
+  "anillo",
+  "horizonte",
+  "terminal",
+  "relieve",
+] as const
 const allowed = new Set([
+  "total_label",
+  "current_label",
+  "longest_label",
   "user",
   "mode",
   "layout",
@@ -53,22 +67,19 @@ const allowed = new Set([
   "short_numbers",
   ...keys,
 ])
-function color(value: string, gradient = false): string {
-  if (gradient && value.includes(",")) {
-    const [angle, ...stops] = value.split(",")
-    if (!/^\d{1,3}$/.test(angle) || Number(angle) > 360 || stops.length < 2 || stops.length > 5)
-      throw invalid()
-    return [angle, ...stops.map((stop) => color(stop))].join(",")
-  }
-  if (/^#?(?:[a-f0-9]{3,4}|[a-f0-9]{6}|[a-f0-9]{8})$/i.test(value)) return `#${value.replace("#", "")}`
-  if (colors.includes(value.toLowerCase())) return value.toLowerCase()
-  throw invalid()
-}
 export function paletteFor(params: URLSearchParams) {
   const theme = (params.get("theme") ?? "orbita").toLowerCase().replaceAll("_", "-")
   if (!Object.hasOwn(themes, theme)) throw new Failure(400, "Elige un tema del catálogo.")
   const palette = { ...themes[theme as keyof typeof themes] }
-  for (const k of keys) palette[k] = color(params.get(k) ?? palette[k], k === "background")
+  for (const k of keys) {
+    const value = colorValue(params.get(k) ?? palette[k], colors, k === "background")
+    if (!value)
+      throw new Failure(
+        400,
+        `El color ${colorNames[k]} no es válido. Usa un hexadecimal como #A78BFA.${k === "currStreakLabel" ? " Para cambiar el texto usa current_label." : ""}`,
+      )
+    palette[k] = value
+  }
   return palette
 }
 export function parse(params: URLSearchParams, now: Date) {
@@ -77,10 +88,11 @@ export function parse(params: URLSearchParams, now: Date) {
     if (!allowed.has(key) || params.getAll(key).length !== 1 || !value || /\p{Cc}/u.test(value))
       throw invalid()
   const get = (k: string, d = "") => params.get(k) ?? d
-  function one(k: string, values: string[]) {
+  function one<const T extends string>(k: string, values: readonly T[]): T {
     const val = get(k, values[0])
-    if (!values.includes(val)) throw invalid()
-    return val
+    const found = values.find((value) => value === val)
+    if (found === undefined) throw invalid()
+    return found
   }
   function num(k: string, d: number, min: number, max: number) {
     const val = get(k, String(d))
@@ -95,7 +107,7 @@ export function parse(params: URLSearchParams, now: Date) {
   const flag = (k: string) => one(k, ["false", "true"]) === "true"
   const user = get("user").toLowerCase()
   if (!login.test(user)) throw new Failure(400, "Escribe un usuario de GitHub válido, sin arroba.")
-  const layout = one("layout", ["panorama", "mosaico", "lista", "compacta"])
+  const layout = one("layout", layoutIds)
   const mode = one("mode", ["daily", "weekly"])
   const type = one("type", ["svg", "png", "json"])
   const requested = get("locale", "es").toLowerCase().replaceAll("_", "-")
@@ -106,7 +118,19 @@ export function parse(params: URLSearchParams, now: Date) {
     Object.hasOwn(labels, k),
   )
   if (!key) throw new Failure(400, "El idioma de la tarjeta no está disponible.")
-  const text = labels[key as keyof typeof labels]
+  const text = [...labels[key as keyof typeof labels]]
+  for (const [name, index] of [
+    ["total_label", 0],
+    ["current_label", mode === "weekly" ? 3 : 1],
+    ["longest_label", mode === "weekly" ? 4 : 2],
+  ] as const) {
+    const title = params.get(name)
+    if (title !== null) {
+      if (!validTitle(title))
+        throw new Failure(400, "Escribe un título de entre 1 y 32 caracteres, sin controles de texto.")
+      text[index] = title.trim()
+    }
+  }
   const locale = requested === "mal" ? "ml" : requested
   try {
     Intl.getCanonicalLocales(locale)

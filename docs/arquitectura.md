@@ -16,6 +16,12 @@ En [dev-readme-contributions.vercel.app](https://dev-readme-contributions.vercel
 
 La [referencia de parámetros](../README.md#opciones) recoge colores y formatos. Los errores HTTP incluyen `error` en español y `code` numérico. Un 400 indica parámetros inválidos, un 403 un perfil no permitido, un 404 una ruta o perfil inexistente y un 405 un método no admitido. Los códigos 429, 502, 503 y 504 indican cuota agotada, error de origen, configuración o acceso inválidos y tiempo agotado, respectivamente.
 
+## Editor y animaciones
+
+El [formulario](../client/app.ts) y el servidor comparten la [validación de colores y títulos](../src/fields.ts). El editor conserva la última configuración válida del perfil mientras se corrige un campo. Al cambiar de usuario descarta la imagen anterior.
+
+Cada diseño incluye su propia [animación CSS](../src/motion.ts) en el SVG. La política de seguridad permite las hojas de estilo internas por su huella SHA-256. Los valores del usuario quedan fuera de esas reglas. El SVG consulta `prefers-reduced-motion` y el editor marca la opción de desactivar las animaciones si el sistema lo solicita. Con `disable_animations=true` y en PNG se omiten las reglas de movimiento. La animación es local y no genera peticiones a GitHub.
+
 ## Del calendario a la tarjeta
 
 1. El servidor valida el perfil, las opciones y la lista de acceso antes de consultar la API GraphQL de GitHub. Solo usa el destino fijo de GitHub y rechaza redirecciones.

@@ -6,7 +6,19 @@ Se suma el calendario de contribuciones que devuelve GitHub para el usuario. Inc
 
 ## ¿Cómo leo el gráfico?
 
-Panorama y Mosaico representan 28 días consecutivos, también cuando eliges una racha semanal. El número junto a «Últimos 28 días» es la suma del periodo. En Mosaico se lee de izquierda a derecha y de arriba abajo. El último día está abajo a la derecha. La altura de la curva y la intensidad de las casillas usan la raíz cuadrada del recuento relativo al máximo para que se distingan los días con poca actividad. Consulta `type=json` para ver cada recuento exacto en `recent`.
+Panorama, Mosaico, Horizonte y Relieve representan 28 días consecutivos, también cuando eliges una racha semanal. El número junto a «Últimos 28 días» es la suma del periodo. En Mosaico se lee de izquierda a derecha y de arriba abajo. El último día está abajo a la derecha. La altura de la curva, las barras y los bloques y la intensidad de las casillas usan la raíz cuadrada del recuento relativo al máximo para que se distingan los días con poca actividad. Consulta `type=json` para ver cada recuento exacto en `recent`.
+
+En Anillo, el arco interior indica cuánto representa la racha actual respecto a la mejor. Si ocultas una de esas métricas o aún no hay una marca, el arco de progreso desaparece. El borde exterior es decorativo.
+
+## ¿Dónde escribo «La mejor racha»?
+
+En **Colores y diseño → Textos de la tarjeta**, cambia **Título de la mejor racha**. Si quieres modificar la etiqueta de la racha en curso, usa **Título de la racha actual**. Al editar el enlace, usa `longest_label` y `current_label` respectivamente. El parámetro histórico `currStreakLabel` controla el color de la etiqueta actual. Usa, por ejemplo, `current_label=Mi+racha&currStreakLabel=FFA277`.
+
+Si el color o tamaño están incompletos, el editor muestra una pista junto al campo. La imagen y el código que puedes copiar corresponden a la última configuración válida de ese perfil.
+
+## ¿Por qué la tarjeta no se mueve?
+
+El movimiento se ve en SVG cuando el visor admite animaciones CSS. Comprueba que **Desactivar animaciones** esté desmarcado, que la URL no incluya `disable_animations=true` y que el dispositivo permita el movimiento. Algunos visores externos generan una imagen fija. Abre el SVG en el navegador para comprobarlo. Un PNG siempre es estático.
 
 ## ¿Cuándo termina una racha?
 
