@@ -12,6 +12,8 @@ El paquete de producción se genera en `.vercel/output`. El servidor local, Hero
 | `/?user=alvar3zjos3&type=json` | `totalContributions`, `firstContribution`, `currentStreak` y `longestStreak` con inicio, fin y longitud, `mode`, `excludedDays` y `recent` con los 28 recuentos en orden cronológico. Una fecha ausente es `null`. |
 | `/health`                      | Estado del proceso y presencia de configuración. No consume cuota ni verifica la validez del token.                                                                                                                |
 
+En [dev-readme-contributions.vercel.app](https://dev-readme-contributions.vercel.app/) el formulario consulta el perfil público de `alvar3zjos3` al abrirse. En otros dominios empieza vacío. Para compartir una configuración editable, usa [la ruta del generador](https://dev-readme-contributions.vercel.app/generador?user=alvar3zjos3&layout=mosaico&theme=nube). La imagen del README se solicita desde `/` con esos mismos parámetros. Los datos se consultan en cada caso. Las capturas de la documentación quedan fuera de la aplicación.
+
 La [referencia de parámetros](../README.md#opciones) recoge colores y formatos. Los errores HTTP incluyen `error` en español y `code` numérico. Un 400 indica parámetros inválidos, un 403 un perfil no permitido, un 404 una ruta o perfil inexistente y un 405 un método no admitido. Los códigos 429, 502, 503 y 504 indican cuota agotada, error de origen, configuración o acceso inválidos y tiempo agotado, respectivamente.
 
 ## Del calendario a la tarjeta
@@ -54,7 +56,7 @@ Importa el repositorio con los [ajustes del README](../README.md#desplegar-en-ve
 - [ ] Verifica la compilación, el commit y la rama asociados al despliegue. Anota en el registro de operación el dominio de producción de **Settings → Domains**, el SHA, la fecha y el responsable.
 - [ ] Comprueba HTTPS, `/health`, el generador y los tres formatos desde una sesión sin autenticar. Un control de acceso de Vercel puede impedir que GitHub muestre la imagen.
 - [ ] Comprueba que dos consultas iguales devuelvan 200 y 304 al repetir la etiqueta. Observa el avance de `X-Synced-At`. Tras una contribución, verifica primero el calendario de GitHub y después el generador.
-- [ ] Copia la URL del dominio de producción al README y confirma la imagen desde GitHub. Supervisa los errores 429 y 5xx. Conserva el despliegue anterior para poder restaurarlo.
+- [ ] Si cambia el dominio, actualiza los enlaces del README, el catálogo y el dominio del perfil inicial en `client/app.ts` y confirma la imagen desde GitHub. Supervisa los errores 429 y 5xx. Conserva el despliegue anterior para poder restaurarlo.
 
 ## Docker
 

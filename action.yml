@@ -32,5 +32,5 @@ runs:
         TOKEN: ${{ inputs.token || github.token }}
       run: node (Join-Path $env:GITHUB_ACTION_PATH 'src/cli.ts')
 branding:
-  icon: activity
-  color: green
+  icon: layers
+  color: purple

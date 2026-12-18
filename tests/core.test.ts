@@ -7,7 +7,7 @@ import labels from "../src/labels.json" with { type: "json" }
 import { authorize, Failure, parse } from "../src/options.ts"
 import { escapeXml, render } from "../src/render.ts"
 import { calculate, shift } from "../src/streak.ts"
-import themes from "../src/themes.json" with { type: "json" }
+import { collection, themeName, themes } from "../src/themes.ts"
 import { clock } from "./fixture.ts"
 
 const opts = (extra = "") => parse(new URLSearchParams(`user=Ana${extra}`), clock())
@@ -67,6 +67,7 @@ for (const attack of [
   "__proto__=x",
   "path=..",
   "mode=xxx",
+  "layout=desconocido",
   "date_format=%3Cscript%3E",
   "background=url(https://invalido)",
   "fire=%22%20onload%3D%22",
@@ -106,8 +107,8 @@ test("Toda la iconografía usa la misma cuadrícula segura", () => {
   assert.throws(() => icon("constructor" as Icon))
   assert.throws(() => icon("error", NaN))
 })
-test("Los 170 temas y 68 idiomas mantienen un SVG seguro", () => {
-  assert.equal(Object.keys(themes).length, 170)
+test("Los 454 temas y 68 idiomas mantienen un SVG seguro", () => {
+  assert.equal(Object.keys(themes).length, 454)
   assert.equal(Object.keys(labels).length, 68)
   for (const q of [
     ...Object.keys(themes).map((s) => `&theme=${s}`),
@@ -128,4 +129,33 @@ for (const theme of ["papel", "pulso", "contraste"])
     const svg = render(calculate(activity, o), o)
     const expected = JSON.parse(readFileSync("tests/estructura.json", "utf8"))
     assert.equal(createHash("sha256").update(svg).digest("hex"), expected[theme])
+  })
+
+test("Las paletas locales conservan sus identificadores y las importadas son distinguibles", () => {
+  assert.equal(themeName("orbita"), "Órbita")
+  assert.equal(collection.size, 276)
+  assert.equal([...collection].filter((id) => id.startsWith("stats-")).length, 73)
+  assert.equal(themeName("stats-tokyonight"), "Stats Tokyonight")
+  assert.deepEqual(opts().palette, themes.orbita)
+  assert.notDeepEqual(opts("&theme=STATS_TOKYONIGHT").palette, opts("&theme=tokyonight").palette)
+  assert.equal(opts().layout, "panorama")
+  assert.match(render(calculate(activity, opts()), opts("&background=191831")), /fill="#191831"/)
+})
+for (const layout of ["panorama", "mosaico", "lista", "compacta"])
+  test(`Estructura y métricas de ${layout}`, () => {
+    const o = opts(`&layout=${layout}`)
+    const svg = render(calculate(activity, o), o)
+    assert.doesNotMatch(svg, unsafe)
+    assert.match(svg, /Contribuciones: 6.*Racha actual: 1.*Mejor racha: 2/)
+    assert.equal(o.height, layout === "compacta" ? 112 : 195)
+    assert.equal(svg.includes('id="area"'), layout === "panorama")
+    assert.equal(svg.match(/width="16" height="14"/g)?.length ?? 0, layout === "mosaico" ? 28 : 0)
+    for (const flags of ["hide_total_contributions", "hide_longest_streak", "hide_current_streak"]) {
+      const custom = opts(`&layout=${layout}&${flags}=true&exclude_days=dom&card_height=110`)
+      const result = render(calculate(new Map(), custom), custom)
+      assert.doesNotMatch(result, unsafe)
+      assert.match(result, /Sin actividad/)
+      if (flags === "hide_total_contributions")
+        assert.doesNotMatch(result, /Últimos 28 días|id="area"|Racha semanal/)
+    }
   })
