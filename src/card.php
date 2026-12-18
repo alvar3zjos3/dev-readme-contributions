@@ -3,26 +3,36 @@
 declare(strict_types=1);
 
 /**
- * Convierte una fecha de Y-M-D a un formato más legible.
+ * Escape text for XML output.
  *
- * @param string $dateString Cadena con formato Y-M-D
- * @param string|null $format Formato de fecha que se utilizará, o null para usar el formato predeterminado del idioma
- * @param string $locale Código de idioma
- * @return string Cadena de fecha con formato
+ * @param string $text The text to escape
+ * @return string The XML-escaped text
+ */
+function escapeXml(string $text): string
+{
+    return htmlspecialchars($text, ENT_QUOTES | ENT_SUBSTITUTE | ENT_DISALLOWED | ENT_XML1, "UTF-8");
+}
+
+/**
+ * Convert date from Y-M-D to more human-readable format
+ *
+ * @param string $dateString String in Y-M-D format
+ * @param string|null $format Date format to use, or null to use locale default
+ * @param string $locale Locale code
+ * @return string Formatted Date string
  */
 function formatDate(string $dateString, string|null $format, string $locale): string
 {
     $date = new DateTime($dateString);
     $formatted = "";
     $patternGenerator = new IntlDatePatternGenerator($locale);
-
-    // Si corresponde al año actual, muestra únicamente el mes y el día.
+    // if current year, display only month and day
     if (date_format($date, "Y") == date("Y")) {
         if ($format) {
-            // Elimina los corchetes y todo el contenido que se encuentre dentro de ellos.
+            // remove brackets and all text within them
             $formatted = date_format($date, preg_replace("/\[.*?\]/", "", $format));
         } else {
-            // Aplica el formato regional sin año.
+            // format without year using locale
             $pattern = $patternGenerator->getBestPattern("MMM d");
             $dateFormatter = new IntlDateFormatter(
                 $locale,
@@ -33,13 +43,13 @@ function formatDate(string $dateString, string|null $format, string $locale): st
             $formatted = $dateFormatter->format($date);
         }
     }
-    // En otros casos, muestra mes, día y año.
+    // otherwise, display month, day, and year
     else {
         if ($format) {
-            // Elimina los corchetes, pero conserva el contenido dentro de ellos.
+            // remove brackets, but leave text within them
             $formatted = date_format($date, str_replace(["[", "]"], "", $format));
         } else {
-            // Aplica el formato regional con año.
+            // format with year using locale
             $pattern = $patternGenerator->getBestPattern("yyyy MMM d");
             $dateFormatter = new IntlDateFormatter(
                 $locale,
@@ -50,29 +60,26 @@ function formatDate(string $dateString, string|null $format, string $locale): st
             $formatted = $dateFormatter->format($date);
         }
     }
-
-    // Sanitiza y devuelve la fecha formateada.
-    return htmlspecialchars($formatted);
+    // sanitize and return formatted date
+    return escapeXml($formatted);
 }
 
 /**
- * Traduce los días de la semana.
+ * Translate days of the week
  *
- * Recibe una lista de días, por ejemplo ["Sun", "Mon", "Sat"], y devuelve las
- * abreviaturas correspondientes para otro idioma.
+ * Takes a list of days (eg. ["Sun", "Mon", "Sat"]) and returns the short abbreviation of the days of the week in another locale
+ * e.g. ["Sun", "Mon", "Sat"] -> ["dim", "lun", "sam"]
  *
- * Ejemplo: ["Sun", "Mon", "Sat"] -> ["dim", "lun", "sáb"]
+ * @param array<string> $days List of days to translate
+ * @param string $locale Locale code
  *
- * @param array<string> $days Lista de días que se deben traducir
- * @param string $locale Código de idioma
- * @return array<string> Días traducidos
+ * @return array<string> Translated days
  */
 function translateDays(array $days, string $locale): array
 {
-    if ($locale === "es") {
+    if ($locale === "en") {
         return $days;
     }
-
     $patternGenerator = new IntlDatePatternGenerator($locale);
     $pattern = $patternGenerator->getBestPattern("EEE");
     $dateFormatter = new IntlDateFormatter(
@@ -81,40 +88,33 @@ function translateDays(array $days, string $locale): array
         IntlDateFormatter::NONE,
         pattern: $pattern,
     );
-
     $translatedDays = [];
     foreach ($days as $day) {
         $translatedDays[] = $dateFormatter->format(new DateTime($day));
     }
-
     return $translatedDays;
 }
 
 /**
- * Obtiene el texto de los días excluidos.
+ * Get the excluding days text
  *
- * @param array<string> $excludedDays Lista de días excluidos
- * @param array<string,string> $localeTranslations Traducciones del idioma
- * @param string $localeCode Código de idioma
- * @return string Texto de los días excluidos
+ * @param array<string> $excludedDays List of excluded days
+ * @param array<string,string> $localeTranslations Translations for the locale
+ * @param string $localeCode Locale code
+ * @return string Excluding days text
  */
 function getExcludingDaysText($excludedDays, $localeTranslations, $localeCode)
 {
     $separator = $localeTranslations["comma_separator"] ?? ", ";
     $daysCommaSeparated = implode($separator, translateDays($excludedDays, $localeCode));
-
-    return str_replace(
-        "{days}",
-        $daysCommaSeparated,
-        $localeTranslations["Excluding {days}"],
-    );
+    return str_replace("{days}", $daysCommaSeparated, $localeTranslations["Excluding {days}"]);
 }
 
 /**
- * Normaliza el nombre de un tema.
+ * Normalize a theme name
  *
- * @param string $theme Nombre del tema
- * @return string Nombre normalizado del tema
+ * @param string $theme Theme name
+ * @return string Normalized theme name
  */
 function normalizeThemeName(string $theme): string
 {
@@ -122,123 +122,114 @@ function normalizeThemeName(string $theme): string
 }
 
 /**
- * Procesa los parámetros de tema y colores para generar la configuración visual.
+ * Check theme and color customization parameters to generate a theme mapping
  *
- * @param array<string,string> $params Parámetros de la solicitud
- * @return array<string,string> Tema solicitado o tema predeterminado
+ * @param array<string,string> $params Request parameters
+ * @return array<string,string> The chosen theme or default
  */
 function getRequestedTheme(array $params): array
 {
     /**
      * @var array<string,array<string,string>> $THEMES
-     * Lista de temas con sus colores asociados.
+     * List of theme names mapped to labeled colors
      */
     $THEMES = include "themes.php";
 
     /**
      * @var array<string> $CSS_COLORS
-     * Lista de colores CSS válidos.
+     * List of valid CSS colors
      */
     $CSS_COLORS = include "colors.php";
 
-    // Normaliza el nombre del tema solicitado.
+    // normalize theme name
     $selectedTheme = normalizeThemeName($params["theme"] ?? "default");
 
-    // Obtiene los colores del tema o los colores predeterminados si no existe.
+    // get theme colors, or default colors if theme not found
     $theme = $THEMES[$selectedTheme] ?? $THEMES["default"];
 
-    // Personalizaciones del tema.
+    // personal theme customizations
     $properties = array_keys($theme);
     foreach ($properties as $prop) {
-        // Comprueba si cada propiedad se recibió como parámetro.
+        // check if each property was passed as a parameter
         if (isset($params[$prop])) {
-            // Ignora mayúsculas y minúsculas.
+            // ignore case
             $param = strtolower($params[$prop]);
-
-            // Comprueba si el color hexadecimal tiene 3, 4, 6 u 8 dígitos.
+            // check if color is valid hex color (3, 4, 6, or 8 hex digits)
             if (preg_match("/^([a-f0-9]{3}|[a-f0-9]{4}|[a-f0-9]{6}|[a-f0-9]{8})$/", $param)) {
+                // set property
                 $theme[$prop] = "#" . $param;
             }
-            // Comprueba si el color CSS es válido.
+            // check if color is valid css color
             elseif (in_array($param, $CSS_COLORS)) {
+                // set property
                 $theme[$prop] = $param;
             }
-            // Permite gradientes de fondo: ángulo,color_inicial,...,color_final.
-            elseif (
-                $prop == "background"
-                && preg_match("/^-?[0-9]+,[a-f0-9]{3,8}(,[a-f0-9]{3,8})+$/", $param)
-            ) {
+            // if the property is background gradient is allowed (angle,start_color,...,end_color)
+            elseif ($prop == "background" && preg_match("/^-?[0-9]+,[a-f0-9]{3,8}(,[a-f0-9]{3,8})+$/", $param)) {
+                // set property
                 $theme[$prop] = $param;
             }
         }
     }
 
-    // Oculta los bordes si se solicita.
+    // hide borders
     if (isset($params["hide_border"]) && $params["hide_border"] == "true") {
-        $theme["border"] = "#0000";
+        $theme["border"] = "#0000"; // transparent
     }
 
-    // Configura el fondo y los gradientes.
+    // set background
     $gradient = "";
     $backgroundParts = explode(",", $theme["background"] ?? "");
-
     if (count($backgroundParts) >= 3) {
         $theme["background"] = "url(#gradient)";
         $gradient = "<linearGradient id='gradient' gradientTransform='rotate({$backgroundParts[0]})' gradientUnits='userSpaceOnUse'>";
         $backgroundColors = array_slice($backgroundParts, 1);
         $colorCount = count($backgroundColors);
-
         for ($index = 0; $index < $colorCount; $index++) {
             $offset = ($index * 100) / ($colorCount - 1);
             $gradient .= "<stop offset='{$offset}%' stop-color='#{$backgroundColors[$index]}' />";
         }
-
         $gradient .= "</linearGradient>";
     }
-
     $theme["backgroundGradient"] = $gradient;
 
     return $theme;
 }
 
 /**
- * Ajusta una cadena a un número máximo de caracteres.
+ * Wraps a string to a given number of characters
  *
- * Es similar a `wordwrap()`, pero utiliza expresiones regulares y no falla con
- * determinados caracteres que no pertenecen a ASCII.
+ * Similar to `wordwrap()`, but uses regex and does not break with certain non-ascii characters
  *
- * @param string $string Cadena de entrada
- * @param int $width Cantidad de caracteres a partir de la cual se divide el texto
- * @param string $break Separador utilizado para dividir las líneas
- * @param bool $cut_long_words Si es true, divide las palabras largas al ancho especificado
- * @return string Cadena ajustada a la longitud indicada
+ * @param string $string The input string
+ * @param int $width The number of characters at which the string will be wrapped
+ * @param string $break The line is broken using the optional `break` parameter
+ * @param bool $cut_long_words If the `cut_long_words` parameter is set to true, the string is
+ *              the string is always wrapped at or before the specified width. So if you have
+ *              a word that is larger than the given width, it is broken apart.
+ *              When false the function does not split the word even if the width is smaller
+ *              than the word width.
+ * @return string The given string wrapped at the specified length
  */
-function utf8WordWrap(
-    string $string,
-    int $width = 75,
-    string $break = "\n",
-    bool $cut_long_words = false,
-): string {
-    // Busca hasta $width caracteres seguidos por espacio en blanco o fin de cadena.
+function utf8WordWrap(string $string, int $width = 75, string $break = "\n", bool $cut_long_words = false): string
+{
+    // match anything 1 to $width chars long followed by whitespace or EOS
     $string = preg_replace("/(.{1,$width})(?:\s|$)/uS", "$1$break", $string);
-
-    // Divide palabras demasiado largas si se ha solicitado.
+    // split words that are too long after being broken up
     if ($cut_long_words) {
         $string = preg_replace("/(\S{" . $width . "})(?=\S)/u", "$1$break", $string);
     }
-
-    // Elimina los saltos de línea finales.
+    // trim any trailing line breaks
     return rtrim($string, $break);
 }
 
 /**
- * Obtiene la longitud de una cadena con caracteres UTF-8.
+ * Get the length of a string with utf8 characters
  *
- * Es similar a `strlen()`, pero utiliza expresiones regulares y evita
- * problemas con determinados caracteres que no pertenecen a ASCII.
+ * Similar to `strlen()`, but uses regex and does not break with certain non-ascii characters
  *
- * @param string $string Cadena de entrada
- * @return int Longitud de la cadena
+ * @param string $string The input string
+ * @return int The length of the string
  */
 function utf8Strlen(string $string): int
 {
@@ -246,32 +237,27 @@ function utf8Strlen(string $string): int
 }
 
 /**
- * Divide texto en líneas mediante elementos <tspan>.
+ * Split lines of text using <tspan> elements if it contains a newline or exceeds a maximum number of characters
  *
- * Divide el texto cuando contiene un salto de línea o supera el número máximo
- * de caracteres permitido por línea.
- *
- * @param string $text Texto que se debe dividir
- * @param int $maxChars Máximo de caracteres por línea
- * @param int $line1Offset Desplazamiento vertical de la primera línea
- * @return string Texto original en una línea o texto dividido con elementos <tspan>
+ * @param string $text Text to split
+ * @param int $maxChars Maximum number of characters per line
+ * @param int $line1Offset Offset for the first line
+ * @return string Original text if one line, or split text with <tspan> elements
  */
 function splitLines(string $text, int $maxChars, int $line1Offset): string
 {
-    // Si el texto supera el máximo, inserta \n antes de un espacio o guion cuando sea posible.
+    // if too many characters, insert \n before a " " or "-" if possible
     if ($maxChars > 0 && utf8Strlen($text) > $maxChars && strpos($text, "\n") === false) {
-        // Da prioridad a dividir en " - " si existe.
+        // prefer splitting at " - " if possible
         if (strpos($text, " - ") !== false) {
             $text = str_replace(" - ", "\n- ", $text);
         }
-        // En caso contrario, divide por espacios.
+        // otherwise, use word wrap to split at spaces
         else {
             $text = utf8WordWrap($text, $maxChars, "\n", true);
         }
     }
-
-    $text = htmlspecialchars($text);
-
+    $text = escapeXml($text);
     return preg_replace(
         "/^(.*)\n(.*)/",
         "<tspan x='0' dy='{$line1Offset}'>$1</tspan><tspan x='0' dy='16'>$2</tspan>",
@@ -280,158 +266,138 @@ function splitLines(string $text, int $maxChars, int $line1Offset): string
 }
 
 /**
- * Normaliza un código de idioma.
+ * Normalize a locale code
  *
- * @param string $localeCode Código de idioma
- * @return string Código de idioma normalizado
+ * @param string $localeCode Locale code
+ * @return string Normalized locale code
  */
 function normalizeLocaleCode(string $localeCode): string
 {
-    preg_match(
-        "/^([a-z]{2,3})(?:[_-]([a-z]{4}))?(?:[_-]([0-9]{3}|[a-z]{2}))?$/i",
-        $localeCode,
-        $matches,
-    );
-
+    preg_match("/^([a-z]{2,3})(?:[_-]([a-z]{4}))?(?:[_-]([0-9]{3}|[a-z]{2}))?$/i", $localeCode, $matches);
     if (empty($matches)) {
-        return "es";
+        return "en";
     }
-
     $language = $matches[1];
     $script = $matches[2] ?? "";
     $region = $matches[3] ?? "";
-
-    // Convierte el idioma a minúsculas.
+    // convert language to lowercase
     $language = strtolower($language);
-
-    // Convierte la escritura a formato de título.
+    // convert script to title case
     $script = ucfirst(strtolower($script));
-
-    // Convierte la región a mayúsculas.
+    // convert region to uppercase
     $region = strtoupper($region);
-
-    // Combina idioma, escritura y región mediante guiones bajos.
+    // combine language, script, and region using underscores
     return implode("_", array_filter([$language, $script, $region]));
 }
 
 /**
- * Obtiene las traducciones de un idioma después de normalizar su código.
+ * Get the translations for a locale code after normalizing it
  *
- * @param string $localeCode Código de idioma
- * @return array Traducciones correspondientes al código de idioma
+ * @param string $localeCode Locale code
+ * @return array Translations for the locale code
  */
 function getTranslations(string $localeCode): array
 {
-    // Normaliza el código de idioma.
+    // normalize locale code
     $localeCode = normalizeLocaleCode($localeCode);
-
-    // Obtiene las etiquetas desde el archivo de traducciones.
+    // get the labels from the translations file
     $translations = include "translations.php";
-
-    // Si no existe el idioma completo, prueba únicamente con el idioma base.
+    // if the locale does not exist, try without the script and region
     if (!isset($translations[$localeCode])) {
         $localeCode = explode("_", $localeCode)[0];
     }
-
-    // Obtiene las traducciones o un array vacío si el idioma no existe.
+    // get the translations for the locale or empty array if it does not exist
     $localeTranslations = $translations[$localeCode] ?? [];
-
-    // Si el resultado es una cadena, se trata de un alias hacia otro idioma.
+    // if the locale returned is a string, it is an alias for another locale
     if (is_string($localeTranslations)) {
+        // get the translations for the alias
         $localeTranslations = $translations[$localeTranslations];
     }
-
-    // Completa traducciones faltantes con español.
-    $localeTranslations += $translations["es"];
-
+    // fill in missing translations with English
+    $localeTranslations += $translations["en"];
+    // return the translations
     return $localeTranslations;
 }
 
 /**
- * Obtiene el ancho de la tarjeta según los parámetros, el mínimo y el valor predeterminado.
+ * Get the card width from params taking into account minimum and default values
  *
- * @param array<string,string> $params Parámetros de la solicitud
- * @param int $numColumns Número de columnas de la tarjeta
- * @return int Ancho de la tarjeta
+ * @param array<string,string> $params Request parameters
+ * @param int $numColumns Number of columns in the card
+ * @return int Card width
  */
 function getCardWidth(array $params, int $numColumns = 3): int
 {
     $defaultWidth = 495;
     $minimumWidth = 100 * $numColumns;
-
     return max($minimumWidth, intval($params["card_width"] ?? $defaultWidth));
 }
 
 /**
- * Obtiene el alto de la tarjeta según los parámetros, el mínimo y el valor predeterminado.
+ * Get the card height from params taking into account minimum and default values
  *
- * @param array<string,string> $params Parámetros de la solicitud
- * @return int Alto de la tarjeta
+ * @param array<string,string> $params Request parameters
+ * @return int Card width
  */
 function getCardHeight(array $params): int
 {
     $defaultHeight = 195;
     $minimumHeight = 170;
-
     return max($minimumHeight, intval($params["card_height"] ?? $defaultHeight));
 }
 
 /**
- * Formatea un número según el idioma y la abreviación solicitada.
+ * Format number using locale and short number if requested
  *
- * @param float $num Número que se debe formatear
- * @param string $localeCode Código de idioma
- * @param bool $useShortNumbers Indica si deben utilizarse números abreviados
- * @return string Número formateado
+ * @param float $num The number to format
+ * @param string $localeCode Locale code
+ * @param bool $useShortNumbers Whether to use short numbers
+ * @return string The formatted number
  */
 function formatNumber(float $num, string $localeCode, bool $useShortNumbers): string
 {
     $numFormatter = new NumberFormatter($localeCode, NumberFormatter::DECIMAL);
     $suffix = "";
-
     if ($useShortNumbers) {
         $units = ["", "K", "M", "B", "T"];
-
         for ($i = 0; $num >= 1000; $i++) {
             $num /= 1000;
         }
-
         $suffix = $units[$i];
         $num = round($num, 1);
     }
-
     return $numFormatter->format($num) . $suffix;
 }
 
 /**
- * Genera la salida SVG a partir de un array de estadísticas.
+ * Generate SVG output for a stats array
  *
- * @param array<string,mixed> $stats Estadísticas de rachas
- * @param array<string,string>|NULL $params Parámetros de la solicitud
- * @return string Tarjeta SVG de estadísticas de rachas
+ * @param array<string,mixed> $stats Streak stats
+ * @param array<string,string>|NULL $params Request parameters
+ * @return string The generated SVG Streak Stats card
  *
- * @throws InvalidArgumentException Si no existe un idioma
+ * @throws InvalidArgumentException If a locale does not exist
  */
 function generateCard(array $stats, ?array $params = null): string
 {
     $params = $params ?? $_REQUEST;
 
-    // Obtiene el tema solicitado.
+    // get requested theme
     $theme = getRequestedTheme($params);
 
-    // Obtiene el idioma solicitado; español es el valor predeterminado.
-    $localeCode = $params["locale"] ?? "es";
+    // get requested locale, default to English
+    $localeCode = normalizeLocaleCode($params["locale"] ?? "en");
     $localeTranslations = getTranslations($localeCode);
 
-    // Determina si el idioma se escribe de derecha a izquierda.
+    // whether the locale is right-to-left
     $direction = $localeTranslations["rtl"] ?? false ? "rtl" : "ltr";
 
-    // Obtiene el formato de fecha.
-    // El formateador regional se usa solamente si no se indica date_format.
+    // get date format
+    // locale date formatter (used only if date_format is not specified)
     $dateFormat = $params["date_format"] ?? ($localeTranslations["date_format"] ?? null);
 
-    // Lee border_radius; utiliza 4.5 si no se proporciona.
-    $borderRadius = $params["border_radius"] ?? 4.5;
+    // read border_radius parameter, default to 4.5 if not set
+    $borderRadius = floatval($params["border_radius"] ?? 4.5);
 
     $showTotalContributions = ($params["hide_total_contributions"] ?? "") !== "true";
     $showCurrentStreak = ($params["hide_current_streak"] ?? "") !== "true";
@@ -446,19 +412,17 @@ function generateCard(array $stats, ?array $params = null): string
     $rectHeight = $cardHeight - 1;
     $heightOffset = ($cardHeight - 195) / 2;
 
-    // Desplazamientos X de las barras que separan columnas.
+    // X offsets for the bars between columns
     $barOffsets = [-999, -999];
     for ($i = 0; $i < $numColumns - 1; $i++) {
         $barOffsets[$i] = $columnWidth * ($i + 1);
     }
-
-    // Desplazamientos del texto en cada columna.
+    // offsets for the text in each column
     $columnOffsets = [];
     for ($i = 0; $i < $numColumns; $i++) {
         $columnOffsets[] = $columnWidth / 2 + $columnWidth * $i;
     }
-
-    // Invierte las columnas cuando el idioma se escribe de derecha a izquierda.
+    // reverse the column offsets if the locale is right-to-left
     if ($direction === "rtl") {
         $columnOffsets = array_reverse($columnOffsets);
     }
@@ -468,16 +432,14 @@ function generateCard(array $stats, ?array $params = null): string
     $currentStreakOffset = $showCurrentStreak ? $columnOffsets[$nextColumnIndex++] : -999;
     $longestStreakOffset = $showLongestStreak ? $columnOffsets[$nextColumnIndex++] : -999;
 
-    // Desplazamientos Y de las barras.
+    // Y offsets for the bars
     $barHeightOffsets = [28 + $heightOffset / 2, 170 + $heightOffset];
-
-    // Desplazamientos Y de números y fechas.
+    // Y offsets for the numbers and dates
     $longestStreakHeightOffset = $totalContributionsHeightOffset = [
         48 + $heightOffset,
         84 + $heightOffset,
         114 + $heightOffset,
     ];
-
     $currentStreakHeightOffset = [
         48 + $heightOffset,
         108 + $heightOffset,
@@ -488,81 +450,54 @@ function generateCard(array $stats, ?array $params = null): string
 
     $useShortNumbers = ($params["short_numbers"] ?? "") === "true";
 
-    // Contribuciones totales.
+    // total contributions
     $totalContributions = formatNumber($stats["totalContributions"], $localeCode, $useShortNumbers);
     $firstContribution = formatDate($stats["firstContribution"], $dateFormat, $localeCode);
     $totalContributionsRange = $firstContribution . " - " . $localeTranslations["Present"];
 
-    // Racha actual.
+    // current streak
     $currentStreak = formatNumber($stats["currentStreak"]["length"], $localeCode, $useShortNumbers);
     $currentStreakStart = formatDate($stats["currentStreak"]["start"], $dateFormat, $localeCode);
     $currentStreakEnd = formatDate($stats["currentStreak"]["end"], $dateFormat, $localeCode);
     $currentStreakRange = $currentStreakStart;
-
     if ($currentStreakStart != $currentStreakEnd) {
         $currentStreakRange .= " - " . $currentStreakEnd;
     }
 
-    // Racha más larga.
+    // longest streak
     $longestStreak = formatNumber($stats["longestStreak"]["length"], $localeCode, $useShortNumbers);
     $longestStreakStart = formatDate($stats["longestStreak"]["start"], $dateFormat, $localeCode);
     $longestStreakEnd = formatDate($stats["longestStreak"]["end"], $dateFormat, $localeCode);
     $longestStreakRange = $longestStreakStart;
-
     if ($longestStreakStart != $longestStreakEnd) {
         $longestStreakRange .= " - " . $longestStreakEnd;
     }
 
-    // Si las etiquetas superan el máximo o incluyen un salto de línea, se dividen en elementos tspan.
+    // if the translations contain over max characters or a newline, split the text into two tspan elements
     $maxCharsPerLineLabels = $numColumns > 0 ? intval(floor($cardWidth / $numColumns / 7.5)) : 0;
-    $totalContributionsText = splitLines(
-        $localeTranslations["Total Contributions"],
-        $maxCharsPerLineLabels,
-        -9,
-    );
-
+    $totalContributionsText = splitLines($localeTranslations["Total Contributions"], $maxCharsPerLineLabels, -9);
     if ($stats["mode"] === "weekly") {
-        $currentStreakText = splitLines(
-            $localeTranslations["Week Streak"],
-            $maxCharsPerLineLabels,
-            -9,
-        );
-        $longestStreakText = splitLines(
-            $localeTranslations["Longest Week Streak"],
-            $maxCharsPerLineLabels,
-            -9,
-        );
+        $currentStreakText = splitLines($localeTranslations["Week Streak"], $maxCharsPerLineLabels, -9);
+        $longestStreakText = splitLines($localeTranslations["Longest Week Streak"], $maxCharsPerLineLabels, -9);
     } else {
-        $currentStreakText = splitLines(
-            $localeTranslations["Current Streak"],
-            $maxCharsPerLineLabels,
-            -9,
-        );
-        $longestStreakText = splitLines(
-            $localeTranslations["Longest Streak"],
-            $maxCharsPerLineLabels,
-            -9,
-        );
+        $currentStreakText = splitLines($localeTranslations["Current Streak"], $maxCharsPerLineLabels, -9);
+        $longestStreakText = splitLines($localeTranslations["Longest Streak"], $maxCharsPerLineLabels, -9);
     }
 
-    // Si los rangos superan el máximo, se dividen en elementos tspan.
+    // if the ranges contain over max characters, split the text into two tspan elements
     $maxCharsPerLineDates = $numColumns > 0 ? intval(floor($cardWidth / $numColumns / 6)) : 0;
     $totalContributionsRange = splitLines($totalContributionsRange, $maxCharsPerLineDates, 0);
     $currentStreakRange = splitLines($currentStreakRange, $maxCharsPerLineDates, 0);
     $longestStreakRange = splitLines($longestStreakRange, $maxCharsPerLineDates, 0);
 
-    // Si existen días excluidos, añade una nota en la esquina.
+    // if days are excluded, add a note to the corner
     $excludedDays = "";
     if (!empty($stats["excludedDays"])) {
         $offset = $direction === "rtl" ? $cardWidth - 5 : 5;
-        $excludingDaysText = getExcludingDaysText(
-            $stats["excludedDays"],
-            $localeTranslations,
-            $localeCode,
-        );
-
+        $excludingDaysText = getExcludingDaysText($stats["excludedDays"], $localeTranslations, $localeCode);
+        $excludingDaysText = htmlspecialchars($excludingDaysText, ENT_QUOTES | ENT_SUBSTITUTE | ENT_XML1, "UTF-8");
         $excludedDays = "<g style='isolation: isolate'>
-                <!-- Días excluidos -->
+                <!-- Excluded Days -->
                 <g transform='translate({$offset},187)'>
                     <text stroke-width='0' text-anchor='right' fill='{$theme["excludeDaysLabel"]}' stroke='none' font-family='\"Segoe UI\", Ubuntu, sans-serif' font-weight='400' font-size='10px' font-style='normal' style='opacity: 0; animation: fadein 0.5s linear forwards 0.9s'>
                         * {$excludingDaysText}
@@ -600,24 +535,24 @@ function generateCard(array $stats, ?array $params = null): string
             </g>
             <g style='isolation: isolate'>
                 <line x1='{$barOffsets[0]}' y1='{$barHeightOffsets[0]}' x2='{$barOffsets[0]}' y2='{$barHeightOffsets[1]}' vector-effect='non-scaling-stroke' stroke-width='1' stroke='{$theme["stroke"]}' stroke-linejoin='miter' stroke-linecap='square' stroke-miterlimit='3'/>
-                <line x1='{$barOffsets[1]}' y1='{$barHeightOffsets[0]}' x2='{$barOffsets[1]}' y2='{$barHeightOffsets[1]}' vector-effect='non-scaling-stroke' stroke-width='1' stroke='{$theme["stroke"]}' stroke-linejoin='miter' stroke-linecap='square' stroke-miterlimit='3'/>
+                <line x1='{$barOffsets[1]}' y1='$barHeightOffsets[0]' x2='{$barOffsets[1]}' y2='$barHeightOffsets[1]' vector-effect='non-scaling-stroke' stroke-width='1' stroke='{$theme["stroke"]}' stroke-linejoin='miter' stroke-linecap='square' stroke-miterlimit='3'/>
             </g>
             <g style='isolation: isolate'>
-                <!-- Número grande de contribuciones totales -->
+                <!-- Total Contributions big number -->
                 <g transform='translate({$totalContributionsOffset}, {$totalContributionsHeightOffset[0]})'>
                     <text x='0' y='32' stroke-width='0' text-anchor='middle' fill='{$theme["sideNums"]}' stroke='none' font-family='\"Segoe UI\", Ubuntu, sans-serif' font-weight='700' font-size='28px' font-style='normal' style='opacity: 0; animation: fadein 0.5s linear forwards 0.6s'>
                         {$totalContributions}
                     </text>
                 </g>
 
-                <!-- Etiqueta de contribuciones totales -->
+                <!-- Total Contributions label -->
                 <g transform='translate({$totalContributionsOffset}, {$totalContributionsHeightOffset[1]})'>
                     <text x='0' y='32' stroke-width='0' text-anchor='middle' fill='{$theme["sideLabels"]}' stroke='none' font-family='\"Segoe UI\", Ubuntu, sans-serif' font-weight='400' font-size='14px' font-style='normal' style='opacity: 0; animation: fadein 0.5s linear forwards 0.7s'>
                         {$totalContributionsText}
                     </text>
                 </g>
 
-                <!-- Rango de contribuciones totales -->
+                <!-- Total Contributions range -->
                 <g transform='translate({$totalContributionsOffset}, {$totalContributionsHeightOffset[2]})'>
                     <text x='0' y='32' stroke-width='0' text-anchor='middle' fill='{$theme["dates"]}' stroke='none' font-family='\"Segoe UI\", Ubuntu, sans-serif' font-weight='400' font-size='12px' font-style='normal' style='opacity: 0; animation: fadein 0.5s linear forwards 0.8s'>
                         {$totalContributionsRange}
@@ -625,54 +560,54 @@ function generateCard(array $stats, ?array $params = null): string
                 </g>
             </g>
             <g style='isolation: isolate'>
-                <!-- Etiqueta de racha actual -->
+                <!-- Current Streak label -->
                 <g transform='translate({$currentStreakOffset}, {$currentStreakHeightOffset[1]})'>
                     <text x='0' y='32' stroke-width='0' text-anchor='middle' fill='{$theme["currStreakLabel"]}' stroke='none' font-family='\"Segoe UI\", Ubuntu, sans-serif' font-weight='700' font-size='14px' font-style='normal' style='opacity: 0; animation: fadein 0.5s linear forwards 0.9s'>
                         {$currentStreakText}
                     </text>
                 </g>
 
-                <!-- Rango de racha actual -->
+                <!-- Current Streak range -->
                 <g transform='translate({$currentStreakOffset}, {$currentStreakHeightOffset[2]})'>
                     <text x='0' y='21' stroke-width='0' text-anchor='middle' fill='{$theme["dates"]}' stroke='none' font-family='\"Segoe UI\", Ubuntu, sans-serif' font-weight='400' font-size='12px' font-style='normal' style='opacity: 0; animation: fadein 0.5s linear forwards 0.9s'>
                         {$currentStreakRange}
                     </text>
                 </g>
 
-                <!-- Anillo alrededor del número -->
+                <!-- Ring around number -->
                 <g mask='url(#mask_out_ring_behind_fire)'>
                     <circle cx='{$currentStreakOffset}' cy='{$currentStreakHeightOffset[3]}' r='40' fill='none' stroke='{$theme["ring"]}' stroke-width='5' style='opacity: 0; animation: fadein 0.5s linear forwards 0.4s'></circle>
                 </g>
-
-                <!-- Icono de fuego -->
+                <!-- Fire icon -->
                 <g transform='translate({$currentStreakOffset}, {$currentStreakHeightOffset[4]})' stroke-opacity='0' style='opacity: 0; animation: fadein 0.5s linear forwards 0.6s'>
                     <path d='M -12 -0.5 L 15 -0.5 L 15 23.5 L -12 23.5 L -12 -0.5 Z' fill='none'/>
                     <path d='M 1.5 0.67 C 1.5 0.67 2.24 3.32 2.24 5.47 C 2.24 7.53 0.89 9.2 -1.17 9.2 C -3.23 9.2 -4.79 7.53 -4.79 5.47 L -4.76 5.11 C -6.78 7.51 -8 10.62 -8 13.99 C -8 18.41 -4.42 22 0 22 C 4.42 22 8 18.41 8 13.99 C 8 8.6 5.41 3.79 1.5 0.67 Z M -0.29 19 C -2.07 19 -3.51 17.6 -3.51 15.86 C -3.51 14.24 -2.46 13.1 -0.7 12.74 C 1.07 12.38 2.9 11.53 3.92 10.16 C 4.31 11.45 4.51 12.81 4.51 14.2 C 4.51 16.85 2.36 19 -0.29 19 Z' fill='{$theme["fire"]}' stroke-opacity='0'/>
                 </g>
 
-                <!-- Número grande de racha actual -->
+                <!-- Current Streak big number -->
                 <g transform='translate({$currentStreakOffset}, {$currentStreakHeightOffset[0]})'>
                     <text x='0' y='32' stroke-width='0' text-anchor='middle' fill='{$theme["currStreakNum"]}' stroke='none' font-family='\"Segoe UI\", Ubuntu, sans-serif' font-weight='700' font-size='28px' font-style='normal' style='animation: currstreak 0.6s linear forwards'>
                         {$currentStreak}
                     </text>
                 </g>
+
             </g>
             <g style='isolation: isolate'>
-                <!-- Número grande de racha más larga -->
+                <!-- Longest Streak big number -->
                 <g transform='translate({$longestStreakOffset}, {$longestStreakHeightOffset[0]})'>
                     <text x='0' y='32' stroke-width='0' text-anchor='middle' fill='{$theme["sideNums"]}' stroke='none' font-family='\"Segoe UI\", Ubuntu, sans-serif' font-weight='700' font-size='28px' font-style='normal' style='opacity: 0; animation: fadein 0.5s linear forwards 1.2s'>
                         {$longestStreak}
                     </text>
                 </g>
 
-                <!-- Etiqueta de racha más larga -->
+                <!-- Longest Streak label -->
                 <g transform='translate({$longestStreakOffset}, {$longestStreakHeightOffset[1]})'>
                     <text x='0' y='32' stroke-width='0' text-anchor='middle' fill='{$theme["sideLabels"]}' stroke='none' font-family='\"Segoe UI\", Ubuntu, sans-serif' font-weight='400' font-size='14px' font-style='normal' style='opacity: 0; animation: fadein 0.5s linear forwards 1.3s'>
                         {$longestStreakText}
                     </text>
                 </g>
 
-                <!-- Rango de racha más larga -->
+                <!-- Longest Streak range -->
                 <g transform='translate({$longestStreakOffset}, {$longestStreakHeightOffset[2]})'>
                     <text x='0' y='32' stroke-width='0' text-anchor='middle' fill='{$theme["dates"]}' stroke='none' font-family='\"Segoe UI\", Ubuntu, sans-serif' font-weight='400' font-size='12px' font-style='normal' style='opacity: 0; animation: fadein 0.5s linear forwards 1.4s'>
                         {$longestStreakRange}
@@ -686,28 +621,29 @@ function generateCard(array $stats, ?array $params = null): string
 }
 
 /**
- * Genera una tarjeta SVG con un mensaje de error.
+ * Generate SVG displaying an error message
  *
- * @param string $message Mensaje de error que se mostrará
- * @param array<string,string>|NULL $params Parámetros de la solicitud
- * @return string Tarjeta SVG de error generada
+ * @param string $message The error message to display
+ * @param array<string,string>|NULL $params Request parameters
+ * @return string The generated SVG error card
  */
 function generateErrorCard(string $message, ?array $params = null): string
 {
     $params = $params ?? $_REQUEST;
+    $message = escapeXml($message);
 
-    // Obtiene el tema solicitado.
+    // get requested theme, use $_REQUEST if no params array specified
     $theme = getRequestedTheme($params);
 
-    // Lee border_radius; utiliza 4.5 si no se proporciona.
-    $borderRadius = $params["border_radius"] ?? 4.5;
+    // read border_radius parameter, default to 4.5 if not set
+    $borderRadius = floatval($params["border_radius"] ?? 4.5);
 
-    // Lee card_width.
+    // read card_width parameter
     $cardWidth = getCardWidth($params);
     $rectWidth = $cardWidth - 1;
     $centerOffset = $cardWidth / 2;
 
-    // Lee card_height.
+    // read card_height parameter
     $cardHeight = getCardHeight($params);
     $rectHeight = $cardHeight - 1;
     $heightOffset = ($cardHeight - 195) / 2;
@@ -730,22 +666,21 @@ function generateErrorCard(string $message, ?array $params = null): string
                 <rect stroke='{$theme["border"]}' fill='{$theme["background"]}' rx='{$borderRadius}' x='0.5' y='0.5' width='{$rectWidth}' height='{$rectHeight}'/>
             </g>
             <g style='isolation: isolate'>
-                <!-- Etiqueta de error -->
+                <!-- Error lable -->
                 <g transform='translate({$centerOffset}, {$errorLabelOffset})'>
                     <text x='0' y='50' dy='0.25em' stroke-width='0' text-anchor='middle' fill='{$theme["sideLabels"]}' stroke='none' font-family='\"Segoe UI\", Ubuntu, sans-serif' font-weight='400' font-size='14px' font-style='normal'>
                         {$message}
                     </text>
                 </g>
 
-                <!-- Máscara para el fondo detrás de la cara -->
+                <!-- Mask for background behind face -->
                 <defs>
                     <mask id='cut-off-area'>
                         <rect x='0' y='0' width='500' height='500' fill='white' />
                         <ellipse cx='{$centerOffset}' cy='31' rx='13' ry='18'/>
                     </mask>
                 </defs>
-
-                <!-- Cara triste -->
+                <!-- Sad face -->
                 <g transform='translate({$centerOffset}, {$heightOffset})'>
                     <path fill='{$theme["fire"]}' d='M0,35.8c-25.2,0-45.7,20.5-45.7,45.7s20.5,45.8,45.7,45.8s45.7-20.5,45.7-45.7S25.2,35.8,0,35.8z M0,122.3c-11.2,0-21.4-4.5-28.8-11.9c-2.9-2.9-5.4-6.3-7.4-10c-3-5.7-4.6-12.1-4.6-18.9c0-22.5,18.3-40.8,40.8-40.8 c10.7,0,20.4,4.1,27.7,10.9c3.8,3.5,6.9,7.7,9.1,12.4c2.6,5.3,4,11.3,4,17.6C40.8,104.1,22.5,122.3,0,122.3z'/>
                     <path fill='{$theme["fire"]}' d='M4.8,93.8c5.4,1.1,10.3,4.2,13.7,8.6l3.9-3c-4.1-5.3-10-9-16.6-10.4c-10.6-2.2-21.7,1.9-28.3,10.4l3.9,3 C-13.1,95.3-3.9,91.9,4.8,93.8z'/>
@@ -759,10 +694,10 @@ function generateErrorCard(string $message, ?array $params = null): string
 }
 
 /**
- * Elimina las animaciones de un SVG.
+ * Remove animations from SVG
  *
- * @param string $svg SVG de la tarjeta como cadena
- * @return string SVG sin animaciones
+ * @param string $svg The SVG for the card as a string
+ * @return string The SVG without animations
  */
 function removeAnimations(string $svg): string
 {
@@ -771,21 +706,20 @@ function removeAnimations(string $svg): string
     $svg = preg_replace("/(animation: fadein[^;'\"]+)/m", "opacity: 1;", $svg);
     $svg = preg_replace("/(animation: currstreak[^;'\"]+)/m", "font-size: 28px;", $svg);
     $svg = preg_replace("/<a \X*?>(\X*?)<\/a>/m", '\1', $svg);
-
     return $svg;
 }
 
 /**
- * Convierte un color hexadecimal de 3, 4, 6 u 8 dígitos a hexadecimal de 6 dígitos y opacidad.
+ * Convert a color from hex 3/4/6/8 digits to hex 6 digits and opacity (0-1)
  *
- * @param string $color Color que se debe convertir
- * @return array<string, string> Color convertido
+ * @param string $color The color to convert
+ * @return array<string, string> The converted color
  */
 function convertHexColor(string $color): array
 {
     $color = preg_replace("/[^0-9a-fA-F]/", "", $color);
 
-    // Duplica cada carácter si el color tiene 3 o 4 dígitos.
+    // double each character if the color is in 3/4 digit format
     if (strlen($color) === 3) {
         $chars = str_split($color);
         $color = "{$chars[0]}{$chars[0]}{$chars[1]}{$chars[1]}{$chars[2]}{$chars[2]}";
@@ -794,7 +728,7 @@ function convertHexColor(string $color): array
         $color = "{$chars[0]}{$chars[0]}{$chars[1]}{$chars[1]}{$chars[2]}{$chars[2]}{$chars[3]}{$chars[3]}";
     }
 
-    // Convierte a hexadecimal de 6 dígitos y opacidad.
+    // convert to 6 digit hex and opacity
     if (strlen($color) === 6) {
         return [
             "color" => "#{$color}",
@@ -806,34 +740,29 @@ function convertHexColor(string $color): array
             "opacity" => hexdec(substr($color, 6, 2)) / 255,
         ];
     }
-
-    throw new AssertionError("Color no válido: " . $color);
+    throw new AssertionError("Invalid color: " . $color);
 }
 
 /**
- * Convierte colores hexadecimales transparentes de 4 u 8 dígitos de un SVG
- * a colores hexadecimales de 6 dígitos con su atributo de opacidad correspondiente.
+ * Convert transparent hex colors (4/8 digits) in an SVG to hex 6 digits and corresponding opacity attribute (0-1)
  *
- * @param string $svg SVG de la tarjeta como cadena
- * @return string SVG con los colores convertidos
+ * @param string $svg The SVG for the card as a string
+ * @return string The SVG with converted colors
  */
 function convertHexColors(string $svg): string
 {
-    // Convierte "transparent" a "#0000".
+    // convert "transparent" to "#0000"
     $svg = preg_replace("/(fill|stroke)=['\"]transparent['\"]/m", '\1="#0000"', $svg);
 
-    // Convierte colores hexadecimales y añade el atributo de opacidad correspondiente.
+    // convert hex colors to 6 digits and corresponding opacity attribute
     $svg = preg_replace_callback(
         "/(fill|stroke|stop-color)=['\"]#([0-9a-fA-F]{4}|[0-9a-fA-F]{8})['\"]/m",
         function ($matches) {
             $attribute = $matches[1];
-            $opacityAttribute = $attribute === "stop-color"
-                ? "stop-opacity"
-                : "{$attribute}-opacity";
+            $opacityAttribute = $attribute === "stop-color" ? "stop-opacity" : "{$attribute}-opacity";
             $result = convertHexColor($matches[2]);
             $color = $result["color"];
             $opacity = $result["opacity"];
-
             return "{$attribute}='{$color}' {$opacityAttribute}='{$opacity}'";
         },
         $svg,
@@ -843,53 +772,53 @@ function convertHexColors(string $svg): string
 }
 
 /**
- * Convierte una tarjeta SVG en una imagen PNG.
+ * Converts an SVG card to a PNG image
  *
- * @param string $svg SVG de la tarjeta como cadena
- * @param int $cardWidth Ancho de la tarjeta
- * @param int $cardHeight Alto de la tarjeta
- * @return string Datos PNG generados
+ * @param string $svg The SVG for the card as a string
+ * @param int $cardWidth The width of the card
+ * @return string The generated PNG data
  */
 function convertSvgToPng(string $svg, int $cardWidth, int $cardHeight): string
 {
-    // Elimina espacios iniciales y finales para que sea una cadena SVG válida.
+    // trim off all whitespaces to make it a valid SVG string
     $svg = trim($svg);
 
-    // Elimina estilos y animaciones.
+    // remove style and animations
     $svg = removeAnimations($svg);
 
-    // Sustituye saltos de línea por espacios.
+    // replace newlines with spaces
     $svg = str_replace("\n", " ", $svg);
 
-    // Escapa el SVG para la consola.
+    // escape svg for shell
     $svg = escapeshellarg($svg);
 
-    // --pipe: lee la entrada estándar.
-    // --export-filename -: escribe la salida en la salida estándar.
-    // -w y -h: establece el tamaño de salida.
-    // --export-type png: establece PNG como formato de salida.
+    // `--pipe`: read input from pipe (stdin)
+    // `--export-filename -`: write output to stdout
+    // `-w 495 -h 195`: set width and height of the output image
+    // `--export-type png`: set the output format to PNG
     $cmd = "echo {$svg} | inkscape --pipe --export-filename - -w {$cardWidth} -h {$cardHeight} --export-type png";
 
-    // Convierte el SVG a PNG.
+    // convert svg to png
     $png = shell_exec($cmd); // skipcq: PHP-A1009
 
-    // Comprueba que la conversión se haya realizado correctamente.
+    // check if the conversion was successful
     if (empty($png)) {
-        // 2>&1 redirige la salida de error estándar hacia la salida estándar.
+        // `2>&1`: redirect stderr to stdout
         $error = shell_exec("$cmd 2>&1"); // skipcq: PHP-A1009
-        throw new InvalidArgumentException("No se pudo convertir el SVG a PNG: {$error}", 500);
+        throw new InvalidArgumentException("Failed to convert SVG to PNG: {$error}", 500);
     }
 
+    // return the generated png
     return $png;
 }
 
 /**
- * Devuelve las cabeceras y la respuesta según el tipo solicitado.
+ * Return headers and response based on type
  *
- * @param string|array $output Estadísticas que se mostrarán o mensaje de error
- * @param array<string,string>|NULL $params Parámetros de la solicitud
- * @param int $errorCode Código de error HTTP utilizado para respuestas JSON
- * @return array Cabecera Content-Type, cuerpo de respuesta y código de estado en caso de error
+ * @param string|array $output The stats (array) or error message (string) to display
+ * @param array<string,string>|NULL $params Request parameters
+ * @param int $errorCode The HTTP error code (used for JSON responses)
+ * @return array The Content-Type header and the response body, and status code in case of an error
  */
 function generateOutput(string|array $output, ?array $params = null, int $errorCode = 200): array
 {
@@ -897,34 +826,29 @@ function generateOutput(string|array $output, ?array $params = null, int $errorC
 
     $requestedType = $params["type"] ?? "svg";
 
-    // Genera datos JSON.
+    // output JSON data
     if ($requestedType === "json") {
-        $data = gettype($output) === "string"
-            ? ["error" => $output, "code" => $errorCode]
-            : $output;
-
+        // generate array from output
+        $data = gettype($output) === "string" ? ["error" => $output, "code" => $errorCode] : $output;
         return [
             "contentType" => "application/json",
             "body" => json_encode($data),
         ];
     }
 
-    // Genera la tarjeta SVG.
-    $svg = gettype($output) === "string"
-        ? generateErrorCard($output, $params)
-        : generateCard($output, $params);
+    // generate SVG card
+    $svg = gettype($output) === "string" ? generateErrorCard($output, $params) : generateCard($output, $params);
 
-    // Algunos renderizadores, como Inkscape, no admiten colores hexadecimales transparentes.
+    // some renderers such as inkscape doesn't support transparent colors in hex format, so we need to convert them
     $svg = convertHexColors($svg);
 
-    // Genera una tarjeta PNG.
+    // output PNG card
     if ($requestedType === "png") {
         try {
-            // Extrae las dimensiones del SVG.
+            // extract width from SVG
             $cardWidth = (int) preg_replace("/.*width=[\"'](\d+)px[\"'].*/", "$1", $svg);
             $cardHeight = (int) preg_replace("/.*height=[\"'](\d+)px[\"'].*/", "$1", $svg);
             $png = convertSvgToPng($svg, $cardWidth, $cardHeight);
-
             return [
                 "contentType" => "image/png",
                 "body" => $png,
@@ -938,12 +862,12 @@ function generateOutput(string|array $output, ?array $params = null, int $errorC
         }
     }
 
-    // Elimina animaciones si disable_animations está configurado como true.
+    // remove animations if disable_animations is set
     if (isset($params["disable_animations"]) && $params["disable_animations"] == "true") {
         $svg = removeAnimations($svg);
     }
 
-    // Devuelve la tarjeta SVG.
+    // output SVG card
     return [
         "contentType" => "image/svg+xml",
         "body" => $svg,
@@ -951,18 +875,17 @@ function generateOutput(string|array $output, ?array $params = null, int $errorC
 }
 
 /**
- * Establece cabeceras y envía la respuesta.
+ * Set headers and output response
  *
- * @param string|array $output Cabecera Content-Type y cuerpo de respuesta
- * @param int $responseCode Código de respuesta HTTP que se enviará
- * @return void La función termina después de enviar la respuesta
+ * @param string|array $output The Content-Type header and the response body
+ * @param int $responseCode The HTTP response code to send (stored for JSON consumers but always returns 200 for images)
+ * @return void The function exits after sending the response
  */
 function renderOutput(string|array $output, int $responseCode = 200): void
 {
     $response = generateOutput($output, null, $responseCode);
-
-    // Siempre devuelve HTTP 200 en SVG y PNG para que GitHub Camo muestre las tarjetas de error.
-    // El código de error original se incluye únicamente en respuestas JSON.
+    // Always return HTTP 200 for SVG/PNG so GitHub's image proxy (Camo) displays error cards
+    // instead of broken images. The original error code is included in JSON responses.
     http_response_code(200);
     header("Content-Type: {$response["contentType"]}");
     exit($response["body"]);

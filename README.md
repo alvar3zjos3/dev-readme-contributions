@@ -1,437 +1,395 @@
 <p align="center">
-  <h1 align="center">dev-readme-contributions</h1>
+  <img src="https://i.imgur.com/GZHodUG.png" width="100px"/>
+  <h3 align="center">Github Readme Streak Stats</h3>
 </p>
 
 <p align="center">
-  Tarjetas dinámicas y estáticas para mostrar contribuciones totales,
-  <br />
-  racha actual y racha más larga de GitHub en cualquier README.
+  Display your total contributions, current streak,
+  <br/>
+  and longest streak on your GitHub profile README
 </p>
 
 <p align="center">
-  <a href="https://github.com/alvar3zjos3/dev-readme-contributions/blob/main/LICENSE">
-    <img src="https://img.shields.io/github/license/alvar3zjos3/dev-readme-contributions?style=for-the-badge" alt="Licencia" />
-  </a>
-  <a href="https://github.com/alvar3zjos3/dev-readme-contributions/stargazers">
-    <img src="https://img.shields.io/github/stars/alvar3zjos3/dev-readme-contributions?style=for-the-badge" alt="Estrellas" />
-  </a>
-  <a href="https://github.com/alvar3zjos3/dev-readme-contributions/issues">
-    <img src="https://img.shields.io/github/issues/alvar3zjos3/dev-readme-contributions?style=for-the-badge" alt="Issues" />
-  </a>
+  <a href="https://github.com/search?q=path%3A*.md+%28streak-stats.demolab.com+OR+git.io%2Fstreak-stats+OR+denvercoder1%2Fgithub-readme-streak-stats+OR+github-readme-streak-stats-eight.vercel.app%29&type=code" alt="Users" title="Repo users">
+    <img src="https://www.pokegoplaces.com/github/github-search-results/streak-stats/"/></a>
+  <a href="https://discord.gg/fPrdqh3Zfu" alt="Discord" title="Dev Pro Tips Discussion & Support Server">
+    <img src="https://img.shields.io/discord/819650821314052106?color=7289DA&logo=discord&logoColor=white&style=for-the-badge"/></a>
 </p>
 
-<p align="center">
-  Parte del ecosistema <a href="https://github.com/alvar3zjos3/dev-readme-stats"><strong>dev-readme-stats</strong></a>.
-</p>
+## ⚡ Quick setup
 
-> [!IMPORTANT]
-> Las etiquetas de la tarjeta están en **español por defecto**. No necesitas añadir `locale=es` a tus URLs. Usa el parámetro `locale` solamente si deseas solicitar la tarjeta en otro idioma.
+### Option 1: Web Deployment
 
-## Contenido
-
-- [Contenido](#contenido)
-- [Características](#características)
-- [Inicio rápido](#inicio-rápido)
-- [Despliegue en Vercel](#despliegue-en-vercel)
-  - [Despliegue con un clic](#despliegue-con-un-clic)
-  - [Despliegue desde el panel](#despliegue-desde-el-panel)
-  - [Variables de entorno](#variables-de-entorno)
-  - [Token de GitHub](#token-de-github)
-- [Despliegue con Docker](#despliegue-con-docker)
-  - [Inicio con Docker](#inicio-con-docker)
-  - [Docker Compose](#docker-compose)
-- [Uso en el README](#uso-en-el-readme)
-  - [Uso mínimo](#uso-mínimo)
-  - [Imagen enlazada al perfil](#imagen-enlazada-al-perfil)
-  - [Tema y colores personalizados](#tema-y-colores-personalizados)
-  - [Tamaño personalizado](#tamaño-personalizado)
-  - [Respuesta JSON](#respuesta-json)
-- [SVG estático con GitHub Actions](#svg-estático-con-github-actions)
-  - [1. Crea el workflow](#1-crea-el-workflow)
-  - [2. Inserta el SVG generado](#2-inserta-el-svg-generado)
-- [Opciones de personalización](#opciones-de-personalización)
-  - [Ejemplos adicionales](#ejemplos-adicionales)
-- [Cómo se calculan las rachas](#cómo-se-calculan-las-rachas)
-- [Seguridad y variables](#seguridad-y-variables)
-- [Desarrollo y contribución](#desarrollo-y-contribución)
-- [Créditos y licencia](#créditos-y-licencia)
-
-## Características
-
-`dev-readme-contributions` genera una tarjeta SVG con la actividad de un perfil de GitHub. La aplicación consulta el grafo de contribuciones y devuelve una imagen lista para incrustar en un README, una web o cualquier sitio que admita imágenes remotas.
-
-| Métrica | Qué representa |
-|---|---|
-| **Contribuciones totales** | Suma de las contribuciones incluidas en el período consultado. |
-| **Racha actual** | Días consecutivos con al menos una contribución; cuenta hasta hoy o hasta ayer cuando aún no hay actividad hoy. |
-| **Racha más larga** | Mayor secuencia histórica de días consecutivos con una o más contribuciones. |
-
-Características principales:
-
-- Tarjetas dinámicas en SVG, nítidas a cualquier tamaño.
-- Salida JSON para inspeccionar o reutilizar las métricas en otros proyectos.
-- Temas predefinidos y colores individuales personalizables.
-- Español como idioma predeterminado, con soporte opcional para otros idiomas.
-- Rachas diarias y semanales.
-- Exclusión de días concretos del cálculo, como sábados y domingos.
-- Despliegue público en Vercel o autoalojamiento mediante Docker.
-- Generación de SVG estático mediante GitHub Actions para perfiles que no quieran depender de una solicitud dinámica.
-- Lista blanca opcional para limitar los perfiles que pueden consultar tu instancia.
-
-## Inicio rápido
-
-Despliega una instancia propia con Vercel o Docker. Cuando tengas una URL pública, añade esta imagen al `README.md` de tu perfil de GitHub:
+1. Copy-paste the markdown below into your GitHub profile README
+2. Replace the value after `?user=` with your GitHub username
 
 ```md
-![Racha de contribuciones](https://TU-DOMINIO/?user=TU_USUARIO)
+[![GitHub Streak](https://streak-stats.demolab.com/?user=DenverCoder1)](https://git.io/streak-stats)
 ```
 
-Ejemplo con tema oscuro:
+#### Next Steps
 
-```md
-![Racha de contribuciones](https://TU-DOMINIO/?user=alvar3zjos3&theme=dark&hide_border=true)
-```
+- Check out the [Demo Site](https://streak-stats.demolab.com) or [Options](https://github.com/DenverCoder1/github-readme-streak-stats?tab=readme-ov-file#-options) below for available customizations.
 
-`TU-DOMINIO` puede ser un dominio de Vercel, como `dev-readme-contributions.vercel.app`, o el dominio/IP de tu servidor Docker. El parámetro `user` es el único obligatorio.
+- It is recommended to self-host the project more better reliability. See [Deploying it on your own](https://github.com/DenverCoder1/github-readme-streak-stats?tab=readme-ov-file#-deploying-it-on-your-own) for more details.
 
-## Despliegue en Vercel
+[![][hspace]](#) [![Deploy to Heroku](https://www.herokucdn.com/deploy/button.svg)][herokudeploy] [![Deploy to Vercel](https://i.imgur.com/Mb3VLCi.png)][verceldeploy]
 
-Vercel es la forma más sencilla de crear una URL pública sin mantener un servidor. Importas el repositorio, defines las variables de entorno y Vercel crea un despliegue nuevo cuando actualizas la rama de producción conectada.
+### Option 2: GitHub Actions
 
-### Despliegue con un clic
+GitHub Actions can generate a static SVG in your profile repository so your README does not depend on the public hosted endpoint. If you need private contribution data, add a custom token to Repository Secrets using the steps below.
 
-[![Desplegar en Vercel](https://vercel.com/button)](https://vercel.com/new/clone?repository-url=https%3A%2F%2Fgithub.com%2Falvar3zjos3%2Fdev-readme-contributions&env=TOKEN%2CWHITELIST%2CAPP_ENV&envDescription=Token%20de%20GitHub%20para%20consultas%20GraphQL%20y%20lista%20blanca%20opcional&envLink=https%3A%2F%2Fgithub.com%2Falvar3zjos3%2Fdev-readme-contributions%23seguridad-y-variables&project-name=dev-readme-contributions&repository-name=dev-readme-contributions)
+**▶ Watch: [How to set up GitHub Readme Streak Stats on your profile using GitHub Actions](https://www.youtube.com/watch?v=ZkKbwxCmHvA)**
 
-El botón crea una copia del repositorio en tu cuenta de GitHub y abre el formulario de importación de Vercel.
+#### 1. Create the workflow file
 
-1. Elige el nombre de tu repositorio y confirma su creación.
-2. Introduce las variables de entorno de la tabla siguiente.
-3. Pulsa **Deploy**.
-4. Copia el dominio que Vercel asigne al proyecto y pruébalo con `?user=TU_USUARIO`.
-
-### Despliegue desde el panel
-
-1. Abre el [panel de Vercel](https://vercel.com/dashboard).
-2. Pulsa **Add New → Project**.
-3. Importa `alvar3zjos3/dev-readme-contributions` o una copia propia del repositorio.
-4. Añade las variables de entorno antes de desplegar.
-5. Pulsa **Deploy**.
-
-### Variables de entorno
-
-| Variable | Obligatoria | Ejemplo | Uso |
-|---|:---:|---|---|
-| `TOKEN` | Sí | `github_pat_...` | Token personal de GitHub usado para consultar la API GraphQL. |
-| `WHITELIST` | No | `alvar3zjos3,otro_usuario` | Usuarios autorizados, separados por comas. |
-| `APP_ENV` | No | `production` | Identifica el entorno de producción. |
-
-Para una instancia personal, limita las consultas a tu propio usuario:
-
-```env
-WHITELIST=alvar3zjos3
-```
-
-Si no defines `WHITELIST`, cualquier persona que conozca la URL podrá solicitar tarjetas para otros perfiles. Esto puede consumir la cuota del token configurado en tu proyecto.
-
-### Token de GitHub
-
-1. Abre la [página de creación de tokens personales de GitHub](https://github.com/settings/tokens/new).
-2. Añade una descripción reconocible, por ejemplo `dev-readme-contributions`.
-3. Para consultar contribuciones públicas, no selecciones permisos adicionales.
-4. Genera y copia el token.
-5. En Vercel, abre **Project → Settings → Environment Variables** y crea la variable `TOKEN` con ese valor.
-6. Si añadiste o modificaste la variable después de desplegar, crea un redeploy desde Vercel.
-
-> [!NOTE]
-> Vercel no instala Inkscape. En Vercel usa `type=svg` —el formato predeterminado— o `type=json`. Para usar `type=png`, despliega mediante Docker o en un servidor con Inkscape disponible.
-
-## Despliegue con Docker
-
-Docker es una alternativa si necesitas controlar el entorno de ejecución, alojar la aplicación en un VPS, NAS o servidor propio, o generar tarjetas PNG. El `Dockerfile` incluye PHP 8.3, Apache, Composer, la extensión `intl`, fuentes DejaVu e Inkscape.
-
-### Inicio con Docker
-
-Desde la raíz del repositorio, construye la imagen:
-
-```bash
-docker build -t dev-readme-contributions .
-```
-
-Inicia el contenedor. Sustituye los valores de ejemplo sin compartir tu token real:
-
-```bash
-docker run -d \
-  --name dev-readme-contributions \
-  --restart unless-stopped \
-  -p 8080:80 \
-  -e TOKEN=tu_token_personal_de_github \
-  -e WHITELIST=alvar3zjos3 \
-  dev-readme-contributions
-```
-
-Comprueba que responde:
-
-```text
-http://localhost:8080/?user=alvar3zjos3
-```
-
-La imagen Docker incluye Inkscape, por lo que también admite salida PNG:
-
-```text
-http://localhost:8080/?user=alvar3zjos3&type=png
-```
-
-### Docker Compose
-
-Si prefieres Docker Compose, crea un archivo local `compose.yaml`:
+Create a folder in your repo named `.github` and within it a folder named `workflows` and add a file `/.github/workflows/streak-stats.yml` in your profile repo (`USERNAME/USERNAME`):
 
 ```yaml
-services:
-  dev-readme-contributions:
-    build: .
-    container_name: dev-readme-contributions
-    restart: unless-stopped
-    ports:
-      - "8080:80"
-    environment:
-      TOKEN: ${TOKEN}
-      WHITELIST: ${WHITELIST:-}
-```
-
-Crea también un `.env` local que no subas al repositorio:
-
-```env
-TOKEN=tu_token_personal_de_github
-WHITELIST=alvar3zjos3
-```
-
-Inicia el servicio:
-
-```bash
-docker compose up -d --build
-```
-
-Para consultar registros:
-
-```bash
-docker compose logs -f
-```
-
-> [!WARNING]
-> No pongas un token real en `Dockerfile`, `compose.yaml` versionado, capturas, comandos compartidos ni documentación pública. Usa secretos de tu plataforma o un archivo `.env` que Git ignore.
-
-## Uso en el README
-
-La tarjeta se sirve desde la ruta principal. Indica siempre el perfil mediante `user`.
-
-### Uso mínimo
-
-```md
-![Racha de GitHub](https://TU-DOMINIO/?user=TU_USUARIO)
-```
-
-### Imagen enlazada al perfil
-
-```html
-<a href="https://github.com/TU_USUARIO">
-  <img src="https://TU-DOMINIO/?user=TU_USUARIO" alt="Racha de contribuciones de TU_USUARIO" />
-</a>
-```
-
-### Tema y colores personalizados
-
-```md
-![Racha de GitHub](https://TU-DOMINIO/?user=alvar3zjos3&theme=dark&hide_border=true&ring=58a6ff&fire=ff7b72)
-```
-
-### Tamaño personalizado
-
-```md
-![Racha de GitHub](https://TU-DOMINIO/?user=alvar3zjos3&card_width=600&card_height=210)
-```
-
-### Respuesta JSON
-
-Puedes solicitar datos en JSON para comprobar los resultados o integrarlos en otra aplicación:
-
-```text
-https://TU-DOMINIO/?user=alvar3zjos3&type=json
-```
-
-## SVG estático con GitHub Actions
-
-La tarjeta dinámica se actualiza cuando GitHub solicita la imagen a Vercel o Docker. Si prefieres mostrar un archivo local en tu README y actualizarlo solo una vez al día, usa GitHub Actions para descargar y guardar un SVG estático.
-
-Este enfoque crea o actualiza `profile/contributions.svg` en tu repositorio de perfil. El workflow hará un commit solo cuando el SVG resultante haya cambiado.
-
-> [!IMPORTANT]
-> Crea este workflow en tu repositorio de perfil de GitHub, es decir, `TU_USUARIO/TU_USUARIO`; no en el repositorio de la API. Por ejemplo, para tu perfil debería estar en `alvar3zjos3/alvar3zjos3`.
-
-### 1. Crea el workflow
-
-Crea el archivo `.github/workflows/update-contributions.yml` en tu repositorio de perfil:
-
-```yaml
-name: Actualizar tarjeta de contribuciones
+name: Update streak stats
 
 on:
   schedule:
-    - cron: "15 2 * * *"
-  workflow_dispatch:
-
-permissions:
-  contents: write
+    - cron: "0 3 * * *" # Run every day at 03:00
+  push:
+    paths:
+      - ".github/workflows/streak-stats.yml" # Run any time this file is modified
+  workflow_dispatch: # Run manually from the Actions tab
 
 jobs:
-  actualizar-svg:
+  build:
     runs-on: ubuntu-latest
+    permissions:
+      contents: write
 
     steps:
-      - name: Descargar repositorio de perfil
-        uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
-      - name: Descargar SVG desde tu instancia
-        run: |
-          mkdir -p profile
-          curl --fail --silent --show-error \
-            "https://TU-DOMINIO/?user=${{ github.repository_owner }}&theme=dark&hide_border=true" \
-            --output profile/contributions.svg
+      - name: Generate streak stats
+        uses: DenverCoder1/github-readme-streak-stats@v1
+        with:
+          options: user=${{ github.repository_owner }}&theme=default&disable_animations=true
+          path: profile/streak.svg
 
-      - name: Guardar cambios si existen
+      - name: Commit streak stats
         run: |
           git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add profile/contributions.svg
-          git diff --cached --quiet || git commit -m "ci: actualizar tarjeta de contribuciones"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add profile/streak.svg
+          git commit -m "Update streak stats" || exit 0
           git push
 ```
 
-Sustituye `TU-DOMINIO` por el dominio de Vercel o del servidor Docker. Por ejemplo:
+#### 2. Show the generated stats in your README
+
+Add this to your profile `README.md` file where you want the stats to appear:
+
+```html
+<a href="https://git.io/streak-stats"><img src="./profile/streak.svg" alt="GitHub Streak" /></a>
+```
+
+If you are using a fork, replace `DenverCoder1` with the account or organization that hosts your fork.
+
+##### For private contributions, you will need enable Private Contributions on your contribution graph from your profile page:
+
+<img width="968" height="228" alt="image" src="https://github.com/user-attachments/assets/14d759ec-32af-428b-8560-0eeda30f8bbf" />
+
+##### A custom token can also be provided to the script if so desired:
+
+1. [Create a Personal Access Token](https://github.com/settings/tokens/new?description=GitHub%20Readme%20Streak%20Stats&scopes=repo,read:user) (PAT) with the desired scopes.
+2. Do not use the PAT directly in the workflow file; store it in the repository's GitHub Actions secrets (`Settings` > `Secrets and variables` > `Actions` -> `New repository secret`). Give it a descriptive name, such as `STREAK_STATS_TOKEN`.
+3. Update your workflow file to use the token with the name you specified:
 
 ```yaml
-"https://dev-readme-contributions.vercel.app/?user=${{ github.repository_owner }}&theme=dark&hide_border=true"
+- name: Generate streak stats
+  uses: DenverCoder1/github-readme-streak-stats@v1
+  with:
+    options: user=${{ github.repository_owner }}&theme=default&disable_animations=true
+    path: profile/streak.svg
+    token: ${{ secrets.STREAK_STATS_TOKEN }}
 ```
 
-`${{ github.repository_owner }}` se reemplaza automáticamente por el propietario del repositorio. Para `alvar3zjos3/alvar3zjos3`, GitHub enviará `alvar3zjos3` como valor de `user`.
+#### Next Steps
 
-### 2. Inserta el SVG generado
+- Check out the [Options](https://github.com/DenverCoder1/github-readme-streak-stats?tab=readme-ov-file#-options) below for available customizations.
 
-Después de ejecutar el workflow una primera vez, añade esto al `README.md` de tu perfil:
+## ⚙ Demo Site
+
+Here you can customize your Streak Stats card with a live preview.
+
+<https://streak-stats.demolab.com>
+
+[![Demo Site](https://user-images.githubusercontent.com/20955511/114579753-dbac8780-9c86-11eb-97dd-207039f67d20.gif "Demo Site")](http://streak-stats.demolab.com/demo/)
+
+## 🔧 Options
+
+The `user` field is the only required option. All other fields are optional.
+
+If the `theme` parameter is specified, any color customizations specified will be applied on top of the theme, overriding the theme's values.
+
+|         Parameter          |                     Details                      |                                              Example                                               |
+| :------------------------: | :----------------------------------------------: | :------------------------------------------------------------------------------------------------: |
+|           `user`           |        GitHub username to show stats for         |                                           `DenverCoder1`                                           |
+|          `theme`           |     The theme to apply (Default: `default`)      |                          `dark`, `radical`, etc. [🎨➜](./docs/themes.md)                           |
+|       `hide_border`        |  Make the border transparent (Default: `false`)  |                                         `true` or `false`                                          |
+|      `border_radius`       | Set the roundness of the edges (Default: `4.5`)  |                           Number `0` (sharp corners) to `248` (ellipse)                            |
+|        `background`        |  Background color (eg. `f2f2f2`, `35,d22,00f`)   | **hex code** without `#`, **css color**, or gradient in the form `angle,start_color,...,end_color` |
+|          `border`          |                   Border color                   |                             **hex code** without `#` or **css color**                              |
+|          `stroke`          |        Stroke line color between sections        |                             **hex code** without `#` or **css color**                              |
+|           `ring`           |   Color of the ring around the current streak    |                             **hex code** without `#` or **css color**                              |
+|           `fire`           |          Color of the fire in the ring           |                             **hex code** without `#` or **css color**                              |
+|      `currStreakNum`       |              Current streak number               |                             **hex code** without `#` or **css color**                              |
+|         `sideNums`         |         Total and longest streak numbers         |                             **hex code** without `#` or **css color**                              |
+|     `currStreakLabel`      |               Current streak label               |                             **hex code** without `#` or **css color**                              |
+|        `sideLabels`        |         Total and longest streak labels          |                             **hex code** without `#` or **css color**                              |
+|          `dates`           |              Date range text color               |                             **hex code** without `#` or **css color**                              |
+|     `excludeDaysLabel`     |       Excluded days of the week text color       |                             **hex code** without `#` or **css color**                              |
+|       `date_format`        |  Date format pattern or empty for locale format  |                        See note below on [📅 Date Formats](#-date-formats)                         |
+|          `locale`          |  Locale for labels and numbers (Default: `en`)   |                            ISO 639-1 code - See [🗪 Locales](#-locales)                             |
+|         `timezone`         |    Timezone used to determine the current day    |                            IANA timezone identifier, eg. `Asia/Kolkata`                            |
+|      `short_numbers`       |  Use short numbers (e.g. 1.5k instead of 1,500)  |                                         `true` or `false`                                          |
+|           `type`           |          Output format (Default: `svg`)          |                              Current options: `svg`, `png` or `json`                               |
+|           `mode`           |          Streak mode (Default: `daily`)          |             `daily` (contribute daily) or `weekly` (contribute once per Sun-Sat week)              |
+|       `exclude_days`       | List of days of the week to exclude from streaks |    Comma-separated list of day abbreviations (Sun, Mon, Tue, Wed, Thu, Fri, Sat) e.g. `Sun,Sat`    |
+|    `disable_animations`    |    Disable SVG animations (Default: `false`)     |                                         `true` or `false`                                          |
+|        `card_width`        |   Width of the card in pixels (Default: `495`)   |                        Positive integer, minimum width is 100px per column                         |
+|       `card_height`        |  Height of the card in pixels (Default: `195`)   |                             Positive integer, minimum height is 170px                              |
+| `hide_total_contributions` | Hide the total contributions (Default: `false`)  |                                         `true` or `false`                                          |
+|   `hide_current_streak`    |    Hide the current streak (Default: `false`)    |                                         `true` or `false`                                          |
+|   `hide_longest_streak`    |    Hide the longest streak (Default: `false`)    |                                         `true` or `false`                                          |
+|      `starting_year`       |          Starting year of contributions          |   Integer, must be `2005` or later, eg. `2017`. By default, your account creation year is used.    |
+
+### 🖌 Themes
+
+To enable a theme, append `&theme=` followed by the theme name to the end of the source URL:
 
 ```md
-![Racha de contribuciones](./profile/contributions.svg)
+[![GitHub Streak](https://streak-stats.demolab.com/?user=DenverCoder1&theme=dark)](https://git.io/streak-stats)
 ```
 
-El horario `15 2 * * *` intenta ejecutar la actualización cada día a las 02:15 UTC. También puedes abrir la pestaña **Actions**, seleccionar el workflow y pulsar **Run workflow** para iniciarlo manualmente.
+|     Theme      |                            Preview                            |
+| :------------: | :-----------------------------------------------------------: |
+|   `default`    |          ![default](https://i.imgur.com/IaTuYdS.png)          |
+|     `dark`     |           ![dark](https://i.imgur.com/bUrsjlp.png)            |
+| `highcontrast` |       ![highcontrast](https://i.imgur.com/ovrVrTY.png)        |
+|  More themes!  | **🎨 [See a list of all available themes](./docs/themes.md)** |
 
-> [!TIP]
-> Si configuraste `WHITELIST`, incluye al propietario del repositorio de perfil. Si no lo haces, la descarga puede devolver un error en lugar de un SVG.
+**If you have come up with a new theme you'd like to share with others, please see [Issue #32](https://github.com/DenverCoder1/github-readme-streak-stats/issues/32) for more information on how to contribute.**
 
-## Opciones de personalización
+### 🗪 Locales
 
-El parámetro `user` es obligatorio; todos los demás son opcionales. Si usas `theme` y además proporcionas un color individual, el color individual sobrescribe el valor del tema.
+The following are the locales that have labels translated in Streak Stats. The `locale` query parameter accepts any ISO language or locale code, see [here](https://gist.github.com/DenverCoder1/f61147ba26bfcf7c3bf605af7d3382d5) for a list of valid locales. The locale provided will be used for the date format and number format even if translations are not yet available.
 
-| Parámetro | Descripción | Ejemplo |
-|---|---|---|
-| `user` | Usuario de GitHub que se consultará | `alvar3zjos3` |
-| `theme` | Tema visual de la tarjeta | `default`, `dark`, `radical` |
-| `hide_border` | Oculta el borde | `true` o `false` |
-| `border_radius` | Redondez de las esquinas | `0`, `4.5`, `20` |
-| `background` | Fondo: hex sin `#`, color CSS o degradado | `0d1117`, `black`, `45,0d1117,161b22` |
-| `border` | Color del borde | `30363d` |
-| `stroke` | Color de las líneas entre secciones | `58a6ff` |
-| `ring` | Color del anillo de la racha actual | `58a6ff` |
-| `fire` | Color del fuego | `ff7b72` |
-| `currStreakNum` | Color del número de racha actual | `58a6ff` |
-| `sideNums` | Color de las cifras laterales | `c9d1d9` |
-| `currStreakLabel` | Color de la etiqueta central | `8b949e` |
-| `sideLabels` | Color de las etiquetas laterales | `8b949e` |
-| `dates` | Color del intervalo de fechas | `8b949e` |
-| `excludeDaysLabel` | Color de la etiqueta de días excluidos | `8b949e` |
-| `date_format` | Patrón personalizado de fecha | `d/m[/Y]` |
-| `locale` | Idioma alternativo y formato regional | `en`, `fr`, `pt_BR` |
-| `timezone` | Zona horaria usada para determinar el día actual | `Europe/Madrid` |
-| `short_numbers` | Abrevia cifras como `1.5k` | `true` o `false` |
-| `type` | Formato de salida | `svg`, `png` o `json` |
-| `mode` | Tipo de racha | `daily` o `weekly` |
-| `exclude_days` | Días excluidos de la racha | `Sun,Sat` |
-| `disable_animations` | Desactiva las animaciones SVG | `true` o `false` |
-| `card_width` | Ancho de tarjeta en píxeles | `495` |
-| `card_height` | Alto de tarjeta en píxeles | `195` |
-| `hide_total_contributions` | Oculta las contribuciones totales | `true` o `false` |
-| `hide_current_streak` | Oculta la racha actual | `true` o `false` |
-| `hide_longest_streak` | Oculta la racha más larga | `true` o `false` |
-| `starting_year` | Año inicial que se contabiliza | `2017` |
+<!-- This section is automatically generated by the `translation-progress.php` script. -->
+<!-- prettier-ignore-start -->
+<!-- TRANSLATION_PROGRESS_START -->
+<table><tbody><tr><td><a href="https://github.com/DenverCoder1/github-readme-streak-stats/blob/main/src/translations.php#L37"><code>en</code></a> - English<br /><a href="https://github.com/DenverCoder1/github-readme-streak-stats/blob/main/src/translations.php#L37"><img src="http://progress-bar.demolab.com/img/100.svg" alt="English 100%"></a></td><td><a href="https://github.com/DenverCoder1/github-readme-streak-stats/blob/main/src/translations.php#L47"><code>am</code></a> - አማርኛ<br /><a href="https://github.com/DenverCoder1/github-readme-streak-stats/blob/main/src/translations.php#L47"><img src="http://progress-bar.demolab.com/img/100.svg" alt="አማርኛ 100%"></a></td><td><a href="https://github.com/DenverCoder1/github-readme-streak-stats/blob/main/src/translations.php#L56"><code>ar</code></a> - العربية<br /><a href="https://github.com/DenverCoder1/github-readme-streak-stats/blob/main/src/translations.php#L56"><img src="http://progress-bar.demolab.com/img/100.svg" alt="العربية 100%"></a></td><td><a href="https://github.com/DenverCoder1/github-readme-streak-stats/blob/main/src/translations.php#L67"><code>as</code></a> - অসমীয়া<br /><a href="https://github.com/DenverCoder1/github-readme-streak-stats/blob/main/src/translations.php#L67"><img src="http://progress-bar.demolab.com/img/100.svg" alt="অসমীয়া 100%"></a></td><td><a href="https://github.com/DenverCoder1/github-readme-streak-stats/blob/main/src/translations.php#L84"><code>bho</code></a> - भोजपुरी<br /><a href="https://github.com/DenverCoder1/github-readme-streak-stats/blob/main/src/translations.php#L84"><img src="http://progress-bar.demolab.com/img/100.svg" alt="भोजपुरी 100%"></a></td></tr><tr><td><a href="https://github.com/DenverCoder1/github-readme-streak-stats/blob/main/src/translations.php#L93"><code>bn</code></a> - বাংলা<br /><a href="https://github.com/DenverCoder1/github-readme-streak-stats/blob/main/src/translations.php#L93"><img src="http://progress-bar.demolab.com/img/100.svg" alt="বাংলা 100%"></a></td><td><a href="https://github.com/DenverCoder1/github-readme-streak-stats/blob/main/src/translations.php#L102"><code>ca</code></a> - català<br /><a href="https://github.com/DenverCoder1/github-readme-streak-stats/blob/main/src/translations.php#L102"><img src="http://progress-bar.demolab.com/img/100.svg" alt="català 100%"></a></td><td><a href="https://github.com/DenverCoder1/github-readme-streak-stats/blob/main/src/translations.php#L111"><code>ceb</code></a> - Cebuano<br /><a href="https://github.com/DenverCoder1/github-readme-streak-stats/blob/main/src/translations.php#L111"><img src="http://progress-bar.demolab.com/img/100.svg" alt="Cebuano 100%"></a></td><td><a href="https://github.com/DenverCoder1/github-readme-streak-stats/blob/main/src/translations.php#L120"><code>da</code></a> - dansk<br /><a href="https://github.com/DenverCoder1/github-readme-streak-stats/blob/main/src/translations.php#L120"><img src="http://progress-bar.demolab.com/img/100.svg" alt="dansk 100%"></a></td><td><a href="https://github.com/DenverCoder1/github-readme-streak-stats/blob/main/src/translations.php#L129"><code>de</code></a> - Deutsch<br /><a href="https://github.com/DenverCoder1/github-readme-streak-stats/blob/main/src/translations.php#L129"><img src="http://progress-bar.demolab.com/img/100.svg" alt="Deutsch 100%"></a></td></tr><tr><td><a href="https://github.com/DenverCoder1/github-readme-streak-stats/blob/main/src/translations.php#L138"><code>el</code></a> - Ελληνικά<br /><a href="https://github.com/DenverCoder1/github-readme-streak-stats/blob/main/src/translations.php#L138"><img src="http://progress-bar.demolab.com/img/100.svg" alt="Ελληνικά 100%"></a></td><td><a href="https://github.com/DenverCoder1/github-readme-streak-stats/blob/main/src/translations.php#L147"><code>es</code></a> - español<br /><a href="https://github.com/DenverCoder1/github-readme-streak-stats/blob/main/src/translations.php#L147"><img src="http://progress-bar.demolab.com/img/100.svg" alt="español 100%"></a></td><td><a href="https://github.com/DenverCoder1/github-readme-streak-stats/blob/main/src/translations.php#L156"><code>et</code></a> - eesti<br /><a href="https://github.com/DenverCoder1/github-readme-streak-stats/blob/main/src/translations.php#L156"><img src="http://progress-bar.demolab.com/img/100.svg" alt="eesti 100%"></a></td><td><a href="https://github.com/DenverCoder1/github-readme-streak-stats/blob/main/src/translations.php#L165"><code>fa</code></a> - فارسی<br /><a href="https://github.com/DenverCoder1/github-readme-streak-stats/blob/main/src/translations.php#L165"><img src="http://progress-bar.demolab.com/img/100.svg" alt="فارسی 100%"></a></td><td><a href="https://github.com/DenverCoder1/github-readme-streak-stats/blob/main/src/translations.php#L176"><code>fi</code></a> - suomi<br /><a href="https://github.com/DenverCoder1/github-readme-streak-stats/blob/main/src/translations.php#L176"><img src="http://progress-bar.demolab.com/img/100.svg" alt="suomi 100%"></a></td></tr><tr><td><a href="https://github.com/DenverCoder1/github-readme-streak-stats/blob/main/src/translations.php#L185"><code>fil</code></a> - Filipino<br /><a href="https://github.com/DenverCoder1/github-readme-streak-stats/blob/main/src/translations.php#L185"><img src="http://progress-bar.demolab.com/img/100.svg" alt="Filipino 100%"></a></td><td><a href="https://github.com/DenverCoder1/github-readme-streak-stats/blob/main/src/translations.php#L194"><code>fil_PH</code></a> - Filipino (Pilipinas)<br /><a href="https://github.com/DenverCoder1/github-readme-streak-stats/blob/main/src/translations.php#L194"><img src="http://progress-bar.demolab.com/img/100.svg" alt="Filipino (Pilipinas) 100%"></a></td><td><a href="https://github.com/DenverCoder1/github-readme-streak-stats/blob/main/src/translations.php#L203"><code>fr</code></a> - français<br /><a href="https://github.com/DenverCoder1/github-readme-streak-stats/blob/main/src/translations.php#L203"><img src="http://progress-bar.demolab.com/img/100.svg" alt="français 100%"></a></td><td><a href="https://github.com/DenverCoder1/github-readme-streak-stats/blob/main/src/translations.php#L212"><code>gu</code></a> - ગુજરાતી<br /><a href="https://github.com/DenverCoder1/github-readme-streak-stats/blob/main/src/translations.php#L212"><img src="http://progress-bar.demolab.com/img/100.svg" alt="ગુજરાતી 100%"></a></td><td><a href="https://github.com/DenverCoder1/github-readme-streak-stats/blob/main/src/translations.php#L221"><code>he</code></a> - עברית<br /><a href="https://github.com/DenverCoder1/github-readme-streak-stats/blob/main/src/translations.php#L221"><img src="http://progress-bar.demolab.com/img/100.svg" alt="עברית 100%"></a></td></tr><tr><td><a href="https://github.com/DenverCoder1/github-readme-streak-stats/blob/main/src/translations.php#L231"><code>hi</code></a> - हिन्दी<br /><a href="https://github.com/DenverCoder1/github-readme-streak-stats/blob/main/src/translations.php#L231"><img src="http://progress-bar.demolab.com/img/100.svg" alt="हिन्दी 100%"></a></td><td><a href="https://github.com/DenverCoder1/github-readme-streak-stats/blob/main/src/translations.php#L248"><code>hu</code></a> - magyar<br /><a href="https://github.com/DenverCoder1/github-readme-streak-stats/blob/main/src/translations.php#L248"><img src="http://progress-bar.demolab.com/img/100.svg" alt="magyar 100%"></a></td><td><a href="https://github.com/DenverCoder1/github-readme-streak-stats/blob/main/src/translations.php#L265"><code>id</code></a> - Indonesia<br /><a href="https://github.com/DenverCoder1/github-readme-streak-stats/blob/main/src/translations.php#L265"><img src="http://progress-bar.demolab.com/img/100.svg" alt="Indonesia 100%"></a></td><td><a href="https://github.com/DenverCoder1/github-readme-streak-stats/blob/main/src/translations.php#L274"><code>it</code></a> - italiano<br /><a href="https://github.com/DenverCoder1/github-readme-streak-stats/blob/main/src/translations.php#L274"><img src="http://progress-bar.demolab.com/img/100.svg" alt="italiano 100%"></a></td><td><a href="https://github.com/DenverCoder1/github-readme-streak-stats/blob/main/src/translations.php#L283"><code>ja</code></a> - 日本語<br /><a href="https://github.com/DenverCoder1/github-readme-streak-stats/blob/main/src/translations.php#L283"><img src="http://progress-bar.demolab.com/img/100.svg" alt="日本語 100%"></a></td></tr><tr><td><a href="https://github.com/DenverCoder1/github-readme-streak-stats/blob/main/src/translations.php#L294"><code>jv</code></a> - Jawa<br /><a href="https://github.com/DenverCoder1/github-readme-streak-stats/blob/main/src/translations.php#L294"><img src="http://progress-bar.demolab.com/img/100.svg" alt="Jawa 100%"></a></td><td><a href="https://github.com/DenverCoder1/github-readme-streak-stats/blob/main/src/translations.php#L303"><code>kk</code></a> - қазақ тілі<br /><a href="https://github.com/DenverCoder1/github-readme-streak-stats/blob/main/src/translations.php#L303"><img src="http://progress-bar.demolab.com/img/100.svg" alt="қазақ тілі 100%"></a></td><td><a href="https://github.com/DenverCoder1/github-readme-streak-stats/blob/main/src/translations.php#L312"><code>kn</code></a> - ಕನ್ನಡ<br /><a href="https://github.com/DenverCoder1/github-readme-streak-stats/blob/main/src/translations.php#L312"><img src="http://progress-bar.demolab.com/img/100.svg" alt="ಕನ್ನಡ 100%"></a></td><td><a href="https://github.com/DenverCoder1/github-readme-streak-stats/blob/main/src/translations.php#L321"><code>ko</code></a> - 한국어<br /><a href="https://github.com/DenverCoder1/github-readme-streak-stats/blob/main/src/translations.php#L321"><img src="http://progress-bar.demolab.com/img/100.svg" alt="한국어 100%"></a></td><td><a href="https://github.com/DenverCoder1/github-readme-streak-stats/blob/main/src/translations.php#L331"><code>mai</code></a> - मैथिली<br /><a href="https://github.com/DenverCoder1/github-readme-streak-stats/blob/main/src/translations.php#L331"><img src="http://progress-bar.demolab.com/img/100.svg" alt="मैथिली 100%"></a></td></tr><tr><td><a href="https://github.com/DenverCoder1/github-readme-streak-stats/blob/main/src/translations.php#L340"><code>mal</code></a> - മലയാളം<br /><a href="https://github.com/DenverCoder1/github-readme-streak-stats/blob/main/src/translations.php#L340"><img src="http://progress-bar.demolab.com/img/100.svg" alt="മലയാളം 100%"></a></td><td><a href="https://github.com/DenverCoder1/github-readme-streak-stats/blob/main/src/translations.php#L350"><code>mi</code></a> - Māori<br /><a href="https://github.com/DenverCoder1/github-readme-streak-stats/blob/main/src/translations.php#L350"><img src="http://progress-bar.demolab.com/img/100.svg" alt="Māori 100%"></a></td><td><a href="https://github.com/DenverCoder1/github-readme-streak-stats/blob/main/src/translations.php#L359"><code>mr</code></a> - मराठी<br /><a href="https://github.com/DenverCoder1/github-readme-streak-stats/blob/main/src/translations.php#L359"><img src="http://progress-bar.demolab.com/img/100.svg" alt="मराठी 100%"></a></td><td><a href="https://github.com/DenverCoder1/github-readme-streak-stats/blob/main/src/translations.php#L368"><code>ms</code></a> - Melayu<br /><a href="https://github.com/DenverCoder1/github-readme-streak-stats/blob/main/src/translations.php#L368"><img src="http://progress-bar.demolab.com/img/100.svg" alt="Melayu 100%"></a></td><td><a href="https://github.com/DenverCoder1/github-readme-streak-stats/blob/main/src/translations.php#L377"><code>ms_ID</code></a> - Melayu (Indonesia)<br /><a href="https://github.com/DenverCoder1/github-readme-streak-stats/blob/main/src/translations.php#L377"><img src="http://progress-bar.demolab.com/img/100.svg" alt="Melayu (Indonesia) 100%"></a></td></tr><tr><td><a href="https://github.com/DenverCoder1/github-readme-streak-stats/blob/main/src/translations.php#L386"><code>my</code></a> - မြန်မာ<br /><a href="https://github.com/DenverCoder1/github-readme-streak-stats/blob/main/src/translations.php#L386"><img src="http://progress-bar.demolab.com/img/100.svg" alt="မြန်မာ 100%"></a></td><td><a href="https://github.com/DenverCoder1/github-readme-streak-stats/blob/main/src/translations.php#L395"><code>ne</code></a> - नेपाली<br /><a href="https://github.com/DenverCoder1/github-readme-streak-stats/blob/main/src/translations.php#L395"><img src="http://progress-bar.demolab.com/img/100.svg" alt="नेपाली 100%"></a></td><td><a href="https://github.com/DenverCoder1/github-readme-streak-stats/blob/main/src/translations.php#L404"><code>nl</code></a> - Nederlands<br /><a href="https://github.com/DenverCoder1/github-readme-streak-stats/blob/main/src/translations.php#L404"><img src="http://progress-bar.demolab.com/img/100.svg" alt="Nederlands 100%"></a></td><td><a href="https://github.com/DenverCoder1/github-readme-streak-stats/blob/main/src/translations.php#L413"><code>no</code></a> - norsk<br /><a href="https://github.com/DenverCoder1/github-readme-streak-stats/blob/main/src/translations.php#L413"><img src="http://progress-bar.demolab.com/img/100.svg" alt="norsk 100%"></a></td><td><a href="https://github.com/DenverCoder1/github-readme-streak-stats/blob/main/src/translations.php#L422"><code>pa</code></a> - ਪੰਜਾਬੀ<br /><a href="https://github.com/DenverCoder1/github-readme-streak-stats/blob/main/src/translations.php#L422"><img src="http://progress-bar.demolab.com/img/100.svg" alt="ਪੰਜਾਬੀ 100%"></a></td></tr><tr><td><a href="https://github.com/DenverCoder1/github-readme-streak-stats/blob/main/src/translations.php#L431"><code>pl</code></a> - polski<br /><a href="https://github.com/DenverCoder1/github-readme-streak-stats/blob/main/src/translations.php#L431"><img src="http://progress-bar.demolab.com/img/100.svg" alt="polski 100%"></a></td><td><a href="https://github.com/DenverCoder1/github-readme-streak-stats/blob/main/src/translations.php#L440"><code>ps</code></a> - پښتو<br /><a href="https://github.com/DenverCoder1/github-readme-streak-stats/blob/main/src/translations.php#L440"><img src="http://progress-bar.demolab.com/img/100.svg" alt="پښتو 100%"></a></td><td><a href="https://github.com/DenverCoder1/github-readme-streak-stats/blob/main/src/translations.php#L451"><code>pt</code></a> - português<br /><a href="https://github.com/DenverCoder1/github-readme-streak-stats/blob/main/src/translations.php#L451"><img src="http://progress-bar.demolab.com/img/100.svg" alt="português 100%"></a></td><td><a href="https://github.com/DenverCoder1/github-readme-streak-stats/blob/main/src/translations.php#L460"><code>pt_BR</code></a> - português (Brasil)<br /><a href="https://github.com/DenverCoder1/github-readme-streak-stats/blob/main/src/translations.php#L460"><img src="http://progress-bar.demolab.com/img/100.svg" alt="português (Brasil) 100%"></a></td><td><a href="https://github.com/DenverCoder1/github-readme-streak-stats/blob/main/src/translations.php#L469"><code>ro</code></a> - română<br /><a href="https://github.com/DenverCoder1/github-readme-streak-stats/blob/main/src/translations.php#L469"><img src="http://progress-bar.demolab.com/img/100.svg" alt="română 100%"></a></td></tr><tr><td><a href="https://github.com/DenverCoder1/github-readme-streak-stats/blob/main/src/translations.php#L478"><code>ru</code></a> - русский<br /><a href="https://github.com/DenverCoder1/github-readme-streak-stats/blob/main/src/translations.php#L478"><img src="http://progress-bar.demolab.com/img/100.svg" alt="русский 100%"></a></td><td><a href="https://github.com/DenverCoder1/github-readme-streak-stats/blob/main/src/translations.php#L495"><code>sa</code></a> - संस्कृत भाषा<br /><a href="https://github.com/DenverCoder1/github-readme-streak-stats/blob/main/src/translations.php#L495"><img src="http://progress-bar.demolab.com/img/100.svg" alt="संस्कृत भाषा 100%"></a></td><td><a href="https://github.com/DenverCoder1/github-readme-streak-stats/blob/main/src/translations.php#L504"><code>sd_PK</code></a> - سنڌي (پاڪستان)<br /><a href="https://github.com/DenverCoder1/github-readme-streak-stats/blob/main/src/translations.php#L504"><img src="http://progress-bar.demolab.com/img/100.svg" alt="سنڌي (پاڪستان) 100%"></a></td><td><a href="https://github.com/DenverCoder1/github-readme-streak-stats/blob/main/src/translations.php#L516"><code>sr_Cyrl</code></a> - српски (ћирилица)<br /><a href="https://github.com/DenverCoder1/github-readme-streak-stats/blob/main/src/translations.php#L516"><img src="http://progress-bar.demolab.com/img/100.svg" alt="српски (ћирилица) 100%"></a></td><td><a href="https://github.com/DenverCoder1/github-readme-streak-stats/blob/main/src/translations.php#L525"><code>sr_Latn</code></a> - srpski (latinica)<br /><a href="https://github.com/DenverCoder1/github-readme-streak-stats/blob/main/src/translations.php#L525"><img src="http://progress-bar.demolab.com/img/100.svg" alt="srpski (latinica) 100%"></a></td></tr><tr><td><a href="https://github.com/DenverCoder1/github-readme-streak-stats/blob/main/src/translations.php#L534"><code>su</code></a> - Basa Sunda<br /><a href="https://github.com/DenverCoder1/github-readme-streak-stats/blob/main/src/translations.php#L534"><img src="http://progress-bar.demolab.com/img/100.svg" alt="Basa Sunda 100%"></a></td><td><a href="https://github.com/DenverCoder1/github-readme-streak-stats/blob/main/src/translations.php#L543"><code>sv</code></a> - svenska<br /><a href="https://github.com/DenverCoder1/github-readme-streak-stats/blob/main/src/translations.php#L543"><img src="http://progress-bar.demolab.com/img/100.svg" alt="svenska 100%"></a></td><td><a href="https://github.com/DenverCoder1/github-readme-streak-stats/blob/main/src/translations.php#L552"><code>sw</code></a> - Kiswahili<br /><a href="https://github.com/DenverCoder1/github-readme-streak-stats/blob/main/src/translations.php#L552"><img src="http://progress-bar.demolab.com/img/100.svg" alt="Kiswahili 100%"></a></td><td><a href="https://github.com/DenverCoder1/github-readme-streak-stats/blob/main/src/translations.php#L561"><code>ta</code></a> - தமிழ்<br /><a href="https://github.com/DenverCoder1/github-readme-streak-stats/blob/main/src/translations.php#L561"><img src="http://progress-bar.demolab.com/img/100.svg" alt="தமிழ் 100%"></a></td><td><a href="https://github.com/DenverCoder1/github-readme-streak-stats/blob/main/src/translations.php#L570"><code>tcy</code></a> - Tulu<br /><a href="https://github.com/DenverCoder1/github-readme-streak-stats/blob/main/src/translations.php#L570"><img src="http://progress-bar.demolab.com/img/100.svg" alt="Tulu 100%"></a></td></tr><tr><td><a href="https://github.com/DenverCoder1/github-readme-streak-stats/blob/main/src/translations.php#L579"><code>te</code></a> - తెలుగు<br /><a href="https://github.com/DenverCoder1/github-readme-streak-stats/blob/main/src/translations.php#L579"><img src="http://progress-bar.demolab.com/img/100.svg" alt="తెలుగు 100%"></a></td><td><a href="https://github.com/DenverCoder1/github-readme-streak-stats/blob/main/src/translations.php#L588"><code>th</code></a> - ไทย<br /><a href="https://github.com/DenverCoder1/github-readme-streak-stats/blob/main/src/translations.php#L588"><img src="http://progress-bar.demolab.com/img/100.svg" alt="ไทย 100%"></a></td><td><a href="https://github.com/DenverCoder1/github-readme-streak-stats/blob/main/src/translations.php#L597"><code>tr</code></a> - Türkçe<br /><a href="https://github.com/DenverCoder1/github-readme-streak-stats/blob/main/src/translations.php#L597"><img src="http://progress-bar.demolab.com/img/100.svg" alt="Türkçe 100%"></a></td><td><a href="https://github.com/DenverCoder1/github-readme-streak-stats/blob/main/src/translations.php#L606"><code>uk</code></a> - українська<br /><a href="https://github.com/DenverCoder1/github-readme-streak-stats/blob/main/src/translations.php#L606"><img src="http://progress-bar.demolab.com/img/100.svg" alt="українська 100%"></a></td><td><a href="https://github.com/DenverCoder1/github-readme-streak-stats/blob/main/src/translations.php#L615"><code>ur_PK</code></a> - اردو (پاکستان)<br /><a href="https://github.com/DenverCoder1/github-readme-streak-stats/blob/main/src/translations.php#L615"><img src="http://progress-bar.demolab.com/img/100.svg" alt="اردو (پاکستان) 100%"></a></td></tr><tr><td><a href="https://github.com/DenverCoder1/github-readme-streak-stats/blob/main/src/translations.php#L626"><code>vi</code></a> - Tiếng Việt<br /><a href="https://github.com/DenverCoder1/github-readme-streak-stats/blob/main/src/translations.php#L626"><img src="http://progress-bar.demolab.com/img/100.svg" alt="Tiếng Việt 100%"></a></td><td><a href="https://github.com/DenverCoder1/github-readme-streak-stats/blob/main/src/translations.php#L635"><code>yo</code></a> - Èdè Yorùbá<br /><a href="https://github.com/DenverCoder1/github-readme-streak-stats/blob/main/src/translations.php#L635"><img src="http://progress-bar.demolab.com/img/100.svg" alt="Èdè Yorùbá 100%"></a></td><td><a href="https://github.com/DenverCoder1/github-readme-streak-stats/blob/main/src/translations.php#L645"><code>zh_Hans</code></a> - 中文（简体）<br /><a href="https://github.com/DenverCoder1/github-readme-streak-stats/blob/main/src/translations.php#L645"><img src="http://progress-bar.demolab.com/img/100.svg" alt="中文（简体） 100%"></a></td><td><a href="https://github.com/DenverCoder1/github-readme-streak-stats/blob/main/src/translations.php#L655"><code>zh_Hant</code></a> - 中文（繁體）<br /><a href="https://github.com/DenverCoder1/github-readme-streak-stats/blob/main/src/translations.php#L655"><img src="http://progress-bar.demolab.com/img/100.svg" alt="中文（繁體） 100%"></a></td><td><a href="https://github.com/DenverCoder1/github-readme-streak-stats/blob/main/src/translations.php#L76"><code>bg</code></a> - български<br /><a href="https://github.com/DenverCoder1/github-readme-streak-stats/blob/main/src/translations.php#L76"><img src="http://progress-bar.demolab.com/img/86.svg" alt="български 86%"></a></td></tr><tr><td><a href="https://github.com/DenverCoder1/github-readme-streak-stats/blob/main/src/translations.php#L240"><code>ht</code></a> - créole haïtien<br /><a href="https://github.com/DenverCoder1/github-readme-streak-stats/blob/main/src/translations.php#L240"><img src="http://progress-bar.demolab.com/img/86.svg" alt="créole haïtien 86%"></a></td><td><a href="https://github.com/DenverCoder1/github-readme-streak-stats/blob/main/src/translations.php#L257"><code>hy</code></a> - հայերեն<br /><a href="https://github.com/DenverCoder1/github-readme-streak-stats/blob/main/src/translations.php#L257"><img src="http://progress-bar.demolab.com/img/86.svg" alt="հայերեն 86%"></a></td><td><a href="https://github.com/DenverCoder1/github-readme-streak-stats/blob/main/src/translations.php#L487"><code>rw</code></a> - Ikinyarwanda<br /><a href="https://github.com/DenverCoder1/github-readme-streak-stats/blob/main/src/translations.php#L487"><img src="http://progress-bar.demolab.com/img/86.svg" alt="Ikinyarwanda 86%"></a></td><td></td><td></td></tr></tbody></table>
+<!-- TRANSLATION_PROGRESS_END -->
+<!-- prettier-ignore-end -->
 
-### Ejemplos adicionales
+**If you would like to help translate the Streak Stats cards, please see [Issue #236](https://github.com/DenverCoder1/github-readme-streak-stats/issues/236) for more information.**
 
-Racha semanal que excluye sábado y domingo:
+### 📅 Date Formats
 
-```text
-https://TU-DOMINIO/?user=alvar3zjos3&mode=weekly&exclude_days=Sat,Sun
+If `date_format` is not provided or is empty, the PHP Intl library is used to determine the date format based on the locale specified in the `locale` query parameter.
+
+A custom date format can be specified by passing a string to the `date_format` parameter.
+
+The required format is to use format string characters from [PHP's date function](https://www.php.net/manual/en/datetime.format.php) with brackets around the part representing the year.
+
+When the contribution year is equal to the current year, the characters in brackets will be omitted.
+
+**Examples:**
+
+|     Date Format     |                                     Result                                      |
+| :-----------------: | :-----------------------------------------------------------------------------: |
+| <pre>d F[, Y]</pre> | <pre>"2020-04-14" => "14 April, 2020"<br/><br/>"2024-04-14" => "14 April"</pre> |
+|  <pre>j/n/Y</pre>   |   <pre>"2020-04-14" => "14/4/2020"<br/><br/>"2024-04-14" => "14/4/2024"</pre>   |
+| <pre>[Y.]n.j</pre>  |     <pre>"2020-04-14" => "2020.4.14"<br/><br/>"2024-04-14" => "4.14"</pre>      |
+| <pre>M j[, Y]</pre> |   <pre>"2020-04-14" => "Apr 14, 2020"<br/><br/>"2024-04-14" => "Apr 14"</pre>   |
+
+### Example
+
+```md
+[![GitHub Streak](https://streak-stats.demolab.com/?user=denvercoder1&currStreakNum=2FD3EB&fire=pink&sideLabels=F00&date_format=[Y.]n.j)](https://git.io/streak-stats)
 ```
 
-Tarjeta compacta que no muestra las contribuciones totales:
+## ℹ️ How these stats are calculated
 
-```text
-https://TU-DOMINIO/?user=alvar3zjos3&hide_total_contributions=true&card_width=360
-```
+This tool uses the contribution graphs on your GitHub profile to calculate which days you have contributed.
 
-Tarjeta sin animaciones:
+To include contributions in private repositories, turn on the setting for "Private contributions" from the dropdown menu above the contribution graph on your profile page.
 
-```text
-https://TU-DOMINIO/?user=alvar3zjos3&disable_animations=true
-```
+Contributions include commits, pull requests, and issues that you create in standalone repositories.
 
-## Cómo se calculan las rachas
+The longest streak is the highest number of consecutive days on which you have made at least one contribution.
 
-La aplicación utiliza el grafo de contribuciones de GitHub para identificar los días con actividad.
+The current streak is the number of consecutive days ending with the current day on which you have made at least one contribution. If you have made a contribution today, it will be counted towards the current streak, however, if you have not made a contribution today, the streak will only count days before today so that your streak will not be zero.
 
-- Una contribución puede proceder de eventos que GitHub contabiliza, como commits, issues y pull requests que cumplan sus criterios de visibilidad.
-- La **racha actual** agrupa los días consecutivos con al menos una contribución. Si ya contribuiste hoy, termina hoy; si no has contribuido todavía, termina ayer para no mostrar una racha de cero antes de que acabe el día.
-- La **racha más larga** es el tramo histórico más largo de días consecutivos con actividad.
-- En `mode=daily`, necesitas al menos una contribución por cada día no excluido.
-- En `mode=weekly`, una contribución dentro de cada semana permite continuar la racha.
-- `exclude_days` evita que los días indicados aumenten o interrumpan la racha.
+> [!NOTE]
+> You may need to wait up to 24 hours for new contributions to show up ([Learn how contributions are counted](https://docs.github.com/articles/why-are-my-contributions-not-showing-up-on-my-profile))
 
-GitHub puede tardar hasta 24 horas en reflejar contribuciones nuevas en el grafo. Para incluir contribuciones privadas, activa la visualización de contribuciones privadas en tu perfil y utiliza una configuración de token adecuada para los datos que necesites consultar.
+## 📤 Deploying it on your own
 
-## Seguridad y variables
+It is preferable to either use [GitHub Actions](https://github.com/DenverCoder1/github-readme-streak-stats?tab=readme-ov-file#option-2-github-actions), or host the files on your own server which takes less than 2 minutes to set up.
 
-La tarjeta utiliza un token de GitHub para consultar la API GraphQL de forma fiable. Trátalo como una contraseña: no debe aparecer en el repositorio, URLs, capturas, logs públicos ni mensajes.
+Doing this can lead to better uptime and more control over customization (you can modify the code for your usage).
 
-| Elemento | ¿Se sube al repositorio? | Uso correcto |
-|---|:---:|---|
-| `.env.example` | Sí | Plantilla pública sin secretos. |
-| `.env` | No | Configuración privada para desarrollo local o Docker Compose. |
-| `TOKEN` en Vercel | No | Variable protegida desde el panel de Vercel. |
-| `TOKEN` en Docker | No | Variable entregada al iniciar el contenedor o gestionada como secreto. |
-| `WHITELIST` | Opcional | Limita qué perfiles pueden usar la instancia. |
-| `GITHUB_TOKEN` de Actions | No | Token temporal disponible solo durante el workflow. |
+You can deploy the PHP files on any website server with PHP installed including Heroku and Vercel.
 
-Asegúrate de que `.gitignore` incluye estas reglas:
+The Inkscape dependency is required for PNG rendering, as well as Segoe UI font for the intended rendering. If using Heroku, the buildpacks will install these for you automatically.
 
-```gitignore
-.env
-.env.*
-!.env.example
-DOCKER_ENV
-```
+### Deploy to Vercel
 
-No subas ni compartas valores que comiencen por `ghs_`, `ghp_` o `github_pat_`. GitHub puede bloquear un push si detecta secretos en los archivos actuales o en commits antiguos.
+Vercel is the recommended option for hosting the files since it is **free** and easy to set up. Watch the video below or expand the instructions to learn how to deploy to Vercel.
 
-## Desarrollo y contribución
+<details>
+  <summary><b>Instructions for deploying to Vercel (Free)</b></summary>
 
-La configuración local, requisitos de PHP/Composer para Windows y Linux, pruebas PHPUnit, formato con Prettier, convenciones de commits y proceso de pull request se documentan en [CONTRIBUTING.md](./CONTRIBUTING.md).
+### Step-by-step instructions for deploying to Vercel
 
-Si quieres informar de un error, proponer una opción o colaborar con código, abre un [issue](https://github.com/alvar3zjos3/dev-readme-contributions/issues) o envía un pull request siguiendo esa guía.
+#### Option 1: Deploy to Vercel quickly with the Deploy button (recommended)
 
-## Créditos y licencia
+1. Click the Deploy button below
 
-`dev-readme-contributions` adapta la base de [DenverCoder1/github-readme-streak-stats](https://github.com/DenverCoder1/github-readme-streak-stats) para integrarla con el ecosistema de [dev-readme-stats](https://github.com/alvar3zjos3/dev-readme-stats).
+[![][hspace]](#) [![Deploy with Vercel](https://i.imgur.com/Mb3VLCi.png)][verceldeploy]
 
-Consulta [LICENSE](./LICENSE) para conocer las condiciones aplicables de uso, modificación y distribución.
+2. Create your repository by filling in a Repository Name and clicking "Create"
+3. Visit [this link](https://github.com/settings/tokens/new?description=GitHub%20Readme%20Streak%20Stats) to create a new Personal Access Token (no scopes required)
+4. Scroll to the bottom and click **"Generate token"**
+5. **Add the token** as a Config Var with the key `TOKEN`:
+
+![vercel environment variables](https://github.com/DenverCoder1/github-readme-streak-stats/assets/20955511/17a433d6-0aaa-4c69-9a53-6d4638318fbb)
+
+6. Click **"Deploy"** at the end of the form
+7. Once the app is deployed, click the screenshot of your app or continue to the dashboard to find your domain to use in place of `streak-stats.demolab.com`
+
+![deployment](https://github.com/DenverCoder1/github-readme-streak-stats/assets/20955511/32092461-5983-4fed-b21b-29be55ed85e8)
+
+#### Option 2: Deploy to Vercel manually
+
+1. Sign in to **Vercel** or create a new account at <https://vercel.com>
+2. Use the following command to clone the repository: `git clone https://github.com/DenverCoder1/github-readme-streak-stats.git`. If you plan to make changes, you can also fork the repository and clone your fork instead. If you do not have Git installed, you can download it from <https://git-scm.com/downloads>.
+3. Navigate to the cloned repository's directory using the command `cd github-readme-streak-stats`
+4. Switch to the "vercel" branch using the command `git checkout vercel`
+5. Make sure you have the Vercel CLI (Command Line Interface) installed on your system. If not, you can download it from <https://vercel.com/download>.
+6. Run the command `vercel` and follow the prompts to link your Vercel account and choose a project name
+7. After successful deployment, your app will be available at `<project-name>.vercel.app`
+8. Open [this link](https://github.com/settings/tokens/new?description=GitHub%20Readme%20Streak%20Stats) to create a new Personal Access Token on GitHub. You don't need to select any scopes for the token.
+9. Scroll to the bottom of the page and click on **"Generate token"**
+10. Visit the Vercel dashboard at <https://vercel.com/dashboard> and select your project. Then, click on **"Settings"** and choose **"Environment Variables"**.
+11. Add a new environment variable with the key `TOKEN` and the value as the token you generated in step 9, then save your changes
+12. (Optional) You can also set the `WHITELIST` environment variable to restrict which GitHub usernames can be accessed through the service. Provide the usernames as a comma-separated list, for example: `user1,user2,user3`. If the variable is not set, information can be requested for any GitHub user.
+13. To apply the new environment variable(s), you need to redeploy the app. Run `vercel --prod` to deploy the app to production.
+
+![image](https://user-images.githubusercontent.com/20955511/209588756-8bf5b0cd-9aa6-41e8-909c-97bf41e525b3.png)
+
+> ⚠️ **Note**
+> To set up automatic Vercel deployments from GitHub, make sure to turn **off** "Include source files outside of the Root Directory" in the General settings and use `vercel` as the production branch in the Git settings.
+
+> ⚠️ **Note**
+> If you get the message "Error: The Vercel Function 'container' cannot be deployed. Container functions require Fluid Compute to be enabled", you need to go to your Vercel project settings, navigate to **Settings > Functions**, and enable **"Fluid Compute"**
+
+</details>
+
+### Deploy on Heroku
+
+Heroku is another great option for hosting the files. All features are supported on Heroku and it is where the default domain is hosted. Heroku is not free, however, and you will need to pay between \$5 and \$7 per month to keep the app running. Expand the instructions below to learn how to deploy to Heroku.
+
+<details>
+  <summary><b>Instructions for deploying to Heroku (Paid)</b></summary>
+
+### Step-by-step instructions for deploying to Heroku
+
+1. Sign in to **Heroku** or create a new account at <https://heroku.com>
+2. Visit [this link](https://github.com/settings/tokens/new?description=GitHub%20Readme%20Streak%20Stats) to create a new Personal Access Token (no scopes required)
+3. Scroll to the bottom and click **"Generate token"**
+4. Click the Deploy button below
+
+[![][hspace]](#) [![Deploy to Heroku](https://www.herokucdn.com/deploy/button.svg)][herokudeploy]
+
+5. **Add the token** as a Config Var with the key `TOKEN`:
+
+![heroku config variables](https://user-images.githubusercontent.com/20955511/136292022-a8d9b3b5-d7d8-4a5e-a049-8d23b51ce9d7.png)
+
+6. (Optional) You can also set the `WHITELIST` Config Var to restrict which GitHub usernames can be accessed through the service. Provide the usernames as a comma-separated list, for example: `user1,user2,user3`. If the variable is not set, information can be requested for any GitHub user.
+7. Click **"Deploy App"** at the end of the form
+8. Once the app is deployed, you can use `<your-app-name>.herokuapp.com` in place of `streak-stats.demolab.com`
+
+</details>
+
+### Deploy on your own
+
+You can transfer the files to any webserver using FTP or other means, then refer to [CONTRIBUTING.md](/CONTRIBUTING.md) for installation steps.
+
+### 🐳 Docker
+
+Docker is a great option for self-hosting with full control over your environment. All features are supported including PNG rendering with Inkscape. Expand the instructions below to learn how to deploy with Docker.
+
+<details>
+  <summary><b>Instructions for deploying with Docker</b></summary>
+
+### Step-by-step instructions for deploying with Docker
+
+1. Clone the repository:
+
+   ```bash
+   git clone https://github.com/DenverCoder1/github-readme-streak-stats.git
+   cd github-readme-streak-stats
+   ```
+
+2. Visit https://github.com/settings/tokens/new?description=GitHub%20Readme%20Streak%20Stats to create a new Personal Access Token (no scopes required)
+
+3. Scroll to the bottom and click "Generate token"
+
+4. Build the Docker image:
+
+   ```bash
+   docker build -t streak-stats .
+   ```
+
+5. Run the container with your GitHub token:
+
+   ```bash
+   docker run -d -p 8080:80 -e TOKEN=your_github_token_here streak-stats
+   ```
+
+6. You can also optionally set the `WHITELIST` environment variable to restrict which GitHub usernames can be accessed through the service. If the `WHITELIST` variable is not set, information can be requested for any GitHub user.
+   Provide the usernames as a comma-separated list, for example:
+
+   ```bash
+   docker run -d -p 8080:80 -e TOKEN=your_github_token_here -e WHITELIST=user1,user2,user3 streak-stats
+   ```
+
+7. Visit http://localhost:8080 to access your self-hosted instance
+
+</details>
+
+[hspace]: https://user-images.githubusercontent.com/20955511/136058102-b79570bc-4912-4369-b664-064a0ada8588.png
+[verceldeploy]: https://vercel.com/new/clone?repository-url=https%3A%2F%2Fgithub.com%2FDenverCoder1%2Fgithub-readme-streak-stats%2Ftree%2Fmain&env=TOKEN&envDescription=GitHub%20Personal%20Access%20Token%20(no%20scopes%20required)&envLink=https%3A%2F%2Fgithub.com%2Fsettings%2Ftokens%2Fnew%3Fdescription%3DGitHub%2520Readme%2520Streak%2520Stats&project-name=streak-stats&repository-name=github-readme-streak-stats
+[herokudeploy]: https://heroku.com/deploy?template=https://github.com/DenverCoder1/github-readme-streak-stats/tree/main
+
+## 🤗 Contributing
+
+Contributions are welcome! Feel free to [open an issue](https://github.com/DenverCoder1/github-readme-streak-stats/issues/new/choose) or submit a [pull request](https://github.com/DenverCoder1/github-readme-streak-stats/compare) if you have a way to improve this project.
+
+Make sure your request is meaningful and you have tested the app locally before submitting a pull request.
+
+Refer to [CONTRIBUTING.md](/CONTRIBUTING.md) for more details on contributing, installing requirements, and running the application.
+
+## 🙋‍♂️ Support
+
+💙 If you like this project, give it a ⭐ and share it with friends!
+
+<p align="left">
+  <a href="https://www.youtube.com/channel/UCipSxT7a3rn81vGLw9lqRkg?sub_confirmation=1"><img alt="Youtube" title="Youtube" src="https://img.shields.io/badge/-Subscribe-red?style=for-the-badge&logo=youtube&logoColor=white"/></a>
+  <a href="https://github.com/sponsors/DenverCoder1"><img alt="Sponsor with Github" title="Sponsor with Github" src="https://img.shields.io/badge/-Sponsor-ea4aaa?style=for-the-badge&logo=github&logoColor=white"/></a>
+</p>
+
+[☕ Buy me a coffee](https://ko-fi.com/jlawrence)
 
 ---
 
-Hecho con PHP, GitHub, Vercel y Docker.
+Made with ❤️ and PHP
+
+<a href="https://heroku.com/"><img alt="Powered by Heroku" title="Powered by Heroku" src="https://img.shields.io/badge/-Powered%20by%20Heroku-6567a5?style=for-the-badge&logo=heroku&logoColor=white"/></a>

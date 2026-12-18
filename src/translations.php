@@ -1,64 +1,39 @@
 <?php
 
-declare(strict_types=1);
-
 /**
- * Idiomas disponibles
- * -------------------
- * Para consultar los códigos regionales e idiomas compatibles, revisa:
- * https://gist.github.com/DenverCoder1/f61147ba26bfcf7c3bf605af7d3382d5
+ * Locales
+ * -------
+ * For a list of supported locale codes, see https://gist.github.com/DenverCoder1/f61147ba26bfcf7c3bf605af7d3382d5
  *
- * Formato de fecha
- * ----------------
- * Si el formato predeterminado del idioma se muestra correctamente, no es
- * necesario indicar el parámetro `date_format`.
+ * Date Format
+ * -----------
+ * If the default date format for the locale displays correctly, you should omit the date_format parameter.
+ * Supplying a date format is optional and will be used instead of the default locale date format.
  *
- * El parámetro `date_format` es opcional y sustituye el formato regional
- * predeterminado. Los caracteres entre corchetes se omiten cuando el año de
- * la contribución coincide con el año actual.
+ * Different year   Same year   Format string
+ * --------------   ---------   -------------
+ * 10/8/2016        10/8        j/n[/Y]
+ * 8/10/2016        8/10        n/j[/Y]
+ * 2016.8.10        8.10        [Y.]n.j
  *
- * Año diferente    Mismo año    Cadena de formato
- * --------------   ---------    -----------------
- * 10/8/2016        10/8         j/n[/Y]
- * 8/10/2016        8/10         n/j[/Y]
- * 2016.8.10        8.10         [Y.]n.j
+ * For info on valid date_format strings, see https://github.com/DenverCoder1/github-readme-streak-stats#date-formats
  *
- * Consulta los formatos válidos de la función date() de PHP:
- * https://www.php.net/manual/es/datetime.format.php
- *
- * Idiomas de derecha a izquierda
+ * Right-to-Left Language Support
  * ------------------------------
- * Para activar la escritura de derecha a izquierda, añade `"rtl" => true`
- * al array del idioma. Consulta el idioma `he` como ejemplo.
+ * To enable right-to-left language support, add `"rtl" => true` to the locale array (see "he" for an example).
  *
- * Separador de comas
- * ------------------
- * Para cambiar el separador al enumerar días excluidos, añade
- * `"comma_separator" => ", "` al idioma correspondiente y establece el
- * valor que necesites.
+ * Comma Separator
+ * ---------------
+ * To change the comma separator in the enumeration of excluded days, add `"comma_separator" => ", "` to the locale array with the desired separator as the value.
  *
- * Alias
- * -----
- * Para crear un alias de idioma, añade el alias como clave y el locale de
- * destino como valor.
- *
- * Ejemplo: si `zh` debe ser un alias de `zh_Hans`, añade:
- *
- * `"zh" => "zh_Hans",`
+ * Aliases
+ * -------
+ * To add an alias for a locale, add the alias as a key to the locale array with the locale it should redirect to as the value.
+ * For example, if "zh" is an alias for "zh_Hans", then `"zh" => "zh_Hans"` would be added to the locale array.
  */
 
 return [
-    // Español: idioma predeterminado de dev-readme-contributions.
-    "es" => [
-        "Total Contributions" => "Contribuciones totales",
-        "Current Streak" => "Racha actual",
-        "Longest Streak" => "Racha más larga",
-        "Week Streak" => "Racha semanal",
-        "Longest Week Streak" => "Racha semanal más larga",
-        "Present" => "Actualidad",
-        "Excluding {days}" => "Excluyendo {days}",
-],
-    // Inglés. Se mantiene para usuarios que soliciten ?locale=en.
+    // "en" is the default locale
     "en" => [
         "Total Contributions" => "Total Contributions",
         "Current Streak" => "Current Streak",
@@ -110,10 +85,10 @@ return [
         "Total Contributions" => "कुल योगदान",
         "Current Streak" => "चालू रोजाना योगदान",
         "Longest Streak" => "सबसे लंबा रोजाना योगदान",
-        "Week Streak" => "सप्ताहिक योगदान",
-        "Longest Week Streak" => "सबसे लंबा सप्ताहिक योगदान",
+        "Week Streak" => "साप्ताहिक योगदान",
+        "Longest Week Streak" => "सबसे लंबा साप्ताहिक योगदान",
         "Present" => "आज ले",
-        "Excluding {days}" => "{days} के छोड़के",
+        "Excluding {days}" => "{days} के छोड़ के",
     ],
     "bn" => [
         "Total Contributions" => "মোট অবদান",
@@ -169,6 +144,15 @@ return [
         "Present" => "Σήμερα",
         "Excluding {days}" => "Εξαιρούνται {days}",
     ],
+    "es" => [
+        "Total Contributions" => "Contribuciones Totales",
+        "Current Streak" => "Racha Actual",
+        "Longest Streak" => "Racha Más Larga",
+        "Week Streak" => "Racha Semanal",
+        "Longest Week Streak" => "Racha Semanal Más Larga",
+        "Present" => "Presente",
+        "Excluding {days}" => "Excluyendo {days}",
+    ],
     "et" => [
         "Total Contributions" => "Panuseid kokku",
         "Current Streak" => "Praegune seeria",
@@ -199,6 +183,15 @@ return [
         "Excluding {days}" => "Pois lukien {days}",
     ],
     "fil" => [
+        "Total Contributions" => "Kabuuang Kontribusyon",
+        "Current Streak" => "Kasalukuyang Sunod-sunod",
+        "Longest Streak" => "Pinakamahabang Sunod-sunod",
+        "Week Streak" => "Linggong Sunod-sunod",
+        "Longest Week Streak" => "Pinakamahabang Linggong Sunod-sunod",
+        "Present" => "Kasalukuyan",
+        "Excluding {days}" => "Hindi Kasama {days}",
+    ],
+    "fil_PH" => [
         "Total Contributions" => "Kabuuang Kontribusyon",
         "Current Streak" => "Kasalukuyang Streak",
         "Longest Streak" => "Pinakamahabang Streak",
@@ -239,10 +232,10 @@ return [
         "Total Contributions" => "कुल योगदान",
         "Current Streak" => "निरंतर दैनिक योगदान",
         "Longest Streak" => "सबसे लंबा दैनिक योगदान",
-        "Week Streak" => "सप्ताहिक योगदान",
-        "Longest Week Streak" => "दीर्घ साप्ताहिक योगदान",
+        "Week Streak" => "साप्ताहिक योगदान",
+        "Longest Week Streak" => "सबसे लंबा साप्ताहिक योगदान",
         "Present" => "आज तक",
-        "Excluding {days}" => "के सिवा {days}",
+        "Excluding {days}" => "{days} को छोड़कर",
     ],
     "ht" => [
         "Total Contributions" => "kontribisyon total",
@@ -326,6 +319,7 @@ return [
         "Excluding {days}" => "ಹೊರತುಪಡಿಸಿ {days}",
     ],
     "ko" => [
+        "date_format" => "[Y.]n.j",
         "Total Contributions" => "총 기여 수",
         "Current Streak" => "현재 연속 기여 수",
         "Longest Streak" => "최장 연속 기여 수",

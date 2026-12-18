@@ -3,19 +3,6 @@
 // mapping of theme colors given a theme name
 return [
     "default" => [
-        "background" => "#151515",
-        "border" => "#E4E2E2",
-        "stroke" => "#E4E2E2",
-        "ring" => "#FB8C00",
-        "fire" => "#FB8C00",
-        "currStreakNum" => "#FEFEFE",
-        "sideNums" => "#FEFEFE",
-        "currStreakLabel" => "#FB8C00",
-        "sideLabels" => "#FEFEFE",
-        "dates" => "#9E9E9E",
-        "excludeDaysLabel" => "#9E9E9E",
-    ],
-    "white" => [
         "background" => "#FFFEFE",
         "border" => "#E4E2E2",
         "stroke" => "#E4E2E2",
@@ -27,6 +14,19 @@ return [
         "sideLabels" => "#151515",
         "dates" => "#464646",
         "excludeDaysLabel" => "#464646",
+    ],
+    "dark" => [
+        "background" => "#151515",
+        "border" => "#E4E2E2",
+        "stroke" => "#E4E2E2",
+        "ring" => "#FB8C00",
+        "fire" => "#FB8C00",
+        "currStreakNum" => "#FEFEFE",
+        "sideNums" => "#FEFEFE",
+        "currStreakLabel" => "#FB8C00",
+        "sideLabels" => "#FEFEFE",
+        "dates" => "#9E9E9E",
+        "excludeDaysLabel" => "#9E9E9E",
     ],
     "highcontrast" => [
         "background" => "#000000",
@@ -2159,5 +2159,18 @@ return [
         "sideLabels" => "#7AA89F",
         "dates" => "#C4B28A",
         "excludeDaysLabel" => "#C8C093",
+    ],
+    "cozy-cat" => [
+        "background" => "#FFF8F0",
+        "border" => "#F2D7C4",
+        "stroke" => "#E8C2A8",
+        "ring" => "#F28C9B",
+        "fire" => "#F4A261",
+        "currStreakNum" => "#5B3A29",
+        "sideNums" => "#5B3A29",
+        "currStreakLabel" => "#E76F7E",
+        "sideLabels" => "#7A5440",
+        "dates" => "#A07D6A",
+        "excludeDaysLabel" => "#A07D6A",
     ],
 ];

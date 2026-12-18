@@ -1,7 +1,7 @@
 {
-  "name": "Dev Readme Streak",
-  "description": "🔥 Genera tarjetas de rachas de contribuciones para GitHub README - Parte de dev-readme-stats",
-  "repository": "https://github.com/alvar3zjos3/dev-readme-contributions/",
+  "name": "GitHub Readme Streak Stats",
+  "description": "🔥 Stay motivated and show off your contribution streak! 🌟 Display your total contributions, current streak, and longest streak on your GitHub profile README.",
+  "repository": "https://github.com/DenverCoder1/github-readme-streak-stats/",
   "logo": "https://i.imgur.com/Z4bDOxC.png",
   "keywords": ["github", "dynamic", "readme", "contributions", "streak", "stats"],
   "addons": [],
