@@ -27,7 +27,14 @@ test("Paquete de Vercel v3, recursos, rutas y función ejecutable", async (t) =>
   assert.match(html, /lang="es"/)
   assert.ok(!html.includes("privado"))
   assert.equal((await (await fetch(`${api.base}/health`)).json()).estado, "disponible")
-  assert.ok(existsSync(join(fn, "licencia-temas.txt")))
+  assert.equal(read(join(fn, "LICENSE")), read("LICENSE"))
+  for (const filename of ["plus-jakarta-sans.txt", "resvg.txt", "origen-resvg.txt"]) {
+    assert.equal(read(join(fn, "licenses", filename)), read(join("licenses", filename)))
+  }
+  for (const former of ["colors.json", "labels.json", "themes.json", "stats-palettes.json"]) {
+    assert.ok(!existsSync(join(fn, "src", former)), former)
+  }
+  assert.ok(!existsSync(join(fn, "licencia-temas.txt")))
   for (const layout of layoutIds) {
     const response = await fetch(`${api.base}/?user=ana&type=png&layout=${layout}&theme=stats-dracula`)
     assert.equal(response.status, 200)
@@ -91,15 +98,18 @@ test("Identidad propia, superficie pública y dependencias con integridad", () =
     for (const path of readdirSync(root, { recursive: true, encoding: "utf8" })) {
       if (!/\.(md|ts|svg|html|js|json|yml|css)$/.test(path)) continue
       const body = read(join(root, path))
-      assert.doesNotMatch(
-        body,
-        /DenverCoder1|github-readme-streak-stats|streak-stats\.demolab|\/demo\b|sampleStats|demoStats|fixture\.ts/i,
-      )
+      if (root !== "docs" || path !== "procedencia.md")
+        assert.doesNotMatch(
+          body,
+          /DenverCoder1|github-readme-streak-stats|streak-stats\.demolab|\/demo\b|sampleStats|demoStats|fixture\.ts/i,
+        )
       if (path.endsWith(".svg"))
         assert.doesNotMatch(body, /<script|foreignObject|\son\w+=|javascript:|href=/i)
     }
   }
-  assert.doesNotMatch(read("README.md"), /DenverCoder1|github-readme-streak-stats|\/demo\b/i)
+  assert.ok(read("README.md").includes("docs/procedencia.md"))
+  assert.ok(read("LICENSE").includes("Copyright (c) 2020 Jonah Lawrence"))
+  assert.equal(JSON.parse(read("package.json")).license, "MIT")
   const lock = JSON.parse(read("package-lock.json"))
   for (const [name, dep] of Object.entries(
     lock.packages as Record<string, { resolved: string; integrity: string; hasInstallScript?: boolean }>,

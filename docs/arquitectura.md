@@ -22,7 +22,11 @@ El [formulario](../client/app.ts) y el servidor comparten la [validación de col
 
 Cada diseño incluye su propia [animación CSS](../src/motion.ts) en el SVG. La política de seguridad permite las hojas de estilo internas por su huella SHA-256. Los valores del usuario quedan fuera de esas reglas. El SVG consulta `prefers-reduced-motion` y el editor marca la opción de desactivar las animaciones si el sistema lo solicita. Con `disable_animations=true` y en PNG se omiten las reglas de movimiento. La animación es local y no genera peticiones a GitHub.
 
+El [motor de temas](../src/themes.ts) construye las paletas locales al cargar el módulo. El servidor y el editor usan la misma correspondencia de [identificadores anteriores](../src/aliases.ts). La [auditoría de procedencia](procedencia.md) recoge las licencias y los cambios de compatibilidad.
+
 ## Del calendario a la tarjeta
+
+El motor convierte cada fecha a un número de día UTC y agrupa los días activos en un conjunto. En modo semanal cada semana se representa por su domingo. Un tramo empieza cuando no hay un periodo anterior contiguo. Gana el más largo y, en caso de empate, el primero en el tiempo. Los 28 días recientes se llenan con las cifras originales, sin sumar contribuciones por descansar.
 
 1. El servidor valida el perfil, las opciones y la lista de acceso antes de consultar la API GraphQL de GitHub. Solo usa el destino fijo de GitHub y rechaza redirecciones.
 2. Una consulta recupera el año actual y los años con actividad. El calendario se divide en ventanas anuales, sin cursor. Se solicitan hasta cuatro años por página y dos páginas simultáneas. Se valida cada día, los rangos y la identidad temporal de la cuenta. Cualquier página incompleta invalida el conjunto.

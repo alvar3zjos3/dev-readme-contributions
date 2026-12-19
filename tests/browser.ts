@@ -97,8 +97,10 @@ test("Generador en Chromium, sin credenciales ni datos de prueba en producción"
   assert.equal(await page.locator("#png").getAttribute("href"), `${base}/?user=ana&type=png`)
   await page.locator("#browse").click()
   assert.equal(await page.locator("#choices button").count(), 454)
-  await page.locator("#source").selectOption("stats")
-  assert.equal(await page.locator("#choices button").count(), 276)
+  await page.locator("#source").selectOption("degradado")
+  assert.equal(await page.locator("#choices button").count(), 158)
+  await page.locator("#search").fill("Ópalo_aurora")
+  assert.equal(await page.locator("#choices button").textContent(), "Ópalo Aurora")
   await page.locator("#search").fill("sin_resultados")
   assert.equal(await page.locator("#count").textContent(), "Sin resultados")
   await page.locator("#search").fill("stats_tokyonight")
@@ -108,7 +110,7 @@ test("Generador en Chromium, sin credenciales ni datos de prueba en producción"
       (v) => document.querySelector<HTMLTextAreaElement>("#code")?.value.includes(v),
       value,
     )
-  await hasOption("theme=stats-tokyonight")
+  await hasOption("theme=iris-prisma")
   assert.equal(await page.locator("input[name=layout]").count(), layoutIds.length)
   for (const name of layoutIds.slice(1)) {
     await page.locator(`[name=layout][value=${name}]`).check()
@@ -127,7 +129,7 @@ test("Generador en Chromium, sin credenciales ni datos de prueba en producción"
   await page.locator("#format").getByText("URL", { exact: true }).click()
   assert.match(await page.locator("#code").inputValue(), /^http:.*layout=compacta/)
   await page.locator("#browse").click()
-  await page.locator("#source").selectOption("local")
+  await page.locator("#source").selectOption("claro")
   await page.locator("#search").fill("papel")
   await page.locator("#choices button[value=papel]").click()
   await page.waitForFunction(() =>
@@ -162,13 +164,24 @@ test("Generador en Chromium, sin credenciales ni datos de prueba en producción"
   await page.getByText("Sin consulta activa").waitFor()
   assert.ok(await image.isHidden())
   mode = 200
+  for (const [locale, key] of [
+    ["zh", "zh-hans"],
+    ["sr", "sr-cyrl"],
+    ["mal", "ml"],
+    ["zh_Hant_TW", "zh-hant"],
+  ]) {
+    await page.goto(`${base}/generador?user=ana&locale=${locale}`)
+    await ready()
+    assert.equal(await page.locator("select[name=locale]").inputValue(), key)
+    await hasOption(`locale=${key}`)
+  }
   await page.goto(`${base}/generador?user=ana&theme=STATS_DRACULA&layout=compacta&locale=es`)
   await ready()
   assert.equal(
     await page.locator("#code").inputValue(),
-    `![Racha de ana](${base}/?user=ana&layout=compacta&theme=stats-dracula)`,
+    `![Racha de ana](${base}/?user=ana&layout=compacta&theme=violeta-grafito)`,
   )
-  assert.equal(await page.locator("#theme-name").textContent(), "Stats Dracula")
+  assert.equal(await page.locator("#theme-name").textContent(), "Violeta Grafito")
   await page.getByRole("button", { name: "Tema Órbita" }).click()
   await hasOption("layout=compacta)")
   await page.getByText("Semanal", { exact: true }).click()

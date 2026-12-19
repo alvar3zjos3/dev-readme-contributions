@@ -37,7 +37,7 @@ El español es el idioma predeterminado. Puedes indicar `locale=es` si ya lo usa
 | ------------------------------------------------------------------------------------------------------------------ | ---------------------------------------------------------------------------------------------------------------- |
 | ![Los últimos 28 días en una cuadrícula](docs/mosaico.svg)                                                         | ![Las métricas junto a sus fechas](docs/lista.svg)                                                               |
 
-[**Compacta · Stats Dracula**](https://dev-readme-contributions.vercel.app/generador?user=alvar3zjos3&layout=compacta&theme=stats-dracula) reúne las cifras en 112 píxeles de alto.
+[**Compacta · Violeta Grafito**](https://dev-readme-contributions.vercel.app/generador?user=alvar3zjos3&layout=compacta&theme=violeta-grafito) reúne las cifras en 112 píxeles de alto.
 
 ![Vista compacta de las contribuciones](docs/compacta.svg)
 
@@ -49,17 +49,19 @@ El español es el idioma predeterminado. Puedes indicar `locale=es` si ya lo usa
 
 **¿Qué quieres destacar?** Con Radar puedes ver qué días de la semana concentran más contribuciones. Fases muestra la constancia y Balance permite comparar los últimos 14 días con los 14 anteriores. [Aprende a leer cada gráfico](docs/faq.md#cómo-leo-el-gráfico).
 
-| [**Radar · Cobalto**](https://dev-readme-contributions.vercel.app/generador?user=alvar3zjos3&layout=radar&theme=cobalto)   | [**Fases · Órbita**](https://dev-readme-contributions.vercel.app/generador?user=alvar3zjos3&layout=fases)                                |
-| -------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------- |
-| ![Contribuciones agrupadas de lunes a domingo](docs/radar.svg)                                                             | ![Cuatro lunas con los días activos de cada semana](docs/fases.svg)                                                                      |
-| [**Ruta · Nube**](https://dev-readme-contributions.vercel.app/generador?user=alvar3zjos3&layout=ruta&theme=nube)           | [**Ascenso · Ocaso**](https://dev-readme-contributions.vercel.app/generador?user=alvar3zjos3&layout=ascenso&theme=ocaso)                 |
-| ![Recorrido de 28 días hasta el círculo de hoy](docs/ruta.svg)                                                             | ![Contribuciones acumuladas en escalones](docs/ascenso.svg)                                                                              |
-| [**Billete · Cobre**](https://dev-readme-contributions.vercel.app/generador?user=alvar3zjos3&layout=billete&theme=cobre)   | [**Panel · Tinta**](https://dev-readme-contributions.vercel.app/generador?user=alvar3zjos3&layout=panel&theme=tinta)                     |
-| ![Entrada con una barra por día y la racha destacada](docs/billete.svg)                                                    | ![Marcador de cifras con pestañas mecánicas](docs/panel.svg)                                                                             |
-| [**Medallas · Lirio**](https://dev-readme-contributions.vercel.app/generador?user=alvar3zjos3&layout=medallas&theme=lirio) | [**Balance · Stats Dracula**](https://dev-readme-contributions.vercel.app/generador?user=alvar3zjos3&layout=balance&theme=stats-dracula) |
-| ![Insignias para las contribuciones y las dos rachas](docs/medallas.svg)                                                   | ![Comparación de dos periodos de 14 días](docs/balance.svg)                                                                              |
+| [**Radar · Cobalto**](https://dev-readme-contributions.vercel.app/generador?user=alvar3zjos3&layout=radar&theme=cobalto)   | [**Fases · Órbita**](https://dev-readme-contributions.vercel.app/generador?user=alvar3zjos3&layout=fases)                                    |
+| -------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------- |
+| ![Contribuciones agrupadas de lunes a domingo](docs/radar.svg)                                                             | ![Cuatro lunas con los días activos de cada semana](docs/fases.svg)                                                                          |
+| [**Ruta · Nube**](https://dev-readme-contributions.vercel.app/generador?user=alvar3zjos3&layout=ruta&theme=nube)           | [**Ascenso · Ocaso**](https://dev-readme-contributions.vercel.app/generador?user=alvar3zjos3&layout=ascenso&theme=ocaso)                     |
+| ![Recorrido de 28 días hasta el círculo de hoy](docs/ruta.svg)                                                             | ![Contribuciones acumuladas en escalones](docs/ascenso.svg)                                                                                  |
+| [**Billete · Cobre**](https://dev-readme-contributions.vercel.app/generador?user=alvar3zjos3&layout=billete&theme=cobre)   | [**Panel · Tinta**](https://dev-readme-contributions.vercel.app/generador?user=alvar3zjos3&layout=panel&theme=tinta)                         |
+| ![Entrada con una barra por día y la racha destacada](docs/billete.svg)                                                    | ![Marcador de cifras con pestañas mecánicas](docs/panel.svg)                                                                                 |
+| [**Medallas · Lirio**](https://dev-readme-contributions.vercel.app/generador?user=alvar3zjos3&layout=medallas&theme=lirio) | [**Balance · Violeta Grafito**](https://dev-readme-contributions.vercel.app/generador?user=alvar3zjos3&layout=balance&theme=violeta-grafito) |
+| ![Insignias para las contribuciones y las dos rachas](docs/medallas.svg)                                                   | ![Comparación de dos periodos de 14 días](docs/balance.svg)                                                                                  |
 
-Las 16 tarjetas de ejemplo usan los mismos datos del 18 de diciembre de 2026. Puedes combinar cualquier diseño con los temas del [catálogo](docs/themes.md), incluidas las **276 paletas de Dev Readme Stats**. Los temas anteriores conservan sus identificadores. Si prefieres los colores de la versión anterior, añade `&theme=pulso`.
+Las 16 tarjetas de ejemplo usan los mismos datos del 18 de diciembre de 2026. Puedes combinarlas con cualquiera de los [454 temas](docs/themes.md). Filtra por fondo oscuro, claro, degradado o transparente. Prueba [Iris Prisma](https://dev-readme-contributions.vercel.app/generador?user=alvar3zjos3&theme=iris-prisma) o [Zafiro Porcelana](https://dev-readme-contributions.vercel.app/generador?user=alvar3zjos3&theme=zafiro-porcelana).
+
+Los enlaces anteriores siguen funcionando con colores renovados. Puedes buscar el identificador antiguo en el editor para ver su equivalente. Los colores que hayas indicado manualmente tienen prioridad.
 
 [Ver el editor en escritorio](docs/generador.png) · [Ver el editor en móvil](docs/movil.png) · [Iconos](docs/identidad.svg)
 
@@ -111,7 +113,7 @@ La Action de este repositorio escribe un SVG en el espacio de trabajo. Una image
   id: tarjeta
   uses: ./
   with:
-    options: user=alvar3zjos3&theme=radical
+    options: user=alvar3zjos3&theme=iris-prisma
     path: profile/racha.svg
     token: ${{ github.token }}
 ```
@@ -122,4 +124,4 @@ Desde otro repositorio sustituye `./` por `alvar3zjos3/dev-readme-contributions@
 
 [Guía de contribución](CONTRIBUTING.md) · [Conducta](CODE_OF_CONDUCT.md) · [Seguridad](SECURITY.md)
 
-La aplicación funciona de forma independiente. Las [paletas de Dev Readme Stats](licenses/dev-readme-stats.txt) y la [fuente Plus Jakarta Sans](licenses/plus-jakarta-sans.txt) se sirven localmente. La [licencia MIT](LICENSE) conserva la atribución de los datos de compatibilidad a Jonah Lawrence.
+El proyecto se distribuye bajo [licencia MIT](LICENSE). El [informe de procedencia](docs/procedencia.md) explica el origen de los datos, los cambios del motor y las licencias de las fuentes y del exportador PNG.

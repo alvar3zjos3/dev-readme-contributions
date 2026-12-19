@@ -1,6 +1,7 @@
-import colors from "./colors.json" with { type: "json" }
+import { resolveTheme } from "./aliases.ts"
+import { cssColors } from "./colors.ts"
 import { colorValue, validTitle } from "./fields.ts"
-import labels from "./labels.json" with { type: "json" }
+import { wording } from "./language.ts"
 import { themes } from "./themes.ts"
 
 export class Failure extends Error {
@@ -76,11 +77,11 @@ const allowed = new Set([
   ...keys,
 ])
 export function paletteFor(params: URLSearchParams) {
-  const theme = (params.get("theme") ?? "orbita").toLowerCase().replaceAll("_", "-")
+  const theme = resolveTheme(params.get("theme") ?? "orbita")
   if (!Object.hasOwn(themes, theme)) throw new Failure(400, "Elige un tema del catálogo.")
-  const palette = { ...themes[theme as keyof typeof themes] }
+  const palette = { ...themes[theme] }
   for (const k of keys) {
-    const value = colorValue(params.get(k) ?? palette[k], colors, k === "background")
+    const value = colorValue(params.get(k) ?? palette[k], cssColors, k === "background")
     if (!value)
       throw new Failure(
         400,
@@ -120,26 +121,20 @@ export function parse(params: URLSearchParams, now: Date) {
   const type = one("type", ["svg", "png", "json"])
   const requested = get("locale", "es").toLowerCase().replaceAll("_", "-")
   if (!/^[a-z]{2,3}(?:-[a-z]{4})?(?:-(?:[a-z]{2}|[0-9]{3}))?$/.test(requested)) throw invalid()
-  const base = requested.split("-")[0]
-  const alias = base === "sr" ? "sr-cyrl" : base === "zh" ? "zh-hans" : base
-  const key = [requested, requested.split("-").slice(0, 2).join("-"), alias].find((k) =>
-    Object.hasOwn(labels, k),
-  )
-  if (!key) throw new Failure(400, "El idioma de la tarjeta no está disponible.")
-  const text = [...labels[key as keyof typeof labels]]
-  for (const [name, index] of [
-    ["total_label", 0],
-    ["current_label", mode === "weekly" ? 3 : 1],
-    ["longest_label", mode === "weekly" ? 4 : 2],
+  const locale = requested.replace(/^mal(?=-|$)/, "ml")
+  const text = wording(locale, mode === "weekly")
+  if (!text) throw new Failure(400, "El idioma de la tarjeta no está disponible.")
+  for (const [name, field] of [
+    ["total_label", "total"],
+    ["current_label", "current"],
+    ["longest_label", "record"],
   ] as const) {
-    const title = params.get(name)
-    if (title !== null) {
-      if (!validTitle(title))
-        throw new Failure(400, "Escribe un título de entre 1 y 32 caracteres, sin controles de texto.")
-      text[index] = title.trim()
-    }
+    const value = params.get(name)
+    if (value === null) continue
+    if (!validTitle(value))
+      throw new Failure(400, "Escribe un título de entre 1 y 32 caracteres, sin controles de texto.")
+    text[field] = value.trim()
   }
-  const locale = requested === "mal" ? "ml" : requested
   try {
     Intl.getCanonicalLocales(locale)
   } catch {
@@ -179,7 +174,7 @@ export function parse(params: URLSearchParams, now: Date) {
   ]
   if (excluded.includes(-1) || excluded.length === 7 || (mode === "weekly" && excluded.length))
     throw new Failure(400, "Revisa los días de descanso en la racha diaria.")
-  const format = get("date_format", text[7])
+  const format = get("date_format", locale.split("-")[0] === "es" ? "j M[ Y]" : "")
   if (
     format.length > 24 ||
     !/^[-djmMnFYy /.,]*(?:\[[-djmMnFYy /.,]+\][-djmMnFYy /.,]*)?$/.test(format) ||

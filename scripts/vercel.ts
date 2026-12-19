@@ -26,6 +26,7 @@ try {
     "tsconfig.build.json",
     "vercel.json",
     "licenses",
+    "LICENSE",
     "src",
     "client",
     "public",

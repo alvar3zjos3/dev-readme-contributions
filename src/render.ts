@@ -14,7 +14,6 @@ export function render(s: Stats, o: Options, previous?: string) {
   const gradient = stops.length
     ? `<defs><linearGradient id="degradado" gradientTransform="rotate(${angle} .5 .5)">${stops.map((stop, i) => `<stop offset="${i / (stops.length - 1)}" stop-color="${stop}"/>`).join("")}</linearGradient></defs>`
     : ""
-  const weekly = s.mode === "weekly"
   const spanish = o.locale.split("-")[0] === "es"
   const empty = spanish ? "Sin actividad" : "—"
   const range = (run: Stats["currentStreak"]) =>
@@ -29,12 +28,12 @@ export function render(s: Stats, o: Options, previous?: string) {
   })
   const rows = [
     {
-      label: o.text[0],
+      label: o.text.total,
       value: s.totalContributions,
       detail: s.firstContribution ? (spanish ? "Desde " : "") + date(s.firstContribution, o) : empty,
     },
-    { label: o.text[weekly ? 3 : 1], value: s.currentStreak.length, detail: range(s.currentStreak) },
-    { label: o.text[weekly ? 4 : 2], value: s.longestStreak.length, detail: range(s.longestStreak) },
+    { label: o.text.current, value: s.currentStreak.length, detail: range(s.currentStreak) },
+    { label: o.text.record, value: s.longestStreak.length, detail: range(s.longestStreak) },
   ]
   let desc = rows
     .filter((_, i) => !o.hidden[i])
@@ -220,7 +219,7 @@ export function render(s: Stats, o: Options, previous?: string) {
   )
   if (excluded.length)
     body += text(
-      o.text[5].replace("{days}", excluded.join(o.text[6])),
+      `${o.text.rest}: ${new Intl.ListFormat(o.locale, { style: "short", type: "unit" }).format(excluded)}`,
       22,
       height - 11,
       p.excludeDaysLabel,
@@ -228,7 +227,7 @@ export function render(s: Stats, o: Options, previous?: string) {
       446,
     )
   return `<svg xmlns="http://www.w3.org/2000/svg" width="${o.width}" height="${o.height}" role="img" aria-labelledby="titulo detalle" lang="${escapeXml(o.locale)}">
-  <title id="titulo">${escapeXml(o.text[0])} · @${escapeXml(o.user)}</title><desc id="detalle">${escapeXml(stamp ? `${stamp}. ${desc}` : desc)}</desc>${style}${gradient}
+  <title id="titulo">${escapeXml(o.text.total)} · @${escapeXml(o.user)}</title><desc id="detalle">${escapeXml(stamp ? `${stamp}. ${desc}` : desc)}</desc>${style}${gradient}
   <rect x=".5" y=".5" width="${o.width - 1}" height="${o.height - 1}" rx="${o.radius}" fill="${background}" stroke="${o.border ? p.border : "none"}"/>
   <svg aria-hidden="true" width="100%" height="100%" viewBox="0 0 495 ${height}" font-family="DejaVu Sans, Arial, sans-serif">${body}</svg>
 </svg>`
