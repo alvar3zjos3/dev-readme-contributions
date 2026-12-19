@@ -14,7 +14,7 @@ Abre `http://localhost:3000`. El formulario se abre sin credenciales. Para recom
 
 Ejecuta `npm run check` y `npm audit` antes de abrir un PR. Para la prueba del navegador instala Chromium con `npx playwright install chromium` o define `CHROMIUM_PATH` con la ruta del ejecutable. Ejecuta `npm run test:browser`. Las pruebas usan datos simulados y no necesitan secretos.
 
-Para cambiar el catálogo edita `src/themes.json` y ejecuta `npm run docs`. Comprueba la tarjeta en pantalla estrecha y ancha. Describe qué resolviste, cómo lo probaste y cualquier incompatibilidad. Revisa el [código de conducta](CODE_OF_CONDUCT.md) y la [guía de seguridad](SECURITY.md).
+Para cambiar el catálogo edita `src/themes.ts` y ejecuta `npm run docs`. Conserva los nombres de entrada publicados en `src/aliases.ts` si cambias un identificador. Consulta el [informe de procedencia](docs/procedencia.md) antes de incorporar material externo. Comprueba la tarjeta en pantalla estrecha y ancha. Describe qué resolviste, cómo lo probaste y cualquier incompatibilidad. Revisa el [código de conducta](CODE_OF_CONDUCT.md) y la [guía de seguridad](SECURITY.md).
 
 ## Integración y versiones
 

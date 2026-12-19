@@ -3,12 +3,12 @@ import { createHash } from "node:crypto"
 import { readFileSync } from "node:fs"
 import { test } from "node:test"
 import { type Icon, icon, icons } from "../src/icons.ts"
-import labels from "../src/labels.json" with { type: "json" }
+import { languages } from "../src/language.ts"
 import { authorize, Failure, layoutIds, parse } from "../src/options.ts"
 import { render } from "../src/render.ts"
 import { calculate, shift } from "../src/streak.ts"
 import { escapeXml } from "../src/svg.ts"
-import { collection, themeName, themes } from "../src/themes.ts"
+import { themeName, themes } from "../src/themes.ts"
 import { clock } from "./fixture.ts"
 
 const opts = (extra = "") => parse(new URLSearchParams(`user=Ana${extra}`), clock())
@@ -110,10 +110,10 @@ test("Toda la iconografía usa la misma cuadrícula segura", () => {
 })
 test("Los 454 temas y 68 idiomas mantienen un SVG seguro", () => {
   assert.equal(Object.keys(themes).length, 454)
-  assert.equal(Object.keys(labels).length, 68)
+  assert.equal(languages.length, 68)
   for (const q of [
     ...Object.keys(themes).map((s) => `&theme=${s}`),
-    ...Object.keys(labels).map((s) => `&locale=${s}`),
+    ...languages.map((s) => `&locale=${s}`),
     "&locale=sr",
     "&locale=zh",
     "&locale=es-ES",
@@ -132,11 +132,11 @@ for (const theme of ["papel", "pulso", "contraste"])
     assert.equal(createHash("sha256").update(svg).digest("hex"), expected[theme])
   })
 
-test("Las paletas locales conservan sus identificadores y las importadas son distinguibles", () => {
+test("Órbita es la paleta inicial y los enlaces anteriores siguen funcionando", () => {
   assert.equal(themeName("orbita"), "Órbita")
-  assert.equal(collection.size, 276)
-  assert.equal([...collection].filter((id) => id.startsWith("stats-")).length, 73)
-  assert.equal(themeName("stats-tokyonight"), "Stats Tokyonight")
+  assert.equal(themeName("azafran-carbon"), "Azafrán Carbón")
+  assert.deepEqual(opts("&theme=stats-github-dark").palette, themes["zafiro-carbon"])
+  assert.deepEqual(opts("&theme=white").palette, themes["zafiro-porcelana"])
   assert.deepEqual(opts().palette, themes.orbita)
   assert.notDeepEqual(opts("&theme=STATS_TOKYONIGHT").palette, opts("&theme=tokyonight").palette)
   assert.equal(opts().layout, "panorama")
@@ -185,7 +185,7 @@ test("Los textos de las tres métricas son independientes de los colores y de ot
       assert.doesNotMatch(result, unsafe)
     }
   }
-  assert.equal(opts().text[1], "Racha actual")
+  assert.equal(opts().text.current, "Racha actual")
   assert.throws(() => opts("&currStreakLabel=La+mejor+racha"), /color del título.*current_label/)
   assert.throws(() => opts("&current_label=%E2%80%AEtexto"), Failure)
   assert.throws(() => opts(`&total_label=${"a".repeat(33)}`), Failure)
@@ -243,7 +243,7 @@ test("Cada diseño admite una única métrica y omite la serie cuando se oculta 
       const svg = render(stats, o)
       assert.doesNotMatch(svg, unsafe)
       const detail = svg.match(/<desc id="detalle">(.+?)<\/desc>/)?.[1] ?? ""
-      for (const [i, label] of o.text.slice(0, 3).entries())
+      for (const [i, label] of [o.text.total, o.text.current, o.text.record].entries())
         assert.equal(detail.includes(label), i === visible, layout)
       if (visible !== 0) assert.equal(render({ ...stats, recent: Array(28).fill(321) }, o), svg, layout)
     }

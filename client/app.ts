@@ -1,4 +1,4 @@
-import { colorValue, validTitle } from "../src/fields.js"
+import { colorValue, localeKey, validTitle } from "../src/fields.js"
 import { refresh, retryDelay, type State, UpdateError } from "./live.js"
 
 const el = <T extends HTMLElement>(id: string) => document.getElementById(id) as T
@@ -38,6 +38,16 @@ for (const field of form.querySelectorAll("input,select")) {
   let val = original.get(field.name)
   if (!val) continue
   if (field.name === "theme" || field.name === "locale") val = val.toLowerCase().replaceAll("_", "-")
+  if (field === theme) {
+    const legacy = val
+    val =
+      [...theme.options].find((option) => option.dataset.aliases?.split(" ").includes(legacy))?.value ??
+      legacy
+  }
+  if (field.name === "locale" && field instanceof HTMLSelectElement) {
+    const choices = new Set([...field.options].map((option) => option.value))
+    val = localeKey(val, choices) ?? val
+  }
   if (
     field instanceof HTMLInputElement &&
     field.type === "radio" &&
@@ -90,7 +100,7 @@ function code() {
         ? `<img src="${safe}" alt="Racha de ${user}">`
         : link
 }
-const names = el("tones").dataset.names?.split(" ") ?? []
+const names = new Set(el("tones").dataset.names?.split(" "))
 const colorControls = Array.from(form.querySelectorAll<HTMLInputElement>("[data-picker]"), (picker) => {
   const key = picker.dataset.picker ?? ""
   const input = el<HTMLInputElement>(key)
@@ -330,7 +340,12 @@ function showThemes() {
   const fragment = document.createDocumentFragment()
   for (const item of theme.options) {
     if (source.value && source.value !== item.dataset.source) continue
-    if (!normalize(item.text).includes(query) && !normalize(item.value).includes(query)) continue
+    if (
+      !normalize(item.text).includes(query) &&
+      !normalize(item.value).includes(query) &&
+      !item.dataset.aliases?.split(" ").some((id) => normalize(id).includes(query))
+    )
+      continue
     const button = document.createElement("button")
     button.type = "button"
     button.value = item.value

@@ -304,9 +304,9 @@ test("El límite del proceso acota la carga incluso con cabeceras de origen vari
 
 test("Los días de descanso y la paleta elegida quedan en el SVG", () => {
   const custom = parse(new URLSearchParams("user=ana&exclude_days=Sat,Sun&theme=papel"), clock())
-  assert.equal(custom.palette.background, "#F6F9FC")
+  assert.equal(custom.palette.background, "#f6f9fc")
   assert.deepEqual(custom.excluded, [6, 0])
   const svg = render(calculate(new Map(), custom), custom)
   assert.match(svg, /Descanso: sáb.*dom/)
-  assert.match(svg, /#F6F9FC/)
+  assert.match(svg, /#f6f9fc/)
 })

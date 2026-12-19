@@ -1,46 +1,78 @@
 import { type Options, week } from "./options.ts"
 
-export function shift(date: string, n: number) {
-  const d = new Date(`${date}T00:00:00Z`)
-  d.setUTCDate(d.getUTCDate() + n)
-  return d.toISOString().slice(0, 10)
-}
-const dayOfWeek = (date: string) => new Date(`${date}T00:00:00Z`).getUTCDay()
 export type Calendar = Map<string, number>
-type Run = { start: string | null; end: string | null; length: number }
-const empty = (): Run => ({ start: null, end: null, length: 0 })
+const dayMs = 86_400_000
+const ordinal = (iso: string) => Date.parse(`${iso}T00:00:00Z`) / dayMs
+const isoDay = (day: number) => new Date(day * dayMs).toISOString().slice(0, 10)
+const weekday = (day: number) => new Date(day * dayMs).getUTCDay()
+
+export function shift(date: string, n: number) {
+  return isoDay(ordinal(date) + n)
+}
+
+type Interval = { from: number; through: number }
+function describe(interval: Interval | undefined, stride: number) {
+  if (!interval) return { start: null, end: null, length: 0 }
+  return {
+    start: isoDay(interval.from),
+    end: isoDay(interval.through),
+    length: 1 + (interval.through - interval.from) / stride,
+  }
+}
+
 export function calculate(calendar: Calendar, { today, mode, excluded }: Options) {
-  const weekly = mode === "weekly"
-  const period = (date: string) => (weekly ? shift(date, -dayOfWeek(date)) : date)
-  let total = 0,
-    first: string | null = null,
-    current = empty(),
-    longest = empty()
-  const periods = new Map<string, number>()
-  for (const date of [...calendar.keys()].sort()) {
-    if (date > today) break
-    const count = calendar.get(date) ?? 0
-    if (count && !first) first = date
-    total += count
-    const key = period(date)
-    periods.set(key, (periods.get(key) ?? 0) + count)
+  const cutoff = ordinal(today)
+  const stride = mode === "weekly" ? 7 : 1
+  const bucket = (day: number) => (stride === 1 ? day : day - weekday(day))
+  const recent = Array<number>(28).fill(0)
+  const active = new Set<number>()
+  let totalContributions = 0
+  let firstContribution: string | null = null
+  for (const [date, count] of calendar) {
+    if (!count || date > today) continue
+    const day = ordinal(date)
+    if (!Number.isInteger(day)) throw new RangeError("Fecha de actividad inválida.")
+    totalContributions += count
+    if (firstContribution === null || date < firstContribution) firstContribution = date
+    const index = recent.length - 1 - (cutoff - day)
+    if (index >= 0) recent[index] = count
+    active.add(bucket(day))
   }
-  // Recorremos también los huecos sin actividad. El periodo en curso sigue abierto.
-  const last = period(today)
-  for (let key = first ? period(first) : last; key <= last; key = shift(key, weekly ? 7 : 1)) {
-    if (periods.get(key) || (!weekly && current.length > 0 && excluded.includes(dayOfWeek(key)))) {
-      current = { start: current.start ?? key, end: key, length: current.length + 1 }
-      if (current.length > longest.length) longest = current
-    } else if (key !== last) current = empty()
+
+  // Los descansos solo pueden prolongar una racha iniciada por una contribución.
+  // Set también visita los días añadidos durante la iteración, incluidos descansos consecutivos.
+  if (stride === 1 && excluded.length) {
+    const rest = new Set(excluded)
+    for (const start of active) {
+      const next = start + 1
+      if (next <= cutoff && rest.has(weekday(next))) active.add(next)
+    }
   }
-  const recent = Array.from({ length: 28 }, (_, i) => calendar.get(shift(today, i - 27)) ?? 0)
+
+  // Solo los periodos sin predecesor abren un tramo. Cada tramo se visita una vez.
+  const last = bucket(cutoff)
+  let current: Interval | undefined
+  let best: Interval | undefined
+  for (const from of active) {
+    if (active.has(from - stride)) continue
+    let through = from
+    while (active.has(through + stride)) through += stride
+    const length = through - from
+    if (
+      !best ||
+      length > best.through - best.from ||
+      (length === best.through - best.from && from < best.from)
+    )
+      best = { from, through }
+    if (through >= last - stride) current = { from, through }
+  }
   return {
     recent,
     mode,
-    totalContributions: total,
-    firstContribution: first,
-    currentStreak: current,
-    longestStreak: longest,
+    totalContributions,
+    firstContribution,
+    currentStreak: describe(current, stride),
+    longestStreak: describe(best, stride),
     excludedDays: excluded.map((i) => week[i]),
   }
 }

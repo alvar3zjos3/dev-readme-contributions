@@ -1,10 +1,11 @@
 import { copyFileSync, cpSync, mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs"
 import { join } from "node:path"
-import colorsList from "../src/colors.json" with { type: "json" }
+import { aliases } from "../src/aliases.ts"
+import { cssColors } from "../src/colors.ts"
 import { type Icon, icon } from "../src/icons.ts"
-import labels from "../src/labels.json" with { type: "json" }
+import { languages } from "../src/language.ts"
 import { colorNames, paletteFor } from "../src/options.ts"
-import { collection, names as highlights, themeName, themes } from "../src/themes.ts"
+import { family, names as highlights, themeName, themes } from "../src/themes.ts"
 import { layouts, relief } from "./design.ts"
 
 const output = join(".vercel", "output")
@@ -43,7 +44,10 @@ mkdirSync(join(assets, "src"), { recursive: true })
 copyFileSync(join("dist", "src", "fields.js"), join(assets, "src", "fields.js"))
 for (const file of ["app.js", "live.js"]) copyFileSync(join("dist", "client", file), join(assets, file))
 for (const file of ["app.css", "icon.svg"]) copyFileSync(join("public", file), join(assets, file))
-copyFileSync("licenses/dev-readme-stats.txt", join(fn, "licencia-temas.txt"))
+copyFileSync("LICENSE", join(fn, "LICENSE"))
+mkdirSync(join(fn, "licenses"))
+for (const name of ["plus-jakarta-sans.txt", "resvg.txt", "origen-resvg.txt"])
+  copyFileSync(join("licenses", name), join(fn, "licenses", name))
 const fontDir = join("node_modules", "@fontsource-variable", "plus-jakarta-sans")
 copyFileSync(
   join(fontDir, "files", "plus-jakarta-sans-latin-wght-normal.woff2"),
@@ -60,12 +64,7 @@ for (const file of ["DejaVuSans.ttf", "DejaVuSans-Bold.ttf"])
   copyFileSync(join(font, "ttf", file), join(fn, font, "ttf", file))
 copyFileSync(join(font, "LICENSE"), join(fn, font, "LICENSE"))
 const names = new Intl.DisplayNames(["es"], { type: "language" })
-const locales = [
-  "es",
-  ...Object.keys(labels)
-    .filter((x) => x !== "es")
-    .sort(),
-]
+const locales = ["es", ...languages.filter((x) => x !== "es").sort()]
 const themeInfo = (id: string) => {
   if (!/^[a-z0-9-]+$/.test(id)) throw new Error("Identificador de tema no válido.")
   const t = paletteFor(new URLSearchParams({ theme: id }))
@@ -81,7 +80,7 @@ const paletas = Object.keys(highlights).map((key) => {
 const html = readFileSync("public/index.html", "utf8")
   .replace(/<!-- i:(\w+) -->/g, (_, name) => icon(name as Icon, 18))
   .replace("<!-- RELIEVE -->", relief())
-  .replace("NOMBRES_CSS", colorsList.join(" "))
+  .replace("NOMBRES_CSS", [...cssColors].join(" "))
   .replace("<!-- DISENOS -->", layouts())
   .replace("<!-- PALETAS -->", paletas.join(""))
   .replace(
@@ -89,13 +88,13 @@ const html = readFileSync("public/index.html", "utf8")
     Object.keys(themes)
       .map((k) => {
         const { palette, tones } = themeInfo(k)
-        return `<option value="${k}" data-palette="${palette.join(" ")}" data-tones="${tones.join(" ")}" data-source="${collection.has(k) ? "stats" : "local"}">${themeName(k)}</option>`
+        return `<option value="${k}" data-palette="${palette.join(" ")}" data-tones="${tones.join(" ")}" data-source="${family(themes[k].background)}" data-aliases="${aliases.get(k)?.join(" ") ?? ""}">${themeName(k)}</option>`
       })
       .join(""),
   )
   .replace(
     "<!-- IDIOMAS -->",
-    locales.map((k) => `<option value="${k}">${names.of(k === "mal" ? "ml" : k)} (${k})</option>`).join(""),
+    locales.map((k) => `<option value="${k}">${names.of(k)} (${k})</option>`).join(""),
   )
   .replace(
     "<!-- COLORES -->",

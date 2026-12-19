@@ -1,0 +1,4 @@
+El paquete @resvg/resvg-wasm 2.6.2 se incluye sin modificar para exportar PNG.
+El código fuente de esta versión está disponible bajo MPL-2.0 en
+https://github.com/thx/resvg-js/tree/9ca058462ac529120c8cc84ddcd6fef644cc5406
+Consulta el texto de la licencia en resvg.txt.

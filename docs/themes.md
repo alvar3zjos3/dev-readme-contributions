@@ -1,464 +1,466 @@
 # Catálogo de temas
 
-En el [generador](https://dev-readme-contributions.vercel.app/), abre **Ver todos**. Puedes buscar por nombre o identificador y filtrar por colección. Hay 454 temas. Si omites el parámetro, se usa Órbita. Para cambiar el tema en un enlace, añade `&theme=nube`. Se aceptan guiones bajos en lugar de guiones y se ignoran las mayúsculas.
+En el [generador](https://dev-readme-contributions.vercel.app/), abre **Ver todos**. Puedes buscar por nombre o identificador y filtrar por fondo. Hay 454 temas. Si omites el parámetro, se usa Órbita. Para cambiar el tema en un enlace, añade `&theme=nube`. Se aceptan guiones bajos en lugar de guiones y se ignoran las mayúsculas.
 
-Las 276 paletas de [Dev Readme Stats](https://github.com/alvar3zjos3/dev-readme-stats/blob/7b382e626ed39bba0cad5fd22a517b961223e720/themes/index.js) se incluyen localmente con su [licencia MIT](../licenses/dev-readme-stats.txt). Si el identificador ya existía, la versión importada lleva el prefijo `stats-`. Así puedes elegir entre `dracula` y `stats-dracula`. Los colores de título, icono y texto se asignan a cifras, actividad y etiquetas.
+El [motor de color](../src/themes.ts) combina 26 parejas de pigmentos y 17 acabados. Junto con las 12 composiciones base hay 161 fondos oscuros, 134 claros, 158 degradados y uno transparente. En este último, comprueba el contraste sobre el fondo de tu perfil.
 
-| Tema                          | Colección        | Fondo                        | Icono       | Actividad   |
-| ----------------------------- | ---------------- | ---------------------------- | ----------- | ----------- |
-| `orbita`                      | Contributions    | `30,#16162d,#1b1b38,#29214b` | `#BFB1FF`   | `#9184FF`   |
-| `nube`                        | Contributions    | `#F5F8FF`                    | `#4344A8`   | `#4073E4`   |
-| `ocaso`                       | Contributions    | `#2C1924`                    | `#FFB788`   | `#FF777F`   |
-| `tinta`                       | Contributions    | `#0E1018`                    | `#CFD7FF`   | `#A7B2D3`   |
-| `cobalto`                     | Contributions    | `#0D2145`                    | `#9FBAFF`   | `#5FAAFF`   |
-| `cobre`                       | Contributions    | `#2D201C`                    | `#FFD18F`   | `#F89A57`   |
-| `lirio`                       | Contributions    | `#F8F3FF`                    | `#6C32BA`   | `#9C55CF`   |
-| `rosa`                        | Contributions    | `#FFF2F6`                    | `#9B214F`   | `#DE4682`   |
-| `pulso`                       | Contributions    | `#111F26`                    | `#B9FA79`   | `#67DCCE`   |
-| `papel`                       | Contributions    | `#F6F9FC`                    | `#126546`   | `#146185`   |
-| `contraste`                   | Contributions    | `#000000`                    | `#FFFF00`   | `#00FFFF`   |
-| `default`                     | Contributions    | `#FFFEFE`                    | `#FB8C00`   | `#FB8C00`   |
-| `dark`                        | Contributions    | `#151515`                    | `#FB8C00`   | `#FB8C00`   |
-| `highcontrast`                | Contributions    | `#000000`                    | `#FB8C00`   | `#FB8C00`   |
-| `transparent`                 | Contributions    | `#0000`                      | `#006AFF`   | `#006AFF`   |
-| `radical`                     | Contributions    | `#141321`                    | `#FE428E`   | `#FE428E`   |
-| `merko`                       | Contributions    | `#0A0F0B`                    | `#ABD200`   | `#ABD200`   |
-| `gruvbox`                     | Contributions    | `#282828`                    | `#FABD2F`   | `#FABD2F`   |
-| `gruvbox-duo`                 | Contributions    | `#0000`                      | `#FABD2F`   | `#FABD2F`   |
-| `tokyonight`                  | Contributions    | `#1A1B27`                    | `#70A5FD`   | `#70A5FD`   |
-| `tokyonight-duo`              | Contributions    | `#0000`                      | `#70A5FD`   | `#70A5FD`   |
-| `onedark`                     | Contributions    | `#282C34`                    | `#E4BF7A`   | `#E4BF7A`   |
-| `onedark-duo`                 | Contributions    | `#0000`                      | `#E4BF7A`   | `#E4BF7A`   |
-| `cobalt`                      | Contributions    | `#0000`                      | `#E683D9`   | `#E683D9`   |
-| `synthwave`                   | Contributions    | `#2B213A`                    | `#E2E9EC`   | `#E2E9EC`   |
-| `dracula`                     | Contributions    | `#282A36`                    | `#FF6E96`   | `#FF6E96`   |
-| `prussian`                    | Contributions    | `#172F45`                    | `#BDDFFF`   | `#BDDFFF`   |
-| `monokai`                     | Contributions    | `#272822`                    | `#EB1F6A`   | `#EB1F6A`   |
-| `vue`                         | Contributions    | `#FFFEFE`                    | `#41B883`   | `#41B883`   |
-| `vue-dark`                    | Contributions    | `#273849`                    | `#41B883`   | `#41B883`   |
-| `shades-of-purple`            | Contributions    | `#2D2B55`                    | `#FAD000`   | `#FAD000`   |
-| `nightowl`                    | Contributions    | `#011627`                    | `#C792EA`   | `#C792EA`   |
-| `buefy`                       | Contributions    | `#FFFFFF`                    | `#7957D5`   | `#7957D5`   |
-| `buefy-dark`                  | Contributions    | `#1A1B27`                    | `#7957D5`   | `#7957D5`   |
-| `blue-green`                  | Contributions    | `#040F0F`                    | `#2F97C1`   | `#2F97C1`   |
-| `algolia`                     | Contributions    | `#050F2C`                    | `#00AEFF`   | `#00AEFF`   |
-| `great-gatsby`                | Contributions    | `#000`                       | `#FFA726`   | `#FFA726`   |
-| `darcula`                     | Contributions    | `#242424`                    | `#BA5F17`   | `#BA5F17`   |
-| `bear`                        | Contributions    | `#1F2023`                    | `#E03C8A`   | `#E03C8A`   |
-| `solarized-dark`              | Contributions    | `#002B36`                    | `#268BD2`   | `#268BD2`   |
-| `solarized-light`             | Contributions    | `#FDF6E3`                    | `#268BD2`   | `#268BD2`   |
-| `chartreuse-dark`             | Contributions    | `#000`                       | `#7FFF00`   | `#7FFF00`   |
-| `nord`                        | Contributions    | `#2E3440`                    | `#81A1C1`   | `#81A1C1`   |
-| `gotham`                      | Contributions    | `#0C1014`                    | `#2AA889`   | `#2AA889`   |
-| `material`                    | Contributions    | `#263238`                    | `#80CBC4`   | `#80CBC4`   |
-| `material-palenight`          | Contributions    | `#292D3E`                    | `#C792EA`   | `#C792EA`   |
-| `graywhite`                   | Contributions    | `#FFFFFF`                    | `#24292E`   | `#24292E`   |
-| `vision-friendly-dark`        | Contributions    | `#000000`                    | `#FFB000`   | `#FFB000`   |
-| `ayu-mirage`                  | Contributions    | `#1F2430`                    | `#F4CD7C`   | `#F4CD7C`   |
-| `midnight-purple`             | Contributions    | `#000000`                    | `#9745F5`   | `#9745F5`   |
-| `calm`                        | Contributions    | `#373F51`                    | `#E07A5F`   | `#E07A5F`   |
-| `flag-india`                  | Contributions    | `#FFFFFF`                    | `#FF8F1C`   | `#FF8F1C`   |
-| `omni`                        | Contributions    | `#191622`                    | `#FF79C6`   | `#FF79C6`   |
-| `react`                       | Contributions    | `#20232A`                    | `#61DAFB`   | `#61DAFB`   |
-| `jolly`                       | Contributions    | `#291B3E`                    | `#FF64DA`   | `#FF64DA`   |
-| `maroongold`                  | Contributions    | `#260000`                    | `#F7EF8A`   | `#F7EF8A`   |
-| `yeblu`                       | Contributions    | `#002046`                    | `#FFFF00`   | `#FFFF00`   |
-| `blueberry`                   | Contributions    | `#242938`                    | `#82AAFF`   | `#82AAFF`   |
-| `blueberry-duo`               | Contributions    | `#0000`                      | `#82AAFF`   | `#82AAFF`   |
-| `slateorange`                 | Contributions    | `#36393F`                    | `#FAA627`   | `#FAA627`   |
-| `kacho-ga`                    | Contributions    | `#402B23`                    | `#BF4A3F`   | `#BF4A3F`   |
-| `ads-juicy-fresh`             | Contributions    | `#0D0C15`                    | `#81FF00`   | `#81FF00`   |
-| `black-ice`                   | Contributions    | `#151515`                    | `#00E7FF`   | `#00E7FF`   |
-| `soft-green`                  | Contributions    | `#222428`                    | `#00DC4D`   | `#00DC4D`   |
-| `blood`                       | Contributions    | `#FFF`                       | `#FF5F5F`   | `#357291`   |
-| `blood-dark`                  | Contributions    | `#142B37`                    | `#FF5F5F`   | `#357291`   |
-| `green-nur`                   | Contributions    | `#0A1E17`                    | `#5AFFC8`   | `#5AFFC8`   |
-| `neon-dark`                   | Contributions    | `#020200`                    | `#E41D44`   | `#E41D44`   |
-| `neon-palenight`              | Contributions    | `#212237`                    | `#E41D44`   | `#E41D44`   |
-| `dark-smoky`                  | Contributions    | `#0B0C10`                    | `#EDF5E1`   | `#EDF5E1`   |
-| `monokai-metallian`           | Contributions    | `#1F222E`                    | `#FC9867`   | `#FC9867`   |
-| `city-lights`                 | Contributions    | `#1D252C`                    | `#718CA1`   | `#718CA1`   |
-| `blux`                        | Contributions    | `#263D46`                    | `#018596`   | `#28ECFA`   |
-| `earth`                       | Contributions    | `#1E1615`                    | `#C48519`   | `#C48519`   |
-| `deepblue`                    | Contributions    | `#165795`                    | `#37DD57`   | `#1CD577`   |
-| `holi-theme`                  | Contributions    | `#030314`                    | `#D6E7FF`   | `#D6E7FF`   |
-| `ayu-light`                   | Contributions    | `#FAFAFA`                    | `#FF9940`   | `#FF9940`   |
-| `javascript`                  | Contributions    | `#F7DF1E`                    | `#000000`   | `#000000`   |
-| `javascript-dark`             | Contributions    | `#000000`                    | `#F7DF1E`   | `#F7DF1E`   |
-| `noctis-minimus`              | Contributions    | `#1B2932`                    | `#D3B692`   | `#D3B692`   |
-| `github-dark`                 | Contributions    | `#0D1117`                    | `#39D353`   | `#1F6FEB`   |
-| `github-dark-blue`            | Contributions    | `#0D1117`                    | `#1F6FEB`   | `#58A6FF`   |
-| `github-light`                | Contributions    | `#FFFFFF`                    | `#39D353`   | `#39D353`   |
-| `elegant`                     | Contributions    | `#03071E`                    | `#CA6702`   | `#E85D04`   |
-| `leafy`                       | Contributions    | `#081C15`                    | `#ABCDEF`   | `#ABCDEF`   |
-| `navy-gear`                   | Contributions    | `#000021`                    | `#1FA0DD`   | `#1FA0DD`   |
-| `hacker`                      | Contributions    | `#000000`                    | `#20C20E`   | `#20C20E`   |
-| `garden`                      | Contributions    | `#094A4A`                    | `#D2DD3B`   | `#D2DD3B`   |
-| `github-green-purple`         | Contributions    | `#000`                       | `#7FFF00`   | `#7FFF00`   |
-| `icegray`                     | Contributions    | `#FFFFFF`                    | `#686868`   | `#969696`   |
-| `neon-blurange`               | Contributions    | `#030D6B`                    | `#FB750B`   | `#FB750B`   |
-| `yellowdark`                  | Contributions    | `#000000`                    | `#FFEF00`   | `#FF8000`   |
-| `java-dark`                   | Contributions    | `#000000`                    | `#F89820`   | `#F89820`   |
-| `android-dark`                | Contributions    | `#000000`                    | `#3DDC84`   | `#3DDC84`   |
-| `deuteranopia-friendly-theme` | Contributions    | `#000000`                    | `#E69F00`   | `#E69F00`   |
-| `windows-dark`                | Contributions    | `#000000`                    | `#00A4EF`   | `#00A4EF`   |
-| `git-dark`                    | Contributions    | `#000000`                    | `#F05033`   | `#F05033`   |
-| `python-dark`                 | Contributions    | `#000000`                    | `#FFD43B`   | `#FFD43B`   |
-| `sea`                         | Contributions    | `#1565C0`                    | `#FFFFFF`   | `#FFFFFF`   |
-| `sea-dark`                    | Contributions    | `#00C0FF`                    | `#000000`   | `#000000`   |
-| `violet-dark`                 | Contributions    | `#000000`                    | `#FF0089`   | `#FF0089`   |
-| `horizon`                     | Contributions    | `#1C1E26`                    | `#E95678`   | `#E95678`   |
-| `modern-lilac`                | Contributions    | `#0A0E12`                    | `#5D417A`   | `#5D417A`   |
-| `modern-lilac2`               | Contributions    | `#0A0E12`                    | `#5D417A`   | `#5D417A`   |
-| `halloween`                   | Contributions    | `#1C1A2B`                    | `#FDEF49`   | `#FDEF49`   |
-| `violet-punch`                | Contributions    | `#000000`                    | `#3934DD`   | `#D0DDAD`   |
-| `submarine-flowers`           | Contributions    | `#013E4E`                    | `#FF8888`   | `#FF8888`   |
-| `rising-sun`                  | Contributions    | `#0C1116`                    | `#F6882B`   | `#F6882B`   |
-| `gruvbox-light`               | Contributions    | `#FBF1C7`                    | `#B57614`   | `#B57614`   |
-| `outrun`                      | Contributions    | `#141439`                    | `#FFCC00`   | `#FFCC00`   |
-| `ocean-dark`                  | Contributions    | `#151A28`                    | `#8957B2`   | `#8957B2`   |
-| `discord-old-blurple`         | Contributions    | `#2C2F33`                    | `#7289DA`   | `#7289DA`   |
-| `aura-dark`                   | Contributions    | `#252334`                    | `#FF7372`   | `#FF7372`   |
-| `panda`                       | Contributions    | `#31353A`                    | `#19F9D899` | `#19F9D899` |
-| `cobalt2`                     | Contributions    | `#193549`                    | `#FFC600`   | `#FFC600`   |
-| `swift`                       | Contributions    | `#F7F7F7`                    | `#000000`   | `#000000`   |
-| `aura`                        | Contributions    | `#15141B`                    | `#A277FF`   | `#A277FF`   |
-| `apprentice`                  | Contributions    | `#262626`                    | `#FFFFFF`   | `#FFFFFF`   |
-| `moltack`                     | Contributions    | `#F5E1C0`                    | `#86092C`   | `#86092C`   |
-| `codestackr`                  | Contributions    | `#09131B`                    | `#FF652F`   | `#FF652F`   |
-| `rose-pine`                   | Contributions    | `#191724`                    | `#9CCFD8`   | `#9CCFD8`   |
-| `date-night`                  | Contributions    | `#170F0C`                    | `#DA7885`   | `#DA7885`   |
-| `one-dark-pro`                | Contributions    | `#23272E`                    | `#61AFEF`   | `#61AFEF`   |
-| `rose`                        | Contributions    | `#E9D8D4`                    | `#8D192B`   | `#8D192B`   |
-| `neon`                        | Contributions    | `#000000`                    | `#00EAD3`   | `#00EAD3`   |
-| `sunset-gradient`             | Contributions    | `45,8A2386,E94056,F27120`    | `#FB8C00`   | `#FB8C00`   |
-| `ocean-gradient`              | Contributions    | `90,0093EA,80D0C8,80D0C8`    | `#FFFFFF`   | `#FFFFFF`   |
-| `ambient-gradient`            | Contributions    | `35,4158D0,C850C0,FFCC70`    | `#FFFFFF`   | `#FFFFFF`   |
-| `catppuccin-latte`            | Contributions    | `#EFF1F5`                    | `#179299`   | `#179299`   |
-| `catppuccin-frappe`           | Contributions    | `#303446`                    | `#81C8BE`   | `#81C8BE`   |
-| `catppuccin-macchiato`        | Contributions    | `#24273A`                    | `#8BD5CA`   | `#8BD5CA`   |
-| `catppuccin-mocha`            | Contributions    | `#1E1E2E`                    | `#94E2D5`   | `#94E2D5`   |
-| `burnt-neon`                  | Contributions    | `#0D1117`                    | `#FE25B1`   | `#622B53`   |
-| `humoris`                     | Contributions    | `#DFAF77`                    | `#683C2C`   | `#191419`   |
-| `shadow-red`                  | Contributions    | `#FFFFFF00`                  | `#4F0000`   | `#9A0000`   |
-| `shadow-green`                | Contributions    | `#FFFFFF00`                  | `#003D00`   | `#007A00`   |
-| `shadow-blue`                 | Contributions    | `#FFFFFF00`                  | `#004450`   | `#00779A`   |
-| `shadow-orange`               | Contributions    | `#FFFFFF00`                  | `#834400`   | `#BB5502`   |
-| `shadow-purple`               | Contributions    | `#FFFFFF00`                  | `#570182`   | `#6F42C1`   |
-| `shadow-brown`                | Contributions    | `#FFFFFF00`                  | `#31312D`   | `#7D6642`   |
-| `github-dark-dimmed`          | Contributions    | `#24292F`                    | `#539BF5`   | `#539BF5`   |
-| `blue-navy`                   | Contributions    | `#000000`                    | `#82AAFF`   | `#82AAFF`   |
-| `calm-pink`                   | Contributions    | `#2B2D40`                    | `#E07A5F`   | `#E07A5F`   |
-| `whatsapp-light`              | Contributions    | `#FFFFFF`                    | `#008069`   | `#121B22`   |
-| `whatsapp-dark`               | Contributions    | `#121B22`                    | `#273741`   | `#E3E7EA`   |
-| `carbonfox`                   | Contributions    | `#161616`                    | `#25BE6AC8` | `#25BE6A`   |
-| `dawnfox`                     | Contributions    | `#FAF4ED`                    | `#618774C8` | `#618774`   |
-| `dayfox`                      | Contributions    | `#F6F2EE`                    | `#396847C8` | `#396847`   |
-| `duskfox`                     | Contributions    | `#232136`                    | `#A3BE8CC8` | `#A3BE8C`   |
-| `nightfox`                    | Contributions    | `#192330`                    | `#6C9581C8` | `#81B29A`   |
-| `nordfox`                     | Contributions    | `#2E3440`                    | `#A3BE8CC8` | `#A3BE8C`   |
-| `terafox`                     | Contributions    | `#152528`                    | `#7AA4A1C8` | `#7AA4A1`   |
-| `iceberg`                     | Contributions    | `#1E2132`                    | `#84A0C6`   | `#84A0C6`   |
-| `whatsapp-light2`             | Contributions    | `#FFFFFF`                    | `#767B7D`   | `#767B7D`   |
-| `whatsapp-dark2`              | Contributions    | `#0B141B`                    | `#858A8D`   | `#858A8D`   |
-| `travelers-theme`             | Contributions    | `#150E1F`                    | `#F28157`   | `#F28157`   |
-| `youtube-dark`                | Contributions    | `#0F0F0F`                    | `#FFFFFF`   | `#FFFFFF`   |
-| `meta-light`                  | Contributions    | `#FFFFFF`                    | `#0081FB`   | `#006EE9`   |
-| `meta-dark`                   | Contributions    | `#1C2B33`                    | `#0081FB`   | `#006EE9`   |
-| `dark-minimalist`             | Contributions    | `#211F27`                    | `#D484F4`   | `#D484F4`   |
-| `telegram`                    | Contributions    | `#FFFFFF`                    | `#0088CC`   | `#179CDE`   |
-| `taiga`                       | Contributions    | `#031B1B`                    | `#1F8F92`   | `#1FBABE`   |
-| `telegram-gradient`           | Contributions    | `45,0088CC,179CDE`           | `#FFFFFF`   | `#FFFFFF`   |
-| `microsoft`                   | Contributions    | `#FFFFFF`                    | `#7FBA00`   | `#F25022`   |
-| `microsoft-dark`              | Contributions    | `#000000`                    | `#7FBA00`   | `#F25022`   |
-| `hacker-inverted`             | Contributions    | `#20C20E`                    | `#000000`   | `#000000`   |
-| `rust-ferris-dark`            | Contributions    | `#000000`                    | `#F49600`   | `#F66200`   |
-| `rust-ferris-light`           | Contributions    | `#FFFFFF`                    | `#F49600`   | `#F66200`   |
-| `cyber-streakglow`            | Contributions    | `42,E20FEB,0D00EB`           | `#5AEB59`   | `#DDEB00`   |
-| `vitesse`                     | Contributions    | `#000000`                    | `#4D9375`   | `#CB7676`   |
-| `everforest-dark`             | Contributions    | `#2D353B`                    | `#A7C080`   | `#A7C080`   |
-| `nord-aurora`                 | Contributions    | `#4C566A`                    | `#A3BE8C`   | `#BF616A`   |
-| `dark-aura`                   | Contributions    | `#760A11`                    | `#C1184E`   | `#EB4511`   |
-| `everforest-light`            | Contributions    | `#F2F4EF`                    | `#7F9C6F`   | `#7F9C6F`   |
-| `oceanic-next`                | Contributions    | `#1B2B34`                    | `#6699CC`   | `#EC5F67`   |
-| `sakura-x`                    | Contributions    | `#1A1B26`                    | `#9D4EDD`   | `#E5C07B`   |
-| `kanagawa-paper`              | Contributions    | `#1F1F28`                    | `#7FB4CA`   | `#E46876`   |
-| `cozy-cat`                    | Contributions    | `#FFF8F0`                    | `#F28C9B`   | `#F4A261`   |
-| `stats-default`               | Dev Readme Stats | `#151515`                    | `#fff`      | `#79ff97`   |
-| `white`                       | Dev Readme Stats | `#fffefe`                    | `#2f80ed`   | `#4c71f2`   |
-| `default-repocard`            | Dev Readme Stats | `#151515`                    | `#fff`      | `#79ff97`   |
-| `stats-transparent`           | Dev Readme Stats | `#ffffff00`                  | `#006AFF`   | `#0579C3`   |
-| `stats-shadow-red`            | Dev Readme Stats | `#ffffff00`                  | `#9A0000`   | `#4F0000`   |
-| `stats-shadow-green`          | Dev Readme Stats | `#ffffff00`                  | `#007A00`   | `#003D00`   |
-| `stats-shadow-blue`           | Dev Readme Stats | `#ffffff00`                  | `#00779A`   | `#004450`   |
-| `stats-dark`                  | Dev Readme Stats | `#151515`                    | `#fff`      | `#79ff97`   |
-| `stats-radical`               | Dev Readme Stats | `#141321`                    | `#fe428e`   | `#f8d847`   |
-| `stats-merko`                 | Dev Readme Stats | `#0a0f0b`                    | `#abd200`   | `#b7d364`   |
-| `stats-gruvbox`               | Dev Readme Stats | `#282828`                    | `#fabd2f`   | `#fe8019`   |
-| `stats-gruvbox-light`         | Dev Readme Stats | `#fbf1c7`                    | `#b57614`   | `#af3a03`   |
-| `stats-tokyonight`            | Dev Readme Stats | `#1a1b27`                    | `#70a5fd`   | `#bf91f3`   |
-| `stats-onedark`               | Dev Readme Stats | `#282c34`                    | `#e4bf7a`   | `#8eb573`   |
-| `stats-cobalt`                | Dev Readme Stats | `#193549`                    | `#e683d9`   | `#0480ef`   |
-| `stats-synthwave`             | Dev Readme Stats | `#2b213a`                    | `#e2e9ec`   | `#ef8539`   |
-| `stats-highcontrast`          | Dev Readme Stats | `#000`                       | `#e7f216`   | `#00ffff`   |
-| `stats-dracula`               | Dev Readme Stats | `#282a36`                    | `#ff6e96`   | `#79dafa`   |
-| `stats-prussian`              | Dev Readme Stats | `#172f45`                    | `#bddfff`   | `#38a0ff`   |
-| `stats-monokai`               | Dev Readme Stats | `#272822`                    | `#eb1f6a`   | `#e28905`   |
-| `stats-vue`                   | Dev Readme Stats | `#fffefe`                    | `#41b883`   | `#41b883`   |
-| `stats-vue-dark`              | Dev Readme Stats | `#273849`                    | `#41b883`   | `#41b883`   |
-| `stats-shades-of-purple`      | Dev Readme Stats | `#2d2b55`                    | `#fad000`   | `#b362ff`   |
-| `stats-nightowl`              | Dev Readme Stats | `#011627`                    | `#c792ea`   | `#ffeb95`   |
-| `stats-buefy`                 | Dev Readme Stats | `#ffffff`                    | `#7957d5`   | `#ff3860`   |
-| `stats-blue-green`            | Dev Readme Stats | `#040f0f`                    | `#2f97c1`   | `#f5b700`   |
-| `stats-algolia`               | Dev Readme Stats | `#050F2C`                    | `#00AEFF`   | `#2DDE98`   |
-| `stats-great-gatsby`          | Dev Readme Stats | `#000000`                    | `#ffa726`   | `#ffb74d`   |
-| `stats-darcula`               | Dev Readme Stats | `#242424`                    | `#BA5F17`   | `#84628F`   |
-| `stats-bear`                  | Dev Readme Stats | `#1f2023`                    | `#e03c8a`   | `#00AEFF`   |
-| `stats-solarized-dark`        | Dev Readme Stats | `#002b36`                    | `#268bd2`   | `#b58900`   |
-| `stats-solarized-light`       | Dev Readme Stats | `#fdf6e3`                    | `#268bd2`   | `#b58900`   |
-| `stats-chartreuse-dark`       | Dev Readme Stats | `#000`                       | `#7fff00`   | `#00AEFF`   |
-| `stats-nord`                  | Dev Readme Stats | `#2e3440`                    | `#81a1c1`   | `#88c0d0`   |
-| `stats-gotham`                | Dev Readme Stats | `#0c1014`                    | `#2aa889`   | `#599cab`   |
-| `stats-material-palenight`    | Dev Readme Stats | `#292d3e`                    | `#c792ea`   | `#89ddff`   |
-| `stats-graywhite`             | Dev Readme Stats | `#ffffff`                    | `#24292e`   | `#24292e`   |
-| `stats-vision-friendly-dark`  | Dev Readme Stats | `#000000`                    | `#ffb000`   | `#785ef0`   |
-| `stats-ayu-mirage`            | Dev Readme Stats | `#1f2430`                    | `#f4cd7c`   | `#73d0ff`   |
-| `stats-midnight-purple`       | Dev Readme Stats | `#000000`                    | `#9745f5`   | `#9f4bff`   |
-| `stats-calm`                  | Dev Readme Stats | `#373f51`                    | `#e07a5f`   | `#edae49`   |
-| `stats-flag-india`            | Dev Readme Stats | `#ffffff`                    | `#ff8f1c`   | `#250E62`   |
-| `stats-omni`                  | Dev Readme Stats | `#191622`                    | `#FF79C6`   | `#e7de79`   |
-| `stats-react`                 | Dev Readme Stats | `#20232a`                    | `#61dafb`   | `#61dafb`   |
-| `stats-jolly`                 | Dev Readme Stats | `#291B3E`                    | `#ff64da`   | `#a960ff`   |
-| `stats-maroongold`            | Dev Readme Stats | `#260000`                    | `#F7EF8A`   | `#F7EF8A`   |
-| `stats-yeblu`                 | Dev Readme Stats | `#002046`                    | `#ffff00`   | `#ffff00`   |
-| `stats-blueberry`             | Dev Readme Stats | `#242938`                    | `#82aaff`   | `#89ddff`   |
-| `stats-slateorange`           | Dev Readme Stats | `#36393f`                    | `#faa627`   | `#faa627`   |
-| `stats-kacho-ga`              | Dev Readme Stats | `#402b23`                    | `#bf4a3f`   | `#a64833`   |
-| `stats-outrun`                | Dev Readme Stats | `#141439`                    | `#ffcc00`   | `#ff1aff`   |
-| `stats-ocean-dark`            | Dev Readme Stats | `#151A28`                    | `#8957B2`   | `#FFFFFF`   |
-| `stats-city-lights`           | Dev Readme Stats | `#1D252C`                    | `#5D8CB3`   | `#4798FF`   |
-| `stats-github-dark`           | Dev Readme Stats | `#0D1117`                    | `#58A6FF`   | `#1F6FEB`   |
-| `stats-github-dark-dimmed`    | Dev Readme Stats | `#24292F`                    | `#539bf5`   | `#539bf5`   |
-| `stats-discord-old-blurple`   | Dev Readme Stats | `#2C2F33`                    | `#7289DA`   | `#7289DA`   |
-| `stats-aura-dark`             | Dev Readme Stats | `#252334`                    | `#ff7372`   | `#6cffd0`   |
-| `stats-panda`                 | Dev Readme Stats | `#31353a`                    | `#19f9d899` | `#19f9d899` |
-| `stats-noctis-minimus`        | Dev Readme Stats | `#1b2932`                    | `#d3b692`   | `#72b7c0`   |
-| `stats-cobalt2`               | Dev Readme Stats | `#193549`                    | `#ffc600`   | `#ffffff`   |
-| `stats-swift`                 | Dev Readme Stats | `#f7f7f7`                    | `#000000`   | `#f05237`   |
-| `stats-aura`                  | Dev Readme Stats | `#15141b`                    | `#a277ff`   | `#ffca85`   |
-| `stats-apprentice`            | Dev Readme Stats | `#262626`                    | `#ffffff`   | `#ffffaf`   |
-| `stats-moltack`               | Dev Readme Stats | `#F5E1C0`                    | `#86092C`   | `#86092C`   |
-| `stats-codestackr`            | Dev Readme Stats | `#09131B`                    | `#ff652f`   | `#FFE400`   |
-| `stats-rose-pine`             | Dev Readme Stats | `#191724`                    | `#9ccfd8`   | `#ebbcba`   |
-| `stats-catppuccin-latte`      | Dev Readme Stats | `#eff1f5`                    | `#137980`   | `#8839ef`   |
-| `stats-catppuccin-mocha`      | Dev Readme Stats | `#1e1e2e`                    | `#94e2d5`   | `#cba6f7`   |
-| `stats-date-night`            | Dev Readme Stats | `#170F0C`                    | `#DA7885`   | `#BB8470`   |
-| `stats-one-dark-pro`          | Dev Readme Stats | `#23272E`                    | `#61AFEF`   | `#C678DD`   |
-| `stats-rose`                  | Dev Readme Stats | `#e9d8d4`                    | `#8d192b`   | `#B71F36`   |
-| `holi`                        | Dev Readme Stats | `#030314`                    | `#5FABEE`   | `#5FABEE`   |
-| `stats-neon`                  | Dev Readme Stats | `#000000`                    | `#00EAD3`   | `#00EAD3`   |
-| `stats-blue-navy`             | Dev Readme Stats | `#000000`                    | `#82AAFF`   | `#82AAFF`   |
-| `stats-calm-pink`             | Dev Readme Stats | `#2b2d40`                    | `#e07a5f`   | `#ebcfb2`   |
-| `stats-ambient-gradient`      | Dev Readme Stats | `35,4158d0,c850c0,ffcc70`    | `#ffffff`   | `#ffffff`   |
-| `neon-emerald`                | Dev Readme Stats | `#eaf0f1`                    | `#69ad36`   | `#36ad4a`   |
-| `sonic-platinum`              | Dev Readme Stats | `#141514`                    | `#4868b9`   | `#6c48b9`   |
-| `stellar-titanium`            | Dev Readme Stats | `#b6c3fc`                    | `#263d96`   | `#522696`   |
-| `solar-coral`                 | Dev Readme Stats | `#b3d9e9`                    | `#4117ab`   | `#9917ab`   |
-| `twilight-silver`             | Dev Readme Stats | `#2c2025`                    | `#8725cf`   | `#cf25b1`   |
-| `stellar-crimson`             | Dev Readme Stats | `#ded5e8`                    | `#29a01c`   | `#1ca05e`   |
-| `pastel-bronze`               | Dev Readme Stats | `#272528`                    | `#e9d376`   | `#bae976`   |
-| `quantum-copper`              | Dev Readme Stats | `#e1e6dd`                    | `#84382d`   | `#846c2d`   |
-| `stellar-amber`               | Dev Readme Stats | `#191a14`                    | `#e94bfa`   | `#fa4ba2`   |
-| `cosmic-titanium`             | Dev Readme Stats | `#99a0cd`                    | `#141466`   | `#451466`   |
-| `stellar-platinum`            | Dev Readme Stats | `#0e0d0b`                    | `#915ebf`   | `#bf5eb3`   |
-| `retro-coral`                 | Dev Readme Stats | `#ced7a8`                    | `#2b3150`   | `#3c2b50`   |
-| `retro-platinum`              | Dev Readme Stats | `#edc9cc`                    | `#745343`   | `#747043`   |
-| `sonic-topaz`                 | Dev Readme Stats | `#272a1f`                    | `#be599c`   | `#be595f`   |
-| `velvet-amethyst`             | Dev Readme Stats | `#e6e0e1`                    | `#3e7b3c`   | `#3c7b60`   |
-| `velvet-silver`               | Dev Readme Stats | `#d7c8c9`                    | `#7ab02d`   | `#2db02f`   |
-| `cosmic-onyx`                 | Dev Readme Stats | `#9acfbe`                    | `#7642af`   | `#af42a7`   |
-| `retro-amethyst`              | Dev Readme Stats | `#11110f`                    | `#89a9fd`   | `#b089fd`   |
-| `forest-topaz`                | Dev Readme Stats | `#302b2b`                    | `#1fcae8`   | `#1f52e8`   |
-| `stellar-pearl`               | Dev Readme Stats | `#1d1b22`                    | `#8c59f1`   | `#e759f1`   |
-| `solar-quartz`                | Dev Readme Stats | `#151413`                    | `#5ce56a`   | `#5ce5bc`   |
-| `pastel-topaz`                | Dev Readme Stats | `#d6c2f3`                    | `#67422d`   | `#67652d`   |
-| `twilight-pearl`              | Dev Readme Stats | `#e2e6e9`                    | `#6e1633`   | `#6e2e16`   |
-| `cyber-platinum`              | Dev Readme Stats | `#161313`                    | `#b99147`   | `#9cb947`   |
-| `retro-amber`                 | Dev Readme Stats | `#9fccc8`                    | `#349a6a`   | `#348d9a`   |
-| `solar-onyx`                  | Dev Readme Stats | `#a3a0df`                    | `#7a4363`   | `#7a4443`   |
-| `retro-topaz`                 | Dev Readme Stats | `#131616`                    | `#4af859`   | `#4af8c2`   |
-| `velvet-bronze`               | Dev Readme Stats | `#a2afd5`                    | `#335560`   | `#333a60`   |
-| `electric-titanium`           | Dev Readme Stats | `#1a1919`                    | `#b3cf59`   | `#6ccf59`   |
-| `stellar-quartz`              | Dev Readme Stats | `#101116`                    | `#bdee43`   | `#57ee43`   |
-| `midnight-bronze`             | Dev Readme Stats | `#2f322d`                    | `#6ff240`   | `#40f27c`   |
-| `pastel-onyx`                 | Dev Readme Stats | `#1e241a`                    | `#7596fb`   | `#a475fb`   |
-| `dawn-emerald`                | Dev Readme Stats | `#171811`                    | `#51f8d6`   | `#51b5f8`   |
-| `dusk-sapphire`               | Dev Readme Stats | `#f4f4f4`                    | `#7b7046`   | `#667b46`   |
-| `dawn-jade`                   | Dev Readme Stats | `#292c24`                    | `#61f365`   | `#61f3bd`   |
-| `stellar-bronze`              | Dev Readme Stats | `#e2e7e1`                    | `#80442b`   | `#80772b`   |
-| `forest-copper`               | Dev Readme Stats | `#bdf1a9`                    | `#119b42`   | `#119b95`   |
-| `solar-bronze`                | Dev Readme Stats | `#1a201e`                    | `#3ee926`   | `#26e983`   |
-| `lunar-onyx`                  | Dev Readme Stats | `#0f0f0b`                    | `#c3408b`   | `#c34340`   |
-| `electric-amber`              | Dev Readme Stats | `#fdf8f8`                    | `#a95ea4`   | `#a95e77`   |
-| `retro-copper`                | Dev Readme Stats | `#101112`                    | `#a2f551`   | `#51f563`   |
-| `crystal-jade`                | Dev Readme Stats | `#fcf7f7`                    | `#672662`   | `#67263a`   |
-| `dusk-onyx`                   | Dev Readme Stats | `#acbdd0`                    | `#2d9650`   | `#2d9690`   |
-| `lunar-coral`                 | Dev Readme Stats | `#daafc9`                    | `#463b72`   | `#673b72`   |
-| `dusk-platinum`               | Dev Readme Stats | `#2b2c31`                    | `#278aea`   | `#3a27ea`   |
-| `pastel-coral`                | Dev Readme Stats | `#c5ced3`                    | `#633632`   | `#635332`   |
-| `solar-indigo`                | Dev Readme Stats | `#acb1d5`                    | `#622d1c`   | `#62571c`   |
-| `dawn-crimson`                | Dev Readme Stats | `#c2d5d4`                    | `#286d45`   | `#286b6d`   |
-| `quantum-bronze`              | Dev Readme Stats | `#e6ebea`                    | `#17366e`   | `#2c176e`   |
-| `cosmic-coral`                | Dev Readme Stats | `#0e0e0d`                    | `#bf2d86`   | `#bf2d2f`   |
-| `twilight-bronze`             | Dev Readme Stats | `#fdebe5`                    | `#a69246`   | `#7fa646`   |
-| `stellar-indigo`              | Dev Readme Stats | `#d9dbd3`                    | `#3da570`   | `#3d9ca5`   |
-| `ocean-onyx`                  | Dev Readme Stats | `#16131b`                    | `#5ab8fd`   | `#5e5afd`   |
-| `lunar-pearl`                 | Dev Readme Stats | `#211f1c`                    | `#5256b6`   | `#8a52b6`   |
-| `electric-jade`               | Dev Readme Stats | `#232322`                    | `#af71c8`   | `#c871ae`   |
-| `dawn-platinum`               | Dev Readme Stats | `#111011`                    | `#e8eb5d`   | `#92eb5d`   |
-| `sonic-violet`                | Dev Readme Stats | `#181c15`                    | `#b82cdf`   | `#df2c9a`   |
-| `cosmic-jade`                 | Dev Readme Stats | `#cfbeac`                    | `#0e6815`   | `#0e684b`   |
-| `neon-platinum`               | Dev Readme Stats | `#d5fbe2`                    | `#177a2f`   | `#177a6a`   |
-| `solar-platinum`              | Dev Readme Stats | `#dcdee4`                    | `#733b70`   | `#733b4e`   |
-| `electric-crimson`            | Dev Readme Stats | `#1c1d14`                    | `#2db878`   | `#2da4b8`   |
-| `midnight-jade`               | Dev Readme Stats | `#191d1b`                    | `#7380e1`   | `#a873e1`   |
-| `pastel-jade`                 | Dev Readme Stats | `#0c0b0d`                    | `#58b5c1`   | `#5876c1`   |
-| `electric-quartz`             | Dev Readme Stats | `#2f2728`                    | `#f76f6a`   | `#f7c46a`   |
-| `crystal-bronze`              | Dev Readme Stats | `#181c19`                    | `#cd4bb2`   | `#cd4b63`   |
-| `ocean-violet`                | Dev Readme Stats | `#1d211d`                    | `#45eaa4`   | `#45cdea`   |
-| `stellar-onyx`                | Dev Readme Stats | `#1b1822`                    | `#1796b3`   | `#1738b3`   |
-| `forest-violet`               | Dev Readme Stats | `#fddbf1`                    | `#2a612e`   | `#2a614f`   |
-| `twilight-violet`             | Dev Readme Stats | `#28232f`                    | `#1339b3`   | `#4c13b3`   |
-| `cosmic-bronze`               | Dev Readme Stats | `#272828`                    | `#52a5f9`   | `#6452f9`   |
-| `dusk-pearl`                  | Dev Readme Stats | `#ca9ddc`                    | `#7e1c71`   | `#7e1c36`   |
-| `desert-jade`                 | Dev Readme Stats | `#161515`                    | `#21b8fb`   | `#2135fb`   |
-| `stellar-jade`                | Dev Readme Stats | `#131715`                    | `#30f5ee`   | `#3086f5`   |
-| `dawn-indigo`                 | Dev Readme Stats | `#adbcda`                    | `#136e49`   | `#135d6e`   |
-| `twilight-coral`              | Dev Readme Stats | `#cec7c5`                    | `#2b5944`   | `#2b5159`   |
-| `dawn-gold`                   | Dev Readme Stats | `#fcdde3`                    | `#751f40`   | `#75321f`   |
-| `quantum-gold`                | Dev Readme Stats | `#d3dfb9`                    | `#40632c`   | `#2c6338`   |
-| `cyber-sapphire`              | Dev Readme Stats | `#fef5be`                    | `#837025`   | `#5d8325`   |
-| `retro-violet`                | Dev Readme Stats | `#202220`                    | `#fe5523`   | `#fed923`   |
-| `pastel-emerald`              | Dev Readme Stats | `#b8bddd`                    | `#9b3953`   | `#9b5a39`   |
-| `cosmic-crimson`              | Dev Readme Stats | `#1c171e`                    | `#b2e675`   | `#75e67d`   |
-| `crystal-emerald`             | Dev Readme Stats | `#2c2727`                    | `#dd446c`   | `#dd7844`   |
-| `cyber-silver`                | Dev Readme Stats | `#f9c8b0`                    | `#533254`   | `#543240`   |
-| `crystal-titanium`            | Dev Readme Stats | `#f8f1fb`                    | `#2c9548`   | `#2c9587`   |
-| `midnight-ruby`               | Dev Readme Stats | `#cbf6c2`                    | `#1e5055`   | `#1e2f55`   |
-| `cyber-jade`                  | Dev Readme Stats | `#d0bbad`                    | `#7b652b`   | `#607b2b`   |
-| `twilight-copper`             | Dev Readme Stats | `#1a201e`                    | `#cd72af`   | `#cd7279`   |
-| `cosmic-pearl`                | Dev Readme Stats | `#e1e4cc`                    | `#2ca425`   | `#25a46a`   |
-| `lunar-sapphire`              | Dev Readme Stats | `#1b1a1a`                    | `#b73f54`   | `#b7723f`   |
-| `retro-sapphire`              | Dev Readme Stats | `#d3def5`                    | `#357c7d`   | `#35507d`   |
-| `velvet-topaz`                | Dev Readme Stats | `#2e2e2d`                    | `#f03d76`   | `#f06f3d`   |
-| `velvet-pearl`                | Dev Readme Stats | `#1d141b`                    | `#b0dc32`   | `#4adc32`   |
-| `electric-indigo`             | Dev Readme Stats | `#e2e3d1`                    | `#925568`   | `#926655`   |
-| `electric-gold`               | Dev Readme Stats | `#16171c`                    | `#8cd937`   | `#37d944`   |
-| `forest-ruby`                 | Dev Readme Stats | `#c9f9f4`                    | `#1e5633`   | `#1e5654`   |
-| `cosmic-platinum`             | Dev Readme Stats | `#d0e0a2`                    | `#689c47`   | `#479c59`   |
-| `dawn-coral`                  | Dev Readme Stats | `#b0b2ef`                    | `#4e7815`   | `#157817`   |
-| `neon-jade`                   | Dev Readme Stats | `#e8e9e9`                    | `#526e3d`   | `#3d6e45`   |
-| `lunar-crimson`               | Dev Readme Stats | `#edacd7`                    | `#462a5e`   | `#5e2a57`   |
-| `forest-indigo`               | Dev Readme Stats | `#c1eadc`                    | `#63720f`   | `#27720f`   |
-| `twilight-topaz`              | Dev Readme Stats | `#202929`                    | `#f4205f`   | `#f46020`   |
-| `ocean-gold`                  | Dev Readme Stats | `#2e2e2e`                    | `#4826df`   | `#b826df`   |
-| `ocean-quartz`                | Dev Readme Stats | `#d7d2cd`                    | `#3c8264`   | `#3c7682`   |
-| `crystal-platinum`            | Dev Readme Stats | `#c9bdf9`                    | `#520f0b`   | `#523a0b`   |
-| `lunar-bronze`                | Dev Readme Stats | `#e4f5e7`                    | `#333f56`   | `#3c3356`   |
-| `retro-ruby`                  | Dev Readme Stats | `#252424`                    | `#c98349`   | `#c1c949`   |
-| `retro-indigo`                | Dev Readme Stats | `#edb7d1`                    | `#693d44`   | `#69503d`   |
-| `crystal-sapphire`            | Dev Readme Stats | `#2e2e2f`                    | `#f36b5f`   | `#f3c45f`   |
-| `sonic-sapphire`              | Dev Readme Stats | `#e0d0e2`                    | `#128d39`   | `#128d82`   |
-| `sonic-jade`                  | Dev Readme Stats | `#a8ccb1`                    | `#2694a9`   | `#2645a9`   |
-| `twilight-sapphire`           | Dev Readme Stats | `#dfc4b1`                    | `#6e2732`   | `#6e4627`   |
-| `cosmic-amber`                | Dev Readme Stats | `#252220`                    | `#db405e`   | `#db7f40`   |
-| `lunar-copper`                | Dev Readme Stats | `#b0fae2`                    | `#6faf4b`   | `#4baf63`   |
-| `cosmic-violet`               | Dev Readme Stats | `#0d0d0c`                    | `#50df1e`   | `#1edf60`   |
-| `cyber-emerald`               | Dev Readme Stats | `#f2e0ee`                    | `#4d32b2`   | `#9932b2`   |
-| `velvet-ruby`                 | Dev Readme Stats | `#242525`                    | `#2bc7dc`   | `#2b5ddc`   |
-| `stellar-silver`              | Dev Readme Stats | `#d2c3f3`                    | `#a5381b`   | `#a58b1b`   |
-| `forest-jade`                 | Dev Readme Stats | `#c0c5d1`                    | `#55924e`   | `#4e926f`   |
-| `cosmic-emerald`              | Dev Readme Stats | `#131b15`                    | `#6381d6`   | `#8963d6`   |
-| `dusk-silver`                 | Dev Readme Stats | `#1a1f16`                    | `#5267e7`   | `#9752e7`   |
-| `forest-sapphire`             | Dev Readme Stats | `#e9ddeb`                    | `#1e600f`   | `#0f6031`   |
-| `midnight-indigo`             | Dev Readme Stats | `#c9c9d4`                    | `#963f35`   | `#967935`   |
-| `desert-onyx`                 | Dev Readme Stats | `#c89fcc`                    | `#992764`   | `#992e27`   |
-| `desert-amethyst`             | Dev Readme Stats | `#0f110f`                    | `#b6d65b`   | `#6dd65b`   |
-| `dawn-onyx`                   | Dev Readme Stats | `#e5dfd2`                    | `#4d321c`   | `#4a4d1c`   |
-| `ocean-bronze`                | Dev Readme Stats | `#d1d3d7`                    | `#6756a7`   | `#9856a7`   |
-| `quantum-silver`              | Dev Readme Stats | `#322f29`                    | `#6ceb92`   | `#6cebdf`   |
-| `midnight-titanium`           | Dev Readme Stats | `#191f19`                    | `#74b1da`   | `#7574da`   |
-| `ocean-indigo`                | Dev Readme Stats | `#e2d6d0`                    | `#2e6191`   | `#362e91`   |
-| `electric-platinum`           | Dev Readme Stats | `#2c2420`                    | `#80b56a`   | `#6ab581`   |
-| `velvet-copper`               | Dev Readme Stats | `#b4c2d1`                    | `#7e7e0d`   | `#3b7e0d`   |
-| `neon-indigo`                 | Dev Readme Stats | `#212322`                    | `#f84ff9`   | `#f94f93`   |
-| `sonic-quartz`                | Dev Readme Stats | `#1f1e1b`                    | `#b15cb4`   | `#b45c83`   |
-| `velvet-jade`                 | Dev Readme Stats | `#1b1c1c`                    | `#bea41b`   | `#76be1b`   |
-| `dusk-crimson`                | Dev Readme Stats | `#1a1e19`                    | `#c0494a`   | `#c08f49`   |
-| `dusk-violet`                 | Dev Readme Stats | `#daa6a1`                    | `#412073`   | `#732073`   |
-| `velvet-indigo`               | Dev Readme Stats | `#1d1b19`                    | `#d45853`   | `#d4a553`   |
-| `twilight-platinum`           | Dev Readme Stats | `#ce9fb6`                    | `#9a47a7`   | `#a7477b`   |
-| `pastel-platinum`             | Dev Readme Stats | `#e2b3fb`                    | `#272956`   | `#422756`   |
-| `twilight-onyx`               | Dev Readme Stats | `#e8f5cf`                    | `#185212`   | `#125233`   |
-| `neon-violet`                 | Dev Readme Stats | `#faf5fb`                    | `#63488d`   | `#8c488d`   |
-| `dawn-sapphire`               | Dev Readme Stats | `#daecc8`                    | `#256b59`   | `#25536b`   |
-| `forest-emerald`              | Dev Readme Stats | `#242a24`                    | `#8e6fbc`   | `#bc6fbc`   |
-| `forest-crimson`              | Dev Readme Stats | `#eadef9`                    | `#191d6a`   | `#46196a`   |
-| `crystal-pearl`               | Dev Readme Stats | `#f8f9fa`                    | `#812d2a`   | `#81612a`   |
-| `ocean-crimson`               | Dev Readme Stats | `#0e1412`                    | `#e47bb6`   | `#e47f7b`   |
-| `sonic-onyx`                  | Dev Readme Stats | `#1a1318`                    | `#f967a7`   | `#f97e67`   |
-| `sonic-copper`                | Dev Readme Stats | `#d5cafa`                    | `#21295b`   | `#3c215b`   |
-| `electric-emerald`            | Dev Readme Stats | `#cdfaf9`                    | `#3f5aa0`   | `#5e3fa0`   |
-| `ocean-amethyst`              | Dev Readme Stats | `#090d09`                    | `#d5c760`   | `#9cd560`   |
-| `forest-coral`                | Dev Readme Stats | `#f1eddb`                    | `#68343c`   | `#684b34`   |
-| `quantum-platinum`            | Dev Readme Stats | `#d0a4c9`                    | `#86a849`   | `#4da849`   |
-| `velvet-sapphire`             | Dev Readme Stats | `#f6d6be`                    | `#169370`   | `#166a93`   |
-| `twilight-quartz`             | Dev Readme Stats | `#1d1c22`                    | `#1f89f2`   | `#331ff2`   |
-| `retro-onyx`                  | Dev Readme Stats | `#b8dace`                    | `#a23a3d`   | `#a2753a`   |
-| `dusk-gold`                   | Dev Readme Stats | `#0f0e0d`                    | `#b74184`   | `#b74641`   |
-| `neon-bronze`                 | Dev Readme Stats | `#171a1a`                    | `#a2ca3c`   | `#4dca3c`   |
-| `cyber-amethyst`              | Dev Readme Stats | `#eed2f7`                    | `#6a509d`   | `#98509d`   |
-| `stellar-ruby`                | Dev Readme Stats | `#2b2220`                    | `#e16171`   | `#e19d61`   |
-| `cyber-ruby`                  | Dev Readme Stats | `#bcf5f0`                    | `#569865`   | `#56988d`   |
-| `stellar-gold`                | Dev Readme Stats | `#adc3f2`                    | `#245a85`   | `#292485`   |
-| `cosmic-topaz`                | Dev Readme Stats | `#28292a`                    | `#6add8a`   | `#6addcf`   |
-| `desert-amber`                | Dev Readme Stats | `#192121`                    | `#b57d4c`   | `#aeb54c`   |
-| `electric-sapphire`           | Dev Readme Stats | `#2d3023`                    | `#327ab5`   | `#3932b5`   |
-| `ocean-emerald`               | Dev Readme Stats | `#cebfc2`                    | `#254351`   | `#252951`   |
-| `dusk-bronze`                 | Dev Readme Stats | `#232e2c`                    | `#94d457`   | `#57d465`   |
-| `cyber-indigo`                | Dev Readme Stats | `#2e2f32`                    | `#f27d5c`   | `#f2d75c`   |
-| `desert-silver`               | Dev Readme Stats | `#161713`                    | `#952dcd`   | `#cd2da6`   |
-| `lunar-platinum`              | Dev Readme Stats | `#a9dbc8`                    | `#3eb13c`   | `#3cb180`   |
-| `twilight-jade`               | Dev Readme Stats | `#cbd5ce`                    | `#7b4858`   | `#7b5748`   |
-| `sonic-emerald`               | Dev Readme Stats | `#9db8d0`                    | `#728337`   | `#458337`   |
-| `ocean-coral`                 | Dev Readme Stats | `#20211e`                    | `#7aef38`   | `#38ef64`   |
-| `cyber-quartz`                | Dev Readme Stats | `#ddd9eb`                    | `#56963c`   | `#3c9658`   |
-| `dawn-amber`                  | Dev Readme Stats | `#e0dfe7`                    | `#70a033`   | `#33a038`   |
-| `electric-violet`             | Dev Readme Stats | `#181417`                    | `#359add`   | `#3535dd`   |
-| `dawn-ruby`                   | Dev Readme Stats | `#292726`                    | `#8439e5`   | `#e539df`   |
-| `dusk-quartz`                 | Dev Readme Stats | `#d0c5bc`                    | `#379281`   | `#376c92`   |
-| `crystal-crimson`             | Dev Readme Stats | `#a8ece5`                    | `#4d2032`   | `#4d2920`   |
-| `midnight-sapphire`           | Dev Readme Stats | `#0d0f0f`                    | `#fe2d1c`   | `#feb41c`   |
-| `forest-platinum`             | Dev Readme Stats | `#1f1f1c`                    | `#42bcda`   | `#4261da`   |
-| `neon-crimson`                | Dev Readme Stats | `#a1e1d1`                    | `#a21075`   | `#a2101d`   |
-| `velvet-emerald`              | Dev Readme Stats | `#cdccca`                    | `#747f2d`   | `#437f2d`   |
-| `dawn-silver`                 | Dev Readme Stats | `#c9ddba`                    | `#702e83`   | `#832e63`   |
-| `lunar-jade`                  | Dev Readme Stats | `#adcdc2`                    | `#629a44`   | `#449a59`   |
-| `solar-silver`                | Dev Readme Stats | `#eeb6d9`                    | `#5833b0`   | `#a333b0`   |
-| `stellar-coral`               | Dev Readme Stats | `#19191b`                    | `#f0fc3c`   | `#7dfc3c`   |
-| `retro-gold`                  | Dev Readme Stats | `#95d0c5`                    | `#1c9465`   | `#1c7b94`   |
-| `cosmic-copper`               | Dev Readme Stats | `#b0abdb`                    | `#68944e`   | `#4e945e`   |
-| `crystal-onyx`                | Dev Readme Stats | `#0f0f0f`                    | `#f51f5b`   | `#f5641f`   |
-| `electric-coral`              | Dev Readme Stats | `#a1abd3`                    | `#458365`   | `#457c83`   |
-| `desert-gold`                 | Dev Readme Stats | `#defed0`                    | `#671955`   | `#671926`   |
-| `pastel-ruby`                 | Dev Readme Stats | `#262521`                    | `#3f59d2`   | `#7e3fd2`   |
-| `pastel-amber`                | Dev Readme Stats | `#d49dc2`                    | `#52230c`   | `#524d0c`   |
-| `cosmic-sapphire`             | Dev Readme Stats | `#282429`                    | `#7194f0`   | `#9b71f0`   |
-| `neon-pearl`                  | Dev Readme Stats | `#b4f1f1`                    | `#3b5a7e`   | `#443b7e`   |
-| `cyber-topaz`                 | Dev Readme Stats | `#292523`                    | `#a8f867`   | `#67f87e`   |
-| `lunar-emerald`               | Dev Readme Stats | `#273026`                    | `#79df5e`   | `#5edf90`   |
-| `retro-silver`                | Dev Readme Stats | `#b8acd8`                    | `#6c4b3c`   | `#6c683c`   |
-| `twilight-ruby`               | Dev Readme Stats | `#f4faf7`                    | `#346c28`   | `#286c45`   |
-| `ocean-titanium`              | Dev Readme Stats | `#daf3c5`                    | `#404a80`   | `#5c4080`   |
+Los enlaces antiguos se resuelven mediante [alias de entrada](../src/aliases.ts). Por ejemplo, la tarjeta de perfil que pide `stats-github-dark` ahora usa `zafiro-carbon` y `white` usa `zafiro-porcelana`. Los colores cambian. Busca el identificador anterior en el editor para ver su sustituto y copiar la URL actualizada.
+
+| Tema                   | Tipo de fondo | Fondo                         | Icono     | Actividad |
+| ---------------------- | ------------- | ----------------------------- | --------- | --------- |
+| `orbita`               | degradado     | `32,#131329,#1d1b3d,#2b2250`  | `#c1adff` | `#9f8cff` |
+| `nube`                 | claro         | `#f3f6fe`                     | `#354697` | `#245ec0` |
+| `ocaso`                | oscuro        | `#31182a`                     | `#ffbd91` | `#ff8796` |
+| `tinta`                | oscuro        | `#10121d`                     | `#cfdaff` | `#91b7e5` |
+| `cobalto`              | oscuro        | `#0d203d`                     | `#96c6ff` | `#5db3ff` |
+| `cobre`                | oscuro        | `#301d1a`                     | `#ffd199` | `#ff956c` |
+| `lirio`                | claro         | `#f7f2ff`                     | `#6720a8` | `#9040c4` |
+| `rosa`                 | claro         | `#fff3f9`                     | `#a21759` | `#ca3066` |
+| `pulso`                | degradado     | `136,#170d30,#3b1237`         | `#ff9fca` | `#c89bff` |
+| `papel`                | claro         | `#f6f9fc`                     | `#214c87` | `#a64235` |
+| `contraste`            | oscuro        | `#070712`                     | `#ffe88d` | `#97e7fd` |
+| `transparente`         | transparente  | `#00000000`                   | `#7e66dd` | `#357fd8` |
+| `zafiro-carbon`        | oscuro        | `#0c121d`                     | `#81abf3` | `#8dbbf3` |
+| `zafiro-noche`         | oscuro        | `#151b35`                     | `#adcef7` | `#8eb4f4` |
+| `zafiro-sombra`        | oscuro        | `#0b152d`                     | `#99bbf5` | `#a1c6f5` |
+| `zafiro-grafito`       | oscuro        | `#222633`                     | `#b6d3f8` | `#99bbf5` |
+| `zafiro-eclipse`       | oscuro        | `#070916`                     | `#b7cff8` | `#bad5f8` |
+| `zafiro-terciopelo`    | oscuro        | `#201c3c`                     | `#bad5f8` | `#9dbef6` |
+| `zafiro-porcelana`     | claro         | `#f9fbff`                     | `#1a4595` | `#2f5995` |
+| `zafiro-nieve`         | claro         | `#ecf2fe`                     | `#2c528b` | `#183f88` |
+| `zafiro-marfil`        | claro         | `#f4f2e9`                     | `#19428f` | `#2d558f` |
+| `zafiro-lino`          | claro         | `#eaeaf5`                     | `#284a7f` | `#16397c` |
+| `zafiro-niebla`        | claro         | `#dae4f8`                     | `#173d84` | `#294d83` |
+| `zafiro-prisma`        | degradado     | `35,#141b3e,#111026,#1a2445`  | `#a0c0f6` | `#a6caf6` |
+| `zafiro-aurora`        | degradado     | `132,#19263a,#10121a,#142340` | `#bbd6f8` | `#a0c0f6` |
+| `zafiro-nebulosa`      | degradado     | `68,#211735,#210f25,#261e3c`  | `#9bbdf5` | `#a2c7f6` |
+| `zafiro-tormenta`      | degradado     | `167,#0f2640,#07182b,#0b2547` | `#b4d2f7` | `#97baf5` |
+| `zafiro-seda`          | degradado     | `41,#e9ebfa,#fff9fc,#e7ebfa`  | `#173e86` | `#2a4e85` |
+| `zafiro-alba`          | degradado     | `115,#e8f5fe,#f4fcff,#deedfd` | `#2e5691` | `#18418d` |
+| `iris-carbon`          | oscuro        | `#0e121d`                     | `#b59cf4` | `#89b3fd` |
+| `iris-noche`           | oscuro        | `#141b36`                     | `#aac8fe` | `#bda6f5` |
+| `iris-sombra`          | oscuro        | `#17112d`                     | `#c3aff6` | `#9dc0fd` |
+| `iris-grafito`         | oscuro        | `#222533`                     | `#b4cefe` | `#c3aff6` |
+| `iris-eclipse`         | oscuro        | `#080916`                     | `#d5c7f9` | `#b7d1fe` |
+| `iris-terciopelo`      | oscuro        | `#1f1b3e`                     | `#b7d1fe` | `#c6b2f6` |
+| `iris-porcelana`       | claro         | `#fafaff`                     | `#4d3696` | `#2c529d` |
+| `iris-nieve`           | claro         | `#ecf2ff`                     | `#294c93` | `#453189` |
+| `iris-marfil`          | claro         | `#f9f1e9`                     | `#493490` | `#2a4f97` |
+| `iris-lino`            | claro         | `#eae9f7`                     | `#254586` | `#3d2d7d` |
+| `iris-niebla`          | claro         | `#e5e1f8`                     | `#423085` | `#26478a` |
+| `iris-prisma`          | degradado     | `35,#1e183e,#111026,#192347`  | `#c7b4f7` | `#a3c4fe` |
+| `iris-aurora`          | degradado     | `132,#18243c,#10121a,#251e41` | `#b9d2fe` | `#c7b4f7` |
+| `iris-nebulosa`        | degradado     | `68,#291535,#210f25,#251d3e`  | `#c5b0f6` | `#9fc1fd` |
+| `iris-tormenta`        | degradado     | `167,#0e2442,#07182b,#192147` | `#b2cdfe` | `#c2adf6` |
+| `iris-seda`            | degradado     | `41,#f2e9fa,#fff9fc,#e6eafc`  | `#433087` | `#27498c` |
+| `iris-alba`            | degradado     | `115,#e8f4ff,#f4fcff,#e8eafd` | `#2a5099` | `#48338e` |
+| `magnolia-carbon`      | oscuro        | `#0f121c`                     | `#d998d2` | `#ae92e5` |
+| `magnolia-noche`       | oscuro        | `#191633`                     | `#c5b0ec` | `#dda3d6` |
+| `magnolia-sombra`      | oscuro        | `#1f1026`                     | `#e0acda` | `#bca4e9` |
+| `magnolia-grafito`     | oscuro        | `#242332`                     | `#cbb9ee` | `#e0acda` |
+| `magnolia-eclipse`     | oscuro        | `#090916`                     | `#e9c5e5` | `#cdbcef` |
+| `magnolia-terciopelo`  | oscuro        | `#251539`                     | `#cdbcef` | `#e1afdc` |
+| `magnolia-porcelana`   | claro         | `#fbfafe`                     | `#703275` | `#4c3588` |
+| `magnolia-nieve`       | claro         | `#eef0fd`                     | `#46327f` | `#632e6b` |
+| `magnolia-marfil`      | claro         | `#fcf0e6`                     | `#6a3171` | `#483383` |
+| `magnolia-lino`        | claro         | `#efe5f3`                     | `#3f2e75` | `#582a63` |
+| `magnolia-niebla`      | claro         | `#ede0f1`                     | `#5f2d68` | `#412f78` |
+| `magnolia-prisma`      | degradado     | `35,#261737,#111026,#221b41`  | `#e2b1dd` | `#c0aaeb` |
+| `magnolia-aurora`      | degradado     | `132,#211c36,#10121a,#301d36` | `#cfbeef` | `#e2b1dd` |
+| `magnolia-nebulosa`    | degradado     | `68,#2d1430,#210f25,#2c1739`  | `#e1aedb` | `#bda6ea` |
+| `magnolia-tormenta`    | degradado     | `167,#141f3e,#07182b,#21203e` | `#cab7ee` | `#dfaada` |
+| `magnolia-seda`        | degradado     | `41,#f8e8f5,#fff9fc,#eee3f7`  | `#612d6a` | `#42307a` |
+| `magnolia-alba`        | degradado     | `115,#ecf0fc,#f4fcff,#eeeaf7` | `#493485` | `#68306f` |
+| `arcilla-carbon`       | oscuro        | `#101219`                     | `#e1a595` | `#d8889e` |
+| `arcilla-noche`        | oscuro        | `#1e152a`                     | `#e3a9b9` | `#e4aea0` |
+| `arcilla-sombra`       | oscuro        | `#201318`                     | `#e7b6a9` | `#df9cae` |
+| `arcilla-grafito`      | oscuro        | `#26222d`                     | `#e6b3c1` | `#e7b6a9` |
+| `arcilla-eclipse`      | oscuro        | `#090915`                     | `#eeccc3` | `#e7b6c4` |
+| `arcilla-terciopelo`   | oscuro        | `#2c132d`                     | `#e7b6c4` | `#e8b9ad` |
+| `arcilla-porcelana`    | claro         | `#fbfbfc`                     | `#783e3a` | `#712d4a` |
+| `arcilla-nieve`        | claro         | `#f1eff9`                     | `#672a47` | `#6a3937` |
+| `arcilla-marfil`       | claro         | `#fcf2e1`                     | `#723c38` | `#6b2b48` |
+| `arcilla-lino`         | claro         | `#f5e3e9`                     | `#5c2743` | `#5e3335` |
+| `arcilla-niebla`       | claro         | `#eee3e5`                     | `#663736` | `#602844` |
+| `arcilla-prisma`       | degradado     | `35,#271a2a,#111026,#2c1830`  | `#e8baaf` | `#e1a2b3` |
+| `arcilla-aurora`       | degradado     | `132,#2b1a26,#10121a,#332123` | `#e8b8c5` | `#e8baaf` |
+| `arcilla-nebulosa`     | degradado     | `68,#2f1628,#210f25,#34152d`  | `#e7b7ab` | `#df9eb0` |
+| `arcilla-tormenta`     | degradado     | `167,#1c1d32,#07182b,#23232f` | `#e5b1bf` | `#e6b4a8` |
+| `arcilla-seda`         | degradado     | `41,#faeaea,#fff9fc,#f7e1e8`  | `#683837` | `#622845` |
+| `arcilla-alba`         | degradado     | `115,#f1eff4,#f4fcff,#f0ecec` | `#6d2c49` | `#703b38` |
+| `mandarina-carbon`     | oscuro        | `#111319`                     | `#f5b188` | `#ee8999` |
+| `mandarina-noche`      | oscuro        | `#21152a`                     | `#f3aab6` | `#f6b994` |
+| `mandarina-sombra`     | oscuro        | `#251615`                     | `#f7c09e` | `#f19dab` |
+| `mandarina-grafito`    | oscuro        | `#28232d`                     | `#f4b4be` | `#f7c09e` |
+| `mandarina-eclipse`    | oscuro        | `#090914`                     | `#f9d2bb` | `#f5b7c1` |
+| `mandarina-terciopelo` | oscuro        | `#30132c`                     | `#f5b7c1` | `#f7c2a2` |
+| `mandarina-porcelana`  | claro         | `#fcfbfc`                     | `#8c4a2c` | `#842e46` |
+| `mandarina-nieve`      | claro         | `#f2eff9`                     | `#792b43` | `#7c432b` |
+| `mandarina-marfil`     | claro         | `#fef3e0`                     | `#85472b` | `#7e2c44` |
+| `mandarina-lino`       | claro         | `#f8e4e9`                     | `#6c2840` | `#6e3d2a` |
+| `mandarina-niebla`     | claro         | `#f2e5e2`                     | `#77412b` | `#702941` |
+| `mandarina-prisma`     | degradado     | `35,#2c1c27,#111026,#32192f`  | `#f8c4a4` | `#f2a3b0` |
+| `mandarina-aurora`     | degradado     | `132,#301a25,#10121a,#39251e` | `#f5b9c3` | `#f8c4a4` |
+| `mandarina-nebulosa`   | degradado     | `68,#311726,#210f25,#38152c`  | `#f7c1a0` | `#f19fac` |
+| `mandarina-tormenta`   | degradado     | `167,#1f1d31,#07182b,#28262c` | `#f4b2bc` | `#f7be9c` |
+| `mandarina-seda`       | degradado     | `41,#fdece8,#fff9fc,#fbe1e7`  | `#79422b` | `#732941` |
+| `mandarina-alba`       | degradado     | `115,#f3eff4,#f4fcff,#f3eee9` | `#802d45` | `#82462b` |
+| `granate-carbon`       | oscuro        | `#0f111a`                     | `#d2859c` | `#fab486` |
+| `granate-noche`        | oscuro        | `#221b27`                     | `#fbc9a8` | `#d692a7` |
+| `granate-sombra`       | oscuro        | `#1d0c1a`                     | `#da9caf` | `#fbc19b` |
+| `granate-grafito`      | oscuro        | `#29252c`                     | `#fccfb2` | `#da9caf` |
+| `granate-eclipse`      | oscuro        | `#090815`                     | `#e5bac7` | `#fcd1b5` |
+| `granate-terciopelo`   | oscuro        | `#321b29`                     | `#fcd1b5` | `#dca1b3` |
+| `granate-porcelana`    | claro         | `#fbfafc`                     | `#692040` | `#8e5335` |
+| `granate-nieve`        | claro         | `#f3f2f7`                     | `#824d34` | `#5d1e3d` |
+| `granate-marfil`       | claro         | `#fbefe2`                     | `#641f3f` | `#875034` |
+| `granate-lino`         | claro         | `#faeae6`                     | `#744632` | `#531c3a` |
+| `granate-niebla`       | claro         | `#ebdce6`                     | `#5a1d3c` | `#794833` |
+| `granate-prisma`       | degradado     | `35,#24132c,#111026,#35232a`  | `#dda3b4` | `#fbc5a1` |
+| `granate-aurora`       | degradado     | `132,#332420,#10121a,#2e1725` | `#fcd3b7` | `#dda3b4` |
+| `granate-nebulosa`     | degradado     | `68,#2d1129,#210f25,#3a1d28`  | `#db9eb1` | `#fbc29d` |
+| `granate-tormenta`     | degradado     | `167,#21252e,#07182b,#201b31` | `#fcceb0` | `#da9aad` |
+| `granate-seda`         | degradado     | `41,#f7e5eb,#fff9fc,#feeae3`  | `#5b1d3d` | `#7b4a33` |
+| `granate-alba`         | degradado     | `115,#f4f4f2,#f4fcff,#ede6ed` | `#8a5135` | `#621e3e` |
+| `coral-carbon`         | oscuro        | `#11121a`                     | `#f69faa` | `#ecc28c` |
+| `coral-noche`          | oscuro        | `#211c28`                     | `#f2d3ac` | `#f7a9b3` |
+| `coral-sombra`         | oscuro        | `#25121d`                     | `#f7b1ba` | `#f0cda0` |
+| `coral-grafito`        | oscuro        | `#28262c`                     | `#f3d8b5` | `#f7b1ba` |
+| `coral-eclipse`        | oscuro        | `#090915`                     | `#fac8cf` | `#f4dab9` |
+| `coral-terciopelo`     | oscuro        | `#301d2a`                     | `#f4dab9` | `#f8b4bd` |
+| `coral-porcelana`      | claro         | `#fcfbfd`                     | `#8c394e` | `#83603a` |
+| `coral-nieve`          | claro         | `#f2f3f8`                     | `#785838` | `#7c3449` |
+| `coral-marfil`         | claro         | `#fef1e3`                     | `#85374c` | `#7c5b39` |
+| `coral-lino`           | claro         | `#f8ece7`                     | `#6b5036` | `#6e2f45` |
+| `coral-niebla`         | claro         | `#f3e1e9`                     | `#773248` | `#6f5337` |
+| `coral-prisma`         | degradado     | `35,#2c192f,#111026,#31262c`  | `#f8b6bf` | `#f1d0a5` |
+| `coral-aurora`         | degradado     | `132,#302721,#10121a,#391f29` | `#f4dbbb` | `#f8b6bf` |
+| `coral-nebulosa`       | degradado     | `68,#31152b,#210f25,#372029`  | `#f8b3bc` | `#f0cea1` |
+| `coral-tormenta`       | degradado     | `167,#1f272f,#07182b,#292135` | `#f3d7b3` | `#f7afb9` |
+| `coral-seda`           | degradado     | `41,#fde9ee,#fff9fc,#fbede4`  | `#7a3348` | `#715437` |
+| `coral-alba`           | degradado     | `115,#f3f6f2,#f4fcff,#f3ebf0` | `#7e5d3a` | `#83364b` |
+| `miel-carbon`          | oscuro        | `#101418`                     | `#ecc67e` | `#da8f76` |
+| `miel-noche`           | oscuro        | `#1e1625`                     | `#e4af9d` | `#eecc8c` |
+| `miel-sombra`          | oscuro        | `#231b13`                     | `#efd197` | `#e0a28e` |
+| `miel-grafito`         | oscuro        | `#27232b`                     | `#e7b7a7` | `#efd197` |
+| `miel-eclipse`         | oscuro        | `#090914`                     | `#f4dfb6` | `#e8bbac` |
+| `miel-terciopelo`      | oscuro        | `#2d1426`                     | `#e8bbac` | `#f0d39b` |
+| `miel-porcelana`       | claro         | `#fcfcfc`                     | `#826023` | `#723327` |
+| `miel-nieve`           | claro         | `#f1eff6`                     | `#693027` | `#745623` |
+| `miel-marfil`          | claro         | `#fdf4df`                     | `#7c5b23` | `#6d3127` |
+| `miel-lino`            | claro         | `#f5e4e4`                     | `#5e2c27` | `#674d23` |
+| `miel-niebla`          | claro         | `#f0eae0`                     | `#6f5323` | `#612d27` |
+| `miel-prisma`          | degradado     | `35,#2a2125,#111026,#2d1a26`  | `#f0d49d` | `#e2a894` |
+| `miel-aurora`          | degradado     | `132,#2b1b1c,#10121a,#362c1b` | `#e9bdae` | `#f0d49d` |
+| `miel-nebulosa`        | degradado     | `68,#301a25,#210f25,#341625`  | `#f0d299` | `#e1a490` |
+| `miel-tormenta`        | degradado     | `167,#1c1e2b,#07182b,#262b2a` | `#e7b6a5` | `#efd094` |
+| `miel-seda`            | degradado     | `41,#fcf0e6,#fff9fc,#f7e2e0`  | `#715423` | `#632e27` |
+| `miel-alba`            | degradado     | `115,#f1f0f0,#f4fcff,#f2f2e8` | `#6f3227` | `#7a5a23` |
+| `trigo-carbon`         | oscuro        | `#101319`                     | `#dfc29a` | `#b39cd4` |
+| `trigo-noche`          | oscuro        | `#1a1831`                     | `#c9b8e0` | `#e2c8a4` |
+| `trigo-sombra`         | oscuro        | `#201a19`                     | `#e5cead` | `#c0addb` |
+| `trigo-grafito`        | oscuro        | `#242431`                     | `#cfc0e4` | `#e5cead` |
+| `trigo-eclipse`        | oscuro        | `#090915`                     | `#eddcc5` | `#d1c3e5` |
+| `trigo-terciopelo`     | oscuro        | `#261737`                     | `#d1c3e5` | `#e6d0b0` |
+| `trigo-porcelana`      | claro         | `#fbfbfc`                     | `#765c3e` | `#513f7a` |
+| `trigo-nieve`          | claro         | `#eff0fc`                     | `#4a3a72` | `#69523b` |
+| `trigo-marfil`         | claro         | `#fcf4e1`                     | `#70573c` | `#4d3c75` |
+| `trigo-lino`           | claro         | `#f0e6f1`                     | `#433569` | `#5d4a38` |
+| `trigo-niebla`         | claro         | `#eee9e6`                     | `#654f3a` | `#45376c` |
+| `trigo-prisma`         | degradado     | `35,#27202b,#111026,#241d3d`  | `#e7d1b2` | `#c4b2de` |
+| `trigo-aurora`         | degradado     | `132,#221e32,#10121a,#322a24` | `#d2c4e6` | `#e7d1b2` |
+| `trigo-nebulosa`       | degradado     | `68,#2e1a28,#210f25,#2d1936`  | `#e6cfaf` | `#c2afdc` |
+| `trigo-tormenta`       | degradado     | `167,#15203b,#07182b,#232a30` | `#cdbee3` | `#e5cdab` |
+| `trigo-seda`           | degradado     | `41,#faefeb,#fff9fc,#efe5f3`  | `#67513a` | `#46386d` |
+| `trigo-alba`           | degradado     | `115,#edf1fa,#f4fcff,#eff1ed` | `#4e3d77` | `#6e563c` |
+| `cereza-carbon`        | oscuro        | `#10111a`                     | `#e988aa` | `#cb8cd2` |
+| `cereza-noche`         | oscuro        | `#1d1631`                     | `#d9adde` | `#eb94b3` |
+| `cereza-sombra`        | oscuro        | `#220c1d`                     | `#ed9eba` | `#d4a0d9` |
+| `cereza-grafito`       | oscuro        | `#262331`                     | `#ddb6e2` | `#ed9eba` |
+| `cereza-eclipse`       | oscuro        | `#090815`                     | `#f2bbcf` | `#dfb9e3` |
+| `cereza-terciopelo`    | oscuro        | `#2a1436`                     | `#dfb9e3` | `#eea2bd` |
+| `cereza-porcelana`     | claro         | `#fbfafd`                     | `#80224e` | `#653177` |
+| `cereza-nieve`         | claro         | `#f0effc`                     | `#5d2e70` | `#712049` |
+| `cereza-marfil`        | claro         | `#fdefe3`                     | `#79214c` | `#602f73` |
+| `cereza-lino`          | claro         | `#f3e4f0`                     | `#532a67` | `#651d45` |
+| `cereza-niebla`        | claro         | `#f0dde9`                     | `#6d1f48` | `#562b6a` |
+| `cereza-prisma`        | degradado     | `35,#29142f,#111026,#29193d`  | `#eea4bf` | `#d6a6dc` |
+| `cereza-aurora`        | degradado     | `132,#281b32,#10121a,#351829` | `#e0bbe4` | `#eea4bf` |
+| `cereza-nebulosa`      | degradado     | `68,#30122b,#210f25,#311636`  | `#eea0bc` | `#d4a2da` |
+| `cereza-tormenta`      | degradado     | `167,#191e3b,#07182b,#251c35` | `#ddb4e1` | `#ed9cb9` |
+| `cereza-seda`          | degradado     | `41,#fbe5ee,#fff9fc,#f4e2f3`  | `#6f1f48` | `#582c6c` |
+| `cereza-alba`          | degradado     | `115,#eff0fa,#f4fcff,#f1e7f0` | `#622f74` | `#77214b` |
+| `ciruela-carbon`       | oscuro        | `#0e111c`                     | `#b78eca` | `#ffa6a7` |
+| `ciruela-noche`        | oscuro        | `#23192b`                     | `#ffbfc0` | `#bf9ad0` |
+| `ciruela-sombra`       | oscuro        | `#170e24`                     | `#c5a4d4` | `#ffb5b6` |
+| `ciruela-grafito`      | oscuro        | `#29242e`                     | `#ffc6c7` | `#c5a4d4` |
+| `ciruela-eclipse`      | oscuro        | `#080915`                     | `#d6bfe1` | `#ffc9ca` |
+| `ciruela-terciopelo`   | oscuro        | `#33182f`                     | `#ffc9ca` | `#c7a8d6` |
+| `ciruela-porcelana`    | claro         | `#fafafe`                     | `#4f296d` | `#934752` |
+| `ciruela-nieve`        | claro         | `#f3f1fa`                     | `#86424e` | `#462665` |
+| `ciruela-marfil`       | claro         | `#f9f0e6`                     | `#4b276a` | `#8b4450` |
+| `ciruela-lino`         | claro         | `#fae8ea`                     | `#783c49` | `#3f235d` |
+| `ciruela-niebla`       | claro         | `#e6def0`                     | `#442562` | `#7d3e4b` |
+| `ciruela-prisma`       | degradado     | `35,#1f1535,#111026,#362032`  | `#c8aad7` | `#ffbabb` |
+| `ciruela-aurora`       | degradado     | `132,#342128,#10121a,#251a34` | `#ffcacb` | `#c8aad7` |
+| `ciruela-nebulosa`     | degradado     | `68,#29132f,#210f25,#3b1b2e`  | `#c6a6d5` | `#ffb7b8` |
+| `ciruela-tormenta`     | degradado     | `167,#222233,#07182b,#191d3d` | `#ffc5c5` | `#c3a2d3` |
+| `ciruela-seda`         | degradado     | `41,#f3e6f3,#fff9fc,#ffe7ea`  | `#452563` | `#7f3f4c` |
+| `ciruela-alba`         | degradado     | `115,#f5f2f5,#f4fcff,#e8e8f5` | `#8e4551` | `#4a2768` |
+| `indigo-carbon`        | oscuro        | `#0d121d`                     | `#9599ed` | `#db8beb` |
+| `indigo-noche`         | oscuro        | `#1f1634`                     | `#e5acf0` | `#a0a3ef` |
+| `indigo-sombra`        | oscuro        | `#10102c`                     | `#a9acf0` | `#e19fee` |
+| `indigo-grafito`       | oscuro        | `#272332`                     | `#e8b5f2` | `#a9acf0` |
+| `indigo-eclipse`       | oscuro        | `#080916`                     | `#c3c5f5` | `#e9b8f3` |
+| `indigo-terciopelo`    | oscuro        | `#2d143a`                     | `#e9b8f3` | `#adb0f1` |
+| `indigo-porcelana`     | claro         | `#f9faff`                     | `#2d3390` | `#73308d` |
+| `indigo-nieve`         | claro         | `#f1effe`                     | `#692d84` | `#292f83` |
+| `indigo-marfil`        | claro         | `#f6f1e9`                     | `#2c318a` | `#6d2e88` |
+| `indigo-lino`          | claro         | `#f5e4f4`                     | `#5e2979` | `#252b77` |
+| `indigo-niebla`        | claro         | `#dfe0f7`                     | `#282d7f` | `#622a7c` |
+| `indigo-prisma`        | degradado     | `35,#18183c,#111026,#2d1943`  | `#afb2f1` | `#e3a5ef` |
+| `indigo-aurora`        | degradado     | `132,#2b1a38,#10121a,#1b1d3f` | `#e9baf3` | `#afb2f1` |
+| `indigo-nebulosa`      | degradado     | `68,#241434,#210f25,#34163a`  | `#abaef1` | `#e1a1ee` |
+| `indigo-tormenta`      | degradado     | `167,#1c1e3f,#07182b,#112045` | `#e7b3f2` | `#a8abf0` |
+| `indigo-seda`          | degradado     | `41,#ede8f9,#fff9fc,#f7e1f8`  | `#282e81` | `#642b7e` |
+| `indigo-alba`          | degradado     | `115,#f1f0fd,#f4fcff,#e2eafc` | `#6f2e89` | `#2b3088` |
+| `estela-carbon`        | oscuro        | `#0d141d`                     | `#9ccdeb` | `#9e93e3` |
+| `estela-noche`         | oscuro        | `#171733`                     | `#bab2eb` | `#a6d2ed` |
+| `estela-sombra`        | oscuro        | `#111c2c`                     | `#afd7ef` | `#afa6e8` |
+| `estela-grafito`       | oscuro        | `#232332`                     | `#c1baed` | `#afd7ef` |
+| `estela-eclipse`       | oscuro        | `#080a16`                     | `#c7e3f4` | `#c4bdee` |
+| `estela-terciopelo`    | oscuro        | `#231539`                     | `#c4bdee` | `#b2d8f0` |
+| `estela-porcelana`     | claro         | `#f9fcfe`                     | `#34668e` | `#3e3786` |
+| `estela-nieve`         | claro         | `#edf0fd`                     | `#39337e` | `#2f5c81` |
+| `estela-marfil`        | claro         | `#f6f5e8`                     | `#326288` | `#3b3581` |
+| `estela-lino`          | claro         | `#ede5f3`                     | `#342f73` | `#2a5276` |
+| `estela-niebla`        | claro         | `#e0ebf7`                     | `#2d587d` | `#363077` |
+| `estela-prisma`        | degradado     | `35,#19223c,#111026,#1e1b41`  | `#b4d9f0` | `#b4abe9` |
+| `estela-aurora`        | degradado     | `132,#1d1c36,#10121a,#1d2e3e` | `#c6bfee` | `#b4d9f0` |
+| `estela-nebulosa`      | degradado     | `68,#251b34,#210f25,#291739`  | `#b0d7ef` | `#b0a8e8` |
+| `estela-tormenta`      | degradado     | `167,#121f3d,#07182b,#122d45` | `#c0b8ed` | `#add6ef` |
+| `estela-seda`          | degradado     | `41,#eef1f9,#fff9fc,#ebe3f6`  | `#2e5a7f` | `#373179` |
+| `estela-alba`          | degradado     | `115,#eaf0fc,#f4fcff,#e3f3fb` | `#3c3583` | `#316087` |
+| `glaciar-carbon`       | oscuro        | `#0c131c`                     | `#88c3da` | `#8aaefc` |
+| `glaciar-noche`        | oscuro        | `#141a36`                     | `#abc5fd` | `#94c9de` |
+| `glaciar-sombra`       | oscuro        | `#0c1a28`                     | `#9ecfe1` | `#9ebcfc` |
+| `glaciar-grafito`      | oscuro        | `#222533`                     | `#b4cbfd` | `#9ecfe1` |
+| `glaciar-eclipse`      | oscuro        | `#070916`                     | `#bbddea` | `#b8cefd` |
+| `glaciar-terciopelo`   | oscuro        | `#1f1a3d`                     | `#b8cefd` | `#a2d1e2` |
+| `glaciar-porcelana`    | claro         | `#f9fbfe`                     | `#205d7d` | `#2c4e9c` |
+| `glaciar-nieve`        | claro         | `#ecf1ff`                     | `#294992` | `#1d5372` |
+| `glaciar-marfil`       | claro         | `#f5f4e7`                     | `#1f5978` | `#2a4b96` |
+| `glaciar-lino`         | claro         | `#eae9f6`                     | `#254285` | `#1b4b69` |
+| `glaciar-niebla`       | claro         | `#dce9f3`                     | `#1c506f` | `#274489` |
+| `glaciar-prisma`       | degradado     | `35,#152038,#111026,#1a2247`  | `#a4d2e3` | `#a4c0fd` |
+| `glaciar-aurora`       | degradado     | `132,#18233c,#10121a,#162b39` | `#b9cffd` | `#a4d2e3` |
+| `glaciar-nebulosa`     | degradado     | `68,#221a31,#210f25,#251c3d`  | `#a0d0e2` | `#a0bdfc` |
+| `glaciar-tormenta`     | degradado     | `167,#0e2442,#07182b,#0d2b40` | `#b2cafd` | `#9ccee0` |
+| `glaciar-seda`         | degradado     | `41,#eaeff6,#fff9fc,#e6e9fc`  | `#1d5270` | `#27458b` |
+| `glaciar-alba`         | degradado     | `115,#e8f3ff,#f4fcff,#e0f2f8` | `#2b4c98` | `#1e5777` |
+| `marea-carbon`         | oscuro        | `#0b131c`                     | `#76b5cb` | `#f1a893` |
+| `marea-noche`          | oscuro        | `#211929`                     | `#f5c0b1` | `#84bcd0` |
+| `marea-sombra`         | oscuro        | `#081724`                     | `#90c3d5` | `#f3b7a5` |
+| `marea-grafito`        | oscuro        | `#28242d`                     | `#f6c7ba` | `#90c3d5` |
+| `marea-eclipse`        | oscuro        | `#070915`                     | `#b1d5e1` | `#f6cabd` |
+| `marea-terciopelo`     | oscuro        | `#31192b`                     | `#f6cabd` | `#94c5d7` |
+| `marea-porcelana`      | claro         | `#f8fbfe`                     | `#0e4e6e` | `#864940` |
+| `marea-nieve`          | claro         | `#f3f1f8`                     | `#7b443e` | `#0e4765` |
+| `marea-marfil`         | claro         | `#f3f3e6`                     | `#0e4b6a` | `#80463f` |
+| `marea-lino`           | claro         | `#f8e8e8`                     | `#6e3d3b` | `#0d405d` |
+| `marea-niebla`         | claro         | `#d8e6f0`                     | `#0d4462` | `#723f3c` |
+| `marea-prisma`         | degradado     | `35,#111d35,#111026,#32202d`  | `#97c7d7` | `#f4bbab` |
+| `marea-aurora`         | degradado     | `132,#312123,#10121a,#102634` | `#f7cbbf` | `#97c7d7` |
+| `marea-nebulosa`       | degradado     | `68,#20182f,#210f25,#381b2b`  | `#92c4d6` | `#f4b8a7` |
+| `marea-tormenta`       | degradado     | `167,#202230,#07182b,#09273d` | `#f6c6b8` | `#8dc2d4` |
+| `marea-seda`           | degradado     | `41,#e7edf3,#fff9fc,#fce7e6`  | `#0d4564` | `#75403d` |
+| `marea-alba`           | degradado     | `115,#f3f3f3,#f4fcff,#dceff6` | `#82473f` | `#0e4a69` |
+| `arrecife-carbon`      | oscuro        | `#11121a`                     | `#f9a6ac` | `#74bbd7` |
+| `arrecife-noche`       | oscuro        | `#121b31`                     | `#9bcee2` | `#f9afb5` |
+| `arrecife-sombra`      | oscuro        | `#26131d`                     | `#fab7bc` | `#8cc6de` |
+| `arrecife-grafito`     | oscuro        | `#202631`                     | `#a6d3e5` | `#fab7bc` |
+| `arrecife-eclipse`     | oscuro        | `#090915`                     | `#fbccd0` | `#aad5e6` |
+| `arrecife-terciopelo`  | oscuro        | `#1b1c37`                     | `#aad5e6` | `#fababf` |
+| `arrecife-porcelana`   | claro         | `#fcfbfd`                     | `#8f4050` | `#19597c` |
+| `arrecife-nieve`       | claro         | `#ebf2fc`                     | `#185274` | `#7f3a4b` |
+| `arrecife-marfil`      | claro         | `#fef2e3`                     | `#883d4e` | `#185577` |
+| `arrecife-lino`        | claro         | `#e7eaf1`                     | `#164a6b` | `#703446` |
+| `arrecife-niebla`      | claro         | `#f3e3e9`                     | `#7a3849` | `#174d6e` |
+| `arrecife-prisma`      | degradado     | `35,#2c1a2f,#111026,#14243e`  | `#fabbc0` | `#93cae0` |
+| `arrecife-aurora`      | degradado     | `132,#132633,#10121a,#3a212a` | `#add6e7` | `#fabbc0` |
+| `arrecife-nebulosa`    | degradado     | `68,#32162b,#210f25,#221e37`  | `#fab8bd` | `#8ec7de` |
+| `arrecife-tormenta`    | degradado     | `167,#0a263b,#07182b,#292335` | `#a4d2e5` | `#fab5ba` |
+| `arrecife-seda`        | degradado     | `41,#feeaee,#fff9fc,#e2ebf4`  | `#7c394a` | `#174e6f` |
+| `arrecife-alba`        | degradado     | `115,#e6f5fb,#f4fcff,#f4ecf0` | `#195679` | `#863c4d` |
+| `cristal-carbon`       | oscuro        | `#0d141d`                     | `#94d3e5` | `#cca0fc` |
+| `cristal-noche`        | oscuro        | `#1d1836`                     | `#dbbbfd` | `#9fd7e8` |
+| `cristal-sombra`       | oscuro        | `#0f1d2a`                     | `#a9dbea` | `#d5b1fc` |
+| `cristal-grafito`      | oscuro        | `#262433`                     | `#dfc2fd` | `#a9dbea` |
+| `cristal-eclipse`      | oscuro        | `#080a16`                     | `#c2e6f0` | `#e0c5fd` |
+| `cristal-terciopelo`   | oscuro        | `#2b173d`                     | `#e0c5fd` | `#acddeb` |
+| `cristal-porcelana`    | claro         | `#f9fcfe`                     | `#2c6c88` | `#67429c` |
+| `cristal-nieve`        | claro         | `#f0f0ff`                     | `#5e3d92` | `#28617c` |
+| `cristal-marfil`       | claro         | `#f6f6e8`                     | `#2a6782` | `#623f96` |
+| `cristal-lino`         | claro         | `#f3e7f6`                     | `#543885` | `#245771` |
+| `cristal-niebla`       | claro         | `#deecf5`                     | `#275d78` | `#573a89` |
+| `cristal-prisma`       | degradado     | `35,#17243b,#111026,#2a1e47`  | `#aedeeb` | `#d8b5fd` |
+| `cristal-aurora`       | degradado     | `132,#281f3c,#10121a,#1a303c` | `#e1c7fd` | `#aedeeb` |
+| `cristal-nebulosa`     | degradado     | `68,#241c33,#210f25,#311a3d`  | `#aadcea` | `#d6b2fc` |
+| `cristal-tormenta`     | degradado     | `167,#1a2142,#07182b,#102e43` | `#dec1fd` | `#a7dbe9` |
+| `cristal-seda`         | degradado     | `41,#edf2f8,#fff9fc,#f4e6fc`  | `#275f7a` | `#593b8b` |
+| `cristal-alba`         | degradado     | `115,#eff2ff,#f4fcff,#e2f4fa` | `#634098` | `#2a6581` |
+| `opalo-carbon`         | oscuro        | `#0f121d`                     | `#d8a3ee` | `#94c5dc` |
+| `opalo-noche`          | oscuro        | `#161d32`                     | `#b2d6e6` | `#dcadef` |
+| `opalo-sombra`         | oscuro        | `#1e132c`                     | `#dfb5f1` | `#a6cfe2` |
+| `opalo-grafito`        | oscuro        | `#222631`                     | `#bbdae9` | `#dfb5f1` |
+| `opalo-eclipse`        | oscuro        | `#090916`                     | `#e9cbf5` | `#bedcea` |
+| `opalo-terciopelo`     | oscuro        | `#211e38`                     | `#bedcea` | `#e0b8f2` |
+| `opalo-porcelana`      | claro         | `#fbfbff`                     | `#6e3d90` | `#356381` |
+| `opalo-nieve`          | claro         | `#edf3fd`                     | `#315b79` | `#623883` |
+| `opalo-marfil`         | claro         | `#fcf1e9`                     | `#693b8b` | `#335e7c` |
+| `opalo-lino`           | claro         | `#ebecf2`                     | `#2d526f` | `#573378` |
+| `opalo-niebla`         | claro         | `#ece2f7`                     | `#5e367f` | `#2e5572` |
+| `opalo-prisma`         | degradado     | `35,#251a3c,#111026,#1c273f`  | `#e1b9f2` | `#acd2e4` |
+| `opalo-aurora`         | degradado     | `132,#1b2834,#10121a,#30213f` | `#c0ddea` | `#e1b9f2` |
+| `opalo-nebulosa`       | degradado     | `68,#2d1634,#210f25,#272038`  | `#e0b6f1` | `#a8d0e3` |
+| `opalo-tormenta`       | degradado     | `167,#10283c,#07182b,#212345` | `#b9d9e8` | `#deb3f1` |
+| `opalo-seda`           | degradado     | `41,#f8eaf9,#fff9fc,#e8eef5`  | `#603781` | `#2f5674` |
+| `opalo-alba`           | degradado     | `115,#e9f6fb,#f4fcff,#eeecfc` | `#34607e` | `#673a89` |
+| `cometa-carbon`        | oscuro        | `#111419`                     | `#ffc98a` | `#b39df7` |
+| `cometa-noche`         | oscuro        | `#1a1835`                     | `#c8b9f9` | `#ffcf96` |
+| `cometa-sombra`        | oscuro        | `#271b16`                     | `#ffd3a0` | `#c0aef9` |
+| `cometa-grafito`       | oscuro        | `#242433`                     | `#cec0fa` | `#ffd3a0` |
+| `cometa-eclipse`       | oscuro        | `#090a14`                     | `#ffe0bc` | `#d1c3fa` |
+| `cometa-terciopelo`    | oscuro        | `#26173d`                     | `#d1c3fa` | `#ffd5a4` |
+| `cometa-porcelana`     | claro         | `#fcfcfc`                     | `#95622e` | `#503f98` |
+| `cometa-nieve`         | claro         | `#eff0ff`                     | `#4a3b8e` | `#84582d` |
+| `cometa-marfil`        | claro         | `#fff5e0`                     | `#8e5e2e` | `#4c3d92` |
+| `cometa-lino`          | claro         | `#f0e6f6`                     | `#423682` | `#754f2c` |
+| `cometa-niebla`        | claro         | `#f4eae2`                     | `#7f552d` | `#453786` |
+| `cometa-prisma`        | degradado     | `35,#2e2228,#111026,#231d46`  | `#ffd6a6` | `#c4b3f9` |
+| `cometa-aurora`        | degradado     | `132,#221f3b,#10121a,#3c2d1f` | `#d2c5fa` | `#ffd6a6` |
+| `cometa-nebulosa`      | degradado     | `68,#331b26,#210f25,#2d193d`  | `#ffd4a2` | `#c1aff9` |
+| `cometa-tormenta`      | degradado     | `167,#152141,#07182b,#2b2c2c` | `#cdbffa` | `#ffd29e` |
+| `cometa-seda`          | degradado     | `41,#fff0e8,#fff9fc,#efe5fb`  | `#82572d` | `#463888` |
+| `cometa-alba`          | degradado     | `115,#ecf2fe,#f4fcff,#f5f3ea` | `#4e3e94` | `#8b5c2d` |
+| `azafran-carbon`       | oscuro        | `#111418`                     | `#f5d27e` | `#80aae1` |
+| `azafran-noche`        | oscuro        | `#131933`                     | `#a4c2e9` | `#f6d68b` |
+| `azafran-sombra`       | oscuro        | `#251d13`                     | `#f7da96` | `#96b9e6` |
+| `azafran-grafito`      | oscuro        | `#212532`                     | `#aec8ec` | `#f7da96` |
+| `azafran-eclipse`      | oscuro        | `#090a14`                     | `#f9e5b5` | `#b2cbed` |
+| `azafran-terciopelo`   | oscuro        | `#1d1939`                     | `#b2cbed` | `#f7dc9b` |
+| `azafran-porcelana`    | claro         | `#fcfcfc`                     | `#8b6b22` | `#244a85` |
+| `azafran-nieve`        | claro         | `#ecf1fd`                     | `#21457c` | `#7b6023` |
+| `azafran-marfil`       | claro         | `#fef5df`                     | `#846622` | `#224780` |
+| `azafran-lino`         | claro         | `#e9e8f3`                     | `#1f3f72` | `#6d5623` |
+| `azafran-niebla`       | claro         | `#f2ece0`                     | `#765c23` | `#204175` |
+| `azafran-prisma`       | degradado     | `35,#2b2325,#111026,#172040`  | `#f7dd9d` | `#9cbde8` |
+| `azafran-aurora`       | degradado     | `132,#162235,#10121a,#392f1b` | `#b4cced` | `#f7dd9d` |
+| `azafran-nebulosa`     | degradado     | `68,#311c25,#210f25,#241b39`  | `#f7db98` | `#98bae7` |
+| `azafran-tormenta`     | degradado     | `167,#0d233d,#07182b,#282e29` | `#acc7eb` | `#f6da94` |
+| `azafran-seda`         | degradado     | `41,#fdf2e6,#fff9fc,#e4e8f6`  | `#795e23` | `#204277` |
+| `azafran-alba`         | degradado     | `115,#e7f3fc,#f4fcff,#f3f4e8` | `#234881` | `#826422` |
+| `lava-carbon`          | oscuro        | `#111219`                     | `#f39987` | `#f9b989` |
+| `lava-noche`           | oscuro        | `#221b28`                     | `#fbcdaa` | `#f4a393` |
+| `lava-sombra`          | oscuro        | `#251015`                     | `#f5ac9e` | `#fac59d` |
+| `lava-grafito`         | oscuro        | `#29262c`                     | `#fbd2b3` | `#f5ac9e` |
+| `lava-eclipse`         | oscuro        | `#090914`                     | `#f8c5bb` | `#fbd4b7` |
+| `lava-terciopelo`      | oscuro        | `#321c2a`                     | `#fbd4b7` | `#f6b0a2` |
+| `lava-porcelana`       | claro         | `#fcfafc`                     | `#89332b` | `#8e5837` |
+| `lava-nieve`           | claro         | `#f3f2f8`                     | `#825136` | `#7a2f2b` |
+| `lava-marfil`          | claro         | `#fef1e0`                     | `#83312b` | `#875436` |
+| `lava-lino`            | claro         | `#faeae6`                     | `#744934` | `#6c2b2a` |
+| `lava-niebla`          | claro         | `#f2e0e2`                     | `#752d2a` | `#784c35` |
+| `lava-prisma`          | degradado     | `35,#2b1827,#111026,#34242b`  | `#f6b2a4` | `#fbc9a3` |
+| `lava-aurora`          | degradado     | `132,#332521,#10121a,#381d1e` | `#fcd6b9` | `#f6b2a4` |
+| `lava-nebulosa`        | degradado     | `68,#311426,#210f25,#391e29`  | `#f5aea0` | `#fac69f` |
+| `lava-tormenta`        | degradado     | `167,#21252e,#07182b,#28202c` | `#fbd1b1` | `#f5ab9c` |
+| `lava-seda`            | degradado     | `41,#fde8e8,#fff9fc,#feebe3`  | `#772e2a` | `#7b4d35` |
+| `lava-alba`            | degradado     | `115,#f4f5f2,#f4fcff,#f3eae9` | `#895537` | `#80302b` |
+| `duna-carbon`          | oscuro        | `#0f131a`                     | `#d5b5a3` | `#88aecd` |
+| `duna-noche`           | oscuro        | `#141a30`                     | `#a9c5db` | `#dabdac` |
+| `duna-sombra`          | oscuro        | `#1e171b`                     | `#ddc3b4` | `#9cbcd6` |
+| `duna-grafito`         | oscuro        | `#212530`                     | `#b3cbdf` | `#ddc3b4` |
+| `duna-eclipse`         | oscuro        | `#090915`                     | `#e7d5cb` | `#b6cee1` |
+| `duna-terciopelo`      | oscuro        | `#1f1a35`                     | `#b6cee1` | `#dfc6b7` |
+| `duna-porcelana`       | claro         | `#fbfbfd`                     | `#6c4f47` | `#2b4e73` |
+| `duna-nieve`           | claro         | `#ecf1fc`                     | `#28496c` | `#604743` |
+| `duna-marfil`          | claro         | `#fbf3e2`                     | `#674c45` | `#294b6f` |
+| `duna-lino`            | claro         | `#eae9f0`                     | `#244264` | `#56403f` |
+| `duna-niebla`          | claro         | `#ece6e8`                     | `#5d4541` | `#254467` |
+| `duna-prisma`          | degradado     | `35,#251d2d,#111026,#19223c`  | `#dfc7b9` | `#a2c0d8` |
+| `duna-aurora`          | degradado     | `132,#182331,#10121a,#2f2627` | `#b8cfe1` | `#dfc7b9` |
+| `duna-nebulosa`        | degradado     | `68,#2d182a,#210f25,#251c35`  | `#dec5b6` | `#9ebdd6` |
+| `duna-tormenta`        | degradado     | `167,#0e243a,#07182b,#212733` | `#b1cade` | `#dcc2b3` |
+| `duna-seda`            | degradado     | `41,#f8edec,#fff9fc,#e6e9f2`  | `#5e4642` | `#264568` |
+| `duna-alba`            | degradado     | `115,#e8f3fa,#f4fcff,#eeefee` | `#294c71` | `#654a44` |
+| `titanio-carbon`       | oscuro        | `#0d131b`                     | `#a6b0c2` | `#9fc9db` |
+| `titanio-noche`        | oscuro        | `#171d32`                     | `#bad8e5` | `#afb8c8` |
+| `titanio-sombra`       | oscuro        | `#131522`                     | `#b7bfce` | `#b0d2e1` |
+| `titanio-grafito`      | oscuro        | `#232731`                     | `#c2dde8` | `#b7bfce` |
+| `titanio-eclipse`      | oscuro        | `#080915`                     | `#cdd2dc` | `#c5dee9` |
+| `titanio-terciopelo`   | oscuro        | `#231e38`                     | `#c5dee9` | `#bac1d0` |
+| `titanio-porcelana`    | claro         | `#fafbfd`                     | `#3e4965` | `#3f667f` |
+| `titanio-nieve`        | claro         | `#edf3fd`                     | `#3a5e77` | `#38425e` |
+| `titanio-marfil`       | claro         | `#f7f2e5`                     | `#3b4662` | `#3c617a` |
+| `titanio-lino`         | claro         | `#ededf2`                     | `#34556d` | `#323c57` |
+| `titanio-niebla`       | claro         | `#e2e5ee`                     | `#36405b` | `#365871` |
+| `titanio-prisma`       | degradado     | `35,#1b1c33,#111026,#1f283f`  | `#bcc3d1` | `#b4d5e3` |
+| `titanio-aurora`       | degradado     | `132,#1d2934,#10121a,#202531` | `#c6dfe9` | `#bcc3d1` |
+| `titanio-nebulosa`     | degradado     | `68,#27172e,#210f25,#292138`  | `#b9c0cf` | `#b1d3e1` |
+| `titanio-tormenta`     | degradado     | `167,#12283c,#07182b,#15263b` | `#c0dce7` | `#b6bdcd` |
+| `titanio-seda`         | degradado     | `41,#f0ecf2,#fff9fc,#ebeef5`  | `#37415c` | `#375972` |
+| `titanio-alba`         | degradado     | `115,#eaf6fb,#f4fcff,#e5eef4` | `#3d637c` | `#3a4561` |
+| `pizarra-carbon`       | oscuro        | `#0d121b`                     | `#9aaabf` | `#e1b789` |
+| `pizarra-noche`        | oscuro        | `#1f1b28`                     | `#e9cbaa` | `#a5b3c6` |
+| `pizarra-sombra`       | oscuro        | `#111422`                     | `#adbacb` | `#e6c49d` |
+| `pizarra-grafito`      | oscuro        | `#27252c`                     | `#ecd1b4` | `#adbacb` |
+| `pizarra-eclipse`      | oscuro        | `#080915`                     | `#c6cedb` | `#edd3b7` |
+| `pizarra-terciopelo`   | oscuro        | `#2e1b2a`                     | `#edd3b7` | `#b1bdce` |
+| `pizarra-porcelana`    | claro         | `#f9fbfd`                     | `#324463` | `#785638` |
+| `pizarra-nieve`        | claro         | `#f2f2f8`                     | `#6e5036` | `#2d3d5b` |
+| `pizarra-marfil`       | claro         | `#f6f2e5`                     | `#30415f` | `#725237` |
+| `pizarra-lino`         | claro         | `#f6eae6`                     | `#634834` | `#293755` |
+| `pizarra-niebla`       | claro         | `#e0e4ed`                     | `#2c3b59` | `#674b35` |
+| `pizarra-prisma`       | degradado     | `35,#191b33,#111026,#2f242b`  | `#b2becf` | `#e8c7a3` |
+| `pizarra-aurora`       | degradado     | `132,#2d2521,#10121a,#1c2330` | `#edd4b9` | `#b2becf` |
+| `pizarra-nebulosa`     | degradado     | `68,#25162e,#210f25,#351e29`  | `#afbbcc` | `#e7c59f` |
+| `pizarra-tormenta`     | degradado     | `167,#1d252e,#07182b,#12243a` | `#ebd0b2` | `#abb8ca` |
+| `pizarra-seda`         | degradado     | `41,#eeebf1,#fff9fc,#f9ebe4`  | `#2c3c5a` | `#694c35` |
+| `pizarra-alba`         | degradado     | `115,#f1f4f2,#f4fcff,#e3edf3` | `#745437` | `#2f405e` |
+| `algodon-carbon`       | oscuro        | `#11131c`                     | `#f5b5da` | `#a3b8f6` |
+| `algodon-noche`        | oscuro        | `#181b35`                     | `#bdccf9` | `#f6bdde` |
+| `algodon-sombra`       | oscuro        | `#251728`                     | `#f7c3e1` | `#b3c4f8` |
+| `algodon-grafito`      | oscuro        | `#232533`                     | `#c4d1f9` | `#f7c3e1` |
+| `algodon-eclipse`      | oscuro        | `#090916`                     | `#f9d5ea` | `#c7d4fa` |
+| `algodon-terciopelo`   | oscuro        | `#231b3c`                     | `#c7d4fa` | `#f7c6e2` |
+| `algodon-porcelana`    | claro         | `#fcfbfe`                     | `#8b4f7d` | `#435797` |
+| `algodon-nieve`        | claro         | `#eef2fe`                     | `#3e508d` | `#7b4772` |
+| `algodon-marfil`       | claro         | `#fef3e7`                     | `#844c78` | `#405391` |
+| `algodon-lino`         | claro         | `#eeeaf6`                     | `#374981` | `#6d4069` |
+| `algodon-niebla`       | claro         | `#f2e6f3`                     | `#76456f` | `#394b85` |
+| `algodon-prisma`       | degradado     | `35,#2b1d38,#111026,#202445`  | `#f7c7e3` | `#b8c8f8` |
+| `algodon-aurora`       | degradado     | `132,#1e253a,#10121a,#392639` | `#c9d5fa` | `#f7c7e3` |
+| `algodon-nebulosa`     | degradado     | `68,#311831,#210f25,#2a1e3c`  | `#f7c5e2` | `#b5c5f8` |
+| `algodon-tormenta`     | degradado     | `167,#132541,#07182b,#282740` | `#c3d0f9` | `#f6c2e0` |
+| `algodon-seda`         | degradado     | `41,#fdedf6,#fff9fc,#ecebfb`  | `#794670` | `#3a4c87` |
+| `algodon-alba`         | degradado     | `115,#ebf4fe,#f4fcff,#f3eff8` | `#415493` | `#824a77` |
+| `violeta-carbon`       | oscuro        | `#0f121e`                     | `#c4a9ff` | `#f293b3` |
+| `violeta-noche`        | oscuro        | `#21172d`                     | `#f5b2c9` | `#cab2ff` |
+| `violeta-sombra`       | oscuro        | `#1a1430`                     | `#cfb9ff` | `#f4a6c0` |
+| `violeta-grafito`      | oscuro        | `#28232f`                     | `#f6bacf` | `#cfb9ff` |
+| `violeta-eclipse`      | oscuro        | `#080916`                     | `#ddceff` | `#f7bdd1` |
+| `violeta-terciopelo`   | oscuro        | `#311531`                     | `#f7bdd1` | `#d1bcff` |
+| `violeta-porcelana`    | claro         | `#fbfbff`                     | `#5b42a1` | `#87375d` |
+| `violeta-nieve`        | claro         | `#f3f0fa`                     | `#7c3358` | `#513c92` |
+| `violeta-marfil`       | claro         | `#faf2ea`                     | `#57409b` | `#80355a` |
+| `violeta-lino`         | claro         | `#f9e5ec`                     | `#6e2f52` | `#483685` |
+| `violeta-niebla`       | claro         | `#e8e3fb`                     | `#4e3a8e` | `#733054` |
+| `violeta-prisma`       | degradado     | `35,#211b40,#111026,#331b35`  | `#d2bdff` | `#f5abc4` |
+| `violeta-aurora`       | degradado     | `132,#311c2b,#10121a,#292244` | `#f7bfd2` | `#d2bdff` |
+| `violeta-nebulosa`     | degradado     | `68,#2b1636,#210f25,#381731`  | `#d0baff` | `#f4a8c2` |
+| `violeta-tormenta`     | degradado     | `167,#201f35,#07182b,#1c244a` | `#f6b8cd` | `#ceb7ff` |
+| `violeta-seda`         | degradado     | `41,#f5ebfc,#fff9fc,#fce3ec`  | `#503b90` | `#753155` |
+| `violeta-alba`         | degradado     | `115,#f3f0f7,#f4fcff,#eaedff` | `#83355b` | `#553f99` |
 
 [Volver al inicio](../README.md)
