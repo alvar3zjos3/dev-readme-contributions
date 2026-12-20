@@ -1,5 +1,10 @@
 # Historial de cambios
 
+## v3.3.0 · Calendario mensual interactivo
+
+- Abre un mes desde la tarjeta Calendario, recorre los días con el teclado y salta al récord del periodo.
+- El explorador distingue días sin actividad de fechas fuera del intervalo y sincroniza la selección con la tarjeta sin repetir consultas.
+
 ## v3.2.0 · El historial de versiones, siempre disponible
 
 - Busca novedades por palabra o versión y consulta las notas incluso sin conexión.
