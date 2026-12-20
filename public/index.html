@@ -251,7 +251,12 @@
 <div class="pair"><label>Buscar diseños<input type="search" id="find-preset" placeholder="Por nombre…" title="Nombre, autor, diseño o tema"></label><label>Colección<select id="collections"><option value="">Todas</option><option value="*">Mis favoritos</option></select></label></div>
 <div class="pair"><label>Mi usuario<input id="use-as" maxlength="39" placeholder="Tu usuario sin la arroba"></label><label>Enlace compartido<input type="url" id="shared-url" maxlength="4096" placeholder="Pega la URL"></label></div>
 <div class="row"><button id="import-url" class="link" type="button">Importar con mi usuario</button><a href="https://github.com/alvar3zjos3/dev-readme-contributions/blob/main/CONTRIBUTING.md" target="_blank" rel="noopener noreferrer">Proponer diseño</a></div>
-<p id="catalogue-status" role="status"></p><div id="collection"></div>
+<div class="gallery-strip"><p id="catalogue-status" role="status"></p>
+<button type="button" class="repo" id="compare-picks" disabled>Comparar · 0/2</button></div>
+<section id="side-by-side" aria-label="Comparar diseños" hidden>
+<div class="row"><h3>Tu selección</h3><button type="button" class="link" id="clear-picks">Vaciar selección</button></div>
+<div id="gallery-pinned"></div></section>
+<div id="collection"></div>
 </dialog>
 <dialog id="doc" aria-labelledby="doc-title"><div class="row"><h2 id="doc-title">Tu README completo</h2><button class="square close" type="button" aria-label="Cerrar documento">×</button></div>
 <p>Escribe o pega tu Markdown. Coloca {{tarjeta}} donde quieras mostrarla. Vista local sin cargar imágenes externas ni ejecutar HTML.</p>

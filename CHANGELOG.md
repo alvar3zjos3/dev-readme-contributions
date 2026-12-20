@@ -1,5 +1,10 @@
 # Historial de cambios
 
+## v3.8.0 · Galería comparativa
+
+- Explora las nuevas colecciones Papel y Luz, con seis plantillas adicionales.
+- Fija dos diseños de colecciones distintas, compáralos sin consultas adicionales y aplica tu elección con tu usuario.
+
 ## v3.7.0 · Panel con plantillas e historial
 
 - Prueba cuatro composiciones para crear tu panel y elige una o dos columnas. Cada una combina diseños distintos.

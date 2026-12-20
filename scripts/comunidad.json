@@ -118,5 +118,71 @@
       "theme": "marea-carbon",
       "style": "holograma"
     }
+  },
+  {
+    "title": "Cuaderno de viaje",
+    "group": "Papel",
+    "author": "alvar3zjos3",
+    "options": {
+      "layout": "billete",
+      "theme": "papel",
+      "style": "minimalista",
+      "font": "mono"
+    }
+  },
+  {
+    "title": "Líneas de altura",
+    "group": "Papel",
+    "author": "alvar3zjos3",
+    "options": {
+      "layout": "montanas",
+      "theme": "nube",
+      "style": "minimalista",
+      "font": "serif"
+    }
+  },
+  {
+    "title": "Planos",
+    "group": "Papel",
+    "author": "alvar3zjos3",
+    "options": {
+      "layout": "arquitectura",
+      "theme": "papel",
+      "style": "blueprint",
+      "font": "mono"
+    }
+  },
+  {
+    "title": "Luz del norte",
+    "group": "Luz",
+    "author": "alvar3zjos3",
+    "options": {
+      "layout": "aurora",
+      "theme": "iris-prisma",
+      "style": "aurora",
+      "font": "jakarta"
+    }
+  },
+  {
+    "title": "Caleidoscopio",
+    "group": "Luz",
+    "author": "alvar3zjos3",
+    "options": {
+      "layout": "vitral",
+      "theme": "ocaso",
+      "style": "glass",
+      "font": "serif"
+    }
+  },
+  {
+    "title": "Difracción",
+    "group": "Luz",
+    "author": "alvar3zjos3",
+    "options": {
+      "layout": "prisma",
+      "theme": "cobalto",
+      "style": "holograma",
+      "font": "jakarta"
+    }
   }
 ]

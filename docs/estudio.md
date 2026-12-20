@@ -193,6 +193,8 @@ El análisis histórico calcula el nivel durante toda la vida del perfil. Desde 
 
 ## Galería de la comunidad
 
+Usa **Fijar** en dos tarjetas para compararlas. La selección se mantiene al filtrar y mientras la página siga abierta. En móvil se apilan para que las cifras sean legibles. **Papel** reúne composiciones claras y **Luz** explora transparencias, auroras y prismas. El comparador usa las mismas imágenes de muestra y no solicita datos a GitHub.
+
 Busca por título, autor, diseño o tema. Filtra por colección o pulsa la estrella para crear una selección local de favoritos. Elige **Usar con mi usuario** para conservar tu cuenta al cambiar el diseño. La fecha de las miniaturas corresponde a la muestra pública del proyecto. La tarjeta aplicada solicita la actividad de la cuenta que escribiste.
 
 Para intercambiar diseños pulsa **Compartir** en el generador. Quien lo recibe puede pegar el enlace en la galería y pulsar **Importar con mi usuario**. Solo se aceptan rutas de tarjetas o del generador en el dominio actual o en el oficial. El navegador lee los parámetros sin visitar el enlace. También puedes [proponer una plantilla](../CONTRIBUTING.md).

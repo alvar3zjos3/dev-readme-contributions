@@ -49,6 +49,17 @@ export function community(login: HTMLInputElement, editor: ReturnType<typeof stu
   } catch {}
   let entries: Entry[] = []
   const urls: string[] = []
+  const picks = new Set<Entry>()
+  const compare = el<HTMLButtonElement>("compare-picks")
+  const selection = el("side-by-side")
+  const pinned = el("gallery-pinned")
+  function picture(entry: Entry) {
+    const img = new Image()
+    img.src = URL.createObjectURL(new Blob([entry.image], { type: "image/svg+xml" }))
+    urls.push(img.src)
+    img.alt = entry.options.layout + " · " + entry.options.theme
+    return img
+  }
   function clean() {
     for (const url of urls.splice(0)) URL.revokeObjectURL(url)
   }
@@ -68,7 +79,34 @@ export function community(login: HTMLInputElement, editor: ReturnType<typeof stu
   function draw() {
     clean()
     grid.replaceChildren()
-    for (const { title, group, author, image, options } of entries) {
+    pinned.replaceChildren()
+    selection.hidden = picks.size === 0
+    compare.disabled = !picks.size
+    compare.textContent = "Comparar · " + picks.size + "/2"
+    for (const entry of picks) {
+      const item = document.createElement("article")
+      const title = document.createElement("h4")
+      const remove = document.createElement("button")
+      const apply = document.createElement("button")
+      title.textContent = entry.title
+      remove.type = apply.type = "button"
+      remove.className = "link"
+      remove.textContent = "Quitar"
+      remove.setAttribute("aria-label", "Quitar de la comparación · " + entry.title)
+      remove.onclick = () => {
+        picks.delete(entry)
+        draw()
+        if (picks.size) pinned.querySelector("button")?.focus()
+        else find.focus()
+      }
+      apply.className = "repo"
+      apply.textContent = "Usar " + entry.title
+      apply.onclick = () => use(entry.options)
+      item.append(title, remove, picture(entry), apply)
+      pinned.append(item)
+    }
+    for (const entry of entries) {
+      const { title, group, author, options } = entry
       if (filter.value === "*" ? !stars.has(title) : filter.value && group !== filter.value) continue
       if (
         !fold([title, group, "@" + author, ...Object.values(options)].join(" ")).includes(
@@ -78,14 +116,11 @@ export function community(login: HTMLInputElement, editor: ReturnType<typeof stu
         continue
       const item = document.createElement("article"),
         label = document.createElement("h3"),
-        img = new Image(),
+        img = picture(entry),
         by = document.createElement("p"),
         star = document.createElement("button"),
         apply = document.createElement("button")
       label.textContent = title
-      img.src = URL.createObjectURL(new Blob([image], { type: "image/svg+xml" }))
-      urls.push(img.src)
-      img.alt = `${options.layout} · ${options.theme}`
       by.textContent = `${group} · @${author} · ${options.theme}`
       star.type = apply.type = "button"
       star.setAttribute("aria-label", "Favorito · " + title)
@@ -106,12 +141,42 @@ export function community(login: HTMLInputElement, editor: ReturnType<typeof stu
       apply.className = "repo"
       apply.textContent = "Usar con mi usuario"
       apply.onclick = () => use(options)
-      item.append(img, label, by, star, apply)
+      const pin = document.createElement("button")
+      pin.type = "button"
+      pin.className = "pick"
+      pin.textContent = picks.has(entry) ? "Fijado" : "Fijar"
+      pin.setAttribute("aria-pressed", String(picks.has(entry)))
+      const action = "Fijar para comparar · " + title
+      pin.setAttribute("aria-label", action)
+      pin.onclick = () => {
+        if (picks.has(entry)) picks.delete(entry)
+        else if (picks.size === 2) {
+          status.textContent = "Ya hay dos diseños. Quita uno para fijar otro."
+          compare.focus()
+          return
+        } else picks.add(entry)
+        draw()
+        if (picks.size === 2) compare.click()
+        else
+          grid
+            .querySelector<HTMLButtonElement>('[aria-label="' + action + '"]')
+            ?.focus({ preventScroll: true })
+      }
+      item.append(img, label, by, star, apply, pin)
       grid.append(item)
     }
     status.textContent = grid.children.length
       ? `Diseños disponibles · ${grid.children.length}`
       : "Sin coincidencias. Prueba otra colección."
+  }
+  compare.onclick = () => {
+    selection.scrollIntoView({ block: "center" })
+    pinned.querySelector("button")?.focus({ preventScroll: true })
+  }
+  el("clear-picks").onclick = () => {
+    picks.clear()
+    draw()
+    find.focus()
   }
   modal.addEventListener("close", clean)
   find.oninput = filter.onchange = draw
