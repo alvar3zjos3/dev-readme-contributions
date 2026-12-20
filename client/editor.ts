@@ -1,5 +1,6 @@
 import type { Token } from "marked"
 import { calendar } from "./calendar.js"
+import { workshop } from "./palette.js"
 import type { studio } from "./studio.js"
 
 const el = <T extends HTMLElement = HTMLElement>(id: string) => document.getElementById(id) as T
@@ -100,40 +101,9 @@ function library(editor: ReturnType<typeof studio>) {
     }
   }
 }
-function contrast(form: HTMLFormElement) {
-  const theme = form.elements.namedItem("theme") as HTMLSelectElement
-  const tones = theme.selectedOptions[0].dataset.tones?.split(" ") ?? []
-  const colors = [...form.querySelectorAll<HTMLInputElement>("#tones input[name]")].map(
-    (c, i) =>
-      c.value.trim() || (i === 0 ? theme.selectedOptions[0].dataset.background : tones[i]) || tones[i],
-  )
-  const ctx = document.createElement("canvas").getContext("2d", { willReadFrequently: true })
-  if (!ctx) return ""
-  function lum(c: string) {
-    if (!ctx) return NaN
-    ctx.clearRect(0, 0, 1, 1)
-    ctx.fillStyle = /^[a-f\d]{3,8}$/i.test(c) ? `#${c}` : c
-    ctx.fillRect(0, 0, 1, 1)
-    const [r, g, b, a] = ctx.getImageData(0, 0, 1, 1).data
-    if (a < 255) return NaN
-    const linear = (v: number) => (v <= 0.04045 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4)
-    return 0.2126 * linear(r / 255) + 0.7152 * linear(g / 255) + 0.0722 * linear(b / 255)
-  }
-  const bg = colors[0].includes(",") ? colors[0].split(",").slice(1) : [colors[0]]
-  const ratio = Math.min(
-    ...bg.flatMap((c) =>
-      colors.slice(5).map((f) => {
-        const a = lum(c),
-          b = lum(f)
-        return (Math.max(a, b) + 0.05) / (Math.min(a, b) + 0.05)
-      }),
-    ),
-  )
-  if (!Number.isFinite(ratio)) return "Hay transparencia. Comprueba el contraste sobre el fondo final."
-  return `Contraste mínimo del texto en los colores de fondo · ${ratio.toFixed(2)}∶1 · ${ratio >= 4.5 ? "Cumple 4,5∶1" : "Aumenta el contraste hasta 4,5∶1"}`
-}
 export function extras(form: HTMLFormElement, editor: ReturnType<typeof studio>) {
   library(editor)
+  const contrast = workshop(form)
   const animate = form.elements.namedItem("animation") as HTMLSelectElement
   const samples = Array.from(animate.options, (option) => {
     const sample = document.createElement("button")
@@ -260,7 +230,7 @@ export function extras(form: HTMLFormElement, editor: ReturnType<typeof studio>)
     inspect,
     controls(valid: boolean) {
       for (const b of samples) b.setAttribute("aria-pressed", String(b.value === animate.value))
-      el("contrast").textContent = valid ? contrast(form) : ""
+      el("contrast").textContent = valid ? contrast() : ""
     },
     share(link: string, adaptive: boolean) {
       button("share").disabled = button("readme-open").disabled = button("store").disabled = !link

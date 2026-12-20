@@ -114,6 +114,7 @@ async function mobileBar(page: Page) {
     for (const id of ["preview", "settings", "code"]) {
       await page.locator(`#go-${id}`).click()
       const target = page.locator(`#${id}`)
+      await page.locator(`#go-${id}[aria-current="location"]`).waitFor()
       assert.ok(
         await target.evaluate((el) => {
           const rect = el.getBoundingClientRect()
