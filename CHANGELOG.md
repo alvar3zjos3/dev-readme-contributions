@@ -1,5 +1,10 @@
 # Historial de cambios
 
+## v3.7.0 · Panel con plantillas e historial
+
+- Prueba cuatro composiciones para crear tu panel y elige una o dos columnas. Cada una combina diseños distintos.
+- Deshaz o recupera hasta 30 ediciones de la sesión, incluidos los cambios de orden, biblioteca y título. La sincronización externa inicia un historial independiente.
+
 ## v3.6.0 · Portada interactiva
 
 - Compara Ciudad 3D, Solsticio y Frecuencia desde la portada antes de abrir el editor. Cada ejemplo conserva sus colores y su composición.

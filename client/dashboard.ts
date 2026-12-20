@@ -1,7 +1,17 @@
 import { imported } from "./community.js"
 import { refresh, retryDelay, type State, UpdateError } from "./live.js"
 import type { studio } from "./studio.js"
-import { type Board, type Component, card, description, markup, readBoard } from "./workspace.js"
+import {
+  type Board,
+  type Component,
+  card,
+  description,
+  markup,
+  presetBoard,
+  presets,
+  readBoard,
+  timeline,
+} from "./workspace.js"
 
 const el = <T extends HTMLElement = HTMLElement>(id: string) => document.getElementById(id) as T
 const btn = (id: string) => el<HTMLButtonElement>(id)
@@ -161,7 +171,20 @@ export function dashboard(editor: ReturnType<typeof studio>, login: HTMLInputEle
   } catch {
     message("No se pudo abrir la copia local. Importa una copia válida.")
   }
-  function save() {
+  let history = timeline(board)
+  const undo = btn("board-back"),
+    redo = btn("board-forward")
+  function restore(step: -1 | 1) {
+    board = history.move(step)
+    render()
+    message(step === -1 ? "Cambio deshecho." : "Cambio recuperado.")
+  }
+  undo.onclick = () => restore(-1)
+  redo.onclick = () => restore(1)
+  function save(typing = false) {
+    history.record(board, typing)
+    undo.disabled = !history.before
+    redo.disabled = !history.after
     el("panel-count").textContent = String(board.items.length)
     el("board-heading").hidden = !board.title.trim()
     el("board-heading").textContent = board.title
@@ -378,8 +401,9 @@ export function dashboard(editor: ReturnType<typeof studio>, login: HTMLInputEle
   }
   title.oninput = () => {
     board.title = title.value
-    save()
+    save(true)
   }
+  title.onblur = () => history.record(board)
   cols.onchange = () => {
     board.columns = cols.value === "2" ? 2 : 1
     render()
@@ -465,17 +489,33 @@ export function dashboard(editor: ReturnType<typeof studio>, login: HTMLInputEle
     modal.showModal()
     insert(card(current), index)
   }
+  const picker = el("panel-templates")
+  let preset = 0
+  for (const [index, entry] of presets.entries()) {
+    const choose = document.createElement("button")
+    choose.type = "button"
+    choose.value = String(index)
+    choose.setAttribute("aria-pressed", String(index === preset))
+    const tiles = document.createElement("span")
+    tiles.className = "mini-grid"
+    tiles.dataset.columns = String(entry.columns)
+    tiles.setAttribute("aria-hidden", "true")
+    for (const _ of entry.entries) tiles.append(document.createElement("span"))
+    choose.append(tiles, entry.name)
+    choose.onclick = () => {
+      preset = index
+      for (const b of picker.children) b.setAttribute("aria-pressed", String(b === choose))
+      el("preset-items").textContent =
+        entry.description + " · " + (entry.columns === 2 ? "Dos columnas" : "Una columna")
+    }
+    picker.append(choose)
+    if (index === 0) choose.click()
+  }
   btn("quick-start").onclick = () => {
-    const user = login.value.trim()
     try {
-      board.items = [
-        ["calendario", "orbita"],
-        ["universo", "violeta-grafito"],
-        ["metro", "papel"],
-        ["logros", "pulso"],
-      ].map(([layout, theme]) => card(new URLSearchParams({ user, layout, theme }).toString()))
-      board.columns = 2
+      board = presetBoard(board, login.value.trim(), preset)
       render()
+      undo.focus({ preventScroll: true })
     } catch {
       message("Indica tu usuario de GitHub en el editor para empezar.")
     }
@@ -494,6 +534,7 @@ export function dashboard(editor: ReturnType<typeof studio>, login: HTMLInputEle
     read,
     (data) => {
       board = data
+      history = timeline(board)
       render()
     },
   )

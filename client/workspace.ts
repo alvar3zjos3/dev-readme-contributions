@@ -82,3 +82,93 @@ export function markup(board: Board, origin: string) {
   flush()
   return lines.join("\n\n")
 }
+
+export const presets = [
+  {
+    name: "Panorámica",
+    description: "Calendario, Universo, Metro y Logros",
+    columns: 2,
+    entries: [
+      ["calendario", "orbita"],
+      ["universo", "violeta-grafito"],
+      ["metro", "papel"],
+      ["logros", "pulso"],
+    ],
+  },
+  {
+    name: "En breve",
+    description: "Resumen y Compacta",
+    columns: 1,
+    entries: [
+      ["resumen", "tinta"],
+      ["compacta", "nube"],
+    ],
+  },
+  {
+    name: "Órbita",
+    description: "Sistema solar y Constelaciones",
+    columns: 2,
+    entries: [
+      ["solar", "ocaso"],
+      ["constelaciones", "violeta-grafito"],
+    ],
+  },
+  {
+    name: "Paisaje",
+    description: "Ciudad 3D, Isla y Ondas",
+    columns: 1,
+    entries: [
+      ["ciudad", "iris-prisma"],
+      ["isla", "nube"],
+      ["ondas", "tinta"],
+    ],
+  },
+] as const
+export function presetBoard(board: Board, user: string, index: number): Board {
+  const preset = presets[index]
+  if (!preset || board.items.length) throw new Error("Elige una plantilla para un panel vacío.")
+  return {
+    ...board,
+    columns: preset.columns,
+    items: preset.entries.map(([layout, theme]) =>
+      card(new URLSearchParams({ user, layout, theme }).toString()),
+    ),
+  }
+}
+// Se guarda la configuración, nunca las respuestas de GitHub ni las URL temporales.
+export function timeline(initial: Board) {
+  const states = [JSON.stringify(initial)]
+  let cursor = 0
+  let typing = false
+  return {
+    get before() {
+      return cursor > 0
+    },
+    get after() {
+      return cursor + 1 < states.length
+    },
+    record(board: Board, title = false) {
+      const state = JSON.stringify(board)
+      if (states[cursor] !== state) {
+        states.splice(cursor + 1)
+        if (title && typing) states[cursor] = state
+        else {
+          states.push(state)
+          cursor++
+          if (states.length > 31) {
+            states.shift()
+            cursor--
+          }
+        }
+      }
+      typing = title
+    },
+    move(step: -1 | 1): Board {
+      const next = cursor + step
+      if (!states[next]) throw new RangeError("No hay más cambios.")
+      cursor = next
+      typing = false
+      return JSON.parse(states[cursor])
+    },
+  }
+}
