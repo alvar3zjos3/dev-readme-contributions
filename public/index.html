@@ -172,6 +172,16 @@
 <section class="panel export">
 <div class="row"><h2><!-- i:codigo -->Añadir al README</h2>
 <div class="switch" id="format"><button type="button" aria-pressed="true">Markdown</button><button type="button" aria-pressed="false">HTML</button><button type="button" aria-pressed="false">URL</button></div></div>
+<details class="embed-editor"><summary><!-- i:ajustes -->Presentación en el README<!-- i:flecha --></summary>
+<form id="embed-options" autocomplete="off">
+<label>Texto alternativo<input type="text" id="embed-alt" maxlength="160" placeholder="Describe la tarjeta"></label>
+<div class="pair">
+<label>Alineación<select id="embed-align"><option value="">Normal</option><option value="left">Izquierda</option><option value="center">Centrada</option><option value="right">Derecha</option></select></label>
+<label>Ancho<select id="embed-width"><option value="">Original</option><option>50%</option><option>75%</option><option>100%</option></select></label>
+</div>
+<label><input type="checkbox" id="embed-profile">Enlazar a mi perfil de GitHub</label>
+<p>El tamaño y la alineación usan HTML compatible con Markdown. La URL directa solo contiene la tarjeta.</p>
+</form></details>
 <div class="row outputs"><span>Exportar imagen</span><button type="button" class="link" id="webp">WebP</button><button type="button" class="link" id="gif">GIF</button></div><output id="render-info"></output>
 <div class="row secondary"><button type="button" class="link" id="share">Copiar enlace editable</button><button type="button" class="link" id="readme-open">Probar README</button></div><output id="shared"></output>
 <textarea id="code" rows="3" aria-label="Código para tu perfil" readonly placeholder="Escribe tu usuario para generar el código."></textarea>
