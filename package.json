@@ -1,0 +1,49 @@
+{
+  "name": "dev-readme-contributions",
+  "private": true,
+  "type": "module",
+  "description": "Tarjetas de contribuciones y rachas de GitHub para tu README",
+  "license": "MIT",
+  "engines": {
+    "node": "26.x"
+  },
+  "packageManager": "npm@12.2.3",
+  "scripts": {
+    "version:next": "node scripts/version.ts",
+    "build": "node scripts/clean.ts && tsc -p tsconfig.build.json && node scripts/build.ts",
+    "start": "node --env-file-if-exists=.env scripts/serve.ts",
+    "typecheck": "tsc --noEmit",
+    "lint": "biome check --error-on-warnings .",
+    "format": "biome check --write .",
+    "docs:perfil": "npm run build && node scripts/profile.ts && biome format --write docs/perfil.json && npm run docs",
+    "docs": "node scripts/docs.ts && biome format --write docs/themes.md",
+    "test": "node --test tests/*.test.ts",
+    "test:gallery": "node scripts/gallery.ts",
+    "test:web": "node tests/web.ts",
+    "test:safari": "node tests/safari.ts",
+    "test:browser": "node --test tests/browser.ts",
+    "check": "npm run lint && npm run typecheck && npm run check:docs && npm run build && npm test",
+    "heroku-postbuild": "npm run build",
+    "dev": "node scripts/dev.ts",
+    "card": "node --env-file-if-exists=.env src/cli.ts",
+    "test:docker": "node scripts/container.ts",
+    "check:docs": "node scripts/verify-docs.ts",
+    "test:vercel": "node scripts/vercel.ts",
+    "test:coverage": "node --experimental-test-coverage --test-coverage-include=\"src/*.ts\" --test-coverage-include=\"client/live.ts\" --test-coverage-lines=93 --test-coverage-branches=85 --test-coverage-functions=92 --test tests/*.test.ts"
+  },
+  "dependencies": {
+    "@resvg/resvg-wasm": "2.6.2",
+    "dejavu-fonts-ttf": "2.37.3"
+  },
+  "devDependencies": {
+    "@biomejs/biome": "2.6.11",
+    "@fontsource-variable/plus-jakarta-sans": "5.3.1",
+    "@types/node": "26.6.12",
+    "axe-core": "4.14.1",
+    "gifenc": "1.0.3",
+    "marked": "18.4.2",
+    "playwright": "1.66.1",
+    "typescript": "7.1.2"
+  },
+  "version": "3.1.0"
+}

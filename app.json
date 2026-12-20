@@ -1,0 +1,11 @@
+{
+  "name": "Dev Readme Contributions",
+  "description": "Tarjetas de actividad de GitHub para tu README.",
+  "repository": "https://github.com/alvar3zjos3/dev-readme-contributions",
+  "env": {
+    "NODE_ENV": { "value": "production" },
+    "TOKEN": { "description": "Token privado de GitHub con acceso de lectura.", "required": true },
+    "WHITELIST": { "description": "Perfiles admitidos, separados por comas.", "required": false }
+  },
+  "buildpacks": [{ "url": "heroku/nodejs" }]
+}

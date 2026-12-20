@@ -1,0 +1,278 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark"><meta name="theme-color" content="#0d0e18">
+<title>Generador de contribuciones de GitHub · Dev Readme Contributions</title>
+<meta property="og:title" content="Dev Readme Contributions"><meta property="og:description" content="Comparte tus contribuciones y rachas de GitHub en español."><meta property="og:type" content="website">
+<meta name="description" content="Personaliza una tarjeta de contribuciones y rachas de GitHub para tu README.">
+<link rel="manifest" href="/manifest.webmanifest"><link rel="apple-touch-icon" href="/icon-192.png"><link rel="icon" href="/icon.svg"><link rel="stylesheet" href="/app.css"><script type="module" src="/app.js"></script>
+</head>
+<body>
+<header><nav>
+<a class="brand" href="/"><img src="/icon.svg" width="36" height="36" alt="">Dev Readme <span>Contributions</span></a>
+<button type="button" class="version" id="releases" aria-haspopup="dialog" aria-label="Versiones del proyecto, vVERSION_ACTUAL">vVERSION_ACTUAL</button>
+<a class="guide" href="/documentacion"><!-- i:guia -->Guía</a>
+<a class="repo" href="https://github.com/alvar3zjos3/dev-readme-contributions" aria-label="Ver el código en GitHub"><!-- i:repositorio --><span>GitHub</span><!-- i:salir --></a>
+</nav></header>
+<main>
+<div class="intro"><div><h1>Tu actividad en <span>GitHub</span></h1>
+<p>Diseña tarjetas y combínalas en un panel para tu README.</p><button id="install" type="button" class="link" hidden><!-- i:descarga -->Instalar aplicación</button></div><!-- RELIEVE --></div>
+<fieldset class="project-bar" aria-label="Espacio de trabajo">
+<button id="go-preview" type="button" class="link" aria-label="Vista previa"><!-- i:ojo -->Vista</button>
+<button id="go-settings" type="button" class="link"><!-- i:ajustes -->Personalizar</button>
+<button id="open-dashboard" type="button" aria-haspopup="dialog"><!-- i:aportes -->Mi panel <span id="panel-count">0</span></button>
+<button id="go-code" type="button" class="link"><!-- i:codigo -->Código</button>
+</fieldset>
+<div class="layout">
+<form class="panel" id="settings" tabindex="-1" autocomplete="off">
+<div class="row"><h2><!-- i:ajustes -->Personalizar</h2><button type="reset" class="link"><!-- i:limpiar -->Restablecer</button></div>
+<div class="edit-tools">
+<input type="search" id="find-setting" placeholder="Buscar un ajuste…" aria-label="Buscar un ajuste" aria-controls="setting-results">
+<div id="setting-results" aria-live="polite"></div>
+<button type="button" class="link" id="learn"><!-- i:guia -->Guía rápida</button>
+<button type="button" class="link" id="focus-mode" aria-pressed="false">Pantalla completa</button>
+<button type="button" id="resume-draft" class="link" hidden>Recuperar borrador</button></div>
+<label>Usuario de GitHub<span class="field"><!-- i:usuario --><input name="user" aria-label="Usuario de GitHub" maxlength="39" placeholder="Tu usuario" autocapitalize="off" spellcheck="false"></span></label>
+<fieldset><legend>Frecuencia de la racha</legend><div class="switch">
+<label><input name="mode" type="radio" value="daily" checked>Diaria</label><label><input name="mode" type="radio" value="weekly">Semanal</label></div></fieldset>
+<fieldset><legend>Diseño</legend>
+<div class="switch" id="groups"><button type="button" value="clasicos">Clásicos</button><button type="button" value="anuales">Anuales y 3D</button><button type="button" value="creativos">Creativos</button><button type="button" value="escenas">Escenas</button></div>
+<div class="layouts" id="layouts"><!-- DISENOS --></div><p id="layout-tip" aria-live="polite"></p></fieldset>
+<input name="blocks" type="hidden" id="composition" maxlength="1500" disabled>
+<button type="button" class="repo" id="open-builder" aria-haspopup="dialog"><!-- i:ajustes -->Constructor libre</button>
+<button type="button" class="repo" id="discover" aria-haspopup="dialog"><!-- i:paleta -->Galería de la comunidad</button>
+<div id="camera" class="pair" hidden>
+<label>Rotación <output id="turn"></output><input type="range" min="0" max="360" name="rotation" value="45"></label>
+<label>Inclinación <output id="slope"></output><input type="range" min="10" max="75" name="tilt" value="30"></label>
+</div>
+<div id="periods" class="pair">
+<label>Periodo<select name="period"><option value="">Predeterminado</option><option value="day">Hoy</option><option value="week">Últimos 7 días</option><option value="month">Últimos 30 días</option><option value="365">Últimos 365 días</option><option value="year">Año natural</option><option value="custom">Entre fechas</option></select></label>
+<label id="from-date" hidden>Desde<input type="date" name="from" min="2005-01-01" required disabled></label>
+<label id="to-date" hidden>Hasta<input type="date" name="to" min="2005-01-01" required disabled></label>
+<small id="range-message" role="status" hidden></small>
+<label id="which-year" hidden>Año<input name="year" type="number" min="2005" placeholder="En curso"><small role="status" id="hint-year"></small></label>
+<label id="target" hidden>Meta de aportes<input name="goal" type="number" min="1" max="1000000000" placeholder="1000"><small role="status" id="hint-goal"></small></label>
+</div>
+<select hidden aria-label="Tema" name="theme"><!-- TEMAS --></select>
+<div class="row themes"><span>Tema <b id="theme-name"></b></span><button type="button" class="link" id="favorite" aria-label="Guardar tema favorito" title="Guardar tema favorito" aria-pressed="false">☆</button><button type="button" class="link" id="browse" aria-haspopup="dialog">Ver todos<!-- i:salir --></button></div>
+<fieldset id="swatches" aria-label="Temas destacados"><!-- PALETAS --></fieldset>
+<label class="match"><input type="checkbox" id="adaptive">Adaptar al tema claro u oscuro de GitHub</label>
+<label class="motion"><input type="checkbox" name="disable_animations">Desactivar animaciones <span>SVG</span></label>
+<p class="reduced">El dispositivo tiene activada la reducción de movimiento.</p>
+<details id="art"><summary><!-- i:actividad -->Estilo y animación<!-- i:flecha --></summary>
+<div class="pair">
+<label>Estilo<select name="style"><!-- ESTILOS --></select></label>
+<label>Tipografía<select name="font"><!-- FUENTES --></select></label>
+</div>
+<fieldset id="effects"><div class="pair">
+<label>Animación<select name="animation"><!-- EFECTOS --></select></label>
+<label>Intensidad<select name="animation_intensity"><option value="">Normal</option><option value="low">Suave</option><option value="high">Alta</option></select></label>
+<label>Velocidad<select name="animation_speed"><option value="">1×</option><option value="0.5">0,5×</option><option value="1.5">1,5×</option><option value="2">2×</option></select></label>
+<label>Duración<select name="animation_duration"><option value="">Del diseño</option><option value="2">2 segundos</option><option value="4">4 segundos</option><option value="6">6 segundos</option><option value="8">8 segundos</option></select></label>
+</div><fieldset id="effects-show" aria-label="Muestras de movimiento"></fieldset></fieldset></details>
+<details id="scores"><summary><!-- i:actividad -->Puntos y niveles<!-- i:flecha --></summary><p>Elige la puntuación para el análisis y la tarjeta Logros. La barra indica el avance al nivel siguiente.</p>
+<div class="pair"><label>XP por aporte<input type="number" name="xp_per" min="1" max="100" placeholder="1"><small role="status" id="hint-xp_per"></small></label><label>Extra por día activo<input type="number" name="xp_active" min="0" max="500" placeholder="5"><small role="status" id="hint-xp_active"></small></label><label>Base de nivel<input type="number" name="level_step" min="1" max="10000" placeholder="100"><small role="status" id="hint-level_step"></small></label></div></details>
+<details id="arrange"><summary><!-- i:aportes -->Orden e iconos<!-- i:flecha --></summary>
+<p>Arrastra las métricas o usa las flechas. Algunos diseños reservan una posición para el dato principal.</p>
+<select hidden name="order" aria-label="Orden de las métricas"><option value="">012</option><option>021</option><option>102</option><option>120</option><option>201</option><option>210</option></select>
+<div id="items"><!-- METRICAS --></div></details>
+<details><summary><!-- i:paleta -->Colores y diseño<!-- i:flecha --></summary>
+<fieldset class="titles"><legend>Textos de la tarjeta</legend>
+<label>Título del total<input name="total_label" aria-describedby="hint-total_label" maxlength="32" placeholder="Contribuciones"><small id="hint-total_label" role="status"></small></label>
+<label>Título de la racha actual<input name="current_label" aria-describedby="hint-current_label" maxlength="32" placeholder="Racha actual"><small id="hint-current_label" role="status"></small></label>
+<label>Título de la mejor racha<input name="longest_label" aria-describedby="hint-longest_label" maxlength="32" placeholder="Mejor racha"><small id="hint-longest_label" role="status"></small></label>
+</fieldset>
+<fieldset id="tones" data-names="NOMBRES_CSS"><legend>Colores</legend>
+<p>Usa el selector o escribe un color como #A78BFA. Para un degradado de fondo, prueba 45,15142A,4A3180.</p>
+<div class="gradient">
+<span>Degradado de fondo</span>
+<div class="row"><input type="color" aria-label="Inicio del degradado" id="start-color" value="#131329"><input type="color" aria-label="Fin del degradado" id="end-color" value="#533a92"><label>Ángulo<input type="range" min="0" max="360" id="angle" value="35"></label><output id="degrees">35°</output></div>
+<canvas id="ramp" width="600" height="45" aria-label="Vista del degradado"></canvas><button type="button" class="link" id="gradient">Aplicar degradado</button></div>
+<!-- COLORES -->
+<output id="contrast" aria-live="polite"></output>
+</fieldset>
+<fieldset id="sizes"><legend>Tamaño y contenido</legend>
+<div class="pair"><label>Ancho<input name="card_width" type="number" min="300" max="1200" placeholder="495" aria-describedby="hint-card_width"><small id="hint-card_width" role="status"></small></label><label>Alto<input name="card_height" type="number" min="100" max="500" placeholder="195" aria-describedby="hint-card_height"><small id="hint-card_height" role="status"></small></label></div>
+<label>Radio del borde<input name="border_radius" type="number" min="0" max="248" step=".01" placeholder="14" aria-describedby="hint-border_radius"><small id="hint-border_radius" role="status"></small></label>
+<label><input type="checkbox" name="hide_border">Ocultar borde</label>
+
+<label><input type="checkbox" name="short_numbers">Abreviar números</label>
+<label><input type="checkbox" name="hide_total_contributions">Ocultar total y gráfico</label>
+<label><input type="checkbox" name="hide_current_streak">Ocultar racha actual</label>
+<label><input type="checkbox" name="hide_longest_streak">Ocultar mejor racha</label><small id="visibility-error" role="status"></small></fieldset>
+</details>
+<details><summary><!-- i:calendario -->Calendario y fechas<!-- i:flecha --></summary>
+<label>Desde el año<input name="starting_year" type="number" min="2005" placeholder="Todo el historial"><small id="hint-starting_year" role="status"></small></label>
+<label>Zona horaria<input name="timezone" placeholder="UTC" maxlength="64"></label>
+<label>Descansos semanales<input name="exclude_days" placeholder="sáb,dom"></label>
+<label>Idioma de la tarjeta<select name="locale"><!-- IDIOMAS --></select></label><label>Formato de fecha<input name="date_format" placeholder="j M[ Y]" maxlength="24"></label>
+</details>
+
+<details><summary><!-- i:codigo -->Guardar y recuperar<!-- i:flecha --></summary>
+<div class="library">
+<label>Nombre del diseño<input id="preset" maxlength="40" placeholder="Mi calendario"></label>
+<button class="repo" id="store" type="button">Guardar en este dispositivo</button>
+<label>Mis diseños<select id="presets"><option value="">Biblioteca vacía</option></select></label>
+<div class="row"><button id="recover" class="link" type="button">Cargar diseño</button><button id="erase" class="link" type="button">Eliminar diseño</button></div><output id="stored"></output></div>
+<p>Guarda los ajustes y el nombre de usuario en un archivo JSON local.</p>
+<div class="row transfers"><button type="button" class="repo" id="export"><!-- i:descarga -->Exportar JSON</button><button type="button" class="repo" id="import">Importar JSON</button></div>
+<input hidden id="file" type="file" accept=".json,application/json"><p id="file-info" role="status"></p></details>
+<div class="draft-actions"><output id="draft-status"></output><button type="button" class="link" id="forget">Borrar borrador</button></div>
+</form>
+<div class="result">
+<section class="panel preview" id="preview" tabindex="-1" aria-label="Vista previa">
+<div class="row"><h2><!-- i:ojo -->Vista previa</h2>
+<div class="actions"><span id="status" role="status">Sin consulta activa</span><button type="button" class="square" id="refresh" title="Actualizar datos" aria-label="Actualizar datos"><!-- i:sincronizar --></button></div></div>
+<div class="tools">
+<button type="button" id="undo" title="Deshacer" aria-label="Deshacer"><!-- i:limpiar --></button>
+<button type="button" id="redo" title="Rehacer" aria-label="Rehacer"><!-- i:limpiar --></button>
+<button type="button" id="shuffle"><!-- i:aleatorio -->Aleatorio</button>
+<button type="button" id="compare" aria-pressed="false"><!-- i:comparar -->Comparar</button>
+<button type="button" id="profile" aria-pressed="false"><!-- i:usuario -->Perfil</button></div>
+<p id="compare-hint" hidden>La primera tarjeta queda fija. Cambia el diseño para compararlas.</p>
+<div class="stage night" id="stage">
+<div id="profile-head" hidden><span>README.md</span><strong id="profile-name"></strong></div>
+<img id="pinned" alt="Tarjeta guardada para comparar" hidden>
+<div id="empty"><img src="/icon.svg" alt="" width="50" height="50"><strong>Tu tarjeta aparecerá aquí</strong><span>Escribe tu usuario para consultar GitHub.</span></div>
+<img id="card" alt="Vista previa de la tarjeta de contribuciones" hidden>
+</div>
+<div id="daily" hidden><label for="day-index">Explorar el calendario</label>
+<input aria-label="Día del calendario" type="range" min="0" id="day-index"><output id="day-text" for="day-index"></output></div>
+<div class="row toolbar">
+<div class="actions"><button type="button" class="square" id="dark" aria-pressed="true" title="Alternar fondo de la tarjeta" aria-label="Fondo oscuro de la vista previa"><!-- i:luna --><!-- i:sol --></button><button type="button" class="square" id="expand" title="Ampliar tarjeta" aria-label="Ampliar tarjeta" disabled><!-- i:ampliar --></button><time id="sync"></time></div>
+<div class="actions"><a href="/" id="save" download hidden><!-- i:descarga -->SVG</a><a href="/" id="png" target="_blank" rel="noopener noreferrer" hidden>PNG<!-- i:salir --></a></div>
+</div>
+</section>
+<section class="panel report" id="report" hidden><div class="row"><h2><!-- i:aportes -->Actividad</h2><span id="dates-range"></span></div><dl class="facts" id="facts"></dl><details><summary>Más estadísticas<!-- i:flecha --></summary><dl class="facts" id="more-facts"></dl></details></section>
+<div class="board-actions"><button type="button" id="add-board" class="repo" disabled><!-- i:aportes --><span>Añadir al panel</span></button>
+<button type="button" class="repo" id="open-year" aria-haspopup="dialog"><!-- i:calendario -->Mi año en GitHub</button></div><button hidden id="cancel-edit" type="button" class="link">Cancelar edición del panel</button>
+<details class="panel insights" id="analysis"><summary><!-- i:actividad -->Análisis histórico y comparación<!-- i:flecha --></summary>
+<p>Consulta todos los años de tu perfil. Añade otro usuario si quieres comparar las dos cuentas.</p>
+<div class="pair"><label>Segundo perfil<input id="peer" placeholder="Opcional" maxlength="39"></label><label>Meta de este año<input id="aim" type="number" min="1" max="1000000000" value="1000"></label></div>
+<div class="pair"><label>Aportes al mes<input id="monthly_goal" type="number" min="1" max="1000000000" value="100"></label><label>Días activos al mes<input id="active_goal" type="number" min="1" max="31" value="15"></label></div>
+<p>Puedes cambiar la puntuación en «Puntos y niveles». El nivel histórico cuenta todos los años. La tarjeta Logros cuenta el periodo elegido.</p>
+<button type="button" class="repo" id="analyze">Analizar perfiles</button>
+<output id="analysis-status"></output><div id="charts"></div>
+</details>
+<section class="panel export">
+<div class="row"><h2><!-- i:codigo -->Añadir al README</h2>
+<div class="switch" id="format"><button type="button" aria-pressed="true">Markdown</button><button type="button" aria-pressed="false">HTML</button><button type="button" aria-pressed="false">URL</button></div></div>
+<div class="row outputs"><span>Exportar imagen</span><button type="button" class="link" id="webp">WebP</button><button type="button" class="link" id="gif">GIF</button></div><output id="render-info"></output>
+<div class="row secondary"><button type="button" class="link" id="share">Copiar enlace editable</button><button type="button" class="link" id="readme-open">Probar README</button></div><output id="shared"></output>
+<textarea id="code" rows="3" aria-label="Código para tu perfil" readonly placeholder="Escribe tu usuario para generar el código."></textarea>
+<div class="row"><a href="/" hidden id="open" target="_blank" rel="noopener noreferrer">Abrir SVG<!-- i:salir --></a><button type="button" id="copy" disabled><!-- i:copiar --><span id="copy-text" aria-live="polite">Copiar código</span></button></div>
+</section>
+</div></div>
+<img hidden id="floating" alt="Vista previa durante la edición">
+<dialog id="builder" aria-labelledby="builder-title">
+<div class="row"><h2 id="builder-title"><!-- i:ajustes -->Constructor de tarjetas</h2><button class="square close" type="button" aria-label="Cerrar constructor">×</button></div>
+<div class="row build-actions"><div><button id="blank" class="link" type="button">Lienzo vacío</button><button id="template" class="link" type="button">Plantilla</button></div><div><button id="step-back" class="link" type="button">Deshacer</button><button id="step-next" class="link" type="button">Rehacer</button></div></div>
+<div class="workbench">
+<section><h3>Elementos <span class="swipe">Desliza para ver más →</span></h3><div id="pieces"></div><p>Arrastra los bloques o sus esquinas. Las flechas mueven y Mayús con flechas ajusta el tamaño. Usa dos dedos para ampliar.</p></section>
+<div class="desk">
+<div class="canvas-bar"><button type="button" class="link" id="zoom-out" aria-label="Alejar lienzo">−</button><button type="button" class="link" id="zoom-reset" title="Restablecer escala">100 %</button><button type="button" class="link" id="zoom-in" aria-label="Ampliar lienzo">+</button><button type="button" class="link" id="full-board" aria-pressed="false">Pantalla completa</button></div>
+<div id="board-scroll"><div id="drawing"><img id="scene" alt="Tarjeta en edición" hidden><svg id="handles" viewBox="0 0 495 195" role="application" aria-label="Mover el bloque con las flechas, cambiar el tamaño con Mayús y flechas"></svg></div></div>
+<div class="row"><output id="build-status"></output><span>24 × 8</span></div>
+<label>Capas<select id="layers"></select></label>
+<div class="layer-bar"><button type="button" id="duplicate" class="link">Duplicar</button><button type="button" id="visibility" class="link">Ocultar</button><button type="button" id="lock" class="link">Bloquear</button><button type="button" id="center-x" class="link">Centrar ↔</button><button type="button" id="center-y" class="link">Centrar ↕</button></div>
+<div class="row build-actions"><button type="button" id="lower" class="link">Al fondo</button><button type="button" id="raise" class="link">Al frente</button><button type="button" id="remove-block" class="link">Eliminar</button></div>
+</div>
+<fieldset id="properties"><legend>Propiedades</legend>
+<label id="write-label">Texto<input id="caption" maxlength="32" placeholder="Predeterminado"></label>
+<label hidden id="icon-label">Símbolo<select id="symbol"></select></label>
+<div class="pair"><label>Columna<input id="bx" type="number" min="1" max="24"></label><label>Fila<input id="by" type="number" min="1" max="8"></label>
+<label>Ancho<input id="bw" type="number" min="1" max="24"></label><label>Alto<input id="bh" type="number" min="1" max="8"></label></div>
+<label>Movimiento<select id="move"><option value="">Ninguno</option><option value="latido">Latido</option><option value="brillo">Brillo</option><option value="flotar">Flotar</option></select></label>
+<div class="row"><label>Color<input type="color" id="paint" value="#b6a3ff"></label><button type="button" class="link" id="auto-tone">Usar tema</button></div>
+<label>Grupo de movimiento<select id="group-layer"><option value="0">Sin grupo</option><option value="1">A</option><option value="2">B</option><option value="3">C</option><option value="4">D</option></select></label>
+<label>Opacidad <output id="alpha-label"></output><input id="alpha" type="range" min="0" max="100" step="1"></label>
+<label class="row"><input type="checkbox" id="shadow">Sombra</label><label class="row"><input type="checkbox" id="blend">Degradado</label><label id="blend-label">Segundo color<input type="color" id="tone-end" value="#ffb5a3"></label></fieldset></div>
+<div class="row build-end"><span>Los cambios se aplican a la vista previa.</span><button type="button" class="repo close">Listo</button></div></dialog>
+<dialog id="dashboard" aria-labelledby="dashboard-label">
+<div class="row board-head"><h2 id="dashboard-label"><!-- i:aportes -->Mi panel</h2><button class="square close" type="button" aria-label="Cerrar panel">×</button></div>
+<div class="board-workspace">
+<div class="board-tools">
+<label>Título del panel<input id="board-title" maxlength="60" placeholder="Mi actividad en GitHub"></label>
+<label>Distribución<select id="board-columns"><option value="2">Dos columnas</option><option value="1">Una columna</option></select></label>
+<button id="capture-card" type="button" class="repo">Añadir tarjeta del editor</button>
+<button id="new-card" type="button" class="link">Diseñar otra tarjeta</button>
+<details open><summary>Texto y secciones<!-- i:flecha --></summary>
+<label>Contenido<input id="section-value" maxlength="180" placeholder="Escribe un texto breve"></label>
+<div class="board-tools-row"><button type="button" class="link" id="add-heading">+ Encabezado</button><button type="button" class="link" id="add-note">+ Texto</button></div></details>
+<details id="parts"><summary>Componentes guardados<!-- i:flecha --></summary>
+<label>Biblioteca<select id="part-list"></select></label>
+<div class="board-tools-row"><button id="part-use" type="button" class="link">Insertar</button><button id="part-delete" type="button" class="link">Quitar</button></div></details>
+<details id="sync-files"><summary>Guardar y sincronizar<!-- i:flecha --></summary>
+<p>El panel y la biblioteca se guardan en este navegador. Para usarlos en otro equipo, exporta el JSON o vincula tu archivo en una carpeta sincronizada.</p>
+<div class="board-tools-row"><button id="export-board" type="button" class="link">Exportar JSON</button><button id="import-board" type="button" class="link">Importar JSON</button></div>
+<input type="file" id="board-file" hidden accept=".json,application/json">
+<div id="link-area" hidden><button type="button" id="link-file" class="repo">Vincular archivo</button><button type="button" id="sync-file" class="link" hidden>Sincronizar ahora</button><button type="button" id="unlink-file" class="link" hidden>Desvincular</button></div>
+<p id="file-state" role="status"></p></details>
+</div>
+<div class="board-view">
+<div class="row"><span id="panel-usage"></span><button type="button" id="recheck" class="link">Actualizar datos</button></div>
+<p id="panel-message" role="status"></p>
+<div class="board-paper"><h2 id="board-heading">Mi actividad en GitHub</h2>
+<div id="onboarding"><h3>Empieza con un panel de actividad</h3><p>Combina tu calendario, Universo, Metro y tus logros en cuatro tarjetas.</p><button id="quick-start" class="repo" type="button">Crear con mi usuario</button></div>
+<div id="panels"></div>
+</div>
+<div class="row"><label for="board-code">Código para el README</label><button id="copy-board" class="link" type="button"><!-- i:copiar -->Copiar panel</button></div>
+<textarea id="board-code" readonly rows="4" placeholder="Añade un componente para generar el código."></textarea>
+</div></div></dialog>
+<dialog id="yearbook" aria-labelledby="annual-title">
+<div class="row"><h2 id="annual-title">Mi año en GitHub</h2><button class="square close" type="button" aria-label="Cerrar resumen anual">×</button></div>
+<div class="pair"><label>Año del resumen<select id="recap-year"></select></label><label>Formato<select id="recap-format"><option value="readme">Horizontal</option><option value="social">Vertical</option></select></label></div>
+<p role="status" id="recap-status"></p><img id="recap-img" hidden alt="Resumen de contribuciones y comparación mensual">
+<details id="timeline"><summary>Trayectoria por año<!-- i:flecha --></summary>
+<p id="years-hint" role="status">Compara tus aportes anuales.</p><div id="years"></div></details>
+<label>Markdown del resumen<textarea readonly id="recap-code" rows="3"></textarea></label>
+<div class="row"><button id="recap-refresh" type="button" class="link">Actualizar resumen</button><a href="/generador" id="recap-png" class="repo" hidden download>Descargar PNG</a></div>
+</dialog>
+<dialog id="community" aria-labelledby="gallery-community">
+<div class="row"><h2 id="gallery-community">Galería de la comunidad</h2><button class="square close" type="button" aria-label="Cerrar galería de la comunidad">×</button></div>
+<p id="sample-date"></p>
+<div class="pair"><label>Buscar diseños<input type="search" id="find-preset" placeholder="Por nombre…" title="Nombre, autor, diseño o tema"></label><label>Colección<select id="collections"><option value="">Todas</option><option value="*">Mis favoritos</option></select></label></div>
+<div class="pair"><label>Mi usuario<input id="use-as" maxlength="39" placeholder="Tu usuario sin la arroba"></label><label>Enlace compartido<input type="url" id="shared-url" maxlength="4096" placeholder="Pega la URL"></label></div>
+<div class="row"><button id="import-url" class="link" type="button">Importar con mi usuario</button><a href="https://github.com/alvar3zjos3/dev-readme-contributions/blob/main/CONTRIBUTING.md" target="_blank" rel="noopener noreferrer">Proponer diseño</a></div>
+<p id="catalogue-status" role="status"></p><div id="collection"></div>
+</dialog>
+<dialog id="doc" aria-labelledby="doc-title"><div class="row"><h2 id="doc-title">Tu README completo</h2><button class="square close" type="button" aria-label="Cerrar documento">×</button></div>
+<p>Escribe o pega tu Markdown. Coloca {{tarjeta}} donde quieras mostrarla. Vista local sin cargar imágenes externas ni ejecutar HTML.</p>
+<label>Markdown<textarea id="draft" maxlength="64000" rows="6"># Mi perfil
+
+## Actividad en GitHub
+
+{{tarjeta}}</textarea></label>
+<div class="row"><button class="link" id="insert" type="button">Insertar tarjeta</button><button class="repo" id="download-doc" type="button">Descargar README.md</button></div>
+<article id="paper"></article></dialog>
+<footer><span>Dev Readme Contributions · vVERSION_ACTUAL</span><a href="/estado">Estado del servicio</a><a href="https://github.com/alvar3zjos3/dev-readme-contributions/blob/main/docs/faq.md">Cómo se calcula la racha<!-- i:salir --></a></footer>
+</main>
+<dialog id="tour" aria-labelledby="tour-title">
+<div class="row"><h2 id="tour-title">Tu primera tarjeta</h2><button class="square close" type="button" aria-label="Cerrar guía">×</button></div>
+<button type="button" data-step="go-settings">1. Escribe tu usuario</button>
+<p>Usa tu nombre de GitHub sin la arroba. Los ajustes modificados llevan una marca violeta. Puedes recuperar tu último borrador en este dispositivo.</p>
+<button type="button" data-step="discover">2. Prueba un diseño</button>
+<p>Abre la galería y pulsa «Usar con mi usuario». La tarjeta se actualiza al cambiar el diseño o el tema.</p>
+<button type="button" data-step="go-code">3. Añádela a tu README</button>
+<p>Elige Markdown o HTML y copia el código. Para combinar varias tarjetas, abre Mi panel.</p>
+<a href="https://github.com/alvar3zjos3/dev-readme-contributions/blob/main/docs/estudio.md">Manual completo del editor <!-- i:salir --></a></dialog>
+<dialog id="versions" aria-labelledby="versions-title"><div class="row"><h2 id="versions-title">Versiones del proyecto</h2><button class="square close" type="button" aria-label="Cerrar versiones"><!-- i:cerrar --></button></div>
+<h3>vVERSION_ACTUAL <span>Compilación actual</span></h3>
+<p>Portada, guía rápida, buscador de ajustes y borradores locales. Los enlaces de tarjetas siguen disponibles.</p>
+<h3>Versiones publicadas</h3>
+<p id="release-state" role="status">Consultando GitHub…</p><ul id="published"></ul>
+<p>La versión de la web identifica el código en ejecución. Los tres números indican la versión mayor, la menor y el parche. Las publicaciones oficiales se registran en GitHub.</p>
+<div class="row"><a class="link" href="https://github.com/alvar3zjos3/dev-readme-contributions/blob/main/CHANGELOG.md">Novedades</a><a class="repo" href="https://github.com/alvar3zjos3/dev-readme-contributions/releases">Publicaciones<!-- i:salir --></a></div>
+</dialog>
+<dialog id="gallery" aria-labelledby="gallery-title">
+<div class="row"><h2 id="gallery-title"><!-- i:paleta -->Temas</h2><button class="square close" type="button" aria-label="Cerrar temas"><!-- i:cerrar --></button></div>
+<label class="field"><!-- i:buscar --><input type="search" id="search" placeholder="Buscar por nombre o identificador" aria-label="Buscar tema"></label>
+<div class="row filters"><label>Fondo<select id="source"><option value="">Todos</option><option value="favoritos">Favoritos</option><option value="oscuro">Oscuro</option><option value="claro">Claro</option><option value="degradado">Degradado</option><option value="transparente">Transparente</option></select></label><span id="count" role="status"></span></div>
+<div id="choices"></div>
+</dialog>
+<dialog id="zoom" aria-labelledby="zoom-title">
+<div class="row"><h2 id="zoom-title">Vista ampliada</h2><button type="button" class="square close" aria-label="Cerrar vista ampliada"><!-- i:cerrar --></button></div>
+<div class="stage night"><img id="large" alt="Tarjeta ampliada"></div>
+</dialog>
+</body></html>

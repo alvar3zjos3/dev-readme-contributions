@@ -1,0 +1,122 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="495" height="195" role="img" aria-labelledby="titulo detalle" lang="es">
+  <title id="titulo">Contribuciones · @alvar3zjos3</title><desc id="detalle">Contribuciones: 621, Desde 30 jul 2025. Racha actual: 4, 17 dic – 20 dic. Mejor racha: 11, 15 jun – 25 jun</desc><style>@media (prefers-reduced-motion:no-preference){
+ .emblema{animation:respirar 3s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
+ @keyframes respirar{0%,100%{transform:scale(.91)}50%{transform:scale(1.13)}}
+ .pieza{animation:flotar 3.8s ease-in-out infinite}
+ @keyframes flotar{0%,52%,100%{transform:translateY(0)}26%{transform:translateY(-7px)}}.d0{animation-delay:-1800ms}.d1{animation-delay:-1620ms}.d2{animation-delay:-1440ms}.d3{animation-delay:-1260ms}.d4{animation-delay:-1080ms}.d5{animation-delay:-900ms}.d6{animation-delay:-720ms}.d7{animation-delay:-540ms}.d8{animation-delay:-360ms}.d9{animation-delay:-180ms}
+}</style><defs><linearGradient id="degradado" gradientTransform="rotate(32 .5 .5)"><stop offset="0" stop-color="#131329"/><stop offset="0.5" stop-color="#1d1b3d"/><stop offset="1" stop-color="#2b2250"/></linearGradient></defs>
+  <rect x=".5" y=".5" width="494" height="194" rx="14" fill="url(#degradado)" stroke="#4b446d"/>
+  <svg aria-hidden="true" width="100%" height="100%" viewBox="0 0 495 195" font-family="DejaVu Sans, Arial, sans-serif"><g transform="translate(0 -31)"><g transform="translate(22 56)" color="#9f8cff"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" fill-rule="evenodd" stroke="none" aria-hidden="true"><path d="M2 14a2 2 0 0 1 4 0v5a2 2 0 0 1-4 0ZM10 5a2 2 0 0 1 4 0v14a2 2 0 0 1-4 0ZM18 10a2 2 0 0 1 4 0v9a2 2 0 0 1-4 0Z"/></svg></g><text x="47" y="63" fill="#f7f5ff" font-size="11.5" font-weight="600" >Contribuciones</text><text x="47" y="79" fill="#c7c3e6" font-size="10" font-weight="400" >Desde 30 jul 2025</text><g text-anchor="middle"><text x="197" y="72" fill="#f7f5ff" font-size="18" font-weight="700" >621</text></g><path stroke="#3c3c50" stroke-width="1" opacity=".8" d="M22 89L227 89"/><g transform="translate(22 102)" color="#c1adff"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" fill-rule="evenodd" stroke="none" aria-hidden="true"><path d="M13.5 1.5C15 7 9 8.3 10.1 12.2c-2.2-1.3-2.6-3-2.4-5.1C2.8 11 2.2 17 6.7 20.5c2.8 2.3 8 2.7 11.6-.6 4.7-4.3 2.7-11.9-4.8-18.4ZM12 20c-4-.4-4.5-4-1.2-6.8.2 1.2.8 1.7 1.4 2 .3-1.2 1.3-2 1.3-3.5 3.8 4 2.3 8-1.5 8.3Z"/></svg></g><text x="47" y="109" fill="#f7f5ff" font-size="11.5" font-weight="600" >Racha actual</text><text x="47" y="125" fill="#c7c3e6" font-size="10" font-weight="400" >17 dic – 20 dic</text><g text-anchor="middle"><text x="197" y="118" fill="#c1adff" font-size="18" font-weight="700" >4</text></g><path stroke="#3c3c50" stroke-width="1" opacity=".8" d="M22 135L227 135"/><g transform="translate(22 148)" color="#9f8cff"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" fill-rule="evenodd" stroke="none" aria-hidden="true"><path d="M6 3h12v2h4v3c0 3-2.7 5.2-5.6 5.3a6 6 0 0 1-3.1 2.1v2.5H16a2 2 0 0 1 2 2v1H6v-1a2 2 0 0 1 2-2h2.7v-2.5a6 6 0 0 1-3.1-2.1C4.7 13.2 2 11 2 8V5h4ZM4 7v1q0 2.3 2.6 3.1Q6 9 6 7Zm16 0h-2q0 2-.6 4.1Q20 10.3 20 8Z"/></svg></g><text x="47" y="155" fill="#f7f5ff" font-size="11.5" font-weight="600" >Mejor racha</text><text x="47" y="171" fill="#c7c3e6" font-size="10" font-weight="400" >15 jun – 25 jun</text><g text-anchor="middle"><text x="197" y="164" fill="#f7f5ff" font-size="18" font-weight="700" >11</text></g><g transform="translate(330 83)"><g class="pieza d0">
+      <path d="M-18 -4l18-8 18 8v4l-18 8-18-8Z" fill="#3c3c50"/>
+      <path d="M0 4l18-8v4l-18 8Z" fill="#121127" opacity=".37"/>
+      <path d="M-18 -4l18-8 18 8-18 8Z" fill="#c7c3e6" opacity="0.32"/>
+     </g></g><g transform="translate(350 90.5)"><g class="pieza d1">
+      <path d="M-18 -16l18-8 18 8v16l-18 8-18-8Z" fill="#9f8cff"/>
+      <path d="M0 -8l18-8v16l-18 8Z" fill="#121127" opacity=".37"/>
+      <path d="M-18 -16l18-8 18 8-18 8Z" fill="#c1adff" opacity="0.96"/>
+     </g></g><g transform="translate(310 90.5)"><g class="pieza d1">
+      <path d="M-18 -4l18-8 18 8v4l-18 8-18-8Z" fill="#3c3c50"/>
+      <path d="M0 4l18-8v4l-18 8Z" fill="#121127" opacity=".37"/>
+      <path d="M-18 -4l18-8 18 8-18 8Z" fill="#c7c3e6" opacity="0.32"/>
+     </g></g><g transform="translate(370 98)"><g class="pieza d2">
+      <path d="M-18 -4l18-8 18 8v4l-18 8-18-8Z" fill="#3c3c50"/>
+      <path d="M0 4l18-8v4l-18 8Z" fill="#121127" opacity=".37"/>
+      <path d="M-18 -4l18-8 18 8-18 8Z" fill="#c7c3e6" opacity="0.32"/>
+     </g></g><g transform="translate(330 98)"><g class="pieza d2">
+      <path d="M-18 -13l18-8 18 8v13l-18 8-18-8Z" fill="#9f8cff"/>
+      <path d="M0 -5l18-8v13l-18 8Z" fill="#121127" opacity=".37"/>
+      <path d="M-18 -13l18-8 18 8-18 8Z" fill="#c1adff" opacity="0.96"/>
+     </g></g><g transform="translate(290 98)"><g class="pieza d2">
+      <path d="M-18 -4l18-8 18 8v4l-18 8-18-8Z" fill="#3c3c50"/>
+      <path d="M0 4l18-8v4l-18 8Z" fill="#121127" opacity=".37"/>
+      <path d="M-18 -4l18-8 18 8-18 8Z" fill="#c7c3e6" opacity="0.32"/>
+     </g></g><g transform="translate(390 105.5)"><g class="pieza d3">
+      <path d="M-18 -4l18-8 18 8v4l-18 8-18-8Z" fill="#3c3c50"/>
+      <path d="M0 4l18-8v4l-18 8Z" fill="#121127" opacity=".37"/>
+      <path d="M-18 -4l18-8 18 8-18 8Z" fill="#c7c3e6" opacity="0.32"/>
+     </g></g><g transform="translate(350 105.5)"><g class="pieza d3">
+      <path d="M-18 -4l18-8 18 8v4l-18 8-18-8Z" fill="#3c3c50"/>
+      <path d="M0 4l18-8v4l-18 8Z" fill="#121127" opacity=".37"/>
+      <path d="M-18 -4l18-8 18 8-18 8Z" fill="#c7c3e6" opacity="0.32"/>
+     </g></g><g transform="translate(310 105.5)"><g class="pieza d3">
+      <path d="M-18 -4l18-8 18 8v4l-18 8-18-8Z" fill="#3c3c50"/>
+      <path d="M0 4l18-8v4l-18 8Z" fill="#121127" opacity=".37"/>
+      <path d="M-18 -4l18-8 18 8-18 8Z" fill="#c7c3e6" opacity="0.32"/>
+     </g></g><g transform="translate(270 105.5)"><g class="pieza d3">
+      <path d="M-18 -4l18-8 18 8v4l-18 8-18-8Z" fill="#3c3c50"/>
+      <path d="M0 4l18-8v4l-18 8Z" fill="#121127" opacity=".37"/>
+      <path d="M-18 -4l18-8 18 8-18 8Z" fill="#c7c3e6" opacity="0.32"/>
+     </g></g><g transform="translate(410 113)"><g class="pieza d4">
+      <path d="M-18 -4l18-8 18 8v4l-18 8-18-8Z" fill="#3c3c50"/>
+      <path d="M0 4l18-8v4l-18 8Z" fill="#121127" opacity=".37"/>
+      <path d="M-18 -4l18-8 18 8-18 8Z" fill="#c7c3e6" opacity="0.32"/>
+     </g></g><g transform="translate(370 113)"><g class="pieza d4">
+      <path d="M-18 -4l18-8 18 8v4l-18 8-18-8Z" fill="#3c3c50"/>
+      <path d="M0 4l18-8v4l-18 8Z" fill="#121127" opacity=".37"/>
+      <path d="M-18 -4l18-8 18 8-18 8Z" fill="#c7c3e6" opacity="0.32"/>
+     </g></g><g transform="translate(330 113)"><g class="pieza d4">
+      <path d="M-18 -4l18-8 18 8v4l-18 8-18-8Z" fill="#3c3c50"/>
+      <path d="M0 4l18-8v4l-18 8Z" fill="#121127" opacity=".37"/>
+      <path d="M-18 -4l18-8 18 8-18 8Z" fill="#c7c3e6" opacity="0.32"/>
+     </g></g><g transform="translate(290 113)"><g class="pieza d4">
+      <path d="M-18 -4l18-8 18 8v4l-18 8-18-8Z" fill="#3c3c50"/>
+      <path d="M0 4l18-8v4l-18 8Z" fill="#121127" opacity=".37"/>
+      <path d="M-18 -4l18-8 18 8-18 8Z" fill="#c7c3e6" opacity="0.32"/>
+     </g></g><g transform="translate(430 120.5)"><g class="pieza d5">
+      <path d="M-18 -4l18-8 18 8v4l-18 8-18-8Z" fill="#3c3c50"/>
+      <path d="M0 4l18-8v4l-18 8Z" fill="#121127" opacity=".37"/>
+      <path d="M-18 -4l18-8 18 8-18 8Z" fill="#c7c3e6" opacity="0.32"/>
+     </g></g><g transform="translate(390 120.5)"><g class="pieza d5">
+      <path d="M-18 -4l18-8 18 8v4l-18 8-18-8Z" fill="#3c3c50"/>
+      <path d="M0 4l18-8v4l-18 8Z" fill="#121127" opacity=".37"/>
+      <path d="M-18 -4l18-8 18 8-18 8Z" fill="#c7c3e6" opacity="0.32"/>
+     </g></g><g transform="translate(350 120.5)"><g class="pieza d5">
+      <path d="M-18 -4l18-8 18 8v4l-18 8-18-8Z" fill="#3c3c50"/>
+      <path d="M0 4l18-8v4l-18 8Z" fill="#121127" opacity=".37"/>
+      <path d="M-18 -4l18-8 18 8-18 8Z" fill="#c7c3e6" opacity="0.32"/>
+     </g></g><g transform="translate(310 120.5)"><g class="pieza d5">
+      <path d="M-18 -4l18-8 18 8v4l-18 8-18-8Z" fill="#3c3c50"/>
+      <path d="M0 4l18-8v4l-18 8Z" fill="#121127" opacity=".37"/>
+      <path d="M-18 -4l18-8 18 8-18 8Z" fill="#c7c3e6" opacity="0.32"/>
+     </g></g><g transform="translate(450 128)"><g class="pieza d6">
+      <path d="M-18 -4l18-8 18 8v4l-18 8-18-8Z" fill="#3c3c50"/>
+      <path d="M0 4l18-8v4l-18 8Z" fill="#121127" opacity=".37"/>
+      <path d="M-18 -4l18-8 18 8-18 8Z" fill="#c7c3e6" opacity="0.32"/>
+     </g></g><g transform="translate(410 128)"><g class="pieza d6">
+      <path d="M-18 -4l18-8 18 8v4l-18 8-18-8Z" fill="#3c3c50"/>
+      <path d="M0 4l18-8v4l-18 8Z" fill="#121127" opacity=".37"/>
+      <path d="M-18 -4l18-8 18 8-18 8Z" fill="#c7c3e6" opacity="0.32"/>
+     </g></g><g transform="translate(370 128)"><g class="pieza d6">
+      <path d="M-18 -4l18-8 18 8v4l-18 8-18-8Z" fill="#3c3c50"/>
+      <path d="M0 4l18-8v4l-18 8Z" fill="#121127" opacity=".37"/>
+      <path d="M-18 -4l18-8 18 8-18 8Z" fill="#c7c3e6" opacity="0.32"/>
+     </g></g><g transform="translate(330 128)"><g class="pieza d6">
+      <path d="M-18 -16l18-8 18 8v16l-18 8-18-8Z" fill="#9f8cff"/>
+      <path d="M0 -8l18-8v16l-18 8Z" fill="#121127" opacity=".37"/>
+      <path d="M-18 -16l18-8 18 8-18 8Z" fill="#c1adff" opacity="0.96"/>
+     </g></g><g transform="translate(430 135.5)"><g class="pieza d7">
+      <path d="M-18 -4l18-8 18 8v4l-18 8-18-8Z" fill="#3c3c50"/>
+      <path d="M0 4l18-8v4l-18 8Z" fill="#121127" opacity=".37"/>
+      <path d="M-18 -4l18-8 18 8-18 8Z" fill="#c7c3e6" opacity="0.32"/>
+     </g></g><g transform="translate(390 135.5)"><g class="pieza d7">
+      <path d="M-18 -4l18-8 18 8v4l-18 8-18-8Z" fill="#3c3c50"/>
+      <path d="M0 4l18-8v4l-18 8Z" fill="#121127" opacity=".37"/>
+      <path d="M-18 -4l18-8 18 8-18 8Z" fill="#c7c3e6" opacity="0.32"/>
+     </g></g><g transform="translate(350 135.5)"><g class="pieza d7">
+      <path d="M-18 -25l18-8 18 8v25l-18 8-18-8Z" fill="#9f8cff"/>
+      <path d="M0 -17l18-8v25l-18 8Z" fill="#121127" opacity=".37"/>
+      <path d="M-18 -25l18-8 18 8-18 8Z" fill="#c1adff" opacity="0.96"/>
+     </g></g><g transform="translate(410 143)"><g class="pieza d8">
+      <path d="M-18 -4l18-8 18 8v4l-18 8-18-8Z" fill="#3c3c50"/>
+      <path d="M0 4l18-8v4l-18 8Z" fill="#121127" opacity=".37"/>
+      <path d="M-18 -4l18-8 18 8-18 8Z" fill="#c7c3e6" opacity="0.32"/>
+     </g></g><g transform="translate(370 143)"><g class="pieza d8">
+      <path d="M-18 -29l18-8 18 8v29l-18 8-18-8Z" fill="#9f8cff"/>
+      <path d="M0 -21l18-8v29l-18 8Z" fill="#121127" opacity=".37"/>
+      <path d="M-18 -29l18-8 18 8-18 8Z" fill="#c1adff" opacity="0.96"/>
+     </g></g><g transform="translate(390 150.5)"><g class="pieza d9">
+      <path d="M-18 -30l18-8 18 8v30l-18 8-18-8Z" fill="#9f8cff"/>
+      <path d="M0 -22l18-8v30l-18 8Z" fill="#121127" opacity=".37"/>
+      <path d="M-18 -30l18-8 18 8-18 8Z" fill="#c1adff" opacity="0.96"/>
+     </g></g><text x="270" y="182" fill="#c7c3e6" font-size="11" font-weight="400" >Últimos 28 días</text><text x="403" y="182" fill="#c1adff" font-size="13" font-weight="700" >48</text></g><path stroke="#3c3c50" stroke-width="1" opacity=".8" d="M21 154L474 154"/><text x="21" y="178" fill="#f7f5ff" font-size="15" font-weight="700" >@alvar3zjos3</text><g text-anchor="end"><text x="474" y="177" fill="#c7c3e6" font-size="10" font-weight="400" >20 dic</text></g></svg>
+</svg>

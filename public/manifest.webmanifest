@@ -1,0 +1,17 @@
+{
+  "name": "Dev Readme Contributions",
+  "short_name": "Contribuciones",
+  "description": "Tarjetas y paneles de actividad para tu README de GitHub.",
+  "id": "/generador",
+  "start_url": "/generador#panel",
+  "scope": "/",
+  "lang": "es",
+  "display": "standalone",
+  "theme_color": "#0d0e18",
+  "background_color": "#0d0e18",
+  "icons": [
+    { "src": "/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "/icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "/icon.svg", "sizes": "any", "type": "image/svg+xml" }
+  ]
+}

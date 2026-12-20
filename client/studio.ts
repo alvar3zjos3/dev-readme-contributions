@@ -1,0 +1,397 @@
+import { blocks } from "../src/blocks.js"
+
+const el = <T extends HTMLElement>(id: string) => document.getElementById(id) as T
+const button = (id: string) => el<HTMLButtonElement>(id)
+const field = (id: string) => el<HTMLInputElement>(id)
+const selected = <T>(values: T[]) => values[Math.floor(Math.random() * values.length)]
+const calendarYear = new Date().getUTCFullYear()
+
+type Settings = Record<string, string>
+const stars = new Set<string>()
+const favoritesStorage = "contributions.favoritos.v1"
+try {
+  const saved = JSON.parse(localStorage.getItem(favoritesStorage) ?? "[]")
+  if (Array.isArray(saved)) for (const id of saved) if (typeof id === "string") stars.add(id)
+} catch {
+  /* El almacenamiento puede estar bloqueado. */
+}
+export const favorite = (id: string) => stars.has(id)
+export function studio(form: HTMLFormElement, update: () => void) {
+  const input = (key: string) => form.elements.namedItem(key) as HTMLInputElement
+  const select = (key: string) => form.elements.namedItem(key) as HTMLSelectElement
+  const controls = [...form.querySelectorAll<HTMLInputElement | HTMLSelectElement>("[name]")]
+  const theme = select("theme"),
+    adaptive = field("adaptive")
+  const period = select("period"),
+    goal = input("goal"),
+    year = input("year"),
+    start = input("starting_year")
+  const layouts = [...form.querySelectorAll<HTMLInputElement>("[name=layout]")]
+  const current = () => layouts.find((c) => c.checked) ?? layouts[0]
+  const groups = [...el("groups").querySelectorAll("button")]
+  function group(id: string) {
+    for (const b of groups) b.setAttribute("aria-pressed", String(b.value === id))
+    for (const item of layouts)
+      if (item.parentElement) item.parentElement.hidden = item.parentElement.dataset.group !== id
+  }
+  const recent = new Map<string, HTMLInputElement>()
+  for (const b of groups)
+    b.onclick = () => {
+      const chosen = current()
+      recent.set(chosen.parentElement?.dataset.group ?? "clasicos", chosen)
+      const next = recent.get(b.value) ?? layouts.find((c) => c.parentElement?.dataset.group === b.value)
+      if (next && next !== chosen) {
+        next.checked = true
+        update()
+      }
+    }
+  const order = select("order")
+  const list = el("items")
+  const items = [...list.querySelectorAll<HTMLElement>("[data-id]")]
+  function move(from: HTMLElement, to: HTMLElement) {
+    const series = [...list.children]
+    const index = series.indexOf(to)
+    series.splice(series.indexOf(from), 1)
+    series.splice(index, 0, from)
+    const value = series.map((item) => item.getAttribute("data-id")).join("")
+    order.value = value === "012" ? "" : value
+    update()
+  }
+  let dragging: HTMLElement | undefined
+  for (const row of items) {
+    const [up, down] = row.querySelectorAll("button")
+    up.onclick = () => {
+      if (row.previousElementSibling) move(row, row.previousElementSibling as HTMLElement)
+    }
+    down.onclick = () => {
+      if (row.nextElementSibling) move(row, row.nextElementSibling as HTMLElement)
+    }
+    row.ondragstart = () => {
+      dragging = row
+    }
+    row.ondragend = () => {
+      dragging = undefined
+    }
+    row.ondragover = (e) => e.preventDefault()
+    row.ondrop = (e) => {
+      e.preventDefault()
+      if (dragging) move(dragging, row)
+    }
+  }
+  function snapshot() {
+    const state: Settings = {}
+    for (const c of controls) {
+      if (c.type === "radio" && !(c as HTMLInputElement).checked) continue
+      if (c.type === "checkbox") {
+        if ((c as HTMLInputElement).checked) state[c.name] = "true"
+      } else if (c.value) state[c.name] = c.value
+    }
+    if (adaptive.checked) state.adaptive = "true"
+    return state
+  }
+  function restore(state: Settings) {
+    for (const c of controls) {
+      const value = state[c.name] ?? ""
+      if (c instanceof HTMLSelectElement) c.value = value || c.options[0].value
+      else if (c.type === "checkbox") c.checked = value === "true"
+      else if (c.type === "radio") c.checked = value ? value === c.value : c.defaultChecked
+      else c.value = c.type === "range" && !value ? c.defaultValue : value
+    }
+    adaptive.checked = state.adaptive === "true"
+    update()
+  }
+  const history: string[] = []
+  let index = -1
+  function travel(delta: number) {
+    index += delta
+    restore(JSON.parse(history[index]))
+  }
+  button("undo").onclick = () => travel(-1)
+  button("redo").onclick = () => travel(1)
+  button("shuffle").onclick = () => {
+    selected(layouts).checked = true
+    theme.value = selected([...theme.options]).value
+    adaptive.checked = false
+    select("style").selectedIndex = Math.floor(Math.random() * select("style").length)
+    update()
+  }
+  const star = button("favorite")
+  function favoriteLabel() {
+    const on = favorite(theme.value)
+    star.setAttribute("aria-pressed", String(on))
+    star.textContent = on ? "★" : "☆"
+    star.title = on ? "Quitar tema favorito" : "Guardar tema favorito"
+    star.setAttribute("aria-label", star.title)
+  }
+  star.onclick = () => {
+    if (favorite(theme.value)) stars.delete(theme.value)
+    else stars.add(theme.value)
+    try {
+      localStorage.setItem(favoritesStorage, JSON.stringify([...stars]))
+    } catch {
+      star.title = "Disponible durante esta sesión"
+    }
+    favoriteLabel()
+  }
+  const canvas = el<HTMLCanvasElement>("ramp")
+  const colors = ["start-color", "end-color"].map(field),
+    angle = field("angle")
+  function gradient() {
+    const ctx = canvas.getContext("2d")
+    if (ctx) {
+      const a = (Number(angle.value) * Math.PI) / 180
+      const x = 300 * Math.cos(a),
+        y = 22.5 * Math.sin(a)
+      const fill = ctx.createLinearGradient(300 - x, 22.5 - y, 300 + x, 22.5 + y)
+      colors.forEach((c, i) => {
+        fill.addColorStop(i, c.value)
+      })
+      ctx.fillStyle = fill
+      ctx.fillRect(0, 0, 600, 45)
+    }
+    el("degrees").textContent = `${angle.value}°`
+  }
+  function apply() {
+    gradient()
+    input("background").value = [angle.value, ...colors.map((c) => c.value)].join(",")
+  }
+  for (const c of [...colors, angle]) c.oninput = apply
+  button("gradient").onclick = () => {
+    apply()
+    update()
+  }
+  button("export").onclick = () => {
+    const link = document.createElement("a")
+    const url = URL.createObjectURL(
+      new Blob([JSON.stringify({ version: 1, options: snapshot() }, null, 2)], { type: "application/json" }),
+    )
+    link.href = url
+    link.download = "contribuciones.json"
+    link.click()
+    setTimeout(() => URL.revokeObjectURL(url), 1000)
+  }
+  const file = field("file")
+  button("import").onclick = () => file.click()
+  file.onchange = async () => {
+    const data = file.files?.[0]
+    if (!data) return
+    try {
+      if (data.size > 12000) throw new Error()
+      applySaved(await data.text())
+      el("file-info").textContent = "Ajustes cargados. Puedes deshacer el cambio."
+    } catch {
+      el("file-info").textContent = "Archivo de ajustes inválido. Se conserva tu diseño."
+    }
+    file.value = ""
+  }
+  function validateSaved(data: string): Settings {
+    const { version, options } = JSON.parse(data)
+    if (version !== 1 || !options || typeof options !== "object" || Array.isArray(options)) throw new Error()
+    for (const [name, value] of Object.entries(options)) {
+      if (
+        typeof value !== "string" ||
+        value.length > (name === "blocks" ? 1500 : 100) ||
+        /\p{Cc}/u.test(value)
+      )
+        throw new Error()
+      if (name === "adaptive" && value === "true") continue
+      const target = controls.find((c) => c.name === name)
+      if (!target) throw new Error()
+      if (target instanceof HTMLSelectElement) {
+        if (![...target.options].some((o) => o.value === value)) throw new Error()
+      } else if (target.type === "radio") {
+        if (!controls.some((c) => c.name === name && c.value === value)) throw new Error()
+      } else if (target.type === "checkbox") {
+        if (value !== "true") throw new Error()
+      } else {
+        if (name === "blocks") blocks(value)
+        const clone = target.cloneNode() as HTMLInputElement
+        clone.value = value
+        if (
+          (clone.maxLength > 0 && value.length > clone.maxLength) ||
+          clone.value !== value ||
+          !clone.checkValidity()
+        )
+          throw new Error()
+      }
+    }
+    return options
+  }
+  function applySaved(data: string) {
+    restore(validateSaved(data))
+  }
+  const stage = el("stage"),
+    pinned = el<HTMLImageElement>("pinned"),
+    image = el<HTMLImageElement>("card")
+  const compare = button("compare")
+  function unpin() {
+    compare.setAttribute("aria-pressed", "false")
+    stage.classList.remove("comparing")
+    el("compare-hint").hidden = pinned.hidden = true
+    pinned.removeAttribute("src")
+  }
+  compare.onclick = () => {
+    if (!pinned.hidden) return unpin()
+    if (image.hidden) return
+    pinned.src = image.src
+    compare.setAttribute("aria-pressed", "true")
+    stage.classList.add("comparing")
+    el("compare-hint").hidden = pinned.hidden = false
+  }
+  button("profile").onclick = () => {
+    const on = stage.classList.toggle("profile")
+    button("profile").setAttribute("aria-pressed", String(on))
+    el("profile-head").hidden = !on
+  }
+  adaptive.oninput = () => {
+    if (adaptive.checked) theme.value = "orbita"
+  }
+  button("releases").onclick = async () => {
+    el<HTMLDialogElement>("versions").showModal()
+    const info = el("release-state")
+    try {
+      const response = await fetch("/api/v1/versions", {
+        signal: AbortSignal.timeout(6000),
+        cache: "no-store",
+      })
+      if (!response.ok) throw new Error()
+      const { items, available } = await response.json()
+      const links = items.map(({ tag, date }: { tag: string; date: string }) => {
+        const li = document.createElement("li"),
+          a = document.createElement("a")
+        a.href = `https://github.com/alvar3zjos3/dev-readme-contributions/releases/tag/${encodeURIComponent(tag)}`
+        a.textContent = `${tag} · ${date}`
+        li.append(a)
+        return li
+      })
+      el("published").replaceChildren(...links)
+      info.textContent = available
+        ? links.length
+          ? ""
+          : "Todavía no hay versiones estables publicadas."
+        : "No se pudo actualizar la lista de versiones."
+    } catch {
+      info.textContent = "No se pudo consultar la lista de GitHub."
+    }
+  }
+  if (location.hash === "#versiones") button("releases").click()
+  function sync() {
+    const chosen = current()
+    const family = chosen.parentElement?.dataset.group ?? "clasicos"
+    input("blocks").disabled = chosen.value !== "libre"
+    const annual = family === "anuales" || family === "escenas"
+    if (chosen.parentElement?.hidden || index === -1) group(family)
+    el("camera").hidden = chosen.value !== "ciudad"
+    for (const [name, id] of [
+      ["rotation", "turn"],
+      ["tilt", "slope"],
+    ]) {
+      const control = input(name)
+      control.disabled = chosen.value !== "ciudad"
+      el(id).textContent = control.value + "°"
+    }
+    period.options[0].text = annual ? "Últimos 365 días" : "Todo el historial"
+    period.options[4].hidden = annual
+    for (const name of ["from", "to"]) {
+      const date = input(name)
+      date.disabled = period.value !== "custom"
+      date.max = new Date().toISOString().slice(0, 10)
+      if (!date.disabled && !date.value && !date.validity.badInput)
+        date.value = new Date(Date.now() - (name === "from" ? 29 : 0) * 86400000).toISOString().slice(0, 10)
+      el(name + "-date").hidden = date.disabled
+    }
+    year.disabled = period.value !== "year"
+    el("which-year").hidden = year.disabled
+    year.max = start.max = String(calendarYear)
+    goal.disabled = !period.value && !["objetivos", "logros", "libre", "velocimetro"].includes(chosen.value)
+    el("target").hidden = goal.disabled
+    goal.placeholder =
+      ({ day: "5", week: "25", month: "100" } as Record<string, string>)[period.value] ?? "1000"
+    start.disabled = annual || !!period.value
+    start.placeholder = start.disabled ? "Periodo seleccionado" : "Todo el historial"
+    el<HTMLFieldSetElement>("effects").disabled = input("disable_animations").checked
+    for (const [i, id] of [...(order.value || "012")].entries()) {
+      const item = items[Number(id)]
+      const [up, down] = item.querySelectorAll("button")
+      up.disabled = i === 0
+      down.disabled = i === 2
+      if (list.children[i] !== item) list.insertBefore(item, list.children[i] ?? null)
+    }
+    const raw = input("background").value.split(",")
+    if (
+      raw.length === 3 &&
+      /^\d{1,3}$/.test(raw[0]) &&
+      raw.slice(1).every((x) => /^#?[\da-f]{6}$/i.test(x))
+    ) {
+      angle.value = raw[0]
+      colors.forEach((c, i) => {
+        c.value = `#${raw[i + 1].replace("#", "")}`
+      })
+    }
+    gradient()
+    favoriteLabel()
+    const serialized = JSON.stringify(snapshot())
+    if (history[index] !== serialized) {
+      history.splice(index + 1)
+      history.push(serialized)
+      if (history.length > 60) history.shift()
+      index = history.length - 1
+    }
+    button("undo").disabled = index <= 0
+    button("redo").disabled = index >= history.length - 1
+    compare.disabled = Boolean(image.hidden)
+    el("profile-name").textContent = `@${input("user").value}`
+  }
+  return { sync, unpin, snapshot, applySaved, validateSaved }
+}
+
+export function showReport(summary?: string) {
+  const section = el("report")
+  section.hidden = true
+  if (!summary) return
+  try {
+    const r = JSON.parse(summary)
+    const number = new Intl.NumberFormat("es-ES", { maximumFractionDigits: 2 })
+    const pct = (n: number) => `${number.format(n)} %`
+    const date = (iso: string) =>
+      new Date(iso).toLocaleDateString("es-ES", {
+        timeZone: "UTC",
+        day: "numeric",
+        month: "short",
+        year: "numeric",
+      })
+    function display(id: string, values: Record<string, string | number>) {
+      const cells = Object.entries(values).map(([label, value]) => {
+        const cell = document.createElement("div"),
+          k = document.createElement("dt"),
+          v = document.createElement("dd")
+        k.textContent = label
+        v.textContent = String(value)
+        cell.append(k, v)
+        return cell
+      })
+      el(id).replaceChildren(...cells)
+    }
+    el("dates-range").textContent = `${date(r.from)} – ${date(r.to)}`
+    display("facts", {
+      "Días activos": r.active,
+      "Sin actividad": r.inactive,
+      Constancia: pct(r.consistency),
+      "Media diaria": number.format(r.average),
+    })
+    display("more-facts", {
+      "Por día activo": number.format(r.activeAverage),
+      "Mejor semana": r.bestWeek?.from ? `${r.bestWeek.total} · ${date(r.bestWeek.from)}` : "—",
+      [`Meta de ${number.format(r.goal)}`]: pct(r.progress),
+      "Mejor día": r.record ? date(r.record) : "—",
+      "Máximo diario": r.peak,
+      "Mejor mes": r.bestMonth ?? "—",
+      "Proyección anual": r.projection,
+      "Periodo anterior": r.previous,
+      Variación: r.change === null ? "Sin base" : pct(r.change),
+    })
+    section.hidden = false
+  } catch {
+    section.hidden = true
+  }
+}

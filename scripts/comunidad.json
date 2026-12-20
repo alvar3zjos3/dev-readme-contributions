@@ -1,0 +1,122 @@
+[
+  {
+    "title": "Atlas",
+    "group": "Altura",
+    "author": "alvar3zjos3",
+    "options": {
+      "layout": "ciudad",
+      "theme": "iris-prisma",
+      "style": "espacio"
+    }
+  },
+  {
+    "title": "Archipiélago",
+    "group": "Altura",
+    "author": "alvar3zjos3",
+    "options": {
+      "layout": "isla",
+      "theme": "nube",
+      "style": "minimalista"
+    }
+  },
+  {
+    "title": "Medianoche",
+    "group": "Altura",
+    "author": "alvar3zjos3",
+    "options": {
+      "layout": "pixel-city",
+      "theme": "tinta",
+      "style": "arcade"
+    }
+  },
+  {
+    "title": "Estelar",
+    "group": "Cosmos",
+    "author": "alvar3zjos3",
+    "options": {
+      "layout": "universo",
+      "theme": "violeta-grafito",
+      "style": "galaxia"
+    }
+  },
+  {
+    "title": "Solsticio",
+    "group": "Cosmos",
+    "author": "alvar3zjos3",
+    "options": {
+      "layout": "solar",
+      "theme": "ocaso",
+      "style": "nebulosa"
+    }
+  },
+  {
+    "title": "Lluvia de estrellas",
+    "group": "Cosmos",
+    "author": "alvar3zjos3",
+    "options": {
+      "layout": "constelaciones",
+      "theme": "orbita",
+      "style": "espacio"
+    }
+  },
+  {
+    "title": "Semáforo",
+    "group": "Ritmo",
+    "author": "alvar3zjos3",
+    "options": {
+      "layout": "metro",
+      "theme": "papel",
+      "style": "minimalista"
+    }
+  },
+  {
+    "title": "Frecuencia",
+    "group": "Ritmo",
+    "author": "alvar3zjos3",
+    "options": {
+      "layout": "ecualizador",
+      "theme": "pulso",
+      "style": "cyberpunk"
+    }
+  },
+  {
+    "title": "Estudio de sonido",
+    "group": "Ritmo",
+    "author": "alvar3zjos3",
+    "options": {
+      "layout": "ondas",
+      "theme": "rosa",
+      "style": "liquido"
+    }
+  },
+  {
+    "title": "Bitácora",
+    "group": "Objetivos",
+    "author": "alvar3zjos3",
+    "options": {
+      "layout": "resumen",
+      "theme": "cobalto",
+      "style": "blueprint"
+    }
+  },
+  {
+    "title": "Condecoraciones",
+    "group": "Objetivos",
+    "author": "alvar3zjos3",
+    "options": {
+      "layout": "logros",
+      "theme": "cobre",
+      "style": "glass"
+    }
+  },
+  {
+    "title": "Hito",
+    "group": "Objetivos",
+    "author": "alvar3zjos3",
+    "options": {
+      "layout": "velocimetro",
+      "theme": "marea-carbon",
+      "style": "holograma"
+    }
+  }
+]

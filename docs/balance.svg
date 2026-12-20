@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="495" height="195" role="img" aria-labelledby="titulo detalle" lang="es">
+  <title id="titulo">Contribuciones · @alvar3zjos3</title><desc id="detalle">Contribuciones: 621, Desde 30 jul 2025. Racha actual: 4, 17 dic – 20 dic. Mejor racha: 11, 15 jun – 25 jun. 23 nov – 6 dic · 3. 7 dic – 20 dic · 45</desc><style>@media (prefers-reduced-motion:no-preference){
+ .emblema{animation:respirar 3s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
+ @keyframes respirar{0%,100%{transform:scale(.91)}50%{transform:scale(1.13)}}
+ .reflejo{animation:avanzar 1.6s linear infinite}
+ @keyframes avanzar{to{stroke-dashoffset:-30}}
+}</style>
+  <rect x=".5" y=".5" width="494" height="194" rx="14" fill="#28232f" stroke="#6a5362"/>
+  <svg aria-hidden="true" width="100%" height="100%" viewBox="0 0 495 195" font-family="DejaVu Sans, Arial, sans-serif"><g transform="translate(0 -31)"><text x="22" y="60" fill="#fdf2f6" font-size="12" font-weight="600" >Contribuciones</text><text x="21" y="94" fill="#fdf2f6" font-size="32" font-weight="700" >621</text><text x="22" y="113" fill="#e7dbff" font-size="11" font-weight="400" >Desde 30 jul 2025</text><text x="208" y="61" fill="#e7dbff" font-size="11" font-weight="600" >23 nov – 6 dic</text><g text-anchor="end"><text x="464" y="61" fill="#cfb9ff" font-size="16" font-weight="700" >3</text></g>
+      <rect x="208" y="67" width="256" height="9" rx="4.5" fill="#e7dbff" opacity=".18"/>
+      <rect x="208" y="67" width="17.066666666666666" height="9" rx="4.5" fill="#cfb9ff"/>
+      <path class="reflejo" d="M208 71.5h17.066666666666666" stroke="#fdf2f6" stroke-width="4" opacity=".36" stroke-dasharray="3 7"/><text x="208" y="99" fill="#e7dbff" font-size="11" font-weight="600" >7 dic – 20 dic</text><g text-anchor="end"><text x="464" y="99" fill="#f6bacf" font-size="16" font-weight="700" >45</text></g>
+      <rect x="208" y="105" width="256" height="9" rx="4.5" fill="#e7dbff" opacity=".18"/>
+      <rect x="208" y="105" width="256" height="9" rx="4.5" fill="#f6bacf"/>
+      <path class="reflejo" d="M208 109.5h256" stroke="#fdf2f6" stroke-width="4" opacity=".36" stroke-dasharray="3 7"/><path d="M22 124H473" stroke="#4e4853"/><g text-anchor="middle"><text x="133.5" y="146" fill="#fdf2f6" font-size="11.5" font-weight="600" >Racha actual</text></g><g text-anchor="middle"><text x="133.5" y="175" fill="#f6bacf" font-size="24" font-weight="700" >4</text></g><path stroke="#4e4853" d="M247.5 133v42"/><g text-anchor="middle"><text x="361.5" y="146" fill="#fdf2f6" font-size="11.5" font-weight="600" >Mejor racha</text></g><g text-anchor="middle"><text x="361.5" y="175" fill="#fdf2f6" font-size="24" font-weight="700" >11</text></g></g><path stroke="#4e4853" stroke-width="1" opacity=".8" d="M21 154L474 154"/><text x="21" y="177" fill="#e7dbff" font-size="10" font-weight="400" >20 dic</text><g text-anchor="end"><text x="474" y="179" fill="#fdf2f6" font-size="15" font-weight="700" >@alvar3zjos3</text></g></svg>
+</svg>

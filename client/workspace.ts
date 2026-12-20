@@ -1,0 +1,84 @@
+import { blocks } from "../src/blocks.ts"
+export type Component = { kind: "card" | "heading" | "text"; value: string }
+export type Board = { version: 2; title: string; columns: 1 | 2; items: Component[]; library: Component[] }
+const clean = (s: unknown, n: number) =>
+  typeof s === "string" && s.length <= n && !/[\p{Cc}\p{Cs}\p{Bidi_Control}]/u.test(s)
+export function card(query: string): Component {
+  if (!clean(query, 3700) || !query) throw new Error()
+  const q = new URLSearchParams(query)
+  if (!/^[a-z0-9](?:[a-z0-9]|-(?=[a-z0-9])){0,38}$/i.test(q.get("user") ?? "")) throw new Error()
+  for (const [k, v] of q) {
+    if (
+      !/^[a-zA-Z][a-zA-Z0-9_]{0,40}$/.test(k) ||
+      q.getAll(k).length !== 1 ||
+      !clean(v, k === "blocks" ? 1500 : 100) ||
+      !v ||
+      ["type", "insights", "constructor", "prototype", "token"].includes(k.toLowerCase())
+    )
+      throw new Error()
+  }
+  if (q.has("blocks")) blocks(q.get("blocks") ?? "")
+  return { kind: "card", value: q.toString() }
+}
+function entry(obj: Component): Component {
+  if (obj.kind === "card") return card(obj.value)
+  if (!["heading", "text"].includes(obj.kind) || !clean(obj.value, 180) || !obj.value.trim())
+    throw new Error()
+  return { kind: obj.kind, value: obj.value }
+}
+export function readBoard(raw: string): Board {
+  if (raw.length > 160000) throw new Error()
+  const b: Board = JSON.parse(raw)
+  if (
+    b.version !== 2 ||
+    !clean(b.title, 60) ||
+    ![1, 2].includes(b.columns) ||
+    !Array.isArray(b.items) ||
+    !Array.isArray(b.library) ||
+    b.items.length > 12 ||
+    b.library.length > 24
+  )
+    throw new Error()
+  return {
+    version: 2,
+    title: b.title,
+    columns: b.columns,
+    items: b.items.map(entry),
+    library: b.library.map(entry),
+  }
+}
+export function description(item: Component) {
+  if (item.kind !== "card") return item.value
+  const q = new URLSearchParams(item.value)
+  return `@${q.get("user")} · ${q.get("layout") ?? "panorama"} · ${q.get("theme") ?? "orbita"}`
+}
+export function markup(board: Board, origin: string) {
+  const html = (s: string) =>
+    s
+      .replaceAll("&", "&amp;")
+      .replaceAll("<", "&lt;")
+      .replaceAll(">", "&gt;")
+      .replaceAll('"', "&quot;")
+      .replaceAll("'", "&#39;")
+  const lines: string[] = board.title.trim() ? [`<h2>${html(board.title)}</h2>`] : []
+  let group: string[] = []
+  function flush() {
+    if (group.length) lines.push(`<p align="center">${group.join(" ")}</p>`)
+    group = []
+  }
+  for (const item of board.items) {
+    if (item.kind === "card") {
+      const src = origin + "/api/v2/card?" + item.value
+      group.push(
+        `<img src="${html(src)}" alt="Actividad de ${html(description(item))}" width="${board.columns === 2 ? 48 : 100}%">`,
+      )
+      if (group.length === board.columns) flush()
+    } else {
+      flush()
+      const tag = item.kind === "heading" ? "h3" : "p"
+      lines.push(`<${tag}>${html(item.value)}</${tag}>`)
+    }
+  }
+  flush()
+  return lines.join("\n\n")
+}

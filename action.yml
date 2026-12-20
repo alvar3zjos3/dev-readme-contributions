@@ -1,0 +1,21 @@
+name: Dev Readme Contributions
+author: alvar3zjos3
+description: Escribe una tarjeta de actividad en el espacio de trabajo del flujo.
+branding:
+  color: purple
+  icon: layers
+runs:
+  using: node24
+  main: action.mjs
+inputs:
+  token:
+    description: Credencial de lectura para el calendario de GitHub.
+    default: ${{ github.token }}
+  path:
+    description: Destino SVG relativo a la raíz del espacio de trabajo.
+    default: profile/streak.svg
+  options:
+    description: Ajustes de la tarjeta en formato JSON o consulta de URL.
+outputs:
+  path:
+    description: Ruta relativa normalizada del SVG generado.

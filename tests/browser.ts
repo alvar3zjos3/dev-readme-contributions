@@ -1,0 +1,724 @@
+import assert from "node:assert/strict"
+import { once } from "node:events"
+import { readFile } from "node:fs/promises"
+import { test } from "node:test"
+import { chromium } from "playwright"
+import { server } from "../scripts/serve.ts"
+import { handler } from "../src/http.ts"
+import { layoutIds, parse } from "../src/options.ts"
+import { render } from "../src/render.ts"
+import { calculate } from "../src/streak.ts"
+import { clock, listen, mock } from "./fixture.ts"
+
+test("Generador en Chromium, sin credenciales ni datos de prueba en producción", async (t) => {
+  const app = await server()
+  app.listen(0, "127.0.0.1")
+  await once(app, "listening")
+  t.after(() => {
+    app.close()
+    app.closeAllConnections()
+  })
+  const address = app.address()
+  if (!address || typeof address === "string") throw new Error()
+  const base = `http://127.0.0.1:${address.port}`
+  const browser = await chromium.launch({ executablePath: process.env.CHROMIUM_PATH })
+  t.after(() => browser.close())
+  const page = await browser.newPage({ viewport: { width: 1360, height: 1000 } })
+  page.setDefaultTimeout(6000)
+  const errors: string[] = []
+  page.on("pageerror", (error) => errors.push(error.message))
+  page.on("console", (msg) => {
+    if (msg.text().includes("Content Security Policy")) errors.push(msg.text())
+  })
+  let requests = 0,
+    mode = 200,
+    version = 1
+  let received = ""
+  await page.route(`${base}/?**`, async (route) => {
+    requests++
+    received = route.request().headers()["if-none-match"] ?? ""
+    const o = parse(new URL(route.request().url()).searchParams, clock())
+    const headers = {
+      "X-Synced-At": clock().toISOString(),
+      "X-Data-Status": "actual",
+      ETag: `"${version}"`,
+    }
+    if (mode === 429)
+      return route.fulfill({
+        status: 429,
+        headers: { "Retry-After": "60" },
+        json: { error: "Límite de GitHub alcanzado." },
+      })
+    if (mode === 503) return route.fulfill({ status: 503, json: { error: "No se pudo consultar GitHub." } })
+    if (received === headers.ETag) return route.fulfill({ status: 304, headers: { ETag: headers.ETag } })
+    const body = render(calculate(new Map([["2026-03-07", version]]), o), o)
+    return route.fulfill({ status: 200, headers, contentType: "image/svg+xml", body })
+  })
+  await page.goto(base)
+  await page.getByRole("link", { name: "Crear mi tarjeta" }).click()
+  await page.waitForURL(base + "/generador")
+  const status = page.locator("#status"),
+    image = page.locator("#card")
+  const ready = async () => page.getByText("Al día", { exact: true }).waitFor()
+  assert.equal(await image.isVisible(), false)
+  assert.equal(requests, 0)
+  assert.equal(await page.locator("html").getAttribute("lang"), "es")
+  assert.equal(await page.locator("select[name=theme] option").count(), 454)
+  await page.getByLabel("Usuario de GitHub").fill("ana")
+  await ready()
+  assert.equal(await page.locator("#code").inputValue(), `![Racha de ana](${base}/?user=ana)`)
+  assert.ok(await image.isVisible())
+  if (process.env.CAPTURAS)
+    await page.screenshot({ path: `${process.env.CAPTURAS}/escritorio.png`, fullPage: true })
+  const first = await image.getAttribute("src")
+  const reload = async () => {
+    const req = page.waitForResponse((r) => r.url().startsWith(`${base}/?`))
+    await page.locator("#refresh").click()
+    await req
+  }
+  await reload()
+  await ready()
+  assert.equal(received, '"1"')
+  assert.equal(await image.getAttribute("src"), first)
+  version = 3
+  await reload()
+  await ready()
+  assert.notEqual(await image.getAttribute("src"), first)
+  assert.equal(await page.evaluate(() => getComputedStyle(document.body).colorScheme), "dark")
+  assert.equal(await page.locator("#dark").getAttribute("aria-pressed"), "true")
+  await page.locator("#dark").click()
+  assert.doesNotMatch((await page.locator("#stage").getAttribute("class")) ?? "", /night/)
+  await page.locator("#dark").click()
+  assert.match((await page.locator("#stage").getAttribute("class")) ?? "", /night/)
+  await page.locator("#expand").click()
+  assert.equal(await page.locator("#large").getAttribute("src"), await image.getAttribute("src"))
+  await page.keyboard.press("Escape")
+  const download = page.waitForEvent("download")
+  await page.locator("#save").click()
+  assert.equal((await download).suggestedFilename(), "contribuciones-ana.svg")
+  assert.equal(await page.locator("#png").getAttribute("href"), `${base}/?user=ana&type=png`)
+  await page.locator("#browse").click()
+  assert.equal(await page.locator("#choices button").count(), 454)
+  await page.locator("#source").selectOption("degradado")
+  assert.equal(await page.locator("#choices button").count(), 158)
+  await page.locator("#search").fill("Ópalo_aurora")
+  assert.equal(await page.locator("#choices button").textContent(), "Ópalo Aurora")
+  await page.locator("#search").fill("sin_resultados")
+  assert.equal(await page.locator("#count").textContent(), "Sin resultados")
+  await page.locator("#search").fill("stats_tokyonight")
+  await page.locator("#choices button").click()
+  const hasOption = async (value: string) =>
+    page.waitForFunction(
+      (v) => document.querySelector<HTMLTextAreaElement>("#code")?.value.includes(v),
+      value,
+    )
+  await hasOption("theme=iris-prisma")
+  assert.equal(await page.locator("input[name=layout]").count(), layoutIds.length)
+  for (const name of layoutIds.slice(1)) {
+    const choice = page.locator(`[name=layout][value=${name}]`)
+    const group = await choice.locator("..").getAttribute("data-group")
+    if (!(await choice.isVisible())) await page.locator(`#groups button[value=${group}]`).click()
+    await choice.check()
+    await hasOption(`layout=${name}`)
+    assert.equal(
+      await page.locator("#layout-tip").innerText(),
+      await page.locator("input[name=layout]:checked").getAttribute("data-tip"),
+    )
+    assert.equal(
+      await image.evaluate((node) => (node as HTMLImageElement).naturalHeight),
+      name === "compacta" ? 112 : 195,
+    )
+  }
+  await page.locator("#groups button[value=clasicos]").click()
+  await page.locator("[name=layout][value=compacta]").check()
+  await hasOption("layout=compacta")
+  await page.locator("#format").getByText("URL", { exact: true }).click()
+  assert.match(await page.locator("#code").inputValue(), /^http:.*layout=compacta/)
+  await page.locator("#browse").click()
+  await page.locator("#source").selectOption("claro")
+  await page.locator("#search").fill("papel")
+  await page.locator("#choices button[value=papel]").click()
+  await page.waitForFunction(() =>
+    document.querySelector<HTMLTextAreaElement>("#code")?.value.includes("theme=papel"),
+  )
+  await page.getByRole("button", { name: "HTML" }).click()
+  assert.match(await page.locator("#code").inputValue(), /&amp;theme=papel/)
+  const good = await image.getAttribute("src")
+  await page.setViewportSize({ width: 375, height: 815 })
+  for (const name of ["Colores y diseño", "Calendario y fechas"])
+    await page.getByText(name, { exact: true }).click()
+  assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), true)
+  if (process.env.CAPTURAS)
+    await page.screenshot({ path: `${process.env.CAPTURAS}/movil.png`, fullPage: true })
+  mode = 503
+  await reload()
+  await page.getByText(/Se conserva/).waitFor()
+  assert.equal(await image.getAttribute("src"), good)
+  await page.context().setOffline(true)
+  await page.getByText(/Sin conexión/).waitFor()
+  mode = 200
+  await page.context().setOffline(false)
+  await ready()
+  mode = 429
+  await reload()
+  await page.getByText(/Reintento en 60/).waitFor()
+  const before = requests
+  await page.locator("#refresh").click()
+  assert.equal(requests, before)
+  assert.match(await status.innerText(), /Límite/)
+  await page.getByRole("button", { name: "Restablecer" }).click()
+  await page.getByText("Sin consulta activa").waitFor()
+  assert.ok(await image.isHidden())
+  mode = 200
+  for (const [locale, key] of [
+    ["zh", "zh-hans"],
+    ["sr", "sr-cyrl"],
+    ["mal", "ml"],
+    ["zh_Hant_TW", "zh-hant"],
+  ]) {
+    await page.goto(`${base}/generador?user=ana&locale=${locale}`)
+    await ready()
+    assert.equal(await page.locator("select[name=locale]").inputValue(), key)
+    await hasOption(`locale=${key}`)
+  }
+  await page.goto(`${base}/generador?user=ana&theme=STATS_DRACULA&layout=compacta&locale=es`)
+  await ready()
+  assert.equal(
+    await page.locator("#code").inputValue(),
+    `![Racha de ana](${base}/?user=ana&layout=compacta&theme=violeta-grafito)`,
+  )
+  assert.equal(await page.locator("#theme-name").textContent(), "Violeta Grafito")
+  await page.getByRole("button", { name: "Tema Órbita" }).click()
+  await hasOption("layout=compacta)")
+  await page.getByText("Semanal", { exact: true }).click()
+  await hasOption("mode=weekly")
+  assert.equal(await page.locator("[name=exclude_days]").isDisabled(), true)
+  await page.getByText("Colores y diseño", { exact: true }).click()
+  const title = page.locator("input[name=current_label]")
+  await title.fill("La mejor racha")
+  await hasOption("current_label=La+mejor+racha")
+  const readCard = async () => {
+    const file = page.waitForEvent("download")
+    await page.locator("#save").click()
+    return readFile(await (await file).path(), "utf8")
+  }
+  assert.match(await readCard(), />La mejor racha<\/text>/)
+  const color = page.locator("#currStreakLabel")
+  const previous = await page.locator("#code").inputValue()
+  const total = requests
+  await color.fill("La mejor racha")
+  await page.waitForTimeout(500)
+  assert.equal(await color.getAttribute("aria-invalid"), "true")
+  assert.match(await page.locator("#hint-currStreakLabel").innerText(), /Usa un color/)
+  assert.equal(await page.locator("#code").inputValue(), previous)
+  assert.equal(requests, total)
+  await page.locator('input[data-picker="currStreakLabel"]').fill("#faa277")
+  await hasOption("currStreakLabel=%23faa277")
+  assert.match(await readCard(), /fill="#faa277"[^>]*>La mejor racha/)
+  await page.locator("input[name=card_width]").fill("35")
+  assert.match(await page.locator("#hint-card_width").innerText(), /300/)
+  await page.locator("input[name=card_width]").fill("500")
+  await hasOption("card_width=500")
+  await page.locator("[name=disable_animations]").check()
+  await hasOption("disable_animations=true")
+  assert.doesNotMatch(await readCard(), /@keyframes|<animate/)
+  await page.locator("[name=disable_animations]").uncheck()
+  await hasOption("card_width=500")
+  assert.match(await readCard(), /@keyframes/)
+  await page.emulateMedia({ reducedMotion: "reduce" })
+  await hasOption("disable_animations=true")
+  assert.equal(await page.locator("[name=disable_animations]").isChecked(), true)
+  assert.doesNotMatch(await readCard(), /@keyframes/)
+  assert.deepEqual(errors, [])
+})
+test("Todos los SVG cambian de fotograma en el navegador y respetan la reducción de movimiento", async (t) => {
+  const api = await listen(
+    handler({ clock, token: "privado", transport: mock({ "2026-03-07": 5, "2026-03-06": 2 }) }),
+  )
+  t.after(api.close)
+  const browser = await chromium.launch({ executablePath: process.env.CHROMIUM_PATH })
+  t.after(() => browser.close())
+  const page = await browser.newPage({
+    viewport: { width: 1000, height: 195 * Math.ceil(layoutIds.length / 2) },
+    reducedMotion: "no-preference",
+  })
+  const images = (paused: boolean) =>
+    layoutIds
+      .map(
+        (layout) =>
+          `<img alt="${layout}" src="${api.base}/?user=ana&layout=${layout}${paused ? "&disable_animations=true" : ""}">`,
+      )
+      .join("")
+  await page.route(`${api.base}/visor*`, (r) =>
+    r.fulfill({
+      contentType: "text/html",
+      body: `<body style="margin:0;display:grid;grid-template-columns:495px 495px;grid-auto-rows:195px">${images(r.request().url().endsWith("quieto"))}</body>`,
+    }),
+  )
+  const show = async (mode: string) => {
+    await page.goto(`${api.base}/visor-${mode}`)
+    await page.evaluate(() => Promise.all(Array.from(document.images, (image) => image.decode())))
+  }
+  // Un único fotograma para todas las tarjetas evita que la captura secuencial coincida con un ciclo completo.
+  const frames = async () => {
+    const png = (await page.screenshot()).toString("base64")
+    const clips = await page.evaluate(async (data) => {
+      const img = new Image()
+      img.src = "data:image/png;base64," + data
+      await img.decode()
+      const canvas = document.createElement("canvas")
+      canvas.width = 495
+      canvas.height = 195
+      const ctx = canvas.getContext("2d")
+      if (!ctx) throw new Error()
+      return Array.from(document.images, (_, i) => {
+        ctx.drawImage(img, (i % 2) * 495, Math.floor(i / 2) * 195, 495, 195, 0, 0, 495, 195)
+        return canvas.toDataURL()
+      })
+    }, png)
+    return clips.map((clip) => Buffer.from(clip))
+  }
+  await show("activo")
+  const first = await frames()
+  await page.waitForTimeout(540)
+  const second = await frames()
+  await page.waitForTimeout(350)
+  const third = await frames()
+  for (const [index, name] of layoutIds.entries()) {
+    assert.ok(!first[index].equals(second[index]) || !first[index].equals(third[index]), name)
+  }
+  await show("quieto")
+  await page.waitForTimeout(200)
+  const paused = await page.screenshot()
+  await page.waitForTimeout(550)
+  assert.ok(paused.equals(await page.screenshot()), "Las tarjetas deben permanecer estáticas")
+  await page.goto(`${api.base}/?user=ana&layout=anillo`)
+  await page.waitForFunction(() => document.getAnimations().length > 0, null, { timeout: 5000 })
+  await page.emulateMedia({ reducedMotion: "reduce" })
+  await page.waitForFunction(() => document.getAnimations().length === 0, null, { timeout: 5000 })
+})
+test("Estudio anual, configuración local, versión y estado del servicio en móvil", async (t) => {
+  const app = await server()
+  app.listen(0, "127.0.0.1")
+  await once(app, "listening")
+  t.after(() => {
+    app.close()
+    app.closeAllConnections()
+  })
+  const addr = app.address()
+  if (typeof addr === "string" || !addr) throw new Error()
+  const base = `http://127.0.0.1:${addr.port}`
+  const api = await listen(
+    handler({
+      clock,
+      token: "privado",
+      transport: mock({ "2024-02-29": 10, "2026-03-08": 5 }, 2023),
+      monitorTransport: async () => Response.json({ artifacts: [] }),
+      releaseTransport: async () =>
+        Response.json([{ tag_name: "v1.0.0", draft: false, prerelease: false, published_at: "2026-01-01" }]),
+    }),
+  )
+  t.after(api.close)
+  const browser = await chromium.launch({ executablePath: process.env.CHROMIUM_PATH })
+  t.after(() => browser.close())
+  const page = await browser.newPage({ viewport: { width: 375, height: 835 } })
+  page.setDefaultTimeout(7500)
+  const errors: string[] = []
+  page.on("pageerror", (e) => errors.push(e.message))
+  page.on("console", (m) => {
+    if (m.text().includes("Content Security Policy")) errors.push(m.text())
+  })
+  await page.route(`${base}/**`, async (route) => {
+    const url = new URL(route.request().url())
+    if ((url.pathname === "/" && url.searchParams.has("user")) || url.pathname.startsWith("/api/")) {
+      const response = await route.fetch({ url: api.base + url.pathname + url.search })
+      return route.fulfill({ response })
+    }
+    return route.continue()
+  })
+  const ready = async () => page.getByText("Al día", { exact: true }).waitFor()
+  const has = async (value: string) =>
+    page.waitForFunction(
+      (v) => document.querySelector<HTMLTextAreaElement>("#code")?.value.includes(v),
+      value,
+    )
+  await page.goto(`${base}/generador?user=ana&layout=calendario&year=2024`)
+  await ready()
+  await has("year=2024")
+  assert.ok(await page.locator("#report").isVisible())
+  assert.match(await page.locator("#facts").innerText(), /365/)
+  await page.locator("#day-index").fill("59")
+  assert.match(await page.locator("#day-text").innerText(), /29 de febrero.*10 aportes/)
+  await page.locator("#readme-open").click()
+  await page.locator("#draft").fill("# Hola **mundo**\n\n{{tarjeta}}\n\n<script>alert(1)</script>")
+  await page.locator("#paper strong").waitFor()
+  assert.equal(await page.locator("#paper script").count(), 0)
+  assert.equal(await page.locator("#paper img").count(), 1)
+  await page.keyboard.press("Escape")
+  await page.getByText("Guardar y recuperar", { exact: true }).click()
+  await page.locator("#preset").fill("Mi calendario")
+  await page.locator("#store").click()
+  await page.locator("#recover").click()
+  await ready()
+  await page.getByText("Guardar y recuperar", { exact: true }).click()
+  await page.locator("#analysis summary").click()
+  await page.locator("#monthly_goal").fill("5")
+  await page.locator("#active_goal").fill("1")
+  await page.locator("#peer").fill("luz")
+  await page.locator("#analyze").click()
+  await page.getByText("@luz · Nivel", { exact: false }).waitFor()
+  assert.equal(await page.locator("#charts tbody tr").count(), 8)
+  assert.equal(await page.locator(".distribution progress").count(), 8)
+  assert.equal(await page.locator(".challenge.awarded").count(), 4)
+  assert.equal(await page.locator(".challenge progress").count(), 6)
+  await page.locator("#analysis summary").click()
+  await page.locator("#releases").click()
+  await page.getByText("v1.0.0 · 2026-01-01").waitFor()
+  await page.keyboard.press("Escape")
+  await page.locator("#favorite").click()
+  await page.locator("#browse").click()
+  await page.locator("#source").selectOption("favoritos")
+  assert.equal(await page.locator("#choices button").count(), 1)
+  await page.keyboard.press("Escape")
+  await page.locator("#profile").click()
+  await page.locator("#compare").click()
+  await page.locator("[name=layout][value=objetivos]").check()
+  await has("layout=objetivos")
+  assert.ok(await page.locator("#pinned").isVisible())
+  await page.locator("[name=goal]").fill("80")
+  await has("goal=80")
+  await page.locator("#undo").click()
+  await ready()
+  assert.equal(await page.locator("[name=goal]").inputValue(), "")
+  await page.locator("#redo").click()
+  await has("goal=80")
+  await page.locator("#compare").click()
+  await page.locator("#art summary").click()
+  for (const [k, v] of [
+    ["font", "jakarta"],
+    ["style", "glass"],
+    ["animation", "neon"],
+    ["animation_speed", "2"],
+  ])
+    await page.locator(`[name=${k}]`).selectOption(v)
+  await has("animation_speed=2")
+  await page.locator("#arrange summary").click()
+  await page.getByRole("button", { name: "Bajar Total" }).click()
+  await has("order=102")
+  await page.locator("[name=total_icon]").selectOption("sol")
+  await page.getByText("Colores y diseño", { exact: true }).click()
+  await page.locator("#gradient").click()
+  await has("background=35%2C%23131329")
+  assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), true)
+  await page.locator("#adaptive").check()
+  await has("<picture>")
+  await has("theme=nube")
+  await page.getByText("Guardar y recuperar", { exact: true }).click()
+  const download = page.waitForEvent("download")
+  await page.locator("#export").click()
+  const stored = await readFile(await (await download).path())
+  assert.equal(JSON.parse(stored.toString()).options.order, "102")
+  await page.locator("#shuffle").click()
+  await page
+    .locator("#file")
+    .setInputFiles({ name: "ajustes.json", mimeType: "application/json", buffer: stored })
+  await page.getByText(/Ajustes cargados/).waitFor()
+  await has("goal=80")
+  await has("total_icon=sol")
+  await page.locator("#file").setInputFiles({
+    name: "error.json",
+    mimeType: "application/json",
+    buffer: Buffer.from('{"version":1,"options":{"token":"error"}}'),
+  })
+  await page.getByText(/Archivo de ajustes inválido/).waitFor()
+  await has("goal=80")
+  await page.goto(`${base}/generador?user=ana&layout=ciudad`)
+  await ready()
+  await page.locator("[name=rotation]").fill("127")
+  await has("rotation=127")
+  for (const kind of ["gif", "webp"]) {
+    const exporting = page.waitForEvent("download", { timeout: 20000 })
+    await page.locator(`#${kind}`).click()
+    const data = await readFile(await (await exporting).path())
+    assert.equal(
+      kind === "gif" ? data.subarray(0, 3).toString() : data.subarray(8, 12).toString(),
+      kind === "gif" ? "GIF" : "WEBP",
+    )
+  }
+  await page.goto(`${base}/generador?user=ana&layout=calendario&from=2024-02-27&to=2024-03-01`)
+  await has("to=2024-03-01")
+  assert.equal(await page.locator("[name=period]").inputValue(), "custom")
+  await page.locator("#report summary").click()
+  assert.match(await page.locator("#more-facts").innerText(), /Por día activo/)
+  await page.goto(`${base}/generador?user=ana&layout=libre#constructor`)
+  await page.locator("#scene").waitFor()
+  await page.locator("#blank").click()
+  await page.locator("#pieces button[value=texto]").click()
+  await page.locator("#caption").fill("Mi perfil ✨")
+  await page.locator("#move").selectOption("brillo")
+  await page.locator("#handles").press("ArrowRight")
+  const state = async () => JSON.parse(await page.locator("#composition").inputValue())
+  await has("blocks=")
+  assert.deepEqual(await state(), [["texto", 1, 0, 9, 2, "", "brillo", "Mi perfil ✨"]])
+  await page.locator("#step-back").click()
+  assert.equal((await state())[0][1], 0)
+  await page.locator("#step-next").click()
+  assert.equal((await state())[0][1], 1)
+  await page.locator("#duplicate").click()
+  assert.equal((await state()).length, 2)
+  await page.locator("#visibility").click()
+  assert.equal(await page.locator("#handles rect").count(), 1)
+  await page.locator("#visibility").click()
+  await page.locator("#lock").click()
+  assert.ok(await page.locator("#bx").isDisabled())
+  await page.locator("#lock").click()
+  await page.locator("#zoom-in").click()
+  assert.equal(await page.locator("#zoom-reset").innerText(), "150 %")
+  await page.locator("#zoom-reset").click()
+  await page.locator("#remove-block").click()
+  await page.locator("#handles").scrollIntoViewIfNeeded()
+  const bounds = await page.locator("#handles rect").boundingBox()
+  assert.ok(bounds)
+  const x = bounds.x + 5,
+    y = bounds.y + 5
+  await page.mouse.move(x, y)
+  await page.mouse.down()
+  await page.mouse.move(x + 54, y + 29, { steps: 4 })
+  await page.mouse.up()
+  assert.ok((await state())[0][1] > 1)
+  assert.ok((await state())[0][2] > 0)
+  await page.locator("#pieces button[value=icono]").click()
+  await page.locator("#symbol").selectOption("luna")
+  await page.locator("#lower").click()
+  assert.equal((await state())[0][7], "luna")
+  await page.locator("#remove-block").click()
+  assert.equal((await state()).length, 1)
+  assert.ok(await page.locator("#builder").evaluate((d) => d.scrollWidth <= d.clientWidth + 1))
+  await page.locator("#builder .build-end button").click()
+  await has(encodeURIComponent("✨"))
+  const design = await state()
+  const original = new URL((await page.locator("#open").getAttribute("href")) ?? "", base)
+  assert.deepEqual(JSON.parse(original.searchParams.get("blocks") ?? ""), design)
+  await page.getByText("Guardar y recuperar", { exact: true }).click()
+  const saved = page.waitForEvent("download")
+  await page.locator("#export").click()
+  const buffer = await readFile(await (await saved).path())
+  assert.deepEqual(JSON.parse(JSON.parse(buffer.toString()).options.blocks), design)
+  await page.locator("form button[type=reset]").click()
+  await page.getByText("Sin consulta activa", { exact: true }).waitFor()
+  assert.equal(await page.locator("#composition").inputValue(), "")
+  assert.equal(await page.locator("#code").inputValue(), "")
+  await page.locator("#file").setInputFiles({ name: "libre.json", mimeType: "application/json", buffer })
+  await page.getByText(/Ajustes cargados/).waitFor()
+  await has(encodeURIComponent("✨"))
+  assert.deepEqual(await state(), design)
+  await page.goto(`${base}/generador${original.search}#constructor`)
+  await page.locator("#scene").waitFor()
+  assert.deepEqual(await state(), design)
+  assert.equal(await page.locator("#caption").inputValue(), "Mi perfil ✨")
+  await page.goto(`${base}/generador?user=ana`)
+  await page.locator("#open-year").click()
+  await page.locator("#timeline summary").click()
+  await page.locator("#years button").filter({ hasText: "2024" }).click()
+  assert.equal(await page.locator("#years progress").count(), 4)
+  await page.locator("#recap-format").selectOption("social")
+  await page.locator("#recap-png").waitFor()
+  assert.match(await page.locator("#recap-code").inputValue(), /year=2024&wrapped=social/)
+  await page.locator("#recap-img").evaluate((e) => (e as HTMLImageElement).decode())
+  assert.equal(await page.locator("#recap-img").evaluate((e) => (e as HTMLImageElement).naturalHeight), 1920)
+  await page.keyboard.press("Escape")
+  await page.locator("#discover").click()
+  await page.locator("#collection article").first().waitFor()
+  await page.locator("#collections").selectOption("Cosmos")
+  await page.locator("#find-preset").fill("estelar")
+  assert.equal(await page.locator("#collection article").count(), 1)
+  await page.locator("#collection .square").click()
+  await page.locator("#collections").selectOption("*")
+  await page.locator("#collection img").evaluate((e) => (e as HTMLImageElement).decode())
+  assert.equal(
+    await page.locator("#collection img").evaluate((e) => (e as HTMLImageElement).naturalWidth),
+    495,
+  )
+  await page.locator("#use-as").fill("@luz")
+  await page.locator("#collection .repo").click()
+  await has("layout=universo")
+  await has("user=luz")
+  await page.locator("#discover").click()
+  await page.locator("#shared-url").fill("https://externo.invalid/?user=ana")
+  await page.locator("#import-url").click()
+  await page.getByText("Enlace incompatible.", { exact: false }).waitFor()
+  await page.locator("#shared-url").fill(base + "/generador?user=ana&layout=metro")
+  await page.locator("#import-url").click()
+  await has("layout=metro")
+  await has("user=luz")
+  await page.goto(`${base}/estado`)
+  await page.getByText("API disponible").waitFor()
+  assert.deepEqual(errors, [])
+})
+
+test("Panel en móvil, componentes, conflictos de sincronización y apertura sin red", async (t) => {
+  const app = await server()
+  app.listen(0, "127.0.0.1")
+  await once(app, "listening")
+  t.after(() => {
+    app.close()
+    app.closeAllConnections()
+  })
+  const addr = app.address()
+  if (typeof addr === "string" || !addr) throw new Error()
+  const base = `http://127.0.0.1:${addr.port}`
+  const api = await listen(handler({ clock, token: "prueba", transport: mock({ "2026-03-08": 5 }, 2024) }))
+  t.after(api.close)
+  const browser = await chromium.launch({ executablePath: process.env.CHROMIUM_PATH })
+  t.after(() => browser.close())
+  const page = await browser.newPage({ viewport: { width: 375, height: 820 } })
+  page.setDefaultTimeout(9500)
+  const errors: string[] = []
+  page.on("pageerror", (e) => errors.push(e.message))
+  page.on("console", (m) => {
+    if (m.text().includes("Content Security Policy")) errors.push(m.text())
+  })
+  await page.addInitScript(() => {
+    Object.defineProperty(window, "showOpenFilePicker", {
+      value: async () => [
+        {
+          getFile: async () => new File([sessionStorage.getItem("test-remote") ?? ""], "panel.json"),
+          createWritable: async () => ({
+            write: async (value: string) => sessionStorage.setItem("test-remote", value),
+            close: async () => {},
+            abort: async () => {},
+          }),
+        },
+      ],
+    })
+  })
+  await page.route(base + "/**", async (route) => {
+    const url = new URL(route.request().url())
+    if ((url.pathname === "/" && url.searchParams.has("user")) || url.pathname.startsWith("/api/"))
+      return route.fulfill({ response: await route.fetch({ url: api.base + url.pathname + url.search }) })
+    return route.continue()
+  })
+  await page.goto(base + "/generador?user=ana")
+  await page.getByText("Al día", { exact: true }).waitFor()
+  await page.locator("#open-dashboard").click()
+  await page.locator("#quick-start").click()
+  await page.locator("#image-3").waitFor()
+  assert.equal(await page.locator("#onboarding").isVisible(), false)
+  assert.equal(await page.locator("#panels article").count(), 4)
+  assert.match(await page.locator("#board-code").inputValue(), /layout=logros/)
+  assert.ok(await page.locator("#dashboard").evaluate((e) => e.scrollWidth <= e.clientWidth + 1))
+  await page.locator("#panels article").first().getByText("Guardar", { exact: true }).click()
+  await page.locator("#part-use").click()
+  assert.equal(await page.locator("#panels article").count(), 5)
+  await page.locator("#section-value").fill("Año <actual> ✨")
+  await page.locator("#add-heading").click()
+  await page.locator('[aria-label="Mover antes · 6"]').click()
+  assert.match(await page.locator("#board-code").inputValue(), /Año &lt;actual&gt; ✨/)
+  await page.locator('[aria-label="Editar · 1"]').click()
+  await page.getByText("Al día", { exact: true }).waitFor()
+  await page.locator("#add-board").click()
+  assert.equal(await page.locator("#panels article").count(), 6)
+  await page.locator("#sync-files summary").click()
+  await page.evaluate(() =>
+    sessionStorage.setItem("test-remote", localStorage.getItem("contributions.panel.v2") ?? ""),
+  )
+  await page.locator("#link-file").click()
+  await page.waitForFunction(() => document.querySelector("#file-state")?.textContent)
+  assert.match(await page.locator("#file-state").innerText(), /Vinculado/)
+  await page.locator("#board-title").fill("Primera edición")
+  await page.locator("#sync-file").click()
+  await page.locator("#file-state").filter({ hasText: "Sincronizado" }).waitFor()
+  const remote = () => page.evaluate(() => JSON.parse(sessionStorage.getItem("test-remote") ?? "{}").title)
+  assert.equal(await remote(), "Primera edición")
+  await page.locator("#board-title").fill("Cambio local")
+  await page.evaluate(() =>
+    sessionStorage.setItem(
+      "test-remote",
+      (sessionStorage.getItem("test-remote") ?? "").replace("Primera edición", "Cambio remoto"),
+    ),
+  )
+  await page.locator("#sync-file").click()
+  await page.getByText("Hay cambios en ambos equipos.", { exact: false }).waitFor()
+  assert.equal(await remote(), "Cambio remoto")
+  assert.equal(await page.locator("#board-title").inputValue(), "Cambio local")
+  await page.locator("#unlink-file").click()
+  await page
+    .locator("#board-file")
+    .setInputFiles({ name: "mal.json", mimeType: "application/json", buffer: Buffer.from("{}") })
+  await page.getByText("El archivo no contiene un panel válido.").waitFor()
+  await page.waitForFunction(() => !!navigator.serviceWorker.controller)
+  const cached = await page.evaluate(async () =>
+    Promise.all(
+      (await caches.keys()).map(async (id) => (await (await caches.open(id)).keys()).map((q) => q.url)),
+    ),
+  )
+  assert.ok(cached.flat().includes(base + "/generador"))
+  assert.ok(cached.flat().every((url) => !url.includes("?") && !url.includes("/api/")))
+  await page.context().setOffline(true)
+  await page.goto(base + "/generador#panel")
+  await page.locator("#dashboard").waitFor()
+  assert.equal(await page.locator("#board-title").inputValue(), "Cambio local")
+  assert.equal(await page.locator("#panels article").count(), 6)
+  await page.locator("#panel-usage").filter({ hasText: "Sin conexión" }).waitFor()
+  assert.deepEqual(errors, [])
+})
+
+test("Portada, guía, búsqueda sin tildes y recuperación de un borrador local", async (t) => {
+  const app = await server()
+  app.listen(0, "127.0.0.1")
+  await once(app, "listening")
+  t.after(() => {
+    app.close()
+    app.closeAllConnections()
+  })
+  const address = app.address()
+  assert.ok(address && typeof address !== "string")
+  const base = `http://127.0.0.1:${address.port}`
+  const browser = await chromium.launch({ executablePath: process.env.CHROMIUM_PATH })
+  t.after(() => browser.close())
+  const page = await browser.newPage({ viewport: { width: 320, height: 790 }, serviceWorkers: "block" })
+  page.setDefaultTimeout(5000)
+  const errors: string[] = []
+  page.on("pageerror", (e) => errors.push(e.message))
+  await page.route("**/api/v1/versions", (route) => route.fulfill({ json: [] }))
+  await page.goto(base)
+  assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth))
+  await page.getByRole("link", { name: "Documentación" }).click()
+  await page.locator("#tour [data-step=go-settings]").click()
+  const search = page.locator("#find-setting")
+  await search.fill("titulo de la racha actual")
+  await search.press("Enter")
+  const title = page.locator("[name=current_label]")
+  assert.equal(await title.evaluate((input) => document.activeElement === input), true)
+  const custom = "Mi mejor racha 🔥"
+  await title.fill(custom)
+  assert.ok(await title.evaluate((el) => el.closest("label")?.hasAttribute("data-edited")))
+  assert.match(await page.locator("#draft-status").innerText(), /Guardado/)
+  await search.fill("desconocido")
+  assert.match(await page.locator("#setting-results").innerText(), /No hay ajustes/)
+  await search.press("Escape")
+  assert.equal(await search.inputValue(), "")
+  await page.goto(base + "/generador?theme=nube")
+  assert.equal(await title.inputValue(), "")
+  await page.locator("#resume-draft").click()
+  assert.equal(await title.inputValue(), custom)
+  await page.locator("#focus-mode").click()
+  assert.equal(await page.locator("#focus-mode").getAttribute("aria-pressed"), "true")
+  await page.keyboard.press("Escape")
+  await page.locator('#focus-mode[aria-pressed="false"]').waitFor()
+  await page.locator("#forget").click()
+  await page.reload()
+  assert.equal(await page.locator("#resume-draft").isVisible(), false)
+  for (const [path, id] of [
+    ["/galeria", "community"],
+    ["/panel", "dashboard"],
+    ["/temas", "gallery"],
+    ["/estadisticas", "analysis"],
+    ["/versiones", "versions"],
+    ["/#versiones", "versions"],
+  ]) {
+    await page.goto(base + path)
+    await page.locator(`#${id}[open]`).waitFor()
+  }
+  assert.deepEqual(errors, [])
+})

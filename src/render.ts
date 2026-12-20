@@ -1,0 +1,305 @@
+import { annual } from "./annual.ts"
+import { decorate, families } from "./art.ts"
+import { dial, mosaic, panorama, relief, skyline } from "./charts.ts"
+import type { Icon } from "./icons.ts"
+import { motionCss } from "./motion.ts"
+import { extraLayouts, isScene, type Options } from "./options.ts"
+import { renderFeature } from "./showcase.ts"
+import type { Stats } from "./streak.ts"
+import { center, date, escapeXml, symbol, text } from "./svg.ts"
+import { period } from "./trends.ts"
+import { automaticCss, jakarta } from "./typography.ts"
+import { yearbook } from "./wrapped.ts"
+
+export function render(s: Stats, o: Options, previous?: string) {
+  const p = o.palette
+  const [angle, ...stops] = p.background.split(",")
+  const background = stops.length ? "url(#degradado)" : p.background
+  const gradient = stops.length
+    ? `<defs><linearGradient id="degradado" gradientTransform="rotate(${angle} .5 .5)">${stops.map((stop, i) => `<stop offset="${i / (stops.length - 1)}" stop-color="${stop}"/>`).join("")}</linearGradient></defs>`
+    : ""
+  const spanish = o.locale.split("-")[0] === "es"
+  const empty = spanish ? "Sin actividad" : "—"
+  const range = (run: Stats["currentStreak"]) =>
+    run.start && run.end
+      ? run.start === run.end
+        ? date(run.start, o)
+        : `${date(run.start, o)} – ${date(run.end, o)}`
+      : empty
+  const format = new Intl.NumberFormat(o.locale, {
+    notation: o.short ? "compact" : "standard",
+    maximumFractionDigits: o.short ? 1 : 0,
+  })
+  const rows = [
+    {
+      label: o.text.total,
+      value: s.totalContributions,
+      detail: s.firstContribution ? (spanish ? "Desde " : "") + date(s.firstContribution, o) : empty,
+    },
+    { label: o.text.current, value: s.currentStreak.length, detail: range(s.currentStreak) },
+    { label: o.text.record, value: s.longestStreak.length, detail: range(s.longestStreak) },
+  ]
+  let desc = rows
+    .filter(
+      (_, i) =>
+        !o.hidden[i] &&
+        (o.layout !== "libre" ||
+          o.blocks.some(
+            ([kind, , , , , , , , layer]) => !layer?.[5] && kind === ["total", "racha", "mejor"][i],
+          )),
+    )
+    .map((c) => `${c.label}: ${c.value}, ${c.detail}`)
+    .join(". ")
+  const compact = o.layout === "compacta"
+  const height = (compact ? 112 : 195) + (s.excludedDays.length ? 19 : 0)
+  const recent = period(s.recent, o, format)
+  const { span, total: recentTotal } = recent
+  const moving = o.animate && o.type === "svg"
+  const style =
+    (moving ? `<style>${motionCss(o.layout)}</style>` : "") +
+    (o.type === "svg" && o.adaptive ? `<style>${automaticCss}</style>` : "") +
+    (o.type === "svg" && o.font === "jakarta" ? jakarta : "")
+  const stamp = previous
+    ? `${spanish ? "Sin actualizar · " : ""}${previous.slice(0, 16).replace("T", " ")} UTC`
+    : ""
+  if (o.wrapped !== "off") return yearbook(s, o, background, gradient, stamp)
+  const header = previous
+    ? symbol("error", 240, 13, p.ring) + text(stamp, 268, 28, p.dates, 11, 205)
+    : o.range
+      ? text(`${o.range.from} – ${o.range.to}`, 307, 28, p.dates, 10, 166)
+      : text(date(o.today, o), 376, 28, p.dates, 11, 100)
+  const terminal = o.layout === "terminal"
+  const avatar = terminal
+    ? `<circle cx="21" cy="23" r="4" fill="${p.fire}"/><circle cx="35" cy="23" r="4" fill="${p.ring}"/><circle cx="49" cy="23" r="4" fill="${p.dates}"/>`
+    : symbol(s.totalContributions ? "aportes" : "vacio", 21, 13, p.ring)
+  const standard = `<g class="emblema">${avatar}</g>${text(`@${o.user}`, terminal ? 69 : 49, 28, p.sideLabels, 14, previous ? 155 : o.range ? 244 : 296, 700)}${header}`
+  let body = ""
+  const selected = Array.from(o.order, Number)
+    .filter((i) => !o.hidden[i])
+    .map((i) => ({ ...rows[i], i }))
+  const mark = (i: number): Icon =>
+    o.icons[i] !== "default" ? o.icons[i] : i === 0 ? "aportes" : i === 1 ? "actividad" : "marca"
+  const hue = (i: number) => (i === 1 ? p.ring : p.fire)
+  const labelColor = (i: number) => (i === 1 ? p.currStreakLabel : p.sideLabels)
+  const numberColor = (i: number) => (i === 1 ? p.currStreakNum : p.sideNums)
+  const line = (x: number, y: number, x2: number, y2: number) =>
+    `<path stroke="${p.stroke}" stroke-width="1" opacity=".8" d="M${x} ${y}L${x2} ${y2}"/>`
+  const badge = (i: number, x: number, y: number) => symbol(mark(i), x, y, hue(i), 18)
+  if (o.layout === "compacta") {
+    const step = 457 / selected.length
+    body += line(21, 43, 474, 43)
+    if (moving)
+      body += `<path class="guia" d="M21 43H474" pathLength="100" stroke="${p.ring}" stroke-width="3" stroke-linecap="round" stroke-dasharray="22 116"/>`
+    selected.forEach(({ i, label, value }, index) => {
+      const x = 22 + step * index
+      if (index) body += line(x - 9, 58, x - 9, 94)
+      body +=
+        symbol(mark(i), x, 55, hue(i), 17) +
+        text(label, x + 23, 68, labelColor(i), 11, step - 35, 600) +
+        text(format.format(value), x, 95, numberColor(i), 23, step - 16, 700)
+    })
+  } else if (o.layout === "lista") {
+    const step = 139 / selected.length
+    selected.forEach(({ i, label, value, detail }, index) => {
+      const top = 41 + step * index,
+        y = top + step / 2
+      if (moving)
+        body += `<rect class="fila f${index}" x="14" y="${top + 2}" width="467" height="${step - 4}" rx="7" opacity="0" fill="${hue(i)}"/>`
+      body +=
+        line(22, top, 473, top) +
+        symbol(mark(i), 22, y - 10, hue(i)) +
+        text(label, 52, y + 4, labelColor(i), 13, 146, 600) +
+        text(format.format(value), 211, y + 6, numberColor(i), 19, 70, 700) +
+        text(detail, 295, y + 4, p.dates, 11, 175)
+    })
+  } else if (o.layout === "terminal") {
+    body += line(0, 42, 495, 42)
+    body += '<g font-family="DejaVu Sans Mono,ui-monospace,monospace">'
+    const step = 110 / selected.length
+    selected.forEach(({ i, label, value, detail }, index) => {
+      const y = 49 + step * (index + 0.5)
+      body +=
+        text("❯", 22, y + 4, hue(i), 14, 15, 700) +
+        text(label, 46, y + 4, labelColor(i), 13, 164, 600) +
+        text("=", 220, y + 4, p.dates, 13, 14) +
+        text(format.format(value), 245, y + 5, numberColor(i), 16, 72, 700) +
+        text(detail, 330, y + 4, p.dates, 11, 143)
+    })
+    body +=
+      text("❯", 22, 178, p.ring, 14, 15, 700) +
+      `<rect class="cursor" x="46" y="166" width="10" height="14" fill="${p.fire}"/></g>`
+  } else if (o.layout === "anillo") {
+    const main = selected.find((row) => row.i === 1) ?? selected[0]
+    const rest = selected.filter((m) => m !== main)
+    const x = rest.length ? 103 : 247
+    const ratio =
+      main.i === 1 && !o.hidden[2] && s.longestStreak.length
+        ? s.currentStreak.length / s.longestStreak.length
+        : undefined
+    body +=
+      dial(x, 111, ratio, p) +
+      badge(main.i, x - 9, 74) +
+      center(format.format(main.value), x, 122, numberColor(main.i), 28, 80, 700) +
+      center(main.label, x, 140, labelColor(main.i), 10, 72, 600)
+    rest.forEach(({ i, label, value, detail }, index) => {
+      const y = rest.length === 1 ? 112 : 78 + index * 68
+      if (index) body += line(192, 111, 472, 111)
+      body +=
+        badge(i, 192, y - 19) +
+        text(label, 218, y - 5, labelColor(i), 13, 165, 600) +
+        text(detail, 218, y + 15, p.dates, 11, 167) +
+        center(format.format(value), 429, y + 8, numberColor(i), 25, 82, 700)
+    })
+  } else if (o.layout === "horizonte") {
+    const step = 452 / selected.length
+    selected.forEach(({ i, label, value, detail }, index) => {
+      const x = 22 + index * step
+      const y = o.hidden[0] ? 92 : 57
+      body +=
+        badge(i, x, y - 14) +
+        text(label, x + 23, y, labelColor(i), 11, step - 33, 600) +
+        text(format.format(value), x, y + 30, numberColor(i), 25, step - 12, 700)
+      if (o.hidden[0]) body += text(detail, x, y + 52, p.dates, 11, step - 15)
+    })
+    if (!o.hidden[0])
+      body +=
+        skyline(s.recent, p) +
+        text(span, 22, 179, p.dates, 11, 325) +
+        text(recentTotal, 419, 179, p.ring, 12, 54, 700)
+  } else if (o.layout === "relieve" || o.layout === "mosaico") {
+    const left = o.layout === "mosaico"
+    const x = o.hidden[0] ? 110 : left ? 242 : 22
+    const step = 138 / selected.length
+    selected.forEach(({ i, label, value, detail }, index) => {
+      const y = 43 + step * (index + 0.5)
+      const width = left ? 229 : 205
+      if (index) body += line(x, y - step / 2, x + width, y - step / 2)
+      body +=
+        badge(i, x, y - 10) +
+        text(label, x + 25, y - 3, labelColor(i), 11.5, width - 95, 600) +
+        text(detail, x + 25, y + 13, p.dates, 10, width - 90) +
+        center(format.format(value), x + width - 30, y + 6, numberColor(i), 18, 63, 700)
+    })
+    if (!o.hidden[0]) {
+      body += left ? mosaic(s.recent, p) : relief(s.recent, p)
+      const start = left ? 22 : 270
+      const baseline = left ? 171 : 182
+      body +=
+        text(span, start, baseline, p.dates, 11, 116) +
+        text(recentTotal, start + 133, baseline, p.ring, 13, 57, 700)
+    }
+  } else if (o.layout === "panorama") {
+    if (!o.hidden[0]) {
+      const t = rows[0]
+      if (selected.length === 1) body += '<g transform="translate(0 29)">'
+      body +=
+        text(t.label, 22, 57, p.sideLabels, 12, 175, 500) +
+        text(format.format(t.value), 20, 92, p.sideNums, 35, 172, 700) +
+        text(t.detail, 22, 110, p.dates, 10.5, 176)
+      body += panorama(s.recent, p, moving)
+      body += text(span, 207, 110, p.dates, 10.5, 166) + text(recentTotal, 424, 110, p.ring, 11, 42, 700)
+      if (selected.length === 1) body += "</g>"
+    }
+    const streaks = selected.filter((m) => m.i !== 0)
+    const top = o.hidden[0] ? 48 : 124
+    if (streaks.length) body += line(22, top, 473, top)
+    streaks.forEach(({ i, label, value, detail }, index) => {
+      const x = 22 + index * 237,
+        y = o.hidden[0] ? 107 : 159
+      if (index) body += line(245, y - 20, 245, y + 20)
+      body +=
+        `<rect x="${x}" y="${y - 20}" width="39" height="39" rx="12" fill="${hue(i)}" opacity=".135"/>` +
+        symbol(mark(i), x + 8, y - 12, hue(i), 23) +
+        text(label, x + 49, y - 5, labelColor(i), 12, 153, 600)
+      const n = format.format(value)
+      const offset = Math.min(67, Math.max(21, n.length * 13 + 7))
+      body +=
+        text(n, x + 49, y + 17, numberColor(i), 18, offset - 6, 700) +
+        text(detail, x + 49 + offset, y + 16, p.dates, 10, 162 - offset)
+    })
+  } else {
+    const metrics = selected.map(({ i, label, value, detail }) => ({
+      i,
+      label,
+      detail,
+      number: format.format(value),
+      mark: mark(i),
+      hue: hue(i),
+      title: labelColor(i),
+      ink: numberColor(i),
+    }))
+    const layout = extraLayouts.find((key) => key === o.layout)
+    const feature: { svg: string; summary?: string } =
+      layout && s.report
+        ? annual(layout, metrics, s.report, o, stamp)
+        : renderFeature(o.layout as Parameters<typeof renderFeature>[0], metrics, recent, o)
+    body += feature.svg
+    if (feature.summary) desc = [desc, feature.summary].filter(Boolean).join(". ")
+  }
+
+  if (!isScene(o.layout)) {
+    const name = "@" + o.user
+    const when = stamp || (o.range ? `${o.range.from} – ${o.range.to}` : date(o.today, o))
+    const right = (s: string) => `<g text-anchor="end">${s}</g>`
+    const sign = (x: number, y: number, width: number, size = 15) =>
+      text(name, x, y, p.sideLabels, size, width, 700)
+    const calendar = (x: number, y: number) => text(when, x, y, p.dates, 10, 198)
+    const bottom = [
+      "horizonte",
+      "ascenso",
+      "circular",
+      "montanas",
+      "historial",
+      "relieve",
+      "balance",
+    ].includes(o.layout)
+    if (bottom) {
+      const flip = ["horizonte", "circular", "balance"].includes(o.layout)
+      body =
+        `<g transform="translate(0 -31)">${body}</g>` +
+        line(21, 154, 474, 154) +
+        (flip
+          ? calendar(21, 177) + right(sign(474, 179, 229))
+          : sign(21, 178, 229) + right(calendar(474, 177)))
+    } else if (
+      ["lista", "pixel-city", "objetivos", "bosque", "fases", "mosaico", "galaxia", "reloj"].includes(
+        o.layout,
+      )
+    ) {
+      body = calendar(21, 27) + right(sign(474, 29, 235, 16)) + body
+    } else if (["anillo", "radar", "panel", "evolucion", "ondas"].includes(o.layout)) {
+      body =
+        `<g transform="translate(22 186) rotate(-90)">${sign(0, 0, 174, 13)}</g>` +
+        line(34, 12, 34, 182) +
+        `<g transform="translate(36 -5) scale(.92 1)">${right(calendar(474, 27))}${body}</g>`
+    } else if (["torres", "ruta", "medallas", "solar", "resumen"].includes(o.layout)) {
+      body = center(name, 247, 20, p.sideLabels, 14, 314, 700) + center(when, 247, 34, p.dates, 9, 306) + body
+    } else if (["compacta", "ciudad", "pixeles", "billete"].includes(o.layout)) {
+      body =
+        `<rect x="14" y="9" width="226" height="27" rx="${o.layout === "billete" ? 2 : 13}" fill="${p.ring}" opacity=".13"/>` +
+        sign(26, 27, 201, 13) +
+        right(calendar(474, 27)) +
+        body
+    } else body = standard + body
+  }
+
+  const excluded = o.excluded.map((n) =>
+    new Intl.DateTimeFormat(o.locale, { weekday: "short", timeZone: "UTC" }).format(
+      new Date(Date.UTC(2023, 0, n + 1)),
+    ),
+  )
+  if (excluded.length)
+    body += text(
+      `${o.text.rest}: ${new Intl.ListFormat(o.locale, { style: "short", type: "unit" }).format(excluded)}`,
+      22,
+      height - 11,
+      p.excludeDaysLabel,
+      12,
+      446,
+    )
+  return `<svg xmlns="http://www.w3.org/2000/svg" width="${o.width}" height="${o.height}" role="img" aria-labelledby="titulo detalle" lang="${escapeXml(o.locale)}">
+  <title id="titulo">${escapeXml(o.text.total)} · @${escapeXml(o.user)}</title><desc id="detalle">${escapeXml(stamp ? `${stamp}. ${desc}` : desc)}</desc>${style}${gradient}
+  <rect x=".5" y=".5" width="${o.width - 1}" height="${o.height - 1}" rx="${o.radius}" fill="${background}" stroke="${o.border ? p.border : "none"}"/>
+  <svg aria-hidden="true" width="100%" height="100%" viewBox="0 0 495 ${height}" font-family="${families[o.font]}">${decorate(body, o, height, moving)}</svg>
+</svg>`
+}

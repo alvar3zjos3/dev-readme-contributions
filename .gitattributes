@@ -1,0 +1,2 @@
+# Normalizar los archivos de texto al final de línea de Unix
+* text=auto eol=lf
