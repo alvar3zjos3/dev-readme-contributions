@@ -2029,7 +2029,109 @@
   color: var(--accent);
 }
 #collection .repo {
+  grid-column: 1;
+}
+#collection article,
+#gallery-pinned article {
+  background: var(--control);
+  min-width: 0;
+}
+#collection img,
+#gallery-pinned img {
+  object-fit: contain;
   grid-column: 1 / -1;
+  width: 100%;
+  min-width: 0;
+  border-radius: 10px;
+  background: var(--surface);
+}
+#collection .pick,
+#collection .repo,
+#gallery-pinned button,
+#community .square,
+#compare-picks {
+  min-height: 44px;
+  min-width: 44px;
+}
+#collection .pick {
+  padding: 0 10px;
+  color: var(--muted);
+  border-radius: 10px;
+  border: 1px dashed var(--border);
+}
+#collection .pick[aria-pressed="true"] {
+  color: var(--accent);
+  background: var(--lav);
+  border-style: solid;
+}
+#collection article:where(:has(.pick[aria-pressed="true"])) {
+  border-color: var(--accent);
+}
+.gallery-strip {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  justify-content: space-between;
+  margin-block: 14px;
+  padding: 8px 0;
+  border-block: 1px solid var(--border);
+}
+#compare-picks {
+  flex-shrink: 0;
+  padding: 0 9px;
+  color: var(--accent);
+}
+#catalogue-status {
+  margin: 0;
+  font-size: 12px;
+  color: var(--muted);
+}
+#side-by-side {
+  padding: 0 0 16px;
+  border-bottom: 1px solid var(--border);
+  margin-bottom: 22px;
+}
+#gallery-pinned {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(345px, 100%), 1fr));
+  gap: 14px;
+}
+#gallery-pinned article {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  gap: 8px;
+  border: 1px solid var(--accent);
+  border-radius: 16px;
+  padding: 12px;
+}
+#gallery-pinned h4 {
+  margin: 0;
+  font-size: 15px;
+  overflow-wrap: anywhere;
+}
+#gallery-pinned .repo {
+  grid-column: 1 / -1;
+  background: var(--lav);
+}
+@media (max-width: 600px) {
+  #community {
+    width: 100%;
+    height: 100dvh;
+    max-height: 100dvh;
+    max-width: none;
+    border-radius: 0;
+    padding: 16px;
+  }
+  #community .pair {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  #community > .row {
+    flex-wrap: wrap;
+  }
+  #community .row h2 {
+    max-width: 75%;
+  }
 }
 #collection article:hover {
   border-color: var(--accent);

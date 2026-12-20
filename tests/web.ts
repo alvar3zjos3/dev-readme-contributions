@@ -155,6 +155,12 @@ try {
           engine.name(),
         )
         if (engine === chromium) {
+          const ids = await page.locator("[id]").evaluateAll((nodes) => nodes.map((node) => node.id))
+          assert.equal(
+            new Set(ids).size,
+            ids.length,
+            "Cada control del editor necesita un identificador único.",
+          )
           await visual(page, width)
           await audit(page)
           await page.locator("#open-dashboard").click()
