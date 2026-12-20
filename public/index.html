@@ -137,7 +137,7 @@
 <div id="empty"><img src="/icon.svg" alt="" width="50" height="50"><strong>Tu tarjeta aparecerá aquí</strong><span>Escribe tu usuario para consultar GitHub.</span></div>
 <img id="card" alt="Vista previa de la tarjeta de contribuciones" hidden>
 </div>
-<div id="daily" hidden><label for="day-index">Explorar el calendario</label>
+<div id="daily" hidden><div class="row"><label for="day-index">Explorar el calendario</label><button type="button" class="link" id="open-month" aria-haspopup="dialog">Ver mes</button></div>
 <input aria-label="Día del calendario" type="range" min="0" id="day-index"><output id="day-text" for="day-index"></output></div>
 <div class="row toolbar">
 <div class="actions"><button type="button" class="square" id="dark" aria-pressed="true" title="Alternar fondo de la tarjeta" aria-label="Fondo oscuro de la vista previa"><!-- i:luna --><!-- i:sol --></button><button type="button" class="square" id="expand" title="Ampliar tarjeta" aria-label="Ampliar tarjeta" disabled><!-- i:ampliar --></button><time id="sync"></time></div>
@@ -248,6 +248,13 @@
 <article id="paper"></article></dialog>
 <footer><span>Dev Readme Contributions · vVERSION_ACTUAL</span><a href="/estado">Estado del servicio</a><a href="https://github.com/alvar3zjos3/dev-readme-contributions/blob/main/docs/faq.md">Cómo se calcula la racha<!-- i:salir --></a></footer>
 </main>
+<dialog id="month-view" aria-labelledby="month-title">
+<div class="row"><h2 id="month-title">Calendario mensual</h2><button class="square close" type="button" aria-label="Cerrar calendario">×</button></div>
+<div class="row month-toolbar"><button type="button" class="square" id="month-prev" aria-label="Mes anterior">‹</button><strong id="month-name"></strong><button type="button" class="square" id="month-next" aria-label="Mes siguiente">›</button></div>
+<fieldset id="month-grid" aria-labelledby="month-name"></fieldset>
+<output id="month-day" aria-live="polite"></output><p id="month-total"></p>
+<div class="row"><button id="month-best" type="button" class="link">Ir al récord</button><button type="button" class="repo close">Listo</button></div>
+</dialog>
 <dialog id="tour" aria-labelledby="tour-title">
 <div class="row"><h2 id="tour-title">Tu primera tarjeta</h2><button class="square close" type="button" aria-label="Cerrar guía">×</button></div>
 <button type="button" data-step="go-settings">1. Escribe tu usuario</button>

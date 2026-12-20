@@ -2794,3 +2794,70 @@
     padding-left: 6px;
   }
 }
+
+@layer paneles {
+  #month-view {
+    width: min(440px, 96%);
+    padding: clamp(12px, 4vw, 24px);
+  }
+  #month-name {
+    text-transform: capitalize;
+  }
+  .month-toolbar {
+    margin: 20px 0;
+  }
+  .month-toolbar button {
+    font-size: 23px;
+  }
+  #month-grid {
+    display: grid;
+    grid-template-columns: repeat(7, minmax(0, 1fr));
+    gap: clamp(3px, 1vw, 7px);
+    text-align: center;
+  }
+  #month-grid span {
+    color: var(--muted);
+    font-size: 12px;
+  }
+  #month-grid button {
+    aspect-ratio: 1;
+    border-radius: 10px;
+    font-size: 13px;
+    font-variant-numeric: tabular-nums;
+    background: #252638;
+    padding: 0;
+    min-width: 0;
+  }
+  #month-grid button:disabled {
+    background: none;
+    opacity: 0.38;
+  }
+  #month-grid button[data-level="1"] {
+    background: #433766;
+  }
+  #month-grid button[data-level="2"] {
+    background: #604e91;
+  }
+  #month-grid button[data-level="3"] {
+    background: #aa94f8;
+    color: #131226;
+  }
+  #month-grid button[data-level="4"] {
+    background: #dccfff;
+    color: #131226;
+  }
+  #month-grid button[aria-pressed="true"] {
+    outline: 2px solid #ffc379;
+    outline-offset: 1px;
+  }
+  #month-day {
+    display: block;
+    margin: 20px 0 6px;
+    font-weight: 700;
+  }
+  #month-total {
+    color: var(--muted);
+    margin: 0 0 18px;
+    font-size: 13px;
+  }
+}

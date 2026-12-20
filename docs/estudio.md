@@ -25,6 +25,10 @@ En móvil, la barra inferior te lleva a la vista previa, los ajustes, el panel y
 
 Ciudad divide el intervalo de izquierda a derecha en grupos de hasta 14 semanas. Una torre representa un día activo. La altura es proporcional a las contribuciones. Torres agrupa por mes. Son proyecciones en SVG que se pueden incluir en un README sin ejecutar JavaScript. Consulta los [32 diseños y sus leyendas](../README.md#personaliza-el-diseño).
 
+### Calendario mensual
+
+En la plantilla **Calendario**, pulsa **Ver mes** y elige una fecha para ver sus aportes. Las flechas del teclado mueven la selección un día o una semana. Inicio y Fin saltan a los extremos y Re Pág y Av Pág cambian de mes. **Ir al récord** busca el primer máximo de todo el periodo. Los días atenuados quedan fuera de la consulta. La selección y las cifras mensuales se calculan en UTC con la última lectura válida.
+
 ## Cómo se calculan las cifras
 
 - **Periodo**. Las 32 plantillas de Anuales y 3D y Escenas muestran por defecto los últimos 365 días, incluido hoy. Los otros 16 empiezan con todo el historial. Al elegir un intervalo, el total y las rachas solo cuentan actividad dentro de sus límites. Los gráficos clásicos mantienen 28 posiciones y rellenan con cero las que preceden al intervalo.

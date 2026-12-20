@@ -1,4 +1,5 @@
 import type { Token } from "marked"
+import { calendar } from "./calendar.js"
 import type { studio } from "./studio.js"
 
 const el = <T extends HTMLElement = HTMLElement>(id: string) => document.getElementById(id) as T
@@ -211,8 +212,10 @@ export function extras(form: HTMLFormElement, editor: ReturnType<typeof studio>)
     setTimeout(() => URL.revokeObjectURL(link.href), 1000)
   }
   const bar = input("day-index")
+  const month = calendar(bar)
   function inspect(src?: string, summary?: string) {
     el("daily").hidden = true
+    if (!src || !summary) month()
     image.onpointermove = image.onpointerdown = null
     if (!src) {
       floating.removeAttribute("src")
@@ -224,7 +227,7 @@ export function extras(form: HTMLFormElement, editor: ReturnType<typeof studio>)
     if (doc.open) void preview()
     if (!summary) return
     const data = JSON.parse(summary)
-    if (!data.values) return
+    if (!data.values) return month()
     const counts: number[] = data.values,
       first = Date.parse(data.from)
     const offset = (new Date(first).getUTCDay() + 6) % 7
@@ -249,7 +252,8 @@ export function extras(form: HTMLFormElement, editor: ReturnType<typeof studio>)
       const y = (event.clientY - rect.y - rect.height / 2) / scale + data.height / 2 - 59
       if (x >= 0 && y >= 0 && y < 63) select(Math.floor(x / step) * 7 + Math.floor(y / 9) - offset)
     }
-    select(initial)
+    select(bar.valueAsNumber)
+    month({ start: first, values: counts })
     el("daily").hidden = false
   }
   return {

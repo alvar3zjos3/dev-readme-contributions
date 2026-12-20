@@ -33,7 +33,7 @@ json(join(output, "config.json"), {
       continue: true,
     },
     {
-      src: "^/(manifest[.]webmanifest|icon-192[.]png|icon-512[.]png|app[.]js|portada[.]js|guide[.]js|workspace[.]js|dashboard[.]js|year[.]js|community[.]js|live[.]js|studio[.]js|builder[.]js|src/blocks[.]js|editor[.]js|media[.]js|gifenc[.]js|gifenc[.]txt|insights[.]js|marked[.]js|marked[.]txt|status[.]js|src/fields[.]js|comunidad[.]json|app[.]css|icon[.]svg|portada[.]svg|fuente[.]woff2|fuente[.]txt)$",
+      src: "^/(manifest[.]webmanifest|icon-192[.]png|icon-512[.]png|app[.]js|portada[.]js|guide[.]js|calendar[.]js|workspace[.]js|dashboard[.]js|year[.]js|community[.]js|live[.]js|studio[.]js|builder[.]js|src/blocks[.]js|editor[.]js|media[.]js|gifenc[.]js|gifenc[.]txt|insights[.]js|marked[.]js|marked[.]txt|status[.]js|src/fields[.]js|comunidad[.]json|app[.]css|icon[.]svg|portada[.]svg|fuente[.]woff2|fuente[.]txt)$",
       headers: {
         "X-Content-Type-Options": "nosniff",
         "Cache-Control": "public, max-age=0, must-revalidate",
@@ -65,6 +65,7 @@ for (const file of [
   "app.js",
   "portada.js",
   "guide.js",
+  "calendar.js",
   "workspace.js",
   "dashboard.js",
   "year.js",
