@@ -28,6 +28,8 @@ const assets = new Map([
   ["/dashboard.js", "text/javascript"],
   ["/workspace.js", "text/javascript"],
   ["/portada.svg", "image/svg+xml"],
+  ["/solar.svg", "image/svg+xml"],
+  ["/frecuencia.svg", "image/svg+xml"],
   ["/portada.js", "text/javascript"],
   ["/guide.js", "text/javascript"],
   ["/palette.js", "text/javascript"],

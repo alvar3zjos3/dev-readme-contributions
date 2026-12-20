@@ -33,7 +33,7 @@ json(join(output, "config.json"), {
       continue: true,
     },
     {
-      src: "^/(manifest[.]webmanifest|icon-192[.]png|icon-512[.]png|app[.]js|portada[.]js|guide[.]js|palette[.]js|rhythm[.]js|calendar[.]js|workspace[.]js|dashboard[.]js|year[.]js|community[.]js|live[.]js|studio[.]js|builder[.]js|src/blocks[.]js|editor[.]js|media[.]js|gifenc[.]js|gifenc[.]txt|insights[.]js|marked[.]js|marked[.]txt|status[.]js|src/fields[.]js|comunidad[.]json|app[.]css|icon[.]svg|portada[.]svg|fuente[.]woff2|fuente[.]txt)$",
+      src: "^/(manifest[.]webmanifest|icon-192[.]png|icon-512[.]png|app[.]js|portada[.]js|guide[.]js|palette[.]js|rhythm[.]js|calendar[.]js|workspace[.]js|dashboard[.]js|year[.]js|community[.]js|live[.]js|studio[.]js|builder[.]js|src/blocks[.]js|editor[.]js|media[.]js|gifenc[.]js|gifenc[.]txt|insights[.]js|marked[.]js|marked[.]txt|status[.]js|src/fields[.]js|comunidad[.]json|app[.]css|icon[.]svg|portada[.]svg|solar[.]svg|frecuencia[.]svg|fuente[.]woff2|fuente[.]txt)$",
       headers: {
         "X-Content-Type-Options": "nosniff",
         "Cache-Control": "public, max-age=0, must-revalidate",
@@ -163,11 +163,32 @@ json(join(assets, "comunidad.json"), community)
 const cover = community.find((item) => item.options.layout === "ciudad")
 if (!cover) throw new Error("Falta el ejemplo de Ciudad 3D para la portada.")
 writeFileSync(join(assets, "portada.svg"), cover.image)
+const covers = [
+  ["ciudad", "portada", "Ciudad 3D"],
+  ["solar", "solar", "Solsticio"],
+  ["ecualizador", "frecuencia", "Frecuencia"],
+]
+const selector = covers
+  .map(([layout, asset, label], i) => {
+    const sample = community.find((item) => item.options.layout === layout)
+    if (!sample) throw new Error("Falta el ejemplo " + label)
+    if (i) writeFileSync(join(assets, asset + ".svg"), sample.image)
+    const query = new URLSearchParams(sample.options).toString().replaceAll("&", "&amp;")
+    return `<button type="button" data-image="/${asset}.svg" data-query="${query}" aria-pressed="${i === 0}">${label}</button>`
+  })
+  .join("")
+// Dos ondas de celdas dibujan el marco de las muestras, sin reutilizar los datos del perfil.
+const waves = Array.from({ length: 64 }, (_, i) => {
+  const h = Math.round(4 + 2 * Math.sin(i / 4) + 1.5 * Math.cos(i / 2))
+  return Array.from({ length: h }, (_, j) => `M${10 * i} ${10 * j}h7v7h-7z`).join("")
+}).join("")
 writeFileSync(
   join(fn, "src", "portada.html"),
   readFileSync("public/portada.html", "utf8")
     .replaceAll("VERSION_ACTUAL", version)
     .replace("DATE_ACTUAL", cover.date)
+    .replace("SELECTOR_PORTADA", selector)
+    .replaceAll("ONDA_PORTADA", waves)
     .replace(
       "OPCIONES_PORTADA",
       new URLSearchParams({ user: "alvar3zjos3", ...cover.options }).toString().replaceAll("&", "&amp;"),
