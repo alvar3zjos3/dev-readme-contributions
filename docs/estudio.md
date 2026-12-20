@@ -208,10 +208,12 @@ El parámetro `wrapped=readme` genera la lámina de 900 × 508 y `wrapped=social
 ## Mi panel
 
 1. Escribe tu cuenta en **Personalizar** y elige una plantilla. Puedes partir de una composición del constructor libre. Pulsa **Añadir al panel** cuando la vista previa esté lista.
-2. En un panel vacío, **Crear con mi usuario** añade Calendario, Universo, Metro y Logros. Elige una o dos columnas. En móvil el editor muestra una tarjeta por fila para facilitar la edición. El código respeta la distribución elegida.
+2. En un panel vacío, elige **Panorámica**, **En breve**, **Órbita** o **Paisaje** y pulsa **Crear con mi usuario**. Panorámica combina Calendario, Universo, Metro y Logros. Elige una o dos columnas. En móvil el editor muestra una tarjeta por fila para facilitar la edición. El código respeta la distribución elegida.
 3. Añade encabezados o notas de hasta 180 caracteres. Reordena con las flechas o arrastra. **Editar** devuelve la tarjeta al generador. Cambia su aspecto y pulsa **Actualizar en el panel** para conservar la posición. Puedes cancelar la edición.
 4. **Guardar** copia un componente a la biblioteca del panel. Usa **Insertar** para reutilizarlo. Cada panel admite doce componentes y la biblioteca guarda hasta veinticuatro. Las composiciones de tarjetas de **Guardar y recuperar** siguen disponibles aparte.
 5. Pulsa **Copiar panel** y pega el HTML en tu README. El texto se escapa y las imágenes apuntan a la URL de tu instancia. Las horas y los controles solo aparecen durante la edición. GitHub decide cuándo renueva su copia de cada imagen.
+
+Usa las flechas de la cabecera de **Mi panel** para deshacer y rehacer hasta 30 ediciones de la sesión. Al importar o recibir otra copia por sincronización, empieza un historial nuevo. Recargar la página conserva el panel guardado y borra su historial.
 
 ### Guardar y sincronizar
 

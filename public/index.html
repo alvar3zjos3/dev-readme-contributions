@@ -204,7 +204,9 @@
 <label class="row"><input type="checkbox" id="shadow">Sombra</label><label class="row"><input type="checkbox" id="blend">Degradado</label><label id="blend-label">Segundo color<input type="color" id="tone-end" value="#ffb5a3"></label></fieldset></div>
 <div class="row build-end"><span>Los cambios se aplican a la vista previa.</span><button type="button" class="repo close">Listo</button></div></dialog>
 <dialog id="dashboard" aria-labelledby="dashboard-label">
-<div class="row board-head"><h2 id="dashboard-label"><!-- i:aportes -->Mi panel</h2><button class="square close" type="button" aria-label="Cerrar panel">×</button></div>
+<div class="row board-head"><h2 id="dashboard-label"><!-- i:aportes -->Mi panel</h2><div class="history-tools">
+<button type="button" class="square" id="board-back" title="Deshacer" aria-label="Deshacer cambio en el panel" disabled><!-- i:limpiar --></button>
+<button type="button" class="square" id="board-forward" title="Rehacer" aria-label="Rehacer cambio en el panel" disabled><!-- i:limpiar --></button></div><button class="square close" type="button" aria-label="Cerrar panel">×</button></div>
 <div class="board-workspace">
 <div class="board-tools">
 <label>Título del panel<input id="board-title" maxlength="60" placeholder="Mi actividad en GitHub"></label>
@@ -228,7 +230,7 @@
 <div class="row"><span id="panel-usage"></span><button type="button" id="recheck" class="link">Actualizar datos</button></div>
 <p id="panel-message" role="status"></p>
 <div class="board-paper"><h2 id="board-heading">Mi actividad en GitHub</h2>
-<div id="onboarding"><h3>Empieza con un panel de actividad</h3><p>Combina tu calendario, Universo, Metro y tus logros en cuatro tarjetas.</p><button id="quick-start" class="repo" type="button">Crear con mi usuario</button></div>
+<div id="onboarding"><h3>Elige la composición de tu panel</h3><fieldset id="panel-templates" aria-label="Plantillas de panel"></fieldset><p id="preset-items" aria-live="polite"></p><button id="quick-start" class="repo" type="button">Crear con mi usuario</button></div>
 <div id="panels"></div>
 </div>
 <div class="row"><label for="board-code">Código para el README</label><button id="copy-board" class="link" type="button"><!-- i:copiar -->Copiar panel</button></div>
