@@ -1,5 +1,10 @@
 # Historial de cambios
 
+## v3.2.0 · El historial de versiones, siempre disponible
+
+- Busca novedades por palabra o versión y consulta las notas incluso sin conexión.
+- La web reúne las 16 entregas anteriores y las publicaciones verificadas en GitHub. Los enlaces, la Action y las comprobaciones utilizan el repositorio actual y la rama main.
+
 ## v3.1.0 · El estudio en tu móvil
 
 - Explora el proyecto desde la portada y abre directamente el generador, el panel, la galería, los temas y las estadísticas.

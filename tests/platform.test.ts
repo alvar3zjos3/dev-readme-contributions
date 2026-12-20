@@ -168,3 +168,14 @@ test("Identidad propia, superficie pública y dependencias con integridad", () =
       assert.match(match[1], /^(?:\.\/|[\w-]+\/[\w-]+@[0-9a-f]{40})$/)
   }
 })
+
+test("El archivo funciona sin GitHub, escapa las notas y rechaza duplicados", async () => {
+  const { historyHtml } = await import("../scripts/historial.ts")
+  const log = read("CHANGELOG.md")
+  const current = JSON.parse(read("package.json")).version
+  const html = historyHtml(log.replace(" · ", " · <img src=x> "), current)
+  assert.equal(html.split("Archivo · ").length - 1, 16)
+  assert.ok(html.includes("&lt;img src=x&gt;"))
+  assert.throws(() => historyHtml(log + "\n" + log, current))
+  assert.throws(() => historyHtml("", current))
+})

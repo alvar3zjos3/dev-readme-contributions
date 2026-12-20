@@ -197,6 +197,8 @@ test("API v1, periodos aislados, reutilización en edición y actualización man
   assert.doesNotMatch(JSON.stringify(state), /privado|ana/)
   const versions = await (await fetch(`${api.base}/api/v1/versions`)).json()
   assert.equal(versions.version, state.version)
+  assert.equal(versions.archive.length, 16)
+  assert.equal(versions.archive[0].tag, "v3.1.0")
   assert.deepEqual(versions.items, [])
 })
 test("La lista pública acepta solo versiones estables y jamás envía credenciales", async () => {

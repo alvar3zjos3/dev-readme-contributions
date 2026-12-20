@@ -24,7 +24,7 @@ La [referencia de parámetros](../README.md#opciones) recoge colores y formatos.
 
 ## Versión y estado
 
-La compilación toma la versión de `package.json`. La incrusta en la interfaz y la función y la expone como `X-Project-Version`. Al abrir la lista de versiones, el servidor consulta la API REST pública del repositorio con un plazo de cuatro segundos y un límite de 512 000 bytes. La solicitud es independiente del token de actividad. La lista se reutiliza un minuto por instancia. Si falla la consulta, se conserva la última lista y se permite reintentar al minuto.
+La compilación toma la versión de `package.json`. La incrusta en la interfaz y la función y la expone como `X-Project-Version`. Al abrir la lista de versiones, el servidor consulta la API REST pública del repositorio con un plazo de cuatro segundos y un límite de 512 000 bytes. La solicitud es independiente del token de actividad. El campo `archive` contiene las 16 fechas de publicación históricas. El campo `items` identifica las versiones estables del repositorio actual. La web incorpora los títulos y las notas del historial al compilar. La lista se reutiliza un minuto por instancia. Si falla la consulta, se conserva la última lista y se permite reintentar al minuto.
 
 El panel de estado se actualiza cada 30 segundos. Las cifras reflejan las consultas GraphQL de la instancia que respondió desde que se inició. Vercel puede cambiar de instancia en cada consulta. La página no mide la disponibilidad global ni realiza una consulta adicional a GitHub.
 

@@ -56,18 +56,37 @@ jobs:
         run: |
           npm ci --prefix tools/vercel --ignore-scripts --no-audit
           npm run test:vercel
-      - name: Preparar y probar el generador con Chromium
-        if: runner.os == 'Linux'
-        run: |
-          npx --no-install playwright install --with-deps chromium firefox webkit
-          npm run test:browser
-          npm run test:web
       - name: Comprobar el editor en Safari
         if: runner.os == 'macOS'
         run: npm run test:safari
       - name: Verificar el comando de compilación de Heroku
         if: runner.os == 'Linux'
         run: npm run heroku-postbuild
+  browsers:
+    name: Navegación · ${{ matrix.suite }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    strategy:
+      fail-fast: false
+      matrix:
+        suite: [browser, web]
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version-file: .nvmrc
+          package-manager-cache: false
+      - run: npm ci --include=dev --ignore-scripts --no-audit
+      - run: npm run build
+      - name: Preparar Chromium
+        if: matrix.suite == 'browser'
+        run: npx --no-install playwright install --with-deps chromium
+      - name: Preparar los tres motores de navegación
+        if: matrix.suite == 'web'
+        run: npx --no-install playwright install --with-deps chromium firefox webkit
+      - run: npm run test:${{ matrix.suite }}
   security:
     name: Seguridad y flujos
     runs-on: ubuntu-latest
@@ -132,7 +151,7 @@ jobs:
       - run: node scripts/produccion.ts
   release:
     name: Publicar etiqueta verificada
-    needs: [quality, security, docker]
+    needs: [quality, security, docker, browsers]
     if: github.event_name == 'push' && startsWith(github.ref, 'refs/tags/v')
     runs-on: ubuntu-latest
     timeout-minutes: 5

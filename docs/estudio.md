@@ -77,6 +77,8 @@ Usa los siguientes valores junto a las [opciones generales](../README.md#opcione
 
 ## Versiones y servicio
 
+En el historial busca una palabra como «calendario» o el número de una versión. Despliega cada título para consultar sus novedades. Las entradas del archivo incluyen la fecha original y funcionan sin red tras instalar el editor. Los enlaces con flecha llevan a las publicaciones actuales.
+
 Pulsa la [versión de la cabecera](https://dev-readme-contributions.vercel.app/versiones) para ver la compilación y las versiones estables publicadas en GitHub. Consulta el [historial](../CHANGELOG.md) y el [estado del servicio](https://dev-readme-contributions.vercel.app/estado). Durante la edición el servidor puede reutilizar la lectura de GitHub durante 20 segundos. **Actualizar datos** solicita una nueva lectura. El proxy de imágenes de GitHub puede tardar en reflejar los cambios.
 
 [Vista móvil](movil.png) · [Arquitectura](arquitectura.md) · [Inicio](../README.md)

@@ -259,10 +259,11 @@
 <a href="https://github.com/alvar3zjos3/dev-readme-contributions/blob/main/docs/estudio.md">Manual completo del editor <!-- i:salir --></a></dialog>
 <dialog id="versions" aria-labelledby="versions-title"><div class="row"><h2 id="versions-title">Versiones del proyecto</h2><button class="square close" type="button" aria-label="Cerrar versiones"><!-- i:cerrar --></button></div>
 <h3>vVERSION_ACTUAL <span>Compilación actual</span></h3>
-<p>Portada, guía rápida, buscador de ajustes y borradores locales. Los enlaces de tarjetas siguen disponibles.</p>
-<h3>Versiones publicadas</h3>
-<p id="release-state" role="status">Consultando GitHub…</p><ul id="published"></ul>
-<p>La versión de la web identifica el código en ejecución. Los tres números indican la versión mayor, la menor y el parche. Las publicaciones oficiales se registran en GitHub.</p>
+<label class="field"><!-- i:buscar --><input type="search" id="find-release" placeholder="Busca una versión o una mejora" aria-label="Buscar en las versiones" aria-controls="published"></label>
+<p id="release-state" role="status">Consultando GitHub…</p>
+<output id="release-count"></output>
+<ul id="published"><!-- HISTORIAL --></ul>
+<p>El archivo recoge las entregas anteriores. Los enlaces a GitHub identifican versiones publicadas en este repositorio. La compilación instalada puede ir por delante de la última publicación.</p>
 <div class="row"><a class="link" href="https://github.com/alvar3zjos3/dev-readme-contributions/blob/main/CHANGELOG.md">Novedades</a><a class="repo" href="https://github.com/alvar3zjos3/dev-readme-contributions/releases">Publicaciones<!-- i:salir --></a></div>
 </dialog>
 <dialog id="gallery" aria-labelledby="gallery-title">
