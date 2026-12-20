@@ -98,6 +98,7 @@ export function studio(form: HTMLFormElement, update: () => void) {
       else if (c.type === "radio") c.checked = value ? value === c.value : c.defaultChecked
       else c.value = c.type === "range" && !value ? c.defaultValue : value
     }
+    for (const control of [angle, ...colors]) control.value = control.defaultValue
     adaptive.checked = state.adaptive === "true"
     update()
   }

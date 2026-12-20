@@ -6,14 +6,14 @@
 }
 :root {
   color-scheme: dark;
-  --surface: #181926;
-  --control: #10111e;
-  --accent: #b6a3ff;
-  --lav: #383055;
-  --ink: #f4f3ff;
-  --muted: #b1b2ce;
-  --line: #2e3045;
-  --border: #3a3b54;
+  --surface: #171b27;
+  --control: #0f121d;
+  --accent: #b6baff;
+  --lav: #2a3254;
+  --ink: #f1f3fc;
+  --muted: #b1bad3;
+  --line: #2c3345;
+  --border: #3c465e;
   --shadow: 0 12px 40px #06061638, inset 0 1px #ffffff04;
 }
 * {
@@ -30,7 +30,7 @@
       500 14px / 1.5 Jakarta,
       system-ui,
       sans-serif;
-    background: radial-gradient(ellipse at 68% 0%, #211d394d, transparent 58%), #0e0f19;
+    background: radial-gradient(ellipse at 68% 0%, #1b2b494d, transparent 58%), #0c0f17;
     min-height: 100vh;
     accent-color: var(--accent);
   }
@@ -352,13 +352,13 @@
   .switch label:has(:checked),
   .switch button[aria-pressed="true"] {
     color: var(--accent);
-    background: #34304f;
+    background: #2b3455;
     box-shadow: 0 1px 5px #29214e24;
   }
   .layouts label:has(:checked),
   #choices button[aria-pressed="true"] {
     border-color: var(--accent);
-    background: #30284d;
+    background: #282f50;
     box-shadow: inset 0 0 0 0.5px var(--accent);
     color: var(--accent);
   }
@@ -983,22 +983,6 @@
     font-size: 12px;
     min-height: 31px;
     flex: 1;
-  }
-  #groups button:nth-child(2) {
-    flex: 1.55;
-  }
-  #groups button:nth-child(2) {
-    position: relative;
-  }
-  #groups button:nth-child(2)::after {
-    position: absolute;
-    right: 7px;
-    top: 6px;
-    content: "";
-    width: 5px;
-    height: 5px;
-    border-radius: 50%;
-    background: #ffad98;
   }
   #periods {
     margin: 14px 0 0;
@@ -2134,14 +2118,12 @@
     background: var(--surface);
     color: var(--ink);
   }
-  #open-dashboard,
   #add-board,
   #quick-start {
     background: #baa9ff;
     color: #160f31;
     font-weight: 760;
   }
-  #open-dashboard:hover,
   #add-board:hover,
   #quick-start:hover {
     background: #d0c4ff;
@@ -2355,7 +2337,7 @@
       gap: 4px;
       padding: 6px 0;
       margin-bottom: 10px;
-      background: #0e0f19;
+      background: #0c0f17;
       border-bottom: 1px solid var(--line);
     }
     #go-preview {
@@ -2472,7 +2454,7 @@
 
 @layer inicio {
   .cover {
-    background: radial-gradient(ellipse at 75% 16%, #241b44 0, transparent 47%), #0e0f19;
+    background: radial-gradient(ellipse at 75% 16%, #241b44 0, transparent 47%), #0c0f17;
   }
   .story {
     display: grid;
@@ -2679,9 +2661,18 @@
   .draft-actions :where(button) {
     min-height: 36px;
   }
-  #settings [data-edited] {
-    box-shadow: inset 3px 0 #c6a9ff;
-    padding-inline-start: 9px;
+  #settings label[data-edited] :is(input:not([type="checkbox"]), select):not([aria-invalid="true"], :focus) {
+    border-color: #8a93c4;
+  }
+  #settings fieldset[data-edited] > legend::after {
+    content: "";
+    display: inline-block;
+    width: 6px;
+    height: 6px;
+    background: var(--accent);
+    margin-inline-start: 8px;
+    vertical-align: middle;
+    border-radius: 50%;
   }
   #tour {
     max-width: min(94vw, 540px);
@@ -2905,5 +2896,131 @@
   }
   #rhythm td:last-child progress {
     accent-color: #86c9ff;
+  }
+}
+
+@layer paneles {
+  .workshop {
+    background: #131421;
+    border: 1px solid var(--border);
+    border-radius: 15px;
+    padding: 14px;
+    margin-bottom: 16px;
+  }
+  .workshop h3 {
+    margin: 0 0 12px;
+    font-size: 15px;
+  }
+  .workshop .row {
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+  .workshop label {
+    flex: 1;
+    min-width: 95px;
+    margin: 0;
+  }
+  .workshop label:last-child {
+    flex: 2;
+  }
+  .workshop input,
+  .workshop select {
+    width: 100%;
+    height: 40px;
+    padding: 4px 6px;
+  }
+  .workshop canvas {
+    width: 100%;
+    height: auto;
+    border-radius: 10px;
+    margin: 12px 0;
+  }
+  .workshop output {
+    font-size: 12px;
+    color: #cdc7eb;
+    display: block;
+    margin-top: 8px;
+  }
+}
+
+@layer ajustes {
+  .edit-tools {
+    gap: 8px 16px;
+    margin-bottom: 18px;
+  }
+  .edit-tools button {
+    min-height: 38px;
+  }
+  #settings .switch label,
+  #groups button {
+    min-height: 40px;
+  }
+  #settings .layouts label {
+    min-height: 64px;
+    background: var(--control);
+    border-color: var(--line);
+  }
+  #settings .layouts label:hover {
+    border-color: #707ba2;
+  }
+  #settings .layouts label:has(:checked) {
+    color: var(--ink);
+    background: var(--lav);
+    border-color: var(--accent);
+  }
+  .layouts svg {
+    color: #b1bad3;
+  }
+  #layout-tip {
+    min-height: 0;
+    margin: 10px 0 16px;
+    line-height: 1.55;
+  }
+  #open-builder,
+  #discover {
+    width: 100%;
+    min-height: 44px;
+    margin: 0 0 8px;
+  }
+  #settings > fieldset:has(#groups) {
+    margin-top: 22px;
+    border-top: 1px solid var(--line);
+    padding-top: 14px;
+  }
+  #settings > fieldset:has(#groups) legend {
+    padding-inline-end: 12px;
+    margin: 0;
+  }
+  #panel-count {
+    background: var(--lav);
+    color: var(--ink);
+  }
+  .project-bar button[aria-current="location"] {
+    color: var(--accent);
+    background: var(--lav);
+  }
+  @media (max-width: 910px) {
+    #settings .switch label,
+    #groups button,
+    #settings .edit-tools button {
+      min-height: 44px;
+    }
+    #settings input:not([type="checkbox"], [type="radio"], [type="range"]),
+    #settings select {
+      font-size: 16px;
+      min-height: 44px;
+    }
+    .project-bar {
+      background: var(--surface);
+      border-color: var(--border);
+    }
+    #panel-count {
+      background: #393f60;
+    }
+  }
+  @media (max-width: 370px) {
+    #settings .layouts {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
   }
 }

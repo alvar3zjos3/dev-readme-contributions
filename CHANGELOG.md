@@ -1,5 +1,11 @@
 # Historial de cambios
 
+## v3.5.0 · Taller de paletas accesibles
+
+- Los ajustes modificados ya no llevan una línea sobre el texto. En móvil la barra indica la sección visible y los controles tienen más espacio táctil.
+- Crea una paleta a partir de tu color de marca y elige una superficie clara u oscura, plana o degradada.
+- Ajusta el contraste del texto con una sola acción y recupera el aspecto anterior con Deshacer. El editor señala los fondos transparentes o incompatibles.
+
 ## v3.4.0 · Patrones de actividad y exportación
 
 - Compara la actividad de cada día de la semana con el periodo anterior por media, total o proporción de días activos.

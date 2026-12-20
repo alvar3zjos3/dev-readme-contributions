@@ -85,6 +85,13 @@
 </fieldset>
 <fieldset id="tones" data-names="NOMBRES_CSS"><legend>Colores</legend>
 <p>Usa el selector o escribe un color como #A78BFA. Para un degradado de fondo, prueba 45,15142A,4A3180.</p>
+<div class="workshop">
+<h3>Paleta a medida</h3>
+<div class="row"><label>Color base<input id="seed-color" type="color" value="#9473ff"></label>
+<label>Fondo<select id="seed-base"><option value="night">Oscuro</option><option value="day">Claro</option><option value="twilight">Degradado oscuro</option><option value="light">Degradado claro</option></select></label></div>
+<canvas id="sample-colors" width="510" height="90" aria-label="Muestra de los colores propuestos"></canvas>
+<div class="row"><button id="make-colors" class="repo" type="button">Aplicar paleta</button><button type="button" class="link" id="fix-text">Mejorar contraste</button></div>
+<output id="palette-note"></output></div>
 <div class="gradient">
 <span>Degradado de fondo</span>
 <div class="row"><input type="color" aria-label="Inicio del degradado" id="start-color" value="#131329"><input type="color" aria-label="Fin del degradado" id="end-color" value="#533a92"><label>Ángulo<input type="range" min="0" max="360" id="angle" value="35"></label><output id="degrees">35°</output></div>

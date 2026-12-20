@@ -411,6 +411,28 @@ export function dashboard(editor: ReturnType<typeof studio>, login: HTMLInputEle
     modal.dispatchEvent(new Event("panel-open"))
     render()
   }
+  const destinations = ["preview", "settings", "code"].map((id) => [btn("go-" + id), el(id)] as const)
+  const narrow = matchMedia("(max-width: 910px)")
+  let frame = 0
+  function indicate() {
+    if (frame) return
+    frame = requestAnimationFrame(() => {
+      frame = 0
+      const atEnd = scrollY + innerHeight >= document.documentElement.scrollHeight - 2
+      const position = atEnd ? innerHeight : Math.min(innerHeight * 0.4, 260)
+      const active = narrow.matches
+        ? (destinations.findLast(([, target]) => target.getBoundingClientRect().top <= position) ??
+          destinations[0])
+        : undefined
+      for (const entry of destinations) {
+        if (entry === active) entry[0].setAttribute("aria-current", "location")
+        else entry[0].removeAttribute("aria-current")
+      }
+    })
+  }
+  window.addEventListener("scroll", indicate, { passive: true })
+  window.addEventListener("resize", indicate)
+  new ResizeObserver(indicate).observe(document.body)
   btn("open-dashboard").onclick = open
   function jump(id: string) {
     const target = el(id)

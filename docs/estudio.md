@@ -66,6 +66,12 @@ Sustituye el usuario de cada enlace por el tuyo. La [respuesta JSON](https://dev
 - **Deshacer** y **Rehacer** recorren hasta 60 estados durante la sesión. En **Guardar y recuperar**, exporta o importa un archivo JSON de ajustes de hasta 12 000 bytes. Incluye el nombre de usuario. Los favoritos se guardan por separado. El archivo usa el esquema `version: 1` y no contiene credenciales ni el historial de contribuciones.
 - **Adaptar al tema claro u oscuro de GitHub** genera un bloque HTML `<picture>` para pegar en Markdown o HTML. Alterna entre Órbita y Nube. Puedes revisar ambas variantes cambiando el fondo de la vista previa. Los colores personalizados pueden afectar al contraste.
 
+### Paleta a medida
+
+En **Colores y diseño**, elige un color base y una superficie. La muestra cambia antes de aplicar la paleta. **Aplicar paleta** asigna once colores y desactiva el tema automático. **Mejorar contraste** busca el menor cambio en pasos de un punto porcentual hacia blanco o negro que alcance 4,5∶1 para cada texto. Puedes deshacer todo el ajuste de una vez.
+
+Se evalúan los extremos del fondo y quince puntos interiores por tramo del degradado. Es una estimación. Una transparencia, una ilustración superpuesta o el fondo del perfil pueden alterar el resultado. Si las muestras no admiten un único color legible, el editor conserva el diseño y avisa.
+
 ## Parámetros del editor
 
 Usa los siguientes valores junto a las [opciones generales](../README.md#opciones). Omite los parámetros que no necesites.
