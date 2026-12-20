@@ -1,5 +1,10 @@
 # Historial de cambios
 
+## v3.6.0 · Portada interactiva
+
+- Compara Ciudad 3D, Solsticio y Frecuencia desde la portada antes de abrir el editor. Cada ejemplo conserva sus colores y su composición.
+- Escribe tu usuario para abrir el diseño elegido con tu actividad. La selección de la muestra no consulta GitHub.
+
 ## v3.5.0 · Taller de paletas accesibles
 
 - Los ajustes modificados ya no llevan una línea sobre el texto. En móvil la barra indica la sección visible y los controles tienen más espacio táctil.

@@ -224,3 +224,7 @@ El vínculo dura la sesión. La transferencia depende de tu proveedor de archivo
 ### Instalación y uso sin conexión
 
 Abre el generador por HTTPS y espera a que cargue una vez. Pulsa **Instalar** cuando esté disponible o utiliza la opción de instalación del navegador. En iOS puedes añadirlo a la pantalla de inicio desde Compartir. Sin red puedes abrir **Mi panel**, modificar textos, reorganizar elementos, recuperar diseños y exportar el código. Los datos de GitHub y las imágenes personalizadas requieren conexión. La caché de la aplicación contiene solo la interfaz, las dependencias y las muestras públicas.
+
+## Probar una tarjeta en la portada
+
+Elige Ciudad 3D, Solsticio o Frecuencia. La portada muestra una captura de datos de @alvar3zjos3 con fecha UTC. Puedes abrir el ejemplo pulsando la imagen o introducir tu usuario y pulsar **Usar diseño**. Solo al abrir el generador se solicita la actividad de la cuenta.

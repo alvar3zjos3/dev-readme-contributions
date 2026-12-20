@@ -709,6 +709,21 @@ test("Portada, guía, búsqueda sin tildes y recuperación de un borrador local"
   await page.route("**/api/v1/versions", (route) => route.fulfill({ json: [] }))
   await page.goto(base)
   assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth))
+  for (const [name, layout] of [
+    ["Solsticio", "solar"],
+    ["Frecuencia", "ecualizador"],
+  ]) {
+    await page.getByRole("button", { name, exact: true }).click()
+    await page.locator(".story img").evaluate((img: HTMLImageElement) => img.decode())
+    assert.ok((await page.locator(".showcase a").getAttribute("href"))?.includes("layout=" + layout))
+  }
+  await page.fill("#try-user", "ana&theme=otro")
+  await page.press("#try-user", "Enter")
+  assert.equal(await page.locator("#try-user:invalid").count(), 1)
+  await page.fill("#try-user", "@alvar3zjos3")
+  await page.press("#try-user", "Enter")
+  await page.waitForURL(/generador\?user=alvar3zjos3&layout=ecualizador&/)
+  await page.goto(base)
   await page.getByRole("link", { name: "Documentación" }).click()
   await page.locator("#tour [data-step=go-settings]").click()
   const search = page.locator("#find-setting")
