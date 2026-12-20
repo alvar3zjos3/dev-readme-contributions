@@ -4,6 +4,7 @@ const store = prefix + "VERSION_ACTUAL"
 const shell = [
   "/generador",
   "/guide.js",
+  "/rhythm.js",
   "/calendar.js",
   "/app.js",
   "/live.js",

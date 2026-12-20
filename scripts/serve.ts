@@ -30,6 +30,7 @@ const assets = new Map([
   ["/portada.svg", "image/svg+xml"],
   ["/portada.js", "text/javascript"],
   ["/guide.js", "text/javascript"],
+  ["/rhythm.js", "text/javascript"],
   ["/calendar.js", "text/javascript"],
   ["/app.js", "text/javascript"],
   ["/src/fields.js", "text/javascript"],
