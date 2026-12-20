@@ -2,6 +2,7 @@ import { createHash } from "node:crypto"
 import { readFileSync } from "node:fs"
 import type { IncomingMessage, ServerResponse } from "node:http"
 import { insights } from "./analysis.ts"
+import { archive } from "./archive.ts"
 import { effectsCss } from "./art.ts"
 import { fetchCalendar } from "./github.ts"
 import { motionCss } from "./motion.ts"
@@ -158,7 +159,7 @@ export function handler(config: Config) {
       if (pathname === "/api/v1/history" || pathname === "/api/v2/history")
         return send(200, json, JSON.stringify(await metrics()))
       if (pathname === "/api/v1/versions" || pathname === "/api/v2/versions")
-        return send(200, json, JSON.stringify({ version, ...(await history()) }))
+        return send(200, json, JSON.stringify({ version, archive, ...(await history()) }))
       if (pathname === "/estado")
         return send(200, "text/html; charset=utf-8", readFileSync(new URL("./estado.html", import.meta.url)))
       if (

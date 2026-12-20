@@ -28,6 +28,11 @@ for (const file of files) {
     if (/^https:\/\//.test(href)) {
       const url = new URL(href)
       assert.ok(!url.username && !url.password)
+      if (url.hostname === "github.com" && url.pathname.startsWith("/alvar3zjos3/dev-readme-contributions")) {
+        const [, , repo, kind, ref] = url.pathname.split("/")
+        assert.equal(repo, "dev-readme-contributions", href)
+        if (kind === "tree" || kind === "blob") assert.equal(ref, "main", href)
+      }
       continue
     }
     const [name, anchor] = href.split("#")

@@ -246,8 +246,23 @@ export function studio(form: HTMLFormElement, update: () => void) {
   adaptive.oninput = () => {
     if (adaptive.checked) theme.value = "orbita"
   }
+  const lookup = field("find-release")
+  const published = el("published")
+  const normalize = (text: string) => text.normalize("NFD").replace(/\p{M}/gu, "").toLowerCase().trim()
+  function filterHistory() {
+    let shown = 0
+    const query = normalize(lookup.value)
+    for (const li of published.querySelectorAll<HTMLElement>(":scope > li")) {
+      li.hidden = !normalize(li.textContent ?? "").includes(query)
+      if (!li.hidden) shown++
+    }
+    el("release-count").textContent =
+      shown === 1 ? "1 versión" : shown ? shown + " versiones" : "Sin resultados"
+  }
+  lookup.oninput = filterHistory
   button("releases").onclick = async () => {
     el<HTMLDialogElement>("versions").showModal()
+    filterHistory()
     const info = el("release-state")
     try {
       const response = await fetch("/api/v1/versions", {
@@ -256,22 +271,33 @@ export function studio(form: HTMLFormElement, update: () => void) {
       })
       if (!response.ok) throw new Error()
       const { items, available } = await response.json()
-      const links = items.map(({ tag, date }: { tag: string; date: string }) => {
-        const li = document.createElement("li"),
-          a = document.createElement("a")
-        a.href = `https://github.com/alvar3zjos3/dev-readme-contributions/releases/tag/${encodeURIComponent(tag)}`
-        a.textContent = `${tag} · ${date}`
-        li.append(a)
-        return li
-      })
-      el("published").replaceChildren(...links)
-      info.textContent = available
-        ? links.length
-          ? ""
-          : "Todavía no hay versiones estables publicadas."
-        : "No se pudo actualizar la lista de versiones."
+      if (!Array.isArray(items)) throw new Error()
+      for (const row of items.slice(0, 100)) {
+        if (
+          typeof row?.tag !== "string" ||
+          !/^v\d{1,8}\.\d{1,8}\.\d{1,8}$/.test(row.tag) ||
+          typeof row.date !== "string" ||
+          !/^\d{4}-\d{2}-\d{2}$/.test(row.date)
+        )
+          continue
+        let target = published.querySelector<HTMLElement>('[data-tag="' + row.tag + '"] .source')
+        if (!target) {
+          const li = document.createElement("li")
+          li.dataset.tag = row.tag
+          target = document.createElement("div")
+          target.className = "source"
+          li.append(target)
+          published.prepend(li)
+        }
+        const link = document.createElement("a")
+        link.href = "https://github.com/alvar3zjos3/dev-readme-contributions/releases/tag/" + row.tag
+        link.textContent = row.tag + " · " + row.date
+        target.replaceChildren(link)
+      }
+      filterHistory()
+      info.textContent = available ? "Historial actualizado" : "Último historial disponible"
     } catch {
-      info.textContent = "No se pudo consultar la lista de GitHub."
+      info.textContent = "Sin conexión con GitHub. Puedes consultar las notas guardadas."
     }
   }
   if (location.hash === "#versiones") button("releases").click()

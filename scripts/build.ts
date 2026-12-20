@@ -9,6 +9,7 @@ import { png } from "../src/png.ts"
 import { family, names as highlights, themeName, themes } from "../src/themes.ts"
 import { catalogue } from "./comunidad.ts"
 import { layouts, relief } from "./design.ts"
+import { historyHtml } from "./historial.ts"
 
 const version: string = JSON.parse(readFileSync("package.json", "utf8")).version
 if (!/^\d+\.\d+\.\d+$/.test(version)) throw new Error("Versión de compilación no válida.")
@@ -173,6 +174,7 @@ writeFileSync(
 const html = readFileSync("public/index.html", "utf8")
   .replaceAll("VERSION_ACTUAL", version)
   .replace(/<!-- i:(\w+) -->/g, (_, name) => icon(name as Icon, 18))
+  .replace("<!-- HISTORIAL -->", () => historyHtml(readFileSync("CHANGELOG.md", "utf8"), version))
   .replace(
     "<!-- ESTILOS -->",
     choices(styles, [

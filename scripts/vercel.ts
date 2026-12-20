@@ -27,6 +27,7 @@ try {
     "vercel.json",
     "licenses",
     "LICENSE",
+    "CHANGELOG.md",
     "src",
     "client",
     "public",

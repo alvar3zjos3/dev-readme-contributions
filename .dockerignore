@@ -20,3 +20,6 @@ docs/*
 !licenses/**
 !scripts/serve.ts
 !LICENSE
+
+!CHANGELOG.md
+!scripts/historial.ts

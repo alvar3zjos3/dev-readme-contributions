@@ -152,16 +152,16 @@ test("Generador en Chromium, sin credenciales ni datos de prueba en producción"
     await page.screenshot({ path: `${process.env.CAPTURAS}/movil.png`, fullPage: true })
   mode = 503
   await reload()
-  await page.getByText(/Se conserva/).waitFor()
+  await status.filter({ hasText: /Se conserva/ }).waitFor()
   assert.equal(await image.getAttribute("src"), good)
   await page.context().setOffline(true)
-  await page.getByText(/Sin conexión/).waitFor()
+  await status.filter({ hasText: /Sin conexión/ }).waitFor()
   mode = 200
   await page.context().setOffline(false)
   await ready()
   mode = 429
   await reload()
-  await page.getByText(/Reintento en 60/).waitFor()
+  await status.filter({ hasText: /Reintento en 60/ }).waitFor()
   const before = requests
   await page.locator("#refresh").click()
   assert.equal(requests, before)
@@ -374,6 +374,11 @@ test("Estudio anual, configuración local, versión y estado del servicio en mó
   await page.locator("#analysis summary").click()
   await page.locator("#releases").click()
   await page.getByText("v1.0.0 · 2026-01-01").waitFor()
+  await page.locator("#find-release").fill("v3.1.0")
+  assert.equal(await page.locator("#published > li:visible").count(), 1)
+  await page.locator("#published > li:visible summary").click()
+  assert.match(await page.locator("#published > li:visible details").innerText(), /borrador/)
+  await page.locator("#find-release").fill("")
   await page.keyboard.press("Escape")
   await page.locator("#favorite").click()
   await page.locator("#browse").click()

@@ -20,7 +20,13 @@ for (let n = 0; ; n++) {
     const status = await (await check("/api/v1/status")).json()
     assert.ok(status.configurado && status.version === version)
     assert.match(await (await check("/")).text(), /href="\/generador"/)
-    assert.match(await (await check("/generador")).text(), /id="find-setting"/)
+    const editor = await (await check("/generador")).text()
+    assert.match(editor, /id="find-setting"/)
+    assert.ok(
+      editor.includes('href="https://github.com/alvar3zjos3/dev-readme-contributions"'),
+      "El despliegue enlaza a otro repositorio.",
+    )
+    assert.match(await (await check("/versiones")).text(), /id="find-release"/)
     const url = `${base}/api/v1/card?user=alvar3zjos3&layout=calendario`
     const card = await refresh(url, undefined, AbortSignal.timeout(18000))
     try {
