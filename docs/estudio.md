@@ -37,6 +37,12 @@ En la plantilla **Calendario**, pulsa **Ver mes** y elige una fecha para ver sus
 - **Comparación**. Hoy, 7, 30 y 365 días se comparan con el bloque anterior de igual duración. Un año natural se compara con el anterior hasta la misma fecha, ajustando el 29 de febrero al día 28 cuando corresponde. Si el total anterior es cero, la variación se muestra como «Sin base». En Evolución se alinean los meses por orden dentro de cada periodo.
 - **Proyección anual**. El total desde el 1 de enero hasta la fecha final se divide por los días transcurridos y se multiplica por 365 o 366. Es una estimación a ritmo constante. En un año cerrado coincide con el total real.
 
+### Ritmo semanal
+
+Elige una tarjeta con periodo y abre **Actividad → Más estadísticas**. La tabla compara cada día de la semana en los dos intervalos. La media divide los aportes por todas las veces que aparece ese día en el periodo, incluidos los ceros. El porcentaje de actividad mide cuántas de esas fechas tuvieron aportes. Un guion indica que el intervalo no incluye ese día.
+
+**CSV** descarga catorce filas en UTF-8 con separador de punto y coma y coma decimal. **JSON** conserva la precisión de ambos periodos. La descarga se genera en el dispositivo y utiliza las mismas cifras que la vista previa. La API ofrece los recuentos en `report.rhythm.current` y `report.rhythm.previous`, desde el lunes hasta el domingo.
+
 ### Intervalos y tendencias
 
 En **Periodo → Entre fechas**, elige hasta 366 días incluidos. Se compara con los mismos días inmediatamente anteriores y las rachas se calculan hasta el último día elegido. La tarjeta admite `from=2026-04-01&to=2026-06-30`. Para cambiar de objetivo, elige hoy, 7 o 30 días y ajusta la meta de aportes.

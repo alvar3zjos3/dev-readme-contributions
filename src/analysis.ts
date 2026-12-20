@@ -96,6 +96,17 @@ function strongestWeek(calendar: Calendar, start: string, end: string) {
   }
   return { from, total: best }
 }
+export function weekdayStats(from: string, values: number[]) {
+  const bins = Array.from({ length: 7 }, () => ({ days: 0, total: 0, active: 0 }))
+  const offset = (new Date(from).getUTCDay() + 6) % 7
+  for (const [index, count] of values.entries()) {
+    const bin = bins[(offset + index) % 7]
+    bin.days++
+    bin.total += count
+    if (count) bin.active++
+  }
+  return bins
+}
 export function analyse(calendar: Calendar, range: Window, goal: number) {
   const { from, to, previousFrom, previousTo } = range
   const current = series(calendar, from, to)
@@ -117,6 +128,7 @@ export function analyse(calendar: Calendar, range: Window, goal: number) {
     average: Math.round((100 * total) / days) / 100,
     consistency: Math.round((1000 * active) / days) / 10,
     bestMonth: total ? bestMonth.key : null,
+    rhythm: { current: weekdayStats(from, values), previous: weekdayStats(previousFrom, prior.values) },
     previous: prior.total,
     previousMonths: prior.months,
     previousValues: prior.values,

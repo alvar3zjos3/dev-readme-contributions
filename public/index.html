@@ -144,7 +144,14 @@
 <div class="actions"><a href="/" id="save" download hidden><!-- i:descarga -->SVG</a><a href="/" id="png" target="_blank" rel="noopener noreferrer" hidden>PNG<!-- i:salir --></a></div>
 </div>
 </section>
-<section class="panel report" id="report" hidden><div class="row"><h2><!-- i:aportes -->Actividad</h2><span id="dates-range"></span></div><dl class="facts" id="facts"></dl><details><summary>Más estadísticas<!-- i:flecha --></summary><dl class="facts" id="more-facts"></dl></details></section>
+<section class="panel report" id="report" hidden><div class="row"><h2><!-- i:aportes -->Actividad</h2><span id="dates-range"></span></div><dl class="facts" id="facts"></dl><details><summary>Más estadísticas<!-- i:flecha --></summary><dl class="facts" id="more-facts"></dl>
+<section id="rhythm" hidden aria-labelledby="rhythm-title">
+<div class="row"><h3 id="rhythm-title">Ritmo semanal</h3>
+<select id="rhythm-key" aria-label="Comparar por"><option value="mean">Media diaria</option><option value="total">Total de aportes</option><option value="rate">Días activos (%)</option></select></div>
+<p id="rhythm-dates"></p>
+<table><thead><tr><th scope="col">Día</th><th scope="col">Actual</th><th scope="col">Anterior</th></tr></thead><tbody id="rhythm-data"></tbody></table>
+<p>«—» indica que el periodo no incluye ese día de la semana.</p>
+<div class="row"><strong>Descargar tabla</strong><div class="actions"><button type="button" class="repo" id="rhythm-csv">CSV</button><button type="button" class="repo" id="rhythm-json">JSON</button></div></div></section></details></section>
 <div class="board-actions"><button type="button" id="add-board" class="repo" disabled><!-- i:aportes --><span>Añadir al panel</span></button>
 <button type="button" class="repo" id="open-year" aria-haspopup="dialog"><!-- i:calendario -->Mi año en GitHub</button></div><button hidden id="cancel-edit" type="button" class="link">Cancelar edición del panel</button>
 <details class="panel insights" id="analysis"><summary><!-- i:actividad -->Análisis histórico y comparación<!-- i:flecha --></summary>

@@ -1,5 +1,10 @@
 # Historial de cambios
 
+## v3.4.0 · Patrones de actividad y exportación
+
+- Compara la actividad de cada día de la semana con el periodo anterior por media, total o proporción de días activos.
+- Descarga la tabla en CSV o JSON desde Más estadísticas. Los días sin observaciones se distinguen de los días con cero aportes.
+
 ## v3.3.0 · Calendario mensual interactivo
 
 - Abre un mes desde la tarjeta Calendario, recorre los días con el teclado y salta al récord del periodo.

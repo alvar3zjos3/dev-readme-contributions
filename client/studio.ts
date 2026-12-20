@@ -1,4 +1,5 @@
 import { blocks } from "../src/blocks.js"
+import { showRhythm } from "./rhythm.js"
 
 const el = <T extends HTMLElement>(id: string) => document.getElementById(id) as T
 const button = (id: string) => el<HTMLButtonElement>(id)
@@ -416,6 +417,7 @@ export function showReport(summary?: string) {
       "Periodo anterior": r.previous,
       Variación: r.change === null ? "Sin base" : pct(r.change),
     })
+    showRhythm(r)
     section.hidden = false
   } catch {
     section.hidden = true
