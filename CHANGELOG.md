@@ -1,5 +1,10 @@
 # Historial de cambios
 
+## v3.9.0 · Asistente de inserción en el README
+
+- Define el texto alternativo, la alineación, el tamaño y el enlace opcional a tu perfil desde el editor.
+- El código copiado y la descarga de tu README usan la misma composición. La URL directa sigue siendo una imagen independiente.
+
 ## v3.8.0 · Galería comparativa
 
 - Explora las nuevas colecciones Papel y Luz, con seis plantillas adicionales.

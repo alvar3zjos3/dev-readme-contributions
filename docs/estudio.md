@@ -232,3 +232,7 @@ Abre el generador por HTTPS y espera a que cargue una vez. Pulsa **Instalar** cu
 ## Probar una tarjeta en la portada
 
 Elige Ciudad 3D, Solsticio o Frecuencia. La portada muestra una captura de datos de @alvar3zjos3 con fecha UTC. Puedes abrir el ejemplo pulsando la imagen o introducir tu usuario y pulsar **Usar diseño**. Solo al abrir el generador se solicita la actividad de la cuenta.
+
+## Presentación en el README
+
+En **Añadir al README**, abre **Presentación en el README** para describir la imagen, enlazar a la cuenta de GitHub o ajustar su posición. La alineación y el ancho se aplican al insertar el código HTML o Markdown. El modo URL entrega solo la dirección de la imagen. **Probar README** muestra la composición sin activar enlaces y la descarga de Markdown incluye tus ajustes. Estos ajustes pertenecen al documento actual y no se guardan en la tarjeta ni en el enlace editable.

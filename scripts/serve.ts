@@ -32,6 +32,7 @@ const assets = new Map([
   ["/frecuencia.svg", "image/svg+xml"],
   ["/portada.js", "text/javascript"],
   ["/guide.js", "text/javascript"],
+  ["/embed.js", "text/javascript"],
   ["/palette.js", "text/javascript"],
   ["/rhythm.js", "text/javascript"],
   ["/calendar.js", "text/javascript"],

@@ -3,6 +3,7 @@ import { builder } from "./builder.js"
 import { community } from "./community.js"
 import { dashboard } from "./dashboard.js"
 import { extras } from "./editor.js"
+import { embed } from "./embed.js"
 import { guide } from "./guide.js"
 import { comparison } from "./insights.js"
 import { refresh, retryDelay, type State, UpdateError } from "./live.js"
@@ -103,7 +104,16 @@ function code() {
   }
   open.removeAttribute("href")
   copy.disabled = !link
-  tools.share(link, adaptive.checked)
+  const display = link
+    ? embed(link, format, {
+        adaptive: adaptive.checked,
+        profile: el<HTMLInputElement>("embed-profile").checked,
+        alt: el<HTMLInputElement>("embed-alt").value,
+        align: el<HTMLSelectElement>("embed-align").value,
+        width: el<HTMLSelectElement>("embed-width").value,
+      })
+    : undefined
+  tools.share(link, adaptive.checked, display)
   panel.current(link, adaptive.checked)
   exportsReady(Boolean(link))
   copyText.textContent = "Copiar código"
@@ -118,30 +128,11 @@ function code() {
     save.download = `contribuciones-${user}.svg`
     large.src = last.src
   }
-  if (adaptive.checked) {
-    const variant = (id: string) => {
-      const u = new URL(link)
-      u.searchParams.set("theme", id)
-      return u.href
-    }
-    const html = (name: string) => variant(name).replaceAll("&", "&amp;")
-    output.value =
-      format === "URL"
-        ? variant("auto")
-        : `<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="${html("orbita")}">
-  <img src="${html("nube")}" alt="Contribuciones de ${user}">
-</picture>`
-    return
-  }
-  const safe = link.replaceAll("&", "&amp;")
-  output.value =
-    format === "Markdown"
-      ? `![Racha de ${user}](${link})`
-      : format === "HTML"
-        ? `<img src="${safe}" alt="Racha de ${user}">`
-        : link
+  output.value = display?.snippet ?? ""
 }
+const embedForm = el<HTMLFormElement>("embed-options")
+embedForm.oninput = code
+embedForm.onsubmit = (event) => event.preventDefault()
 const names = new Set(el("tones").dataset.names?.split(" "))
 const colorControls = Array.from(form.querySelectorAll<HTMLInputElement>("[data-picker]"), (picker) => {
   const key = picker.dataset.picker ?? ""
@@ -396,6 +387,7 @@ form.addEventListener("submit", (e) => {
   schedule()
 })
 form.addEventListener("reset", () => {
+  embedForm.reset()
   el<HTMLInputElement>("composition").value = ""
   setTimeout(() => schedule(), 0)
 })

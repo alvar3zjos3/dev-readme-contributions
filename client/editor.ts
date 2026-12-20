@@ -1,5 +1,6 @@
 import type { Token } from "marked"
 import { calendar } from "./calendar.js"
+import type { embed } from "./embed.js"
 import { workshop } from "./palette.js"
 import type { studio } from "./studio.js"
 
@@ -131,6 +132,7 @@ export function extras(form: HTMLFormElement, editor: ReturnType<typeof studio>)
     pin()
   }).observe(el("stage"))
   window.addEventListener("scroll", pin, { passive: true })
+  let display: ReturnType<typeof embed> | undefined
   let code = "",
     href = ""
   button("share").onclick = async () => {
@@ -151,8 +153,12 @@ export function extras(form: HTMLFormElement, editor: ReturnType<typeof studio>)
         if (i) {
           const card = new Image()
           card.src = image.src
-          card.alt = image.alt
-          paper.append(card)
+          card.alt = display?.alt ?? image.alt
+          const line = document.createElement("div")
+          if (display?.align) line.setAttribute("align", display.align)
+          if (display?.width) card.setAttribute("width", display.width)
+          line.append(card)
+          paper.append(line)
         }
         markdown(marked.lexer(part), paper)
       }
@@ -232,20 +238,14 @@ export function extras(form: HTMLFormElement, editor: ReturnType<typeof studio>)
       for (const b of samples) b.setAttribute("aria-pressed", String(b.value === animate.value))
       el("contrast").textContent = valid ? contrast() : ""
     },
-    share(link: string, adaptive: boolean) {
+    share(link: string, adaptive: boolean, options: ReturnType<typeof embed> | undefined) {
       button("share").disabled = button("readme-open").disabled = button("store").disabled = !link
       el("shared").textContent = ""
       if (!link) return
       const url = new URL(link)
-      const user = url.searchParams.get("user")
-      if (adaptive) {
-        const variant = (v: string) => {
-          url.searchParams.set("theme", v)
-          return url.href.replaceAll("&", "&amp;")
-        }
-        code = `<picture><source media="(prefers-color-scheme: dark)" srcset="${variant("orbita")}"><img src="${variant("nube")}" alt="Contribuciones de ${user}"></picture>`
-        url.searchParams.set("theme", "auto")
-      } else code = `![Contribuciones de ${user}](${link})`
+      display = options
+      code = display?.document ?? ""
+      if (adaptive) url.searchParams.set("theme", "auto")
       url.pathname = "/generador"
       if (url.searchParams.get("layout") === "libre") url.hash = "constructor"
       href = url.href

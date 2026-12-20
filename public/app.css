@@ -3295,3 +3295,57 @@
     }
   }
 }
+
+@layer insertar {
+  .embed-editor {
+    margin-block: 14px;
+    padding: 0 12px;
+    background: var(--control);
+    border: 1px solid var(--line);
+    border-radius: 11px;
+  }
+  .embed-editor summary {
+    min-height: 44px;
+  }
+  #embed-options p {
+    font-size: 12px;
+    color: var(--muted);
+    line-height: 1.55;
+  }
+  #embed-options .pair {
+    margin-block: 14px;
+  }
+  #embed-options :is(input[type="text"], select) {
+    background: var(--surface);
+  }
+  #format button {
+    min-height: 38px;
+  }
+  .export .link {
+    min-height: 38px;
+  }
+  #code {
+    min-height: 112px;
+    color: #d5dcff;
+  }
+  #copy {
+    background: #bcc5ff;
+    color: #16192f;
+    min-height: 44px;
+    box-shadow: none;
+  }
+  #copy:hover {
+    background: #dbe0ff;
+  }
+  @media (max-width: 610px) {
+    #format button,
+    .export .link {
+      min-height: 44px;
+    }
+    #embed-options input[type="text"],
+    #embed-options select {
+      font-size: 16px;
+      min-height: 44px;
+    }
+  }
+}
