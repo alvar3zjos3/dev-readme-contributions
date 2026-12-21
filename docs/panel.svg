@@ -1,12 +1,12 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="495" height="195" role="img" aria-labelledby="titulo detalle" lang="es">
-  <title id="titulo">Contribuciones · @alvar3zjos3</title><desc id="detalle">Contribuciones: 621, Desde 30 jul 2025. Racha actual: 4, 17 dic – 20 dic. Mejor racha: 11, 15 jun – 25 jun</desc><style>@media (prefers-reduced-motion:no-preference){
+  <title id="titulo">Contribuciones · @alvar3zjos3</title><desc id="detalle">Contribuciones: 610, Desde 30 jul 2025. Racha actual: 5, 17 dic – 21 dic. Mejor racha: 11, 15 jun – 25 jun</desc><style>@media (prefers-reduced-motion:no-preference){
  .emblema{animation:respirar 3s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
  @keyframes respirar{0%,100%{transform:scale(.91)}50%{transform:scale(1.13)}}
  .solapa{transform-box:fill-box;transform-origin:bottom;animation:voltear 3.4s ease-in-out infinite}
  @keyframes voltear{0%,100%{transform:scaleY(1);opacity:.18}50%{transform:scaleY(-1);opacity:.38}}.d0{animation-delay:-1800ms}.d1{animation-delay:-1620ms}.d2{animation-delay:-1440ms}.d3{animation-delay:-1260ms}.d4{animation-delay:-1080ms}.d5{animation-delay:-900ms}.d6{animation-delay:-720ms}.d7{animation-delay:-540ms}.d8{animation-delay:-360ms}.d9{animation-delay:-180ms}
 }</style>
   <rect x=".5" y=".5" width="494" height="194" rx="14" fill="#10121d" stroke="#4d5265"/>
-  <svg aria-hidden="true" width="100%" height="100%" viewBox="0 0 495 195" font-family="DejaVu Sans, Arial, sans-serif"><g transform="translate(22 186) rotate(-90)"><text x="0" y="0" fill="#f3f6ff" font-size="13" font-weight="700" >@alvar3zjos3</text></g><path stroke="#393b46" stroke-width="1" opacity=".8" d="M34 12L34 182"/><g transform="translate(36 -5) scale(.92 1)"><g text-anchor="end"><text x="474" y="27" fill="#b9c3d9" font-size="10" font-weight="400" >20 dic</text></g><g text-anchor="middle"><text x="95.16666666666667" y="62" fill="#f3f6ff" font-size="12" font-weight="600" >Contribuciones</text></g><g transform="translate(42.16666666666667 77)">
+  <svg aria-hidden="true" width="100%" height="100%" viewBox="0 0 495 195" font-family="DejaVu Sans, Arial, sans-serif"><g transform="translate(22 186) rotate(-90)"><text x="0" y="0" fill="#f3f6ff" font-size="13" font-weight="700" >@alvar3zjos3</text></g><path stroke="#393b46" stroke-width="1" opacity=".8" d="M34 12L34 182"/><g transform="translate(36 -5) scale(.92 1)"><g text-anchor="end"><text x="474" y="27" fill="#b9c3d9" font-size="10" font-weight="400" >21 dic</text></g><g text-anchor="middle"><text x="95.16666666666667" y="62" fill="#f3f6ff" font-size="12" font-weight="600" >Contribuciones</text></g><g transform="translate(42.16666666666667 77)">
         <rect width="34" height="57" rx="5" fill="#91b7e5" opacity=".12"/>
         <rect width="34" height="28" rx="4" fill="#91b7e5" class="solapa d0" opacity=".18"/>
         <g text-anchor="middle"><text x="17" y="40" fill="#f3f6ff" font-size="33" font-weight="700" >6</text></g>
@@ -15,22 +15,22 @@
       </g><g transform="translate(78.16666666666667 77)">
         <rect width="34" height="57" rx="5" fill="#91b7e5" opacity=".12"/>
         <rect width="34" height="28" rx="4" fill="#91b7e5" class="solapa d1" opacity=".18"/>
-        <g text-anchor="middle"><text x="17" y="40" fill="#f3f6ff" font-size="33" font-weight="700" >2</text></g>
+        <g text-anchor="middle"><text x="17" y="40" fill="#f3f6ff" font-size="33" font-weight="700" >1</text></g>
         <path d="M0 28H34" stroke="#393b46" stroke-width="1.5"/>
         <path d="M1 26v4m32 0v-4" stroke="#b9c3d9" stroke-width="1.5"/>
       </g><g transform="translate(114.16666666666667 77)">
         <rect width="34" height="57" rx="5" fill="#91b7e5" opacity=".12"/>
         <rect width="34" height="28" rx="4" fill="#91b7e5" class="solapa d2" opacity=".18"/>
-        <g text-anchor="middle"><text x="17" y="40" fill="#f3f6ff" font-size="33" font-weight="700" >1</text></g>
+        <g text-anchor="middle"><text x="17" y="40" fill="#f3f6ff" font-size="33" font-weight="700" >0</text></g>
         <path d="M0 28H34" stroke="#393b46" stroke-width="1.5"/>
         <path d="M1 26v4m32 0v-4" stroke="#b9c3d9" stroke-width="1.5"/>
       </g><g text-anchor="middle"><text x="95.16666666666667" y="159" fill="#b9c3d9" font-size="10.5" font-weight="400" >Desde 30 jul 2025</text></g><g text-anchor="middle"><text x="247.5" y="62" fill="#f3f6ff" font-size="12" font-weight="600" >Racha actual</text></g><g transform="translate(230.5 77)">
         <rect width="34" height="57" rx="5" fill="#cfdaff" opacity=".12"/>
         <rect width="34" height="28" rx="4" fill="#cfdaff" class="solapa d3" opacity=".18"/>
-        <g text-anchor="middle"><text x="17" y="40" fill="#cfdaff" font-size="33" font-weight="700" >4</text></g>
+        <g text-anchor="middle"><text x="17" y="40" fill="#cfdaff" font-size="33" font-weight="700" >5</text></g>
         <path d="M0 28H34" stroke="#393b46" stroke-width="1.5"/>
         <path d="M1 26v4m32 0v-4" stroke="#b9c3d9" stroke-width="1.5"/>
-      </g><g text-anchor="middle"><text x="247.5" y="159" fill="#b9c3d9" font-size="10.5" font-weight="400" >17 dic – 20 dic</text></g><g text-anchor="middle"><text x="399.83333333333337" y="62" fill="#f3f6ff" font-size="12" font-weight="600" >Mejor racha</text></g><g transform="translate(364.83333333333337 77)">
+      </g><g text-anchor="middle"><text x="247.5" y="159" fill="#b9c3d9" font-size="10.5" font-weight="400" >17 dic – 21 dic</text></g><g text-anchor="middle"><text x="399.83333333333337" y="62" fill="#f3f6ff" font-size="12" font-weight="600" >Mejor racha</text></g><g transform="translate(364.83333333333337 77)">
         <rect width="34" height="57" rx="5" fill="#91b7e5" opacity=".12"/>
         <rect width="34" height="28" rx="4" fill="#91b7e5" class="solapa d6" opacity=".18"/>
         <g text-anchor="middle"><text x="17" y="40" fill="#f3f6ff" font-size="33" font-weight="700" >1</text></g>

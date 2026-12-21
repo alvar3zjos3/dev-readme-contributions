@@ -13,7 +13,7 @@ Muestra tus contribuciones, tu racha actual y tu mejor marca en el README de tu 
 
 ![Tarjeta de actividad de alvar3zjos3](docs/tarjeta.svg)
 
-<sub>Actividad pública de @alvar3zjos3 · 2026-12-20 (UTC). Abre el generador para consultar las cifras actuales.</sub>
+<sub>Actividad pública de @alvar3zjos3 · 2026-12-21 (UTC). Abre el generador para consultar las cifras actuales.</sub>
 
 [**Crear mi tarjeta**](https://dev-readme-contributions.vercel.app/generador) · [Portada](https://dev-readme-contributions.vercel.app/) · [Diseños](#personaliza-el-diseño) · [Temas](docs/themes.md) · [Editor avanzado](docs/estudio.md) · [Versiones](https://dev-readme-contributions.vercel.app/versiones) · [Estado](https://dev-readme-contributions.vercel.app/estado) · [Vercel](#desplegar-en-vercel) · [Preguntas frecuentes](docs/faq.md)
 

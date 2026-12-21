@@ -1,15 +1,15 @@
 {
   "user": "alvar3zjos3",
-  "synced": "2026-12-20T06:35:12.672Z",
+  "synced": "2026-12-21T17:15:08.625Z",
   "history": {
-    "recent": [0, 2, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 2, 10, 16, 17],
+    "recent": [2, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 2, 7, 3, 17, 26],
     "mode": "daily",
-    "totalContributions": 621,
+    "totalContributions": 610,
     "firstContribution": "2025-07-30",
     "currentStreak": {
       "start": "2026-12-17",
-      "end": "2026-12-20",
-      "length": 4
+      "end": "2026-12-21",
+      "length": 5
     },
     "longestStreak": {
       "start": "2026-06-15",
@@ -59,7 +59,6 @@
     "2026-08-26": 21,
     "2026-08-27": 3,
     "2026-08-28": 2,
-    "2026-08-29": 21,
     "2026-09-22": 2,
     "2026-10-25": 11,
     "2026-10-31": 1,
@@ -70,14 +69,15 @@
     "2026-11-24": 2,
     "2026-12-01": 1,
     "2026-12-17": 2,
-    "2026-12-18": 10,
-    "2026-12-19": 16,
-    "2026-12-20": 17
+    "2026-12-18": 7,
+    "2026-12-19": 3,
+    "2026-12-20": 17,
+    "2026-12-21": 26
   },
   "captures": {
-    "docs/generador.png": "23efc24c08bc5cc65c4f9f7c307a0ff90620b8511e1d716b5d39920adc7c8a13",
-    "docs/constructor.png": "463eb3f8dae9e6f96aaf398839455bb057210eb5fd075c65f83849721ec257c5",
-    "docs/movil.png": "4318ce9a98b16a5f6bfceae4acf75177bd170ba7ff2c965618bb065b06487138",
-    "docs/panel-editor.png": "52a7bbb3f85e6dc0d64da9f2ceb1072ebe3d58f8481a34edd643b945014c0745"
+    "docs/generador.png": "2e522126405b40717d16569f4f225f0b1838c2a1677d0fb1139bcd7450fa03a8",
+    "docs/constructor.png": "5de70a1a77c1b376435e1d565290c807b11674638e7b27459cfc65cf55429d1b",
+    "docs/movil.png": "1db3ea63e938cbd097600cd2273089e5dc84ea915b57a3d0bdff0fd7edcdf678",
+    "docs/panel-editor.png": "0e661a06d76b457d1a882817083600d4b7135b85cf9fb8c47a9b71abf6d7c363"
   }
 }
