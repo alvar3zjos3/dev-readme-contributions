@@ -170,6 +170,7 @@ const allowed = new Set([
   "blocks",
   "insights",
   "award",
+  "archive",
   "rotation",
   "tilt",
   "year",
@@ -368,6 +369,12 @@ export function parse(params: URLSearchParams, now: Date) {
   const start = params.has("starting_year")
     ? num("starting_year", 2005, 2005, Number(today.slice(0, 4)))
     : undefined
+  const archive = one("archive", ["off", "calendario", "anillos"])
+  if (
+    archive !== "off" &&
+    (type === "json" || [...params.keys()].some((k) => !["user", "archive", "type", "theme"].includes(k)))
+  )
+    throw invalid()
   const award = get("award")
   if (
     award &&
@@ -429,6 +436,7 @@ export function parse(params: URLSearchParams, now: Date) {
     shape,
     user,
     actual,
+    archive,
     award,
     insights,
     blocks: pieces,

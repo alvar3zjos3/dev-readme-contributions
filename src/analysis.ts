@@ -1,3 +1,4 @@
+import { chronology } from "./chronos.ts"
 import { forecast } from "./forecast.ts"
 import { journey, levels, titleFor } from "./journey.ts"
 import type { Calendar } from "./streak.ts"
@@ -246,6 +247,7 @@ export function insights(calendar: Calendar, today: string, goal: number, scorin
     active,
     goal,
     achieved: total >= goal,
+    timeline: chronology(calendar, today, start),
     analysis,
     estimate: total >= goal ? null : analysis.estimate,
     badges: [active >= 1, active >= 30, active >= 100, active >= 365, total >= goal],

@@ -1,5 +1,10 @@
 # Historial de cambios
 
+## v3.16.0 · Historia de la cuenta y explorador 3D
+
+- Compara todos los años en calendarios y anillos desde el alta. Usa las representaciones SVG o PNG en tu README.
+- Recorre la historia a distintas velocidades con una superficie de actividad, una ciudad, un jardín, un globo y una galaxia en WebGL.
+
 ## v3.15.0 · Temporadas, trofeos y metas compartidas
 
 - Explora ocho rangos, las temporadas por año y un árbol de progreso con fechas de desbloqueo, rarezas y tarjetas individuales.

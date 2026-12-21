@@ -19,6 +19,7 @@ const shell = [
   "/editor.js",
   "/media.js",
   "/insights.js",
+  "/space.js",
   "/src/blocks.js",
   "/src/fields.js",
   "/app.css",

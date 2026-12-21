@@ -115,6 +115,15 @@ Las muestras de movimiento respetan la preferencia del dispositivo. La ayuda de 
 
 En **Análisis histórico y comparación** pulsa **Analizar perfiles**. El segundo usuario es opcional. Se incluyen años sin actividad desde el alta y los años anteriores que GitHub indique. El año en curso es parcial y se usa UTC. La comparación respeta la lista de acceso. Los commits, incidencias, propuestas de cambios y revisiones proceden de los totales anuales de GraphQL. GitHub aplica reglas de visibilidad y atribución distintas para el calendario, por lo que su suma puede diferir.
 
+### Historia y explorador 3D
+
+Abre [Estadísticas](https://dev-readme-contributions.vercel.app/estadisticas), analiza el perfil y despliega **Historia y explorador 3D**. El calendario muestra una fila por año con semanas de lunes a domingo. Cada anillo corresponde a un año, desde el más antiguo dentro hasta el más reciente fuera. Cada punto agrupa la actividad de una semana.
+
+- [Calendario completo en SVG](https://dev-readme-contributions.vercel.app/api/v2/card?user=alvar3zjos3&archive=calendario)
+- [Anillos en PNG](https://dev-readme-contributions.vercel.app/api/v2/card?user=alvar3zjos3&archive=anillos&type=png)
+
+Las escenas interactivas usan WebGL. Arrastra para girar o selecciona el lienzo y usa las flechas. La superficie, la ciudad y el jardín recorren un año por vez. El globo y la galaxia reúnen toda la cuenta. Las posiciones del globo ordenan días, sin significado geográfico. Puedes pausar, cambiar la fecha, ajustar la velocidad o guardar la vista 3D en PNG. En ausencia de WebGL se mantiene el calendario. La consulta `insights=true` incluye `timeline.from` y `timeline.values` con un valor por fecha UTC desde el alta.
+
 ### Informe personal
 
 En [Estadísticas](https://dev-readme-contributions.vercel.app/estadisticas) pulsa **Analizar perfiles** para consultar `insights.analysis`. La constancia expresa el porcentaje de días con actividad en los últimos 30 días disponibles desde el alta. El historial anterior excluye esa ventana. La diferencia entre meses, trimestres y semestres usa la media diaria para que se puedan comparar periodos de distinta duración. Se indican las fechas observadas en UTC y los periodos parciales.
