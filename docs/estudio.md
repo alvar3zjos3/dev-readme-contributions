@@ -275,3 +275,21 @@ En **Añadir al README**, abre **Presentación en el README** para describir la 
 Abre **Colores y diseño → Laboratorio de color**. Elige un PNG, JPEG o WebP de hasta 5 MB. Se reduce en tu navegador y se agrupan los tonos similares en cinco muestras como máximo. Pulsa una muestra y luego **Aplicar paleta**. Utiliza **Mejorar contraste** para acercar la legibilidad del texto a 4,5∶1.
 
 El simulador ofrece una aproximación estática de protanopia, deuteranopia y tritanopia sobre la vista previa. Compara tres alternativas de fondo según el contraste del gráfico, los títulos o los acentos del diseño. Puedes guardar hasta 16 combinaciones en este navegador o transferirlas como JSON de versión 1 con sus once tonos y un máximo de 2 KiB. Las combinaciones explícitas sustituyen al modo adaptativo.
+
+## Relatos e insignias
+
+En **Análisis histórico y comparación** pulsa **Analizar perfiles** y abre **Tarjetas, insignias y datos** en cada perfil. Los enlaces se pueden insertar directamente en Markdown. Por ejemplo, `![Mi evolución](https://dev-readme-contributions.vercel.app/api/v2/card?user=alvar3zjos3&story=evolucion)`.
+
+| Parámetro de imagen                         | Contenido                                                                                                                                                                                                       |
+| ------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `story=comparacion&peer=octocat`            | Dos perfiles distintos. Muestra los últimos 28 días en la misma escala, totales históricos, días activos desde el alta y rachas diarias. Ambas cuentas deben estar autorizadas y cada una consume una consulta. |
+| `story=evolucion`                           | Acumulado mensual desde el alta. Usa `disable_animations=true` para fijar la curva.                                                                                                                             |
+| `story=mes`                                 | Mes en curso y mejor día. Cambia al solicitarla tras el inicio del mes en UTC.                                                                                                                                  |
+| `story=aniversario`                         | Antigüedad, total, días activos y mejor racha.                                                                                                                                                                  |
+| `badge=racha`, `record`, `activos`, `nivel` | Racha actual, récord, días activos o nivel histórico con puntuación predeterminada.                                                                                                                             |
+| `badge=meta&goal=1000`                      | Porcentaje de la meta anual, incluso si supera el 100 %.                                                                                                                                                        |
+| `badge=crecimiento`                         | Cambio frente al mes anterior hasta el mismo número de día o su último día si es más corto. Sin base si el periodo anterior suma cero.                                                                          |
+
+Cada petición admite solo una tarjeta o insignia, `user`, `theme` y `type=png` o SVG por defecto. Los siete temas de temporada son `navidad`, `noche-de-halloween`, `primavera`, `verano`, `otono`, `invierno` y `aniversario-de-github`. No cambian por sí solos. El proxy de imágenes de GitHub puede demorar la actualización.
+
+Descarga los recuentos diarios completos en CSV o JSON desde el informe. Para el diseño actual usa SVG o PNG en la vista previa, o WebP, GIF o PDF en **Añadir al README**. El PDF contiene una imagen estática sobre blanco a la medida de la tarjeta.

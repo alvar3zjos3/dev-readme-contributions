@@ -108,8 +108,8 @@ test("Toda la iconografía usa la misma cuadrícula segura", () => {
   assert.throws(() => icon("constructor" as Icon))
   assert.throws(() => icon("error", NaN))
 })
-test("Los 522 temas y 76 opciones de idioma mantienen un SVG seguro", () => {
-  assert.equal(Object.keys(themes).length, 522)
+test("Los 529 temas y 76 opciones de idioma mantienen un SVG seguro", () => {
+  assert.equal(Object.keys(themes).length, 529)
   assert.equal(languages.length, 76)
   for (const q of [
     ...Object.keys(themes).map((s) => `&theme=${s}`),

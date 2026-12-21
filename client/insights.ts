@@ -2,7 +2,7 @@ import type { insights } from "../src/analysis.ts"
 
 type Summary = ReturnType<typeof insights>
 const field = (id: string) => document.getElementById(id) as HTMLInputElement
-function overview(user: string, s: Summary) {
+function overview(user: string, s: Summary, peer?: string) {
   const card = document.createElement("section")
   const add = (name: string, text: string) => {
     const item = document.createElement(name)
@@ -35,6 +35,57 @@ function overview(user: string, s: Summary) {
       }
     }
     card.append(box)
+    const tools = document.createElement("details")
+    tools.className = "period-list story-links"
+    const title = document.createElement("summary")
+    title.textContent = "Tarjetas, insignias y datos"
+    tools.append(title)
+    const links = [
+      ["Evolución", "story=evolucion"],
+      ["Mes actual", "story=mes"],
+      ["Aniversario", "story=aniversario&theme=aniversario-de-github"],
+      ["Racha actual", "badge=racha"],
+      ["Récord", "badge=record"],
+      ["Días activos", "badge=activos"],
+      ["Nivel", "badge=nivel"],
+      ["Meta anual", "badge=meta&goal=" + field("aim").value],
+      ["Cambio mensual", "badge=crecimiento"],
+    ]
+    if (peer) links.unshift(["Comparar con @" + peer, "story=comparacion&peer=" + encodeURIComponent(peer)])
+    for (const [label, query] of links) {
+      const a = document.createElement("a")
+      a.href = "/api/v2/card?user=" + encodeURIComponent(user) + "&" + query
+      a.textContent = label
+      a.target = "_blank"
+      a.rel = "noopener noreferrer"
+      tools.append(a)
+    }
+    const { from, values } = s.timeline
+    for (const ext of ["csv", "json"]) {
+      const download = document.createElement("button")
+      download.type = "button"
+      download.className = "link"
+      download.textContent = "Historial " + ext.toUpperCase()
+      download.onclick = () => {
+        const rows = values.map((aportes, i) => ({
+          fecha: new Date(Date.parse(from) + 86400000 * i).toISOString().slice(0, 10),
+          aportes,
+        }))
+        const blob =
+          ext === "csv"
+            ? new Blob(["fecha,aportes\r\n" + rows.map((r) => r.fecha + "," + r.aportes).join("\r\n")], {
+                type: "text/csv",
+              })
+            : new Blob([JSON.stringify({ usuario: user, dias: rows })], { type: "application/json" })
+        const a = document.createElement("a")
+        a.href = URL.createObjectURL(blob)
+        a.download = `historial-${user}.${ext}`
+        a.click()
+        setTimeout(() => URL.revokeObjectURL(a.href), 2000)
+      }
+      tools.append(download)
+    }
+    card.append(tools)
   }
   if (s.activity) {
     const { activity: a } = s
@@ -236,7 +287,16 @@ export function comparison(login: HTMLInputElement) {
         }),
       )
       signal.throwIfAborted()
-      charts.replaceChildren(...profiles.map(({ user, info }) => overview(user, info)), table(profiles))
+      charts.replaceChildren(
+        ...profiles.map(({ user, info }) =>
+          overview(
+            user,
+            info,
+            users.find((u) => u !== user),
+          ),
+        ),
+        table(profiles),
+      )
       if (profiles.length === 2 && profiles.every((p) => p.info.activity)) {
         const team = document.createElement("section")
         const total = profiles.reduce((sum, p) => sum + p.info.activity.week, 0)

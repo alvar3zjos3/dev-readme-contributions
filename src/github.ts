@@ -150,7 +150,7 @@ export async function fetchCalendar(
       !active.every((y) => Number.isInteger(y) && y >= 1970 && y <= Number(o.actual.slice(0, 4)) + 1)
     )
       throw partial()
-    if (o.insights || o.archive !== "off")
+    if (o.insights || o.archive !== "off" || o.story !== "off" || o.badge !== "off")
       days.created = new Date(account.createdAt).toISOString().slice(0, 10)
     const first = o.range
       ? Number(o.range.previousFrom.slice(0, 4))

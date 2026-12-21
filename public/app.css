@@ -3532,3 +3532,10 @@
   gap: 14px;
   border: none;
 }
+
+.story-links[open] {
+  display: grid;
+  gap: 12px;
+  justify-items: start;
+  overflow-wrap: anywhere;
+}

@@ -12,6 +12,7 @@ import { monitor, sharedQuota } from "./operations.ts"
 import { authorize, Failure, layoutIds, type Options, parse } from "./options.ts"
 import { releases } from "./releases.ts"
 import { render } from "./render.ts"
+import { storyCard, storyMotion } from "./stories.ts"
 import { type Calendar, calculate } from "./streak.ts"
 import { automaticCss, fontCss } from "./typography.ts"
 import { yearMotion } from "./wrapped.ts"
@@ -28,7 +29,9 @@ type Config = {
   timeout?: number
 }
 // La CSP solo admite las animaciones constantes, nunca estilos procedentes de la consulta.
-const styleHashes = [...new Set([yearMotion, automaticCss, fontCss, effectsCss, ...layoutIds.map(motionCss)])]
+const styleHashes = [
+  ...new Set([storyMotion, yearMotion, automaticCss, fontCss, effectsCss, ...layoutIds.map(motionCss)]),
+]
   .map((css) => `'sha256-${createHash("sha256").update(css).digest("base64")}'`)
   .join(" ")
 const imagePolicy = `default-src 'none'; style-src ${styleHashes}; font-src data:; frame-ancestors 'none'; sandbox`
@@ -90,7 +93,7 @@ export function handler(config: Config) {
     const key = [
       o.user,
       o.insights,
-      o.archive !== "off",
+      o.archive !== "off" || o.story !== "off" || o.badge !== "off",
       o.start,
       o.today,
       o.range?.previousFrom.slice(0, 4),
@@ -241,19 +244,27 @@ export function handler(config: Config) {
       }
       const o = parse(q, instant)
       authorize(o.user, config.users)
+      if (o.peer) authorize(o.peer, config.users)
       key = identifier
       if (Date.now() - windowStart >= 60000) {
         quota = 120
         windowStart = Date.now()
       }
-      if (--quota < 0)
+      quota -= o.peer ? 2 : 1
+      if (quota < 0)
         throw new Failure(
           429,
           "Límite de consultas alcanzado.",
           Math.max(1, Math.ceil((windowStart + 60000 - Date.now()) / 1000)),
         )
       if (config.quota) await config.quota()
-      const { calendar, synced } = await live(o, req.headers["x-edicion"] === "1")
+      if (o.peer && config.quota) await config.quota()
+      const [primary, other] = await Promise.all([
+        live(o, req.headers["x-edicion"] === "1"),
+        o.peer ? live({ ...o, user: o.peer }, false) : undefined,
+      ])
+      const { calendar } = primary
+      const synced = other && other.synced < primary.synced ? other.synced : primary.synced
       const stats = calculate(calendar, o)
       if (stats.report && !o.hidden[0] && req.headers["x-actualizacion"] === "1") {
         const {
@@ -301,11 +312,13 @@ export function handler(config: Config) {
       }
       const trophy = o.award ? journey(calendar, o.today, o.goal) : undefined
       const draw = (stamp?: string) =>
-        o.archive !== "off"
-          ? archiveCard(calendar, o, stamp)
-          : trophy
-            ? awardCard(trophy, o, stamp)
-            : render(stats, o, stamp)
+        o.story !== "off" || o.badge !== "off"
+          ? storyCard(calendar, other?.calendar, o, stamp)
+          : o.archive !== "off"
+            ? archiveCard(calendar, o, stamp)
+            : trophy
+              ? awardCard(trophy, o, stamp)
+              : render(stats, o, stamp)
       const svg = o.type === "json" ? "" : draw()
       const data = o.insights ? { ...stats, insights: insights(calendar, o.today, o.goal, o.scoring) } : stats
       const asJson = (stamp?: string) =>

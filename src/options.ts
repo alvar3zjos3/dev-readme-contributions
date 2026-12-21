@@ -171,6 +171,9 @@ const allowed = new Set([
   "insights",
   "award",
   "archive",
+  "story",
+  "peer",
+  "badge",
   "rotation",
   "tilt",
   "year",
@@ -369,6 +372,18 @@ export function parse(params: URLSearchParams, now: Date) {
   const start = params.has("starting_year")
     ? num("starting_year", 2005, 2005, Number(today.slice(0, 4)))
     : undefined
+  const story = one("story", ["off", "comparacion", "evolucion", "mes", "aniversario"])
+  const badge = one("badge", ["off", "racha", "record", "activos", "nivel", "meta", "crecimiento"])
+  const peer = get("peer").toLowerCase()
+  if (story === "comparacion" ? !login.test(peer) || peer === user : peer !== "")
+    throw new Failure(400, "Para comparar, elige dos usuarios distintos.")
+  if (story !== "off" || badge !== "off") {
+    const allowed = ["user", "type", "theme", story === "off" ? "badge" : "story"]
+    if (peer) allowed.push("peer")
+    if (story === "evolucion") allowed.push("disable_animations")
+    if (badge === "meta") allowed.push("goal")
+    if (type === "json" || [...params.keys()].some((k) => !allowed.includes(k))) throw invalid()
+  }
   const archive = one("archive", ["off", "calendario", "anillos"])
   if (
     archive !== "off" &&
@@ -437,6 +452,9 @@ export function parse(params: URLSearchParams, now: Date) {
     user,
     actual,
     archive,
+    story,
+    peer,
+    badge,
     award,
     insights,
     blocks: pieces,

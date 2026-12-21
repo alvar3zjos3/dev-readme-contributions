@@ -1,5 +1,10 @@
 # Historial de cambios
 
+## v3.18.0 · Relatos, insignias y formatos de descarga
+
+- Compara perfiles en un único SVG, reproduce la evolución desde el alta y publica el resumen del mes o el aniversario. Añade siete temas de temporada y seis insignias independientes.
+- Descarga todo el historial diario en JSON o CSV y guarda la vista previa en PDF, además de SVG, PNG, GIF y WebP.
+
 ## v3.17.0 · Paletas personales y simulación de color
 
 - Extrae colores de una imagen en el dispositivo y compara tres recomendaciones para el diseño elegido.
