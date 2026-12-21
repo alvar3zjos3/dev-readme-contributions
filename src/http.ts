@@ -244,8 +244,7 @@ export function handler(config: Config) {
         q.set("type", "json")
       }
       const o = parse(q, instant)
-      authorize(o.user, config.users)
-      if (o.peer) authorize(o.peer, config.users)
+      authorize(o.user, config.users, o.peer || o.user)
       key = identifier
       if (Date.now() - windowStart >= 60000) {
         quota = 120

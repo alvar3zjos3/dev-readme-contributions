@@ -509,12 +509,12 @@ export function parse(params: URLSearchParams, now: Date) {
   }
 }
 export type Options = ReturnType<typeof parse>
-export function authorize(user: string, list?: string) {
+export function authorize(user: string, list?: string, companion = user) {
   if (!list?.trim()) return
   const users = list
     .toLowerCase()
     .split(",")
     .map((x) => x.trim())
-  if (!users.every((x) => login.test(x)) || !users.includes(user))
+  if (!users.every((x) => login.test(x)) || !users.includes(user) || !users.includes(companion))
     throw new Failure(403, "Este perfil no está permitido.")
 }

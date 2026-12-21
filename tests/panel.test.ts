@@ -77,7 +77,7 @@ test("El archivo del panel contiene opciones y texto. El código escapa los comp
   }
   const local = readBoard(JSON.stringify(raw))
   const html = markup(local, "https://ejemplo.test")
-  assert.doesNotMatch(html, /<script>|<img src=x>/)
+  assert.doesNotMatch(html, /<script\b|<img\s+src=x\b/i)
   assert.match(html, /&amp;layout=libre/)
   assert.match(html, /width="48%"/)
   assert.deepEqual(local, raw)

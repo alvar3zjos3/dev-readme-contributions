@@ -65,7 +65,7 @@ const rules: Record<(typeof layoutIds)[number], string> = {
   galaxia: gesture(2.86, "translateX(1.5px)"),
   ondas: gesture(3.09, "scaleY(.74)"),
   reloj: trail.replace("5.4s", "5.1s"),
-  resumen: trail.replace("5.4s", "5.4s"),
+  resumen: trail,
   bosque: gesture(3.32, "skewX(-5deg)"),
   historial: trail.replace("5.4s", "5.7s"),
   radar: `.barrido{opacity:1;transform-origin:0 0;animation:explorar 5s linear infinite}

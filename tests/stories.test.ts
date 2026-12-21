@@ -24,6 +24,8 @@ test("Las historias y las insignias usan las fechas de alta, calendario y dos pe
   assert.match(comparison, /115 aportes históricos/)
   assert.equal(uses, 2)
   assert.equal((await get("story=comparacion&peer=otra")).status, 403)
+  const denied = await fetch(api.base + "/api/v2/card?user=otra&story=comparacion&peer=ana")
+  assert.equal(denied.status, 403)
   assert.equal(uses, 2)
   for (const q of [
     "story=comparacion&peer=ana",

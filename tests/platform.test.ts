@@ -72,7 +72,7 @@ test("Paquete de Vercel v3, recursos, rutas y función ejecutable", async (t) =>
     assert.equal(data.readUInt32BE(20), layout === "compacta" ? 112 : 195)
   }
   const files = readdirSync(output, { recursive: true, encoding: "utf8" })
-  assert.ok(!files.some((s) => /\.env|\.test\.|fixture|cli\.js|\.php$/.test(s)))
+  assert.ok(!files.some((s) => /\.env|\.test\.|fixture|cli\.js/.test(s) || s.endsWith(".php")))
   for (const name of [
     "app.js",
     "live.js",

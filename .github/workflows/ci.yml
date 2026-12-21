@@ -151,7 +151,8 @@ jobs:
               const severity=new Map([run.tool.driver,...run.tool.extensions??[]].flatMap(t=>(t.rules??[]).map(r=>[r.id,Number(r.properties?.["security-severity"])])))
               for(const result of run.results) {
                 const level=severity.get(result.ruleId)
-                console.log(result.ruleId,level,result.locations?.[0]?.physicalLocation?.artifactLocation?.uri)
+                const location=result.locations?.[0]?.physicalLocation
+                console.log(result.ruleId,level,location?.artifactLocation?.uri,location?.region?.startLine)
                 if (level>=7 || result.level==="error") process.exitCode=1
               }
             }
