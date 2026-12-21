@@ -466,6 +466,7 @@ test("Estudio anual, configuración local, versión y estado del servicio en mó
   await page.getByRole("button", { name: "Bajar Total" }).click()
   await has("order=102")
   await page.locator("[name=total_icon]").selectOption("sol")
+  await has("total_icon=sol")
   await page.getByText("Colores y diseño", { exact: true }).click()
   await page.locator("#seed-base").selectOption("light")
   await page.locator("#palette-lab summary").click()

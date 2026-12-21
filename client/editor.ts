@@ -239,7 +239,11 @@ export function extras(form: HTMLFormElement, editor: ReturnType<typeof studio>)
       el("contrast").textContent = valid ? contrast() : ""
     },
     share(link: string, adaptive: boolean, options: ReturnType<typeof embed> | undefined) {
-      button("share").disabled = button("readme-open").disabled = button("store").disabled = !link
+      button("suggest").disabled =
+        button("share").disabled =
+        button("readme-open").disabled =
+        button("store").disabled =
+          !link
       el("shared").textContent = ""
       if (!link) return
       const url = new URL(link)
