@@ -3,7 +3,7 @@ import { icon, icons } from "../src/icons.ts"
 import { layoutIds, parse } from "../src/options.ts"
 import { render } from "../src/render.ts"
 import { calculate, type Stats } from "../src/streak.ts"
-import { family, themes } from "../src/themes.ts"
+import { family, themeCounts, themes } from "../src/themes.ts"
 
 const byBackground = Object.groupBy(Object.values(themes), (p) => family(p.background))
 const catalog = Object.entries(themes)
@@ -18,7 +18,7 @@ writeFileSync(
 
 En el [generador](https://dev-readme-contributions.vercel.app/generador), abre **Ver todos**. Puedes buscar por nombre o identificador y filtrar por fondo. Hay ${Object.keys(themes).length} temas. Si omites el parámetro, se usa Órbita. Para cambiar el tema en un enlace, añade \`&theme=nube\`. Se aceptan guiones bajos en lugar de guiones y se ignoran las mayúsculas.
 
-El [motor de color](../src/themes.ts) combina 26 parejas de pigmentos y 17 acabados. Junto con las 12 composiciones base hay ${byBackground.oscuro?.length} fondos oscuros, ${byBackground.claro?.length} claros, ${byBackground.degradado?.length} degradados y uno transparente. En este último, comprueba el contraste sobre el fondo de tu perfil.
+El [motor de color](../src/themes.ts) combina ${themeCounts.inks} parejas de pigmentos y ${themeCounts.surfaces} acabados. Junto con las ${themeCounts.base} composiciones base hay ${byBackground.oscuro?.length} fondos oscuros, ${byBackground.claro?.length} claros, ${byBackground.degradado?.length} degradados y uno transparente. En este último, comprueba el contraste sobre el fondo de tu perfil.
 
 Los enlaces antiguos se resuelven mediante [alias de entrada](../src/aliases.ts). Por ejemplo, la tarjeta de perfil que pide \`stats-github-dark\` ahora usa \`zafiro-carbon\` y \`white\` usa \`zafiro-porcelana\`. Los colores cambian. Busca el identificador anterior en el editor para ver su sustituto y copiar la URL actualizada.
 

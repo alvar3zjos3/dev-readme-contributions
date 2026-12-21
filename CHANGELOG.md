@@ -1,5 +1,10 @@
 # Historial de cambios
 
+## v3.11.0 · 522 temas y 76 opciones de idioma
+
+- Cuatro familias de color amplían el catálogo con 68 paletas que conservan el contraste mínimo de 4,5 a 1 sobre fondos opacos.
+- Las etiquetas de las tarjetas se pueden consultar en gallego, euskera, checo, eslovaco, esloveno, croata, lituano y letón. El español sigue siendo la opción inicial.
+
 ## v3.10.0 · 64 diseños y siete formatos de tarjeta
 
 - Estrena 16 composiciones de Autor con métricas personalizables y gráficos calculados desde tu actividad.

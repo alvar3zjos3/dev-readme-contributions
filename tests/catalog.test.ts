@@ -41,7 +41,7 @@ test("Las paletas son distintas y los textos y acentos alcanzan 4,5 a 1 sobre ca
       }
     }
   }
-  assert.equal(keys.size, 454)
+  assert.equal(keys.size, 522)
 })
 
 test("Los 443 alias se resuelven sin cadenas, colisiones ni pérdida de colores personalizados", () => {
@@ -100,4 +100,24 @@ test("Los tramos conservan los empates y los descansos seguidos con fechas desor
   assert.equal(s.recent.at(-1), 0)
   assert.deepEqual(s, calculate(new Map([...calendar].reverse()), o))
   assert.throws(() => calculate(new Map([["0000-00-00", 2]]), o), RangeError)
+})
+
+test("Las ocho traducciones adicionales respetan la variante regional y no sustituyen el español", () => {
+  assert.equal(options("").locale, "es")
+  for (const [region, total] of Object.entries({
+    "gl-ES": "Contribucións",
+    "eu-ES": "Ekarpenak",
+    "cs-CZ": "Příspěvky",
+    "sk-SK": "Príspevky",
+    "sl-SI": "Prispevki",
+    "hr-HR": "Doprinosi",
+    "lt-LT": "Indėlis",
+    "lv-LV": "Ieguldījumi",
+  })) {
+    assert.equal(options("locale=" + region).text.total, total)
+    assert.equal(
+      options(`mode=weekly&locale=${region}`).text.record,
+      wording(region.split("-")[0], true)?.record,
+    )
+  }
 })
