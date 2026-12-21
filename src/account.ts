@@ -153,31 +153,35 @@ export async function account(req: IncomingMessage, res: ServerResponse, config:
     }
     const { user, token } = state
     if (!user || !token) return fail(401, "Vuelve a conectar tu cuenta de GitHub.")
-    if (action !== "project") return fail(404, "Operación desconocida.")
+    const publication = action === "readme"
+    if (!publication && action !== "project") return fail(404, "Operación desconocida.")
     let input: Record<string, unknown>
     try {
       input = await body(req)
     } catch {
       return fail(400, "Archivo no válido o demasiado grande.")
     }
-    const { id, operation, revision, content, confirm } = input ?? {}
+    const { operation, revision, content, confirm } = input ?? {}
+    const id = publication ? "readme" : input?.id
     if (typeof id !== "string" || !/^[a-z0-9][a-z0-9-]{0,47}$/.test(id))
       return fail(400, "Revisa el identificador de proyecto.")
-    const repo = "dev-readme-studio",
-      path = "proyectos/" + id + ".json"
+    const repo = publication ? user : "dev-readme-studio",
+      path = publication ? "README.md" : "proyectos/" + id + ".json"
     const root = `/repos/${user}/${repo}`
     const info = await api(root, token)
     if (info.status === 429 || info.headers.get("x-ratelimit-remaining") === "0")
       return fail(429, "Límite de GitHub. Espera antes de volver a intentarlo.")
     const meta = info.ok && (await info.json())
-    if (meta?.private !== true || meta.owner?.login !== user || meta.name !== repo || meta.fork)
+    if (meta?.private !== !publication || meta.owner?.login !== user || meta.name !== repo || meta.fork)
       return fail(
         403,
-        "Instala la aplicación en tu repositorio privado dev-readme-studio, sin bifurcación y con una rama inicial.",
+        publication
+          ? "Autoriza la aplicación en el repositorio público de tu perfil."
+          : "Instala la aplicación en tu repositorio privado dev-readme-studio, sin bifurcación y con una rama inicial.",
       )
     const target = root + "/contents/" + path
     if (operation === "read") {
-      const file = await api(target, token)
+      const file = await api(publication ? root + "/readme" : target, token)
       if (file.status === 404) return reply(200, { revision: null, content: null })
       if (!file.ok) return fail(502, "No se pudo leer el archivo de GitHub.")
       const item = await file.json()
@@ -186,7 +190,7 @@ export async function account(req: IncomingMessage, res: ServerResponse, config:
         item.path !== path ||
         item.encoding !== "base64" ||
         !sha.test(item.sha) ||
-        item.size > 500000 ||
+        item.size > (publication ? 256000 : 500000) ||
         !item.content
       )
         return fail(422, "El archivo remoto no es compatible.")
@@ -194,20 +198,30 @@ export async function account(req: IncomingMessage, res: ServerResponse, config:
     }
     if (
       operation !== "write" ||
-      confirm !== user ||
+      confirm !== (publication ? user + "/README.md" : user) ||
       !(revision === null || (typeof revision === "string" && sha.test(revision))) ||
       typeof content !== "string" ||
       !content.trim() ||
       Buffer.byteLength(content) > 500000
     )
       return fail(400, "Revisa la confirmación, el tamaño y la revisión del archivo.")
-    try {
-      if (JSON.parse(content).format !== 1) throw Error()
-    } catch {
-      return fail(400, "Proyecto no válido.")
-    }
+    if (publication) {
+      if (
+        content.length > 64000 ||
+        content.includes("\0") ||
+        /[\p{Bidi_Control}\p{Cs}]/u.test(content) ||
+        content.includes("{{tarjeta}}") ||
+        content.includes("{{panel}}")
+      )
+        return fail(400, "Revisa la longitud, los marcadores y los caracteres del README.")
+    } else
+      try {
+        if (JSON.parse(content).format !== 1) throw Error()
+      } catch {
+        return fail(400, "Proyecto no válido.")
+      }
     const result = await api(target, token, {
-      message: "Actualizar proyecto " + id,
+      message: publication ? "Actualizar el README del perfil desde Studio" : "Actualizar proyecto " + id,
       content: Buffer.from(content).toString("base64"),
       ...(revision ? { sha: revision } : {}),
     })

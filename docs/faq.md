@@ -37,6 +37,10 @@ Si el color o tamaño están incompletos, el editor muestra una pista junto al c
 
 El movimiento se ve en SVG cuando el visor admite animaciones CSS. Comprueba que **Desactivar animaciones** esté desmarcado, que la URL no incluya `disable_animations=true` y que el dispositivo permita el movimiento. Algunos visores externos generan una imagen fija. Abre el SVG en el navegador para comprobarlo. Un PNG siempre es estático.
 
+## ¿Puedo usar un solo enlace para varias tarjetas?
+
+Sí. En **Mi panel**, abre **Una sola imagen SVG** y copia el Markdown. Puedes combinar hasta seis tarjetas de una misma cuenta con una fecha de corte común. Para mezclar cuentas o añadir texto y animaciones, elige **Copiar panel**. [Consulta las condiciones del panel](estudio.md#una-sola-imagen-svg).
+
 ## ¿Cuándo termina una racha?
 
 El día de hoy sigue abierto. Si ayer contribuiste y hoy aún no, mantienes la racha. Un día de descanso sin actividad prolonga una racha ya iniciada. No crea una racha por sí solo. Una semana empieza el domingo y cuenta una vez si contiene actividad. Los descansos diarios no se aplican al modo semanal. El total incluye todas las contribuciones del intervalo, también las de los días de descanso.

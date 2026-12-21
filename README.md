@@ -8,7 +8,7 @@ Muestra tus contribuciones, tu racha actual y tu mejor marca en el README de tu 
 
 [![Pruebas](https://github.com/alvar3zjos3/dev-readme-contributions/actions/workflows/ci.yml/badge.svg)](https://github.com/alvar3zjos3/dev-readme-contributions/actions/workflows/ci.yml)
 [![Última publicación](https://img.shields.io/github/v/release/alvar3zjos3/dev-readme-contributions?label=publicada&color=6848ef)](https://github.com/alvar3zjos3/dev-readme-contributions/releases/latest)
-[![Versión del proyecto](https://img.shields.io/badge/versi%C3%B3n-v3.20.0-956cff)](CHANGELOG.md)
+[![Versión del proyecto](https://img.shields.io/badge/versi%C3%B3n-v4.0.0-956cff)](CHANGELOG.md)
 [![Licencia MIT en español](https://img.shields.io/badge/licencia-MIT-6848ef)](LICENCIA.md)
 
 ![Tarjeta de actividad de alvar3zjos3](docs/tarjeta.svg)
@@ -18,6 +18,12 @@ Muestra tus contribuciones, tu racha actual y tu mejor marca en el README de tu 
 [**Crear mi tarjeta**](https://dev-readme-contributions.vercel.app/generador) · [Portada](https://dev-readme-contributions.vercel.app/) · [Diseños](#personaliza-el-diseño) · [Temas](docs/themes.md) · [Editor avanzado](docs/estudio.md) · [Versiones](https://dev-readme-contributions.vercel.app/versiones) · [Estado](https://dev-readme-contributions.vercel.app/estado) · [Vercel](#desplegar-en-vercel) · [Preguntas frecuentes](docs/faq.md)
 
 </div>
+
+## Studio
+
+[Abre Studio](https://dev-readme-contributions.vercel.app/generador) para diseñar una tarjeta, combinar hasta seis en una sola imagen o escribir tu README. En **Mis proyectos** puedes recuperar versiones y compartirlas por enlace o archivo. El editor funciona sin cuenta.
+
+[Constructor del README](docs/estudio.md#constructor-del-readme) · [Mis proyectos](docs/estudio.md#mis-proyectos) · [API v3](docs/arquitectura.md#api-pública-v3) · [Historial de entregas](docs/hoja-de-ruta.md)
 
 ## Usar la tarjeta
 
@@ -242,6 +248,8 @@ La Action escribe un SVG con el entorno Node.js 24 de GitHub Actions. Se ejecuta
     path: profile/racha.svg
     token: ${{ github.token }}
 ```
+
+En `options` puedes usar también `user=alvar3zjos3&story=mes`, `user=alvar3zjos3&badge=racha`, un trofeo o un calendario histórico. En una comparación se consultan los dos perfiles.
 
 Desde otro repositorio sustituye `./` por `alvar3zjos3/dev-readme-contributions@SHA_REVISADO` con un commit completo de 40 caracteres. La salida `steps.tarjeta.outputs.path` indica la ruta. El paso no publica ni confirma cambios por sí solo.
 

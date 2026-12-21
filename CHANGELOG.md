@@ -1,5 +1,12 @@
 # Historial de cambios
 
+## v4.0.0 · Dev Readme Contributions Studio
+
+- El estudio reúne el constructor, la galería revisada, el selector de diseños, los proyectos compartibles y los paneles de hasta seis tarjetas en un solo SVG.
+- Crea y revisa tu README por secciones, incorpora tarjetas y paneles y publícalo si autorizas la GitHub App. La edición permanece abierta sin iniciar sesión.
+- La Action y la línea de comandos generan las mismas historias, insignias, calendarios históricos y trofeos que la API.
+- Consulta la API pública v3, conserva los enlaces v1 y v2 e instala la aplicación con accesos directos y control de actualizaciones.
+
 ## v3.20.0 · Proyectos con historial y sincronización opcional
 
 - Guarda versiones de cada diseño con su panel y su borrador de README. Recupera o exporta revisiones desde el dispositivo.

@@ -3,6 +3,7 @@ import { calendar } from "./calendar.js"
 import type { embed } from "./embed.js"
 import { workshop } from "./palette.js"
 import type { studio } from "./studio.js"
+import { type Board, panelLink } from "./workspace.js"
 
 const el = <T extends HTMLElement = HTMLElement>(id: string) => document.getElementById(id) as T
 const input = (id: string) => el<HTMLInputElement>(id)
@@ -102,7 +103,7 @@ function library(editor: ReturnType<typeof studio>) {
     }
   }
 }
-export function extras(form: HTMLFormElement, editor: ReturnType<typeof studio>) {
+export function extras(form: HTMLFormElement, editor: ReturnType<typeof studio>, board: () => Board) {
   library(editor)
   const contrast = workshop(form)
   const animate = form.elements.namedItem("animation") as HTMLSelectElement
@@ -143,14 +144,125 @@ export function extras(form: HTMLFormElement, editor: ReturnType<typeof studio>)
       el("shared").textContent = href
     }
   }
+  const note = el("doc-note")
+  const review = el("review-doc")
+  const combined = () => panelLink(board(), location.origin)
+  function documentText() {
+    const current = combined()
+    if (draft.value.includes("{{panel}}") && !current.url) throw Error(current.message)
+    const result = draft.value
+      .replaceAll(placeholder, () => code)
+      .replaceAll("{{panel}}", () => `![Panel de actividad](${current.url})`)
+    if (!result.trim() || result.length > 64000)
+      throw Error("El documento debe tener entre 1 y 64 000 caracteres.")
+    return result
+  }
+  function insert(value: string) {
+    if (draft.value.length + value.length - (draft.selectionEnd - draft.selectionStart) > 64000) {
+      note.textContent = "No hay espacio para este bloque."
+      return
+    }
+    draft.setRangeText(value, draft.selectionStart, draft.selectionEnd, "end")
+    draft.dispatchEvent(new Event("input"))
+    draft.focus()
+  }
+  const chapters: Record<string, string> = {
+    about: "# Sobre mí\n\nMe dedico a…",
+    skills: "## Tecnologías\n\n- Lenguajes\n- Herramientas",
+    projects:
+      "## Proyectos destacados\n\n| Proyecto | Descripción |\n| --- | --- |\n| Nombre | Qué resuelve |",
+    stats: "## Actividad en GitHub\n\n{{tarjeta}}",
+    contact: "## Contacto\n\n[Mi perfil](https://github.com/{usuario})",
+  }
+  button("chapter-add").onclick = () =>
+    insert(
+      "\n\n" +
+        chapters[input("chapter").value].replace(
+          "{usuario}",
+          encodeURIComponent((form.elements.namedItem("user") as HTMLInputElement).value),
+        ) +
+        "\n\n",
+    )
+  for (const [label, start, end, sample] of [
+    ["Título", "## ", "", "Título"],
+    ["Negrita", "**", "**", "Texto"],
+    ["Cursiva", "_", "_", "Texto"],
+    ["Enlace", "[", "](https://)", "Texto"],
+    ["Lista", "- ", "", "Elemento"],
+    ["Código", "`", "`", "Código"],
+    ["Cita", "> ", "", "Cita"],
+    ["Separador", "\n\n---\n\n", "", ""],
+  ]) {
+    const b = document.createElement("button")
+    b.type = "button"
+    b.className = "link"
+    b.textContent = label
+    b.onclick = () =>
+      insert(start + (draft.value.slice(draft.selectionStart, draft.selectionEnd) || sample) + end)
+    el("write-tools").append(b)
+  }
+  const panel = document.createElement("button")
+  panel.type = "button"
+  panel.className = "link"
+  panel.textContent = "Insertar panel"
+  panel.onclick = () => {
+    const state = combined()
+    if (!state.url) {
+      note.textContent = state.message
+      return
+    }
+    insert("{{panel}}")
+  }
+  el("write-tools").append(panel)
+  const file = input("md-file")
+  file.onchange = async () => {
+    const f = file.files?.[0]
+    file.value = ""
+    if (!f) return
+    try {
+      if (f.size > 256000) throw Error()
+      const value = await f.text()
+      if (
+        !value.trim() ||
+        value.length > 64000 ||
+        value.includes("\0") ||
+        /[\p{Cs}\p{Bidi_Control}]/u.test(value)
+      )
+        throw Error()
+      if (!confirm("¿Sustituir el borrador por este archivo?")) return
+      draft.value = value
+      draft.dispatchEvent(new Event("input"))
+    } catch {
+      note.textContent = "Archivo no válido. Usa Markdown UTF-8 de hasta 64 000 caracteres."
+    }
+  }
+  button("copy-doc").onclick = async () => {
+    try {
+      await navigator.clipboard.writeText(documentText())
+      note.textContent = "README copiado."
+    } catch {
+      note.textContent = "No se pudo copiar. Revisa los marcadores y los permisos del navegador."
+    }
+  }
   let timer = 0
   async function preview() {
     const { marked } = await import("./marked.js")
     paper.replaceChildren()
     try {
-      for (const [i, part] of draft.value.split(placeholder).entries()) {
-        if (i > 50) throw new Error()
-        if (i) {
+      for (const [i, part] of draft.value.split(/(\{\{(?:tarjeta|panel)\}\})/).entries()) {
+        if (i > 100) throw new Error()
+        if (part === "{{panel}}") {
+          const state = combined()
+          if (!state.url) paper.append(state.message)
+          else {
+            const picture = new Image()
+            picture.src = state.url
+            picture.alt = "Panel de actividad"
+            paper.append(picture)
+          }
+          continue
+        }
+        if (part === placeholder) {
           const card = new Image()
           card.src = image.src
           card.alt = display?.alt ?? image.alt
@@ -159,6 +271,7 @@ export function extras(form: HTMLFormElement, editor: ReturnType<typeof studio>)
           if (display?.width) card.setAttribute("width", display.width)
           line.append(card)
           paper.append(line)
+          continue
         }
         markdown(marked.lexer(part), paper)
       }
@@ -171,21 +284,82 @@ export function extras(form: HTMLFormElement, editor: ReturnType<typeof studio>)
     void preview()
   }
   draft.oninput = () => {
+    review.hidden = true
+    note.textContent = ""
     clearTimeout(timer)
     timer = window.setTimeout(preview, 180)
   }
   button("insert").onclick = () => {
-    draft.setRangeText(placeholder, draft.selectionStart, draft.selectionEnd, "end")
-    void preview()
+    insert(placeholder)
   }
   button("download-doc").onclick = () => {
+    let output: string
+    try {
+      output = documentText()
+    } catch {
+      note.textContent = "Revisa el tamaño del documento y los marcadores."
+      return
+    }
     const link = document.createElement("a")
-    link.href = URL.createObjectURL(
-      new Blob([draft.value.replaceAll(placeholder, () => code)], { type: "text/markdown" }),
-    )
+    link.href = URL.createObjectURL(new Blob([output], { type: "text/markdown" }))
     link.download = "README.md"
     link.click()
     setTimeout(() => URL.revokeObjectURL(link.href), 1000)
+  }
+  let owner = "",
+    revision: string | null = null
+  doc.addEventListener("close", () => {
+    review.hidden = true
+    note.textContent = ""
+  })
+  button("stop-publish").onclick = () => {
+    review.hidden = true
+  }
+  button("review-profile").onclick = async () => {
+    review.hidden = true
+    const action = button("review-profile")
+    action.disabled = true
+    try {
+      const { call } = await import("./projects.js")
+      const session = await call("session")
+      if (!session.user) {
+        note.textContent = session.enabled
+          ? "Guarda tu trabajo y conecta GitHub desde Mis proyectos."
+          : "Publicación desactivada en este dominio. Puedes descargar el README."
+        return
+      }
+      owner = session.user
+      const before = await call("readme", { operation: "read" })
+      if (!doc.open) return
+      revision = before.revision
+      input("old-doc").value = before.content ?? "Se creará el archivo."
+      input("new-doc").value = documentText()
+      el("target-doc").textContent = owner + "/" + owner + "/README.md"
+      review.hidden = false
+      review.scrollIntoView()
+    } catch {
+      note.textContent = "Revisa tu cuenta, el permiso de la aplicación y el contenido del README."
+    } finally {
+      action.disabled = false
+    }
+  }
+  button("publish-doc").onclick = async () => {
+    const publish = button("publish-doc")
+    if (review.hidden || publish.disabled) return
+    publish.disabled = true
+    try {
+      const content = input("new-doc").value
+      if (content !== documentText()) throw Error()
+      const { call } = await import("./projects.js")
+      await call("readme", { operation: "write", content, revision, confirm: owner + "/README.md" })
+      note.textContent = "README publicado en el perfil de @" + owner + "."
+    } catch {
+      note.textContent =
+        "No se pudo confirmar la publicación. Revisa el archivo en GitHub antes de repetirla."
+    } finally {
+      review.hidden = true
+      publish.disabled = false
+    }
   }
   const bar = input("day-index")
   const month = calendar(bar)

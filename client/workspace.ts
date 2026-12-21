@@ -172,3 +172,28 @@ export function timeline(initial: Board) {
     },
   }
 }
+
+export function panelLink(board: Board, origin: string) {
+  if (!board.items.length || board.items.length > 6 || board.items.some((i) => i.kind !== "card"))
+    return { message: "Admite entre una y seis tarjetas, sin textos intercalados." }
+  const path = new URL("/api/v2/panel.svg", origin)
+  path.searchParams.set("columns", String(board.columns))
+  const users = new Set<string>(),
+    dates = new Set<string>()
+  for (const item of board.items) {
+    const q = new URLSearchParams(item.value)
+    users.add(q.get("user")?.toLowerCase() ?? "")
+    if (q.has("starting_year") || q.has("wrapped"))
+      return { message: "Usa HTML para resúmenes anuales o tarjetas con año inicial." }
+    dates.add(q.get("to") ?? q.get("year") ?? "")
+    path.searchParams.append("card", item.value)
+  }
+  if (users.size !== 1 || dates.size !== 1)
+    return { message: "Usa la misma cuenta y fecha de corte en todas las tarjetas." }
+  if (path.href.length > 4096) return { message: "El enlace es demasiado largo. Usa el código HTML." }
+  return {
+    url: path.href,
+    message:
+      "Se incluyen las tarjetas en orden, sin el título del panel. La imagen se actualiza al consultarla. Los efectos de movimiento se pausan y el tema automático usa su variante oscura.",
+  }
+}

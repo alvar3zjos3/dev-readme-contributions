@@ -1,29 +1,17 @@
 import { isEdition, isScene, layoutIds } from "../src/options.ts"
 
-// Relieve decorativo de la cabecera. Los niveles representan alturas de las piezas.
-export function relief() {
-  const tones = ["#393358", "#504778", "#6f60b0", "#8d7ce9", "#aa97ff", "#8465ff", "#ff9f87"]
-  const levels = [
-    "   000001020000   ",
-    "  00120102321000  ",
-    "  011362213415310 ",
-    " 00103244522321000",
-    "  00011152361002  ",
-    "   000021112010   ",
-    "      0001000     ",
-  ]
-  const tiles = levels.flatMap((row, i) =>
-    Array.from(row, (c, j) => {
-      if (c === " ") return ""
-      const k = Number(c)
-      const h = [3, 5, 8, 14, 23, 34, 17][k]
-      const x = 14 + j * 26 + (i % 2) * 13
-      const y = 43 + i * 13 - h
-      const opacity = k ? 1 : 0.6
-      return `<g transform="translate(${x} ${y})" fill="${tones[k]}" opacity="${opacity}"><path d="M-12 0 0-6 12 0v${h}l-12 6-12-6Z"/><path fill="#3820b4" opacity=".23" d="M0 6 12 0v${h}l-12 6Z"/><path fill="#3c2091" opacity=".1" d="M0 6-12 0v${h}l12 6Z"/></g>`
-    }),
-  )
-  return `<svg class="relief" aria-hidden="true" viewBox="0 0 475 132">${tiles.join("")}</svg>`
+// Motivo de celdas compartido con la portada. No representa métricas de una cuenta.
+export function spectrum() {
+  const tiles = Array.from({ length: 34 }, (_, i) => {
+    const h = Math.round(4 + 2 * Math.sin(i / 4) + 1.5 * Math.cos(i / 2))
+    const color = i === 5 || i === 20 ? "#ffab98" : i % 3 === 0 ? "#879bff" : "#b9b7ff"
+    return Array.from(
+      { length: h },
+      (_, j) =>
+        `<rect x="${i * 10}" y="${73 - j * 10}" rx="1.5" width="7" height="7" fill="${color}" opacity="${(0.13 + (0.74 * (j + 1)) / h).toFixed(2)}"/>`,
+    ).join("")
+  }).join("")
+  return `<svg class="spectrum" aria-hidden="true" viewBox="0 0 340 80">${tiles}</svg>`
 }
 export function layouts() {
   const designs: Record<(typeof layoutIds)[number], [string, string, string]> = {

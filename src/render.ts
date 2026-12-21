@@ -1,15 +1,29 @@
 import { annual } from "./annual.ts"
 import { decorate, families } from "./art.ts"
 import { dial, mosaic, panorama, relief, skyline } from "./charts.ts"
+import { archiveCard } from "./chronos.ts"
 import type { Icon } from "./icons.ts"
+import { awardCard, journey } from "./journey.ts"
 import { motionCss } from "./motion.ts"
 import { extraLayouts, isEdition, isScene, type Options } from "./options.ts"
 import { renderFeature } from "./showcase.ts"
-import type { Stats } from "./streak.ts"
+import { storyCard } from "./stories.ts"
+import type { Calendar, Stats } from "./streak.ts"
 import { center, date, escapeXml, symbol, text } from "./svg.ts"
 import { period } from "./trends.ts"
 import { automaticCss, jakarta } from "./typography.ts"
 import { yearbook } from "./wrapped.ts"
+
+// La Action, la CLI y la API eligen la misma representación para cada consulta.
+export function cardRenderer(calendar: Calendar, stats: Stats, o: Options, other?: Calendar) {
+  if (o.story !== "off" || o.badge !== "off") return (stamp?: string) => storyCard(calendar, other, o, stamp)
+  if (o.archive !== "off") return (stamp?: string) => archiveCard(calendar, o, stamp)
+  if (o.award) {
+    const trophy = journey(calendar, o.today, o.goal)
+    return (stamp?: string) => awardCard(trophy, o, stamp)
+  }
+  return (stamp?: string) => render(stats, o, stamp)
+}
 
 export function render(s: Stats, o: Options, previous?: string) {
   const p = o.palette

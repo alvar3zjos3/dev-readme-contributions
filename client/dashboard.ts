@@ -7,6 +7,7 @@ import {
   card,
   description,
   markup,
+  panelLink,
   presetBoard,
   presets,
   readBoard,
@@ -190,6 +191,16 @@ export function dashboard(editor: ReturnType<typeof studio>, login: HTMLInputEle
     el("board-heading").textContent = board.title
     code.value = board.items.length ? markup(board, location.origin) : ""
     btn("copy-board").disabled = !code.value
+    const combined = panelLink(board, location.origin)
+    const single = el<HTMLAnchorElement>("panel-image")
+    single.hidden = btn("copy-image").disabled = !combined.url
+    if (combined.url) single.href = combined.url
+    else single.removeAttribute("href")
+    el("image-note").textContent = combined.message
+    el<HTMLTextAreaElement>("image-code").value = combined.url
+      ? "![Panel de actividad de GitHub](" + combined.url + ")"
+      : ""
+    el("image-code").hidden = !combined.url
     try {
       localStorage.setItem(storage, JSON.stringify(board))
     } catch {
@@ -524,6 +535,16 @@ export function dashboard(editor: ReturnType<typeof studio>, login: HTMLInputEle
       undo.focus({ preventScroll: true })
     } catch {
       message("Indica tu usuario de GitHub en el editor para empezar.")
+    }
+  }
+  btn("copy-image").onclick = async () => {
+    const source = el<HTMLTextAreaElement>("image-code")
+    try {
+      await navigator.clipboard.writeText(source.value)
+      message("Imagen copiada como Markdown.")
+    } catch {
+      source.select()
+      message("Copia el texto seleccionado.")
     }
   }
   btn("copy-board").onclick = async () => {

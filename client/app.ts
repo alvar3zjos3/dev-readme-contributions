@@ -78,7 +78,7 @@ for (const field of form.querySelectorAll("input,select")) {
 const editor = studio(form, () => schedule(80))
 const exportsReady = media(form, image)
 const drawing = builder(form, () => schedule(110))
-const tools = extras(form, editor)
+const tools = extras(form, editor, () => panel.snapshot())
 community(login, editor)
 year(form)
 let clearReport: (() => void) | undefined
@@ -115,7 +115,7 @@ projects.ontoggle = async () => {
     el("project-note").textContent = "No se pudieron cargar los proyectos. Cierra y abre esta sección."
   }
 }
-if (location.hash === "#proyectos") {
+if (location.hash === "#proyectos" || location.hash.startsWith("#proyecto=")) {
   projects.open = true
   projects.scrollIntoView()
 }
@@ -527,9 +527,27 @@ if (location.hash === "#constructor") el("open-builder").click()
 if (location.hash === "#anual") el("open-year").click()
 if (location.hash === "#panel") el("open-dashboard").click()
 if ("serviceWorker" in navigator && window.isSecureContext)
-  void navigator.serviceWorker.register("/sw.js", { updateViaCache: "none" }).catch(() => {
-    el("install").hidden = true
-  })
+  void navigator.serviceWorker
+    .register("/sw.js", { updateViaCache: "none" })
+    .then((reg) => {
+      const button = el<HTMLButtonElement>("refresh-app")
+      const offer = () => {
+        if (!reg.waiting || !navigator.serviceWorker.controller) return
+        button.hidden = false
+        button.onclick = () => {
+          if (!confirm("¿Recargar con la nueva versión? Guarda primero los cambios pendientes.")) return
+          navigator.serviceWorker.addEventListener("controllerchange", () => location.reload(), {
+            once: true,
+          })
+          reg.waiting?.postMessage("actualizar")
+        }
+      }
+      offer()
+      reg.addEventListener("updatefound", () => reg.installing?.addEventListener("statechange", offer))
+    })
+    .catch(() => {
+      el("install").hidden = true
+    })
 window.addEventListener("beforeinstallprompt", (event) => {
   event.preventDefault()
   const install = el<HTMLButtonElement>("install")

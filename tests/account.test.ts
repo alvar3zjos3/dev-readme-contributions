@@ -30,6 +30,25 @@ async function setup(t: TestContext) {
           assert.equal(new Headers(params?.headers).get("authorization"), "Bearer " + issued)
           if (path.pathname === "/user") return Response.json({ login: "ana" })
           if (mode === "limited") return new Response(null, { status: 429 })
+          if (path.pathname === "/repos/ana/ana")
+            return Response.json({ name: "ana", owner: { login: "ana" }, private: mode === "private" })
+          if (path.pathname === "/repos/ana/ana/readme")
+            return Response.json({
+              type: "file",
+              path: "README.md",
+              encoding: "base64",
+              sha: revision,
+              size: 6,
+              content: Buffer.from("Antes").toString("base64"),
+            })
+          if (path.pathname === "/repos/ana/ana/contents/README.md" && params?.method === "PUT") {
+            if (mode === "conflict") return new Response(null, { status: 409 })
+            const data = JSON.parse(String(params.body))
+            assert.equal(data.sha, revision)
+            assert.equal(Buffer.from(data.content, "base64").toString(), "# Perfil")
+            writes++
+            return Response.json({ content: { sha: revision } })
+          }
           const base = "/repos/ana/dev-readme-studio"
           if (path.pathname === base)
             return Response.json({
@@ -166,5 +185,27 @@ test("Solo el propietario confirma la escritura privada con versión y ruta deli
   assert.equal(writes(), 0)
   simulate("")
   assert.equal((await send("project", write)).data.revision, revision)
+  assert.equal(writes(), 1)
+})
+
+test("Solo publica README.md en el perfil propio tras la confirmación y sin pisar cambios posteriores", async (t) => {
+  const { send, start, simulate, writes } = await setup(t)
+  await send(await start())
+  const command = { operation: "write", content: "# Perfil", revision, confirm: "ana/README.md" }
+  assert.equal((await send("readme", { operation: "read" })).data.content, "Antes")
+  simulate("private")
+  assert.equal((await send("readme", command)).status, 403)
+  simulate("conflict")
+  assert.equal((await send("readme", command)).status, 409)
+  for (const data of [
+    { confirm: "ana" },
+    { content: "{{tarjeta}}" },
+    { content: "{{panel}}" },
+    { content: "u".repeat(64001) },
+  ])
+    assert.equal((await send("readme", { ...command, ...data })).status, 400)
+  assert.equal(writes(), 0)
+  simulate("")
+  assert.equal((await send("readme", command)).data.revision, revision)
   assert.equal(writes(), 1)
 })

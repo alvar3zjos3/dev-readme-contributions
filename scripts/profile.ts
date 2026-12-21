@@ -106,7 +106,7 @@ try {
       const buffer =
         name === "constructor"
           ? await page.locator("#builder").screenshot()
-          : await page.screenshot({ fullPage: true })
+          : await page.screenshot({ fullPage: name !== "movil" })
       images.set(`docs/${name}.png`, buffer)
     }
     await page.setViewportSize({ width: 1366, height: 1260 })

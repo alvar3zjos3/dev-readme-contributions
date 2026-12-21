@@ -36,6 +36,25 @@ export function studio(form: HTMLFormElement, update: () => void) {
     for (const item of layouts)
       if (item.parentElement) item.parentElement.hidden = item.parentElement.dataset.group !== id
   }
+  const chooser = el<HTMLSelectElement>("choose-layout")
+  for (const button of groups) {
+    const group = document.createElement("optgroup")
+    group.label = button.textContent
+    for (const choice of layouts) {
+      const label = choice.parentElement
+      if (label?.dataset.group === button.value)
+        group.append(new Option(label.textContent.trim(), choice.value))
+    }
+    chooser.append(group)
+  }
+  chooser.onchange = () => layouts.find((c) => c.value === chooser.value)?.click()
+  function cycle(step: number) {
+    const choices = layouts.filter((c) => !c.parentElement?.hidden)
+    const index = choices.indexOf(current())
+    choices[(index + step + choices.length) % choices.length].click()
+  }
+  button("previous-layout").onclick = () => cycle(-1)
+  button("next-layout").onclick = () => cycle(1)
   const recent = new Map<string, HTMLInputElement>()
   for (const b of groups)
     b.onclick = () => {
@@ -416,6 +435,15 @@ export function studio(form: HTMLFormElement, update: () => void) {
     input("blocks").disabled = chosen.value !== "libre"
     const annual = family === "anuales" || family === "escenas" || family === "autor"
     if (chosen.parentElement?.hidden || index === -1) group(family)
+    const visible = layouts.filter((c) => !c.parentElement?.hidden)
+    chooser.value = chosen.value
+    el("layout-name").textContent = chosen.parentElement?.textContent?.trim() ?? chosen.value
+    el("layout-info").textContent =
+      groups.find((b) => b.value === family)?.textContent +
+      " · " +
+      (visible.indexOf(chosen) + 1) +
+      " de " +
+      visible.length
     el("camera").hidden = chosen.value !== "ciudad"
     for (const [name, id] of [
       ["rotation", "turn"],

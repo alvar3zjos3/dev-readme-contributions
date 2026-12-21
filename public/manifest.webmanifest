@@ -7,11 +7,42 @@
   "scope": "/",
   "lang": "es",
   "display": "standalone",
-  "theme_color": "#0d0e18",
-  "background_color": "#0d0e18",
+  "theme_color": "#0d1018",
+  "background_color": "#0d1018",
   "icons": [
-    { "src": "/icon-192.png", "sizes": "192x192", "type": "image/png" },
-    { "src": "/icon-512.png", "sizes": "512x512", "type": "image/png" },
-    { "src": "/icon.svg", "sizes": "any", "type": "image/svg+xml" }
-  ]
+    {
+      "src": "/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    },
+    {
+      "src": "/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Crear tarjeta",
+      "url": "/generador"
+    },
+    {
+      "name": "Mis proyectos",
+      "url": "/generador#proyectos"
+    },
+    {
+      "name": "Historial",
+      "url": "/estadisticas"
+    },
+    {
+      "name": "Panel",
+      "url": "/panel"
+    }
+  ],
+  "categories": ["developer", "productivity", "utilities"]
 }
