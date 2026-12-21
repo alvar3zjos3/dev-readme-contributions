@@ -61,6 +61,10 @@ const pigments: Record<string, Ink> = {
   Pizarra: ["#516c91", "#d08f47"],
   Algodón: ["#ed80bf", "#7090f1"],
   Violeta: ["#996aff", "#ea5789"],
+  Buganvilla: ["#bc3588", "#ec7745"],
+  Lavanda: ["#996cc5", "#6174c7"],
+  Albaricoque: ["#e19553", "#a65390"],
+  Acero: ["#487da6", "#a87754"],
 }
 // Base, tinte del fondo, mezcla del acento con blanco o negro, intercambio de tintas y ángulo opcional.
 const surfaces: Record<string, Surface> = {
@@ -109,6 +113,11 @@ function compose(pair: Ink, [base, tint, shade, reverse, angle]: Surface): Swatc
   ]
 }
 
+export const themeCounts = {
+  inks: Object.keys(pigments).length,
+  surfaces: Object.keys(surfaces).length,
+  base: Object.keys(signatures).length,
+}
 export const themes: Record<string, Palette> = {}
 export const names: Record<string, string> = {}
 const titles = new Map<string, string>()
