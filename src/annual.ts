@@ -29,6 +29,8 @@ function heat(r: Report, o: Options) {
   const month = fmt(o.locale, { month: "short" })
   const weekday = fmt(o.locale, { weekday: "short" })
   const groups = Array<string>(5).fill("")
+  const weeks: string[] = []
+  const unfold = o.effect === "weeks" && o.animate && o.type === "svg"
   let labels = "",
     last = -40
   const origin = Date.parse(r.from)
@@ -38,7 +40,12 @@ function heat(r: Report, o: Options) {
     const y = 59 + 9 * ((i + offset) % 7)
     const level = n === 0 ? 0 : Math.ceil(4 * Math.sqrt(n / r.peak))
     const w = round(width - 1.6)
-    groups[level] += `M${x} ${y}h${w}v7H${x}Z`
+    const cell = `M${x} ${y}h${w}v7H${x}Z`
+    if (unfold) {
+      const week = Math.floor((i + offset) / 7)
+      weeks[week] =
+        (weeks[week] ?? "") + path(cell, level === 4 ? p.ring : p.fire, [0.1, 0.33, 0.55, 0.79, 1][level])
+    } else groups[level] += cell
     if (
       ((!i && (new Date(t).getUTCDate() <= 7 || r.days < 28)) || new Date(t).getUTCDate() === 1) &&
       x - last >= 27 &&
@@ -58,7 +65,10 @@ function heat(r: Report, o: Options) {
       path(`M${368 + i * 10} 42h8v8h-8Z`, i === 4 ? p.ring : p.fire, [0.1, 0.33, 0.55, 0.79, 1][i]),
     )
     .join("")
-  return cells + labels + (last < 355 ? legend : "")
+  const sequence = weeks
+    .map((week, i) => `<g class="semana s${Math.floor((i * 54) / weeks.length)}">${week}</g>`)
+    .join("")
+  return sequence + cells + labels + (last < 355 ? legend : "")
 }
 
 // Proyección paralela. Las caras se pintan de atrás hacia delante para que las barras se oculten entre sí.

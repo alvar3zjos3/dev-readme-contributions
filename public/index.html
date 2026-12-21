@@ -70,7 +70,11 @@
 <label>Intensidad<select name="animation_intensity"><option value="">Normal</option><option value="low">Suave</option><option value="high">Alta</option></select></label>
 <label>Velocidad<select name="animation_speed"><option value="">1×</option><option value="0.5">0,5×</option><option value="1.5">1,5×</option><option value="2">2×</option></select></label>
 <label>Duración<select name="animation_duration"><option value="">Del diseño</option><option value="2">2 segundos</option><option value="4">4 segundos</option><option value="6">6 segundos</option><option value="8">8 segundos</option></select></label>
-</div><fieldset id="effects-show" aria-label="Muestras de movimiento"></fieldset></fieldset></details>
+<label>Retraso en segundos<input type="number" name="delay" min="0" max="10" placeholder="0"><small id="hint-delay" role="status"></small></label>
+<label>Repeticiones<select name="loop"><option value="">Continuas</option><option value="false">Una vez</option><option value="2">Dos veces</option><option value="3">Tres veces</option><option value="5">Cinco veces</option></select></label>
+<label>Curva<select name="easing"><option value="">Del diseño</option><option value="linear">Lineal</option><option value="ease">Suave</option><option value="ease-in">Acelerar</option><option value="ease-out">Frenar</option><option value="ease-in-out">Acelerar y frenar</option></select></label>
+<label>Semilla de partículas<input type="number" name="animation_seed" min="0" max="999999" placeholder="0"><small id="hint-animation_seed" role="status"></small></label>
+</div><p>El efecto por semanas se aprecia en Calendario. La celebración aparece al cumplir la meta del periodo.</p><fieldset id="effects-show" aria-label="Muestras de movimiento"></fieldset></fieldset></details>
 <details id="scores"><summary><!-- i:actividad -->Puntos y niveles<!-- i:flecha --></summary><p>Elige la puntuación para el análisis y la tarjeta Logros. La barra indica el avance al nivel siguiente.</p>
 <div class="pair"><label>XP por aporte<input type="number" name="xp_per" min="1" max="100" placeholder="1"><small role="status" id="hint-xp_per"></small></label><label>Extra por día activo<input type="number" name="xp_active" min="0" max="500" placeholder="5"><small role="status" id="hint-xp_active"></small></label><label>Base de nivel<input type="number" name="level_step" min="1" max="10000" placeholder="100"><small role="status" id="hint-level_step"></small></label></div></details>
 <details id="arrange"><summary><!-- i:aportes -->Orden e iconos<!-- i:flecha --></summary>

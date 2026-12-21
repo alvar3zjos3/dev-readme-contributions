@@ -449,14 +449,20 @@ export function dashboard(editor: ReturnType<typeof studio>, login: HTMLInputEle
           destinations[0])
         : undefined
       for (const entry of destinations) {
-        if (entry === active) entry[0].setAttribute("aria-current", "location")
-        else entry[0].removeAttribute("aria-current")
+        if (entry === active) {
+          if (entry[0].getAttribute("aria-current") !== "location")
+            entry[0].setAttribute("aria-current", "location")
+        } else entry[0].removeAttribute("aria-current")
       }
     })
   }
   window.addEventListener("scroll", indicate, { passive: true })
   window.addEventListener("resize", indicate)
-  new ResizeObserver(indicate).observe(document.body)
+  // El indicador sigue la posición de las secciones sin observar el tamaño de todo el documento.
+  const sections = new IntersectionObserver(indicate, { threshold: [0, 0.25, 0.5, 0.75, 1] })
+  for (const [, target] of destinations) sections.observe(target)
+  document.addEventListener("load", indicate, true)
+  indicate()
   btn("open-dashboard").onclick = open
   function jump(id: string) {
     const target = el(id)

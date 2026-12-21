@@ -1,5 +1,11 @@
 # Historial de cambios
 
+## v3.12.0 · Movimiento por diseño y controles de reproducción
+
+- Activa trazado progresivo, aparición por semanas, partículas, profundidad, iluminación, transiciones de cifras, lluvia, nieve o celebración al cumplir una meta.
+- Ajusta retraso, repeticiones, curva, intensidad, duración, velocidad y semilla. Los SVG respetan la preferencia de movimiento reducido y los PNG quedan estáticos.
+- La barra móvil sigue la posición de las secciones sin observar el tamaño de toda la página.
+
 ## v3.11.0 · 522 temas y 76 opciones de idioma
 
 - Cuatro familias de color amplían el catálogo con 68 paletas que conservan el contraste mínimo de 4,5 a 1 sobre fondos opacos.

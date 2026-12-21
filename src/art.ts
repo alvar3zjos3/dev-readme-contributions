@@ -79,6 +79,30 @@ export const effectsCss = `@media (prefers-reduced-motion:no-preference){
  .low .emblema,.high .emblema{animation-name:enfatizar}
  @keyframes enfatizar{0%,100%{transform:scale(var(--min))}50%{transform:scale(var(--max))}}
  .destellos{animation:subir 4s ease-in-out infinite alternate}
+ .caida{animation:caer 2.4s linear infinite}.nieve{animation:nevar 5s ease-in-out infinite}
+ .confeti{animation:fiesta 3s ease-out infinite;transform-box:fill-box;transform-origin:center}
+ .profundo{transform-origin:center;animation:acercar 5s ease-in-out infinite}
+ .foco{animation:enfocar 5s ease-in-out infinite alternate}
+ .relevo{animation:turno 5s ease-out infinite}
+ .progresivo{animation:trazar 4s ease-in-out infinite}
+ .dibujo{stroke-dasharray:100;animation:dibujar 4s ease-out infinite}
+ .semana{animation:aparecer 4s ease-out infinite both}
+ @keyframes aparecer{0%{opacity:0;transform:translateY(4px)}10%,100%{opacity:1;transform:none}}
+ @keyframes caer{from{transform:translate(6px,-55px);opacity:0}40%{opacity:var(--power,.65)}to{transform:translate(-9px,68px);opacity:0}}
+ @keyframes nevar{from{transform:translate(0,-29px);opacity:0}50%{transform:translate(13px,0);opacity:var(--power,.85)}to{transform:translate(-2px,41px);opacity:0}}
+ @keyframes fiesta{0%{opacity:0;transform:translateY(32px)}30%{opacity:1;transform:translateY(-28px) rotate(140deg)}100%{opacity:0;transform:translateY(66px) rotate(420deg)}}
+ @keyframes trazar{0%{clip-path:inset(0 100% 0 0)}50%,100%{clip-path:inset(0)}}
+ @keyframes dibujar{0%{stroke-dashoffset:100}55%,100%{stroke-dashoffset:0}}
+ @keyframes acercar{50%{transform:scale(var(--zoom,1.016))}}
+ @keyframes enfocar{0%{transform:translateX(-130px)}100%{transform:translateX(630px)}}
+ @keyframes turno{0%,100%{opacity:1}12%{opacity:.25;transform:translateY(-2px)}27%{opacity:1;transform:none}}
+ .low{--zoom:1.008}.high{--zoom:1.03}
+ ${repeat(54, (i) => `.s${i}{--offset:calc(var(--length,4s) * ${(i * 0.013).toFixed(3)})}`)}
+ ${repeat(10, (i) => `.p${i}{--offset:${i * 125}ms;animation-duration:${1.8 + i * 0.35}s}`)}
+ ${repeat(11, (i) => `.espera${i}{--wait:${i}s}`)}
+ .control .semana,.control .mota,.control .relevo,.espera *{animation-delay:calc(var(--wait,0s) + var(--offset,0s) / var(--speed,1))!important}
+ ${[1, 2, 3, 5].map((n) => `.veces${n} *{animation-iteration-count:${n}!important;animation-fill-mode:forwards}`).join("")}
+ ${["ease", "ease-in", "ease-out", "ease-in-out", "linear"].map((curve) => `.curva-${curve} :not([class^="paso"]){animation-timing-function:${curve}!important}`).join("")}
  .halo{animation:halo 3s ease-in-out infinite}
  .flujo{animation:fluir 4s linear infinite}
 
@@ -90,14 +114,55 @@ export const effectsCss = `@media (prefers-reduced-motion:no-preference){
  @keyframes latir{0%{transform:scale(.88);opacity:var(--power,.65)}100%{transform:scale(1.09);opacity:0}}
 }`
 
-function accent(o: Options, h: number) {
+function motes(o: Options, h: number) {
+  let state = o.seed
+  const random = (max: number) => {
+    state = (Math.imul(1664525, state) + 1013904223) >>> 0
+    return Math.floor((state / 4294967296) * max)
+  }
+  return `<g opacity=".65">${repeat(o.intensity === "low" ? 14 : o.intensity === "high" ? 52 : 32, (i) => {
+    const x = 8 + random(477),
+      y = 8 + random(h - 16),
+      size = 1 + random(3),
+      color = i % 2 ? o.palette.ring : o.palette.fire
+    const particle =
+      o.effect === "rain"
+        ? lineDrop(x, y, color)
+        : o.effect === "celebrate"
+          ? `<rect x="${x}" y="${y}" width="${size + 1}" height="6" fill="${color}"/>`
+          : `<circle cx="${x}" cy="${y}" r="${size}" fill="${o.effect === "snow" ? o.palette.sideLabels : color}"/>`
+    const kind =
+      o.effect === "rain"
+        ? "caida"
+        : o.effect === "snow"
+          ? "nieve"
+          : o.effect === "celebrate"
+            ? "confeti"
+            : "destellos"
+    return `<g class="mota ${kind} p${random(10)}">${particle}</g>`
+  })}</g>`
+}
+const lineDrop = (x: number, y: number, color: string) =>
+  `<path d="M${x} ${y}l-2 8" stroke="${color}" stroke-width="1.5"/>`
+function accent(o: Options, h: number, won: boolean) {
   const p = o.palette
   switch (o.effect) {
     case "auto":
     case "counter":
       return ""
+    case "celebrate":
+      return won ? motes(o, h) : ""
     case "particles":
-      return `<g class="destellos" opacity=".2" fill="${p.ring}">${repeat(34, (i) => `<circle r="${1 + (i % 3)}" cx="${10 + ((i * 67) % 470)}" cy="${15 + ((i * 39) % (h - 33))}"/>`)}</g>`
+    case "rain":
+    case "snow":
+      return motes(o, h)
+    case "light":
+      return `<defs><radialGradient id="luz-movil"><stop stop-color="${p.ring}" stop-opacity=".42"/><stop offset="1" stop-color="${p.fire}" stop-opacity="0"/></radialGradient></defs><circle class="foco" cx="0" cy="${h / 2}" r="147" fill="url(#luz-movil)"/>`
+    case "transition":
+    case "weeks":
+    case "depth":
+    case "draw":
+      return ""
     case "gradient":
       return `<defs><linearGradient id="velo"><stop stop-color="${p.ring}" stop-opacity=".26"/><stop offset=".5" stop-color="${p.ring}" stop-opacity="0"/><stop offset="1" stop-color="${p.fire}" stop-opacity=".35"/></linearGradient></defs><rect class="halo" x="2" y="2" rx="12" width="491" height="${h - 4}" fill="url(#velo)"/>`
     case "flow":
@@ -107,16 +172,45 @@ function accent(o: Options, h: number) {
       return `<g class="${o.effect === "pulse" ? "pulso" : "halo"}" fill="none" stroke="${p.ring}">${repeat(4, (i) => `<rect x="6" y="6" width="483" height="${h - 12}" rx="12" opacity="${1 / (i + 1)}" stroke-width="${1 + i * 3}"/>`)}</g>`
   }
 }
-export function decorate(body: string, o: Options, h: number, moving: boolean, width = 495) {
+export function decorate(body: string, o: Options, h: number, moving: boolean, width = 495, won = false) {
   const fit = (s: string) => (width === 495 || !s ? s : `<g transform="scale(${width / 495} 1)">${s}</g>`)
   const base = fit(surface(o, h))
   if (
     !moving ||
-    (o.effect === "auto" && o.duration === "auto" && o.speed === "1" && o.intensity === "normal")
+    (o.effect === "auto" &&
+      o.duration === "auto" &&
+      o.speed === "1" &&
+      o.intensity === "normal" &&
+      o.loop === "true" &&
+      o.delay === 0 &&
+      o.easing === "auto")
   )
     return base + body
   const tempo = o.speed === "1" && o.duration === "auto" ? "" : "ritmo"
   const speed = { "0.5": "lento", "1": "", "1.5": "rapido", "2": "doble" }[o.speed]
+  const control = `control ${o.delay ? "espera" : ""} espera${o.delay} veces${o.loop === "false" ? 1 : o.loop} curva-${o.easing}`
+  if (o.effect === "draw" || (o.effect === "weeks" && o.layout !== "calendario")) {
+    let lines = 0
+    body = body.replace(/<path ([^>]+)\/>/g, (original, props: string) => {
+      if (
+        !props.includes('stroke="') ||
+        !props.includes('fill="none"') ||
+        /pathLength|class=|dasharray/.test(props)
+      )
+        return original
+      lines++
+      return `<path class="dibujo" pathLength="100" ${props}/>`
+    })
+    if (!lines) body = `<g class="progresivo">${body}</g>`
+  }
+  if (o.effect === "depth") body = `<g class="profundo">${body}</g>`
+  if (o.effect === "transition") {
+    let i = 0
+    body = body.replace(
+      /<text [^>]+font-size="(?:1[6-9]|[2-9]\d)(?:\.\d+)?"[^>]*>[^<]+<\/text>/g,
+      (tag) => `<g class="relevo s${(i++ % 3) * 17}">${tag}</g>`,
+    )
+  }
   // Las cifras finales son el contenido estático. Solo la animación muestra pasos intermedios.
   if (o.effect === "counter") {
     const integers = new Intl.NumberFormat(o.locale)
@@ -136,5 +230,5 @@ export function decorate(body: string, o: Options, h: number, moving: boolean, w
       },
     )
   }
-  return `<style>${effectsCss}</style><g class="${tempo} ${speed} t${o.duration} ${o.intensity}">${base}${fit(accent(o, h))}${body}</g>`
+  return `<style>${effectsCss}</style><g class="${tempo} ${speed} t${o.duration} ${o.intensity} ${control}">${base}${fit(accent(o, h, won))}${body}</g>`
 }

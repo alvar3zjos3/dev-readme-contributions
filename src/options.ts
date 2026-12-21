@@ -115,7 +115,23 @@ export const styles = [
   "espacio",
   "pixel",
 ] as const
-export const effects = ["auto", "neon", "particles", "counter", "flow", "pulse", "gradient"] as const
+export const effects = [
+  "auto",
+  "neon",
+  "particles",
+  "counter",
+  "flow",
+  "pulse",
+  "gradient",
+  "draw",
+  "weeks",
+  "depth",
+  "light",
+  "transition",
+  "celebrate",
+  "rain",
+  "snow",
+] as const
 export const fonts = ["sans", "jakarta", "mono", "serif"] as const
 export const marks = [
   "default",
@@ -167,6 +183,10 @@ const allowed = new Set([
   "active_goal",
   "style",
   "animation",
+  "delay",
+  "loop",
+  "easing",
+  "animation_seed",
   "animation_speed",
   "animation_duration",
   "animation_intensity",
@@ -218,6 +238,11 @@ export function paletteFor(params: URLSearchParams) {
 }
 export function parse(params: URLSearchParams, now: Date) {
   if (params.toString().length > (params.has("blocks") ? 3700 : 2048)) throw invalid()
+  params = new URLSearchParams(params)
+  for (const key of ["speed", "duration", "intensity"]) {
+    for (const v of params.getAll(key)) params.append("animation_" + key, v)
+    params.delete(key)
+  }
   for (const [key, value] of params)
     if (!allowed.has(key) || params.getAll(key).length !== 1 || !value || /\p{Cc}/u.test(value))
       throw invalid()
@@ -419,6 +444,10 @@ export function parse(params: URLSearchParams, now: Date) {
     order: one("order", ["012", "021", "102", "120", "201", "210"]),
     icons: [one("total_icon", marks), one("current_icon", marks), one("longest_icon", marks)],
     effect: one("animation", effects),
+    delay: num("delay", 0, 0, 10),
+    loop: one("loop", ["true", "false", "1", "2", "3", "5"]),
+    easing: one("easing", ["auto", "linear", "ease", "ease-in", "ease-out", "ease-in-out"]),
+    seed: num("animation_seed", 0, 0, 999999),
     speed: one("animation_speed", ["1", "0.5", "1.5", "2"]),
     duration: one("animation_duration", ["auto", "2", "4", "6", "8"]),
     intensity: one("animation_intensity", ["normal", "low", "high"]),

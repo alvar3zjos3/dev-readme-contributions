@@ -49,7 +49,10 @@ if (!original.has("user") && location.hostname === "dev-readme-contributions.ver
 }
 for (const field of form.querySelectorAll("input,select")) {
   if (!(field instanceof HTMLInputElement || field instanceof HTMLSelectElement)) continue
-  let val = original.get(field.name)
+  let val =
+    original.get(field.name) ??
+    (field.name.startsWith("animation_") ? original.get(field.name.slice(10)) : null)
+  if (field.name === "loop" && val === "1") val = "false"
   if (!val || !field.name) continue
   if (field.name === "theme" || field.name === "locale") val = val.toLowerCase().replaceAll("_", "-")
   if (field === theme) {

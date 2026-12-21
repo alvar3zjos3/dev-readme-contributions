@@ -221,7 +221,23 @@ const html = readFileSync("public/index.html", "utf8")
   .replace("<!-- FUENTES -->", choices(fonts, ["Sans", "Plus Jakarta", "Monoespaciada", "Serif"]))
   .replace(
     "<!-- EFECTOS -->",
-    choices(effects, ["Del diseño", "Neón", "Partículas", "Contador", "Recorrido", "Pulso", "Degradado"]),
+    choices(effects, [
+      "Del diseño",
+      "Neón",
+      "Partículas",
+      "Contador",
+      "Recorrido",
+      "Pulso",
+      "Degradado",
+      "Dibujar gráfico",
+      "Por semanas",
+      "Profundidad",
+      "Luz en movimiento",
+      "Transición",
+      "Celebrar meta",
+      "Lluvia",
+      "Nieve",
+    ]),
   )
   .replace("<!-- METRICAS -->", indicators.join(""))
   .replace("<!-- RELIEVE -->", relief())
