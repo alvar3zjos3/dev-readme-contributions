@@ -132,6 +132,22 @@
 <label>Idioma de la tarjeta<select name="locale"><!-- IDIOMAS --></select></label><label>Formato de fecha<input name="date_format" placeholder="j M[ Y]" maxlength="24"></label>
 </details>
 
+<details id="proyectos"><summary><!-- i:codigo -->Mis proyectos<!-- i:flecha --></summary>
+<p>Guarda la tarjeta, el panel, los componentes y el borrador del README en este navegador. Hasta doce revisiones por proyecto.</p>
+<fieldset id="project-fields" disabled>
+<label>Nombre del proyecto<input id="project-name" maxlength="40" placeholder="Mi perfil"></label>
+<button class="repo" id="project-save" type="button">Guardar versión</button>
+<label>Versiones locales<select id="project-list"></select></label>
+<div class="row"><button id="project-open" type="button" class="link">Abrir</button><button type="button" class="link" id="project-export">Descargar</button><button type="button" class="link" id="project-remove">Eliminar</button></div>
+<label>Importar archivo de proyecto<input id="project-file" type="file" accept=".json,application/json"></label>
+<details id="cloud"><summary>Sincronizar con GitHub</summary>
+<p id="cloud-state">Comprobando disponibilidad…</p>
+<button class="repo" hidden type="button" id="connect">Conectar GitHub</button>
+<div id="cloud-tools" hidden>
+<p>Elige el mismo nombre en cada dispositivo. Solo se transfiere la versión actual. Guarda tu trabajo antes de recuperar otra copia.</p>
+<div class="row"><button class="link" type="button" id="pull-project">Recuperar copia</button><button class="link" type="button" id="push-project">Enviar versión</button><button class="link" type="button" id="logout">Cerrar sesión</button></div>
+</div></details>
+</fieldset><output id="project-note"></output></details>
 <details><summary><!-- i:codigo -->Guardar y recuperar<!-- i:flecha --></summary>
 <div class="library">
 <label>Nombre del diseño<input id="preset" maxlength="40" placeholder="Mi calendario"></label>

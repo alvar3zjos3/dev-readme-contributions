@@ -131,3 +131,14 @@ gh attestation verify componentes.spdx.json --repo alvar3zjos3/dev-readme-contri
 ```
 
 El inventario incluye metadatos de creación. La reproducibilidad se comprueba sobre el paquete de la aplicación. La certificación identifica la compilación en GitHub. El dominio servido por Vercel se valida por separado antes de etiquetar.
+
+## Conexión opcional a GitHub
+
+La lectura de contribuciones sigue usando `TOKEN`. La integración personal se habilita aparte y permanece desactivada si faltan variables o el dominio no coincide. Para habilitarla en Vercel sigue estos pasos.
+
+1. Registra una GitHub App con autorización de usuario mediante OAuth, sin webhooks ni permisos de organización. Elige únicamente **Contents** de lectura y escritura y el permiso obligatorio de lectura de metadatos. Cada usuario debe instalarla en los repositorios concretos que decida utilizar.
+2. Usa el dominio HTTPS de producción sin barra final en `STUDIO_ORIGIN`. Configura como retorno de la aplicación `https://dev-readme-contributions.vercel.app/api/studio/callback` o la ruta equivalente en el dominio elegido.
+3. En las variables de producción del servidor guarda el identificador de cliente `STUDIO_CLIENT_ID`, su secreto `STUDIO_CLIENT_SECRET` y un valor aleatorio independiente de 32 bytes en base64url en `STUDIO_SESSION_SECRET`. Vuelve a desplegar. No los incluyas en el repositorio ni en el cliente.
+4. Prueba con un repositorio privado de prueba llamado `dev-readme-studio` que tenga un primer commit. Guarda una versión y comprueba la recuperación desde otro navegador. Sincronizar siempre requiere una acción del usuario. La biblioteca local funciona sin conectar una cuenta.
+
+El flujo comprueba el origen de cada POST, el estado de un solo inicio y PKCE. La cookie cifrada y autenticada es segura, HttpOnly y SameSite=Lax. El inicio caduca a los diez minutos y la sesión a los treinta. El servidor no envía el token a los scripts ni sigue redirecciones de la API. Una escritura solo acepta al propietario autenticado y la revisión leída. Una creación sin revisión falla si el archivo ya existe. Al rotar el secreto de sesión se invalidan las sesiones anteriores. [Pruebas del flujo](../tests/account.test.ts).

@@ -234,7 +234,7 @@ export function studio(form: HTMLFormElement, update: () => void) {
       components: readParts(localStorage.getItem(partsStorage) ?? "[]"),
     }
   }
-  function importProject(data: string) {
+  function importProject(data: string, validateOnly = false) {
     if (data.length > 500000) throw new Error()
     const saved = JSON.parse(data)
     if (saved?.version !== 2 || Object.keys(saved).length !== 5) throw new Error()
@@ -250,6 +250,7 @@ export function studio(form: HTMLFormElement, update: () => void) {
         ids.add(JSON.stringify(c))
       }
     readParts(JSON.stringify(merged))
+    if (validateOnly) return
     localStorage.setItem(partsStorage, JSON.stringify(merged))
     window.dispatchEvent(new Event("components-imported"))
     history.splice(0, history.length, ...frames)

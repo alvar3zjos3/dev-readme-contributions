@@ -1,5 +1,10 @@
 # Historial de cambios
 
+## v3.20.0 · Proyectos con historial y sincronización opcional
+
+- Guarda versiones de cada diseño con su panel y su borrador de README. Recupera o exporta revisiones desde el dispositivo.
+- Sincroniza proyectos con un repositorio privado mediante una GitHub App opcional con OAuth, sin entregar credenciales al navegador y con detección de conflictos.
+
 ## v3.19.0 · Rendimiento, seguridad y compilaciones verificables
 
 - Mide la experiencia del editor en el dispositivo y comprueba los presupuestos, la concurrencia y la estabilidad del diseño móvil. Reduce las consultas y el peso de los archivos históricos.

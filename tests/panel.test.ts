@@ -98,6 +98,8 @@ test("Rutas de Vercel, manifiesto instalable y recursos sin conexión", () => {
   const routes = JSON.parse(readFileSync(out + "config.json", "utf8")).routes
   for (const path of ["card", "dashboard", "status", "versions", "history"])
     assert.match("/api/v2/" + path, new RegExp(routes.at(-1).src))
+  for (const path of ["session", "connect", "callback", "project", "logout"])
+    assert.match("/api/studio/" + path, new RegExp(routes.at(-1).src))
   const manifest = JSON.parse(readFileSync(out + "static/manifest.webmanifest", "utf8"))
   assert.equal(manifest.display, "standalone")
   for (const px of [192, 512])

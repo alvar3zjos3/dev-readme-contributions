@@ -33,7 +33,7 @@ json(join(output, "config.json"), {
       continue: true,
     },
     {
-      src: "^/(manifest[.]webmanifest|icon-192[.]png|icon-512[.]png|app[.]js|portada[.]js|guide[.]js|embed[.]js|palette[.]js|rhythm[.]js|calendar[.]js|workspace[.]js|dashboard[.]js|year[.]js|community[.]js|live[.]js|studio[.]js|builder[.]js|src/blocks[.]js|editor[.]js|media[.]js|gifenc[.]js|gifenc[.]txt|web-vitals[.]js|web-vitals[.]txt|insights[.]js|assist[.]js|space[.]js|marked[.]js|marked[.]txt|status[.]js|src/fields[.]js|comunidad[.]json|app[.]css|icon[.]svg|portada[.]svg|solar[.]svg|frecuencia[.]svg|fuente[.]woff2|fuente[.]txt)$",
+      src: "^/(manifest[.]webmanifest|icon-192[.]png|icon-512[.]png|app[.]js|portada[.]js|guide[.]js|embed[.]js|palette[.]js|rhythm[.]js|calendar[.]js|workspace[.]js|dashboard[.]js|year[.]js|community[.]js|live[.]js|studio[.]js|builder[.]js|src/blocks[.]js|editor[.]js|media[.]js|gifenc[.]js|gifenc[.]txt|web-vitals[.]js|web-vitals[.]txt|insights[.]js|projects[.]js|assist[.]js|space[.]js|marked[.]js|marked[.]txt|status[.]js|src/fields[.]js|comunidad[.]json|app[.]css|icon[.]svg|portada[.]svg|solar[.]svg|frecuencia[.]svg|fuente[.]woff2|fuente[.]txt)$",
       headers: {
         "X-Content-Type-Options": "nosniff",
         "Cache-Control": "public, max-age=0, must-revalidate",
@@ -43,7 +43,7 @@ json(join(output, "config.json"), {
     },
     { handle: "filesystem" },
     {
-      src: "^/(?:index[.]php|generador|panel|galeria|estadisticas|temas|documentacion|versiones|estado|api/v[12]/(?:card|status|versions|history)|api/v2/dashboard|healthz?)?$",
+      src: "^/(?:index[.]php|generador|panel|galeria|estadisticas|temas|documentacion|versiones|estado|api/v[12]/(?:card|status|versions|history)|api/v2/dashboard|api/studio/(?:session|connect|callback|project|logout)|healthz?)?$",
       dest: "/index",
     },
   ],
@@ -78,6 +78,7 @@ for (const file of [
   "editor.js",
   "media.js",
   "insights.js",
+  "projects.js",
   "assist.js",
   "space.js",
   "status.js",
