@@ -17,6 +17,7 @@ const assets = new Map([
   ["/marked.js", "text/javascript"],
   ["/marked.txt", "text/plain"],
   ["/insights.js", "text/javascript"],
+  ["/assist.js", "text/javascript"],
   ["/space.js", "text/javascript"],
   ["/media.js", "text/javascript"],
   ["/gifenc.js", "text/javascript"],

@@ -105,6 +105,18 @@ export function workshop(form: HTMLFormElement) {
     field("adaptive").checked = false
     controls[offset].dispatchEvent(new Event("input", { bubbles: true }))
   }
+  const lab = el("palette-lab") as HTMLDetailsElement
+  lab.ontoggle = async () => {
+    if (!lab.open) return
+    try {
+      const { assist } = await import("./assist.js")
+      assist(form, controls, (values) => write(values, 0))
+      ;(el("lab-fields") as HTMLFieldSetElement).disabled = false
+      lab.ontoggle = null
+    } catch {
+      note.textContent = "No se pudo abrir el laboratorio. Reintenta con conexión."
+    }
+  }
   const proposed = () => design(field("seed-color").value, field("seed-base").value)
   const draw = () => {
     const preview = (el("sample-colors") as HTMLCanvasElement).getContext("2d")
@@ -168,5 +180,60 @@ export function workshop(form: HTMLFormElement) {
       "∶1 · " +
       (ratio >= 4.5 ? "Alcanza 4,5∶1" : "Aumenta el contraste hasta 4,5∶1")
     )
+  }
+}
+
+export function pigments(pixels: Uint8ClampedArray) {
+  const bins = new Map<number, number[]>()
+  for (let i = 0; i < pixels.length; i += 4) {
+    if (pixels[i + 3] < 160) continue
+    const id = (pixels[i] >> 5) * 64 + (pixels[i + 1] >> 5) * 8 + (pixels[i + 2] >> 5)
+    const b = bins.get(id) ?? [0, 0, 0, 0]
+    for (let j = 0; j < 3; j++) b[j] += pixels[i + j]
+    b[3]++
+    bins.set(id, b)
+  }
+  const out: string[] = []
+  for (const block of [...bins.values()].sort((a, b) => b[3] - a[3])) {
+    const rgb = block.slice(0, 3).map((v) => v / block[3])
+    if (out.some((t) => Math.hypot(...triplet(t).map((v, j) => v - rgb[j])) < 52)) continue
+    out.push("#" + rgb.map(hex).join(""))
+    if (out.length === 5) break
+  }
+  return out
+}
+// Aproximación de deficiencias completas sobre canales de luz lineal.
+const vision: Record<string, number[][]> = {
+  p: [
+    [0.152, 1.053, -0.205],
+    [0.115, 0.786, 0.099],
+    [-0.004, -0.048, 1.052],
+  ],
+  d: [
+    [0.367, 0.861, -0.228],
+    [0.28, 0.673, 0.047],
+    [-0.012, 0.043, 0.969],
+  ],
+  t: [
+    [1.256, -0.077, -0.179],
+    [-0.078, 0.931, 0.147],
+    [0.005, 0.691, 0.304],
+  ],
+}
+export function simulate(pixels: Uint8ClampedArray, mode: string) {
+  const matrix = vision[mode]
+  if (!matrix) return
+  const linear = Array.from({ length: 256 }, (_, i) => i / 255).map((v) =>
+    v <= 0.04045 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4,
+  )
+  for (let i = 0; i < pixels.length; i += 4) {
+    const r = linear[pixels[i]],
+      g = linear[pixels[i + 1]],
+      b = linear[pixels[i + 2]]
+    for (let n = 0; n < 3; n++) {
+      const row = matrix[n],
+        c = row[0] * r + row[1] * g + row[2] * b
+      pixels[i + n] = 255 * (c <= 0.0031308 ? 12.92 * c : 1.055 * c ** (1 / 2.4) - 0.055)
+    }
   }
 }

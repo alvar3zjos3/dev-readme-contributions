@@ -466,8 +466,25 @@ test("Estudio anual, configuración local, versión y estado del servicio en mó
   await page.getByRole("button", { name: "Bajar Total" }).click()
   await has("order=102")
   await page.locator("[name=total_icon]").selectOption("sol")
+  await has("total_icon=sol")
   await page.getByText("Colores y diseño", { exact: true }).click()
   await page.locator("#seed-base").selectOption("light")
+  await page.locator("#palette-lab summary").click()
+  await page.locator("#inspiration:enabled").setInputFiles("tests/web-1280.png")
+  await page.locator("#pigments button").first().click()
+  await page.locator("#vision").selectOption("d")
+  await page.locator("#simulation").waitFor()
+  await page.locator("#suggest").click()
+  assert.equal(await page.locator("#alternatives img").count(), 3)
+  await page.locator("#keep-palette").click()
+  await page.locator("#favorites-lab button").first().waitFor()
+  await page.locator("#read-palette").setInputFiles({
+    name: "paleta.json",
+    mimeType: "application/json",
+    buffer: Buffer.from('{"version":1,"tones":["url(x)"]}'),
+  })
+  await page.getByText("Paleta no válida. Se conserva la anterior.").waitFor()
+  await page.locator("#palette-lab summary").click()
   await page.locator("#make-colors").click()
   await has("background=32%2C%23")
   assert.match(await page.locator("#contrast").innerText(), /Alcanza/)

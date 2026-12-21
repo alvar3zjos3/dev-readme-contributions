@@ -269,3 +269,9 @@ Elige Ciudad 3D, Solsticio o Frecuencia. La portada muestra una captura de datos
 ## Presentación en el README
 
 En **Añadir al README**, abre **Presentación en el README** para describir la imagen, enlazar a la cuenta de GitHub o ajustar su posición. La alineación y el ancho se aplican al insertar el código HTML o Markdown. El modo URL entrega solo la dirección de la imagen. **Probar README** muestra la composición sin activar enlaces y la descarga de Markdown incluye tus ajustes. Estos ajustes pertenecen al documento actual y no se guardan en la tarjeta ni en el enlace editable.
+
+## Laboratorio de color
+
+Abre **Colores y diseño → Laboratorio de color**. Elige un PNG, JPEG o WebP de hasta 5 MB. Se reduce en tu navegador y se agrupan los tonos similares en cinco muestras como máximo. Pulsa una muestra y luego **Aplicar paleta**. Utiliza **Mejorar contraste** para acercar la legibilidad del texto a 4,5∶1.
+
+El simulador ofrece una aproximación estática de protanopia, deuteranopia y tritanopia sobre la vista previa. Compara tres alternativas de fondo según el contraste del gráfico, los títulos o los acentos del diseño. Puedes guardar hasta 16 combinaciones en este navegador o transferirlas como JSON de versión 1 con sus once tonos y un máximo de 2 KiB. Las combinaciones explícitas sustituyen al modo adaptativo.
