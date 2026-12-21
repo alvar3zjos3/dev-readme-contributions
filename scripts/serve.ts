@@ -46,6 +46,10 @@ const assets = new Map([
   ["/status.js", "text/javascript"],
   ["/live.js", "text/javascript"],
 ])
+// Las rutas de disco se obtienen del catálogo estático durante el arranque.
+const files = new Map(
+  Array.from(assets, ([name, type]) => [name, { type, file: join(output, "static", name.slice(1)) }]),
+)
 const log = (evento: string, info: Record<string, string | number> = {}) =>
   console.log(JSON.stringify({ fecha: new Date().toISOString(), evento, ...info }))
 export async function server() {
@@ -58,10 +62,10 @@ export async function server() {
         log("Solicitud rechazada", { estado: res.statusCode, ms: Date.now() - start })
     })
     const path = req.url?.split("?")[0] ?? ""
-    const type = assets.get(path)
-    if (type && (req.method === "GET" || req.method === "HEAD")) {
+    const asset = files.get(path)
+    if (asset && (req.method === "GET" || req.method === "HEAD")) {
       res.writeHead(200, {
-        "Content-Type": type,
+        "Content-Type": asset.type,
         "X-Content-Type-Options": "nosniff",
         "Cache-Control": "no-cache",
         "Content-Security-Policy":
@@ -69,7 +73,7 @@ export async function server() {
             ? "default-src 'none'; script-src 'self'; connect-src 'self'"
             : "default-src 'none'",
       })
-      res.end(req.method === "HEAD" ? undefined : readFileSync(join(output, "static", path.slice(1))))
+      res.end(req.method === "HEAD" ? undefined : readFileSync(asset.file))
     } else app(req, res)
   })
 }

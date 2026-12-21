@@ -14,7 +14,7 @@ const signal = AbortSignal.timeout(60000)
 const { promise, resolve, reject } = Promise.withResolvers<void>()
 signal.onabort = () => reject(new Error("Safari no envió el resultado de la comprobación."))
 const app = createServer((req, res) => {
-  if (!/Version\/.* Safari\//.test(req.headers["user-agent"] ?? "")) {
+  if (!/Version\/[0-9.]{1,32} Safari\//.test(req.headers["user-agent"] ?? "")) {
     res.writeHead(403).end()
     return
   }

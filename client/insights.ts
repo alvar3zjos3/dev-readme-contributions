@@ -48,7 +48,7 @@ function overview(user: string, s: Summary, peer?: string) {
       ["Récord", "badge=record"],
       ["Días activos", "badge=activos"],
       ["Nivel", "badge=nivel"],
-      ["Meta anual", "badge=meta&goal=" + field("aim").value],
+      ["Meta anual", "badge=meta&goal=" + encodeURIComponent(String(s.goal))],
       ["Cambio mensual", "badge=crecimiento"],
     ]
     if (peer) links.unshift(["Comparar con @" + peer, "story=comparacion&peer=" + encodeURIComponent(peer)])
