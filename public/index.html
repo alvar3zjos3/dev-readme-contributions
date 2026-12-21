@@ -37,7 +37,7 @@
 <fieldset><legend>Frecuencia de la racha</legend><div class="switch">
 <label><input name="mode" type="radio" value="daily" checked>Diaria</label><label><input name="mode" type="radio" value="weekly">Semanal</label></div></fieldset>
 <fieldset><legend>Diseño</legend>
-<div class="switch" id="groups"><button type="button" value="clasicos">Clásicos</button><button type="button" value="anuales">Anuales y 3D</button><button type="button" value="creativos">Creativos</button><button type="button" value="escenas">Escenas</button></div>
+<div class="switch" id="groups"><button type="button" value="clasicos">Clásicos</button><button type="button" value="anuales">Anuales y 3D</button><button type="button" value="creativos">Creativos</button><button type="button" value="escenas">Escenas</button><button type="button" value="autor">De autor</button></div>
 <div class="layouts" id="layouts"><!-- DISENOS --></div><p id="layout-tip" aria-live="polite"></p></fieldset>
 <input name="blocks" type="hidden" id="composition" maxlength="1500" disabled>
 <button type="button" class="repo" id="open-builder" aria-haspopup="dialog"><!-- i:ajustes -->Constructor libre</button>
@@ -100,6 +100,7 @@
 <output id="contrast" aria-live="polite"></output>
 </fieldset>
 <fieldset id="sizes"><legend>Tamaño y contenido</legend>
+<label>Formato de la tarjeta<select name="shape"><option value="">Original</option><option value="square">Cuadrado</option><option value="wide">Panorámico</option><option value="portrait">Vertical</option><option value="mini">Ultracompacto</option><option value="banner">Banner de perfil</option><option value="transparent">Sin fondo</option><option value="badge">Insignia de la primera métrica visible</option></select></label>
 <div class="pair"><label>Ancho<input name="card_width" type="number" min="300" max="1200" placeholder="495" aria-describedby="hint-card_width"><small id="hint-card_width" role="status"></small></label><label>Alto<input name="card_height" type="number" min="100" max="500" placeholder="195" aria-describedby="hint-card_height"><small id="hint-card_height" role="status"></small></label></div>
 <label>Radio del borde<input name="border_radius" type="number" min="0" max="248" step=".01" placeholder="14" aria-describedby="hint-border_radius"><small id="hint-border_radius" role="status"></small></label>
 <label><input type="checkbox" name="hide_border">Ocultar borde</label>

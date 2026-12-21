@@ -35,6 +35,28 @@ export const colorNames = {
   excludeDaysLabel: "de los días de descanso",
 }
 const keys = Object.keys(colorNames) as (keyof typeof colorNames)[]
+export const editions = [
+  "atlas",
+  "neon",
+  "vinilo",
+  "pasaporte",
+  "polaroid",
+  "tinta",
+  "nave",
+  "bonsai",
+  "futbol",
+  "arcade",
+  "reloj-arena",
+  "cristal",
+  "periodico",
+  "mariposa",
+  "expedicion",
+  "museo",
+] as const
+export type Edition = (typeof editions)[number]
+export function isEdition(id: string): id is Edition {
+  return editions.some((value) => value === id)
+}
 export const scenes = [
   "universo",
   "adn",
@@ -76,6 +98,7 @@ export const extraLayouts = [
   "historial",
   "libre",
   ...scenes,
+  ...editions,
 ] as const
 export const styles = [
   "base",
@@ -165,6 +188,7 @@ const allowed = new Set([
   "starting_year",
   "exclude_days",
   "date_format",
+  "shape",
   "card_width",
   "card_height",
   "border_radius",
@@ -346,7 +370,28 @@ export function parse(params: URLSearchParams, now: Date) {
     throw invalid()
   const hidden = [flag("hide_total_contributions"), flag("hide_current_streak"), flag("hide_longest_streak")]
   if (hidden.every(Boolean)) throw new Failure(400, "Deja visible al menos una métrica.")
+  const shape = one("shape", [
+    "standard",
+    "square",
+    "wide",
+    "portrait",
+    "mini",
+    "banner",
+    "transparent",
+    "badge",
+  ])
+  const [width, height] = {
+    standard: [495, layout === "compacta" ? 112 : 195],
+    square: [495, 495],
+    wide: [720, 195],
+    portrait: [360, 480],
+    mini: [495, 64],
+    banner: [1000, 250],
+    transparent: [495, layout === "compacta" ? 112 : 195],
+    badge: [300, 52],
+  }[shape]
   return {
+    shape,
     user,
     actual,
     insights,
@@ -389,8 +434,8 @@ export function parse(params: URLSearchParams, now: Date) {
     excluded,
     format,
     hidden,
-    width: num("card_width", 495, 300, 1200),
-    height: num("card_height", layout === "compacta" ? 112 : 195, 100, 500),
+    width: num("card_width", width, 300, 1200),
+    height: num("card_height", height, shape === "mini" || shape === "badge" ? 48 : 100, 500),
     radius: num("border_radius", 14, 0, 248),
     border: !flag("hide_border"),
     animate: !flag("disable_animations"),

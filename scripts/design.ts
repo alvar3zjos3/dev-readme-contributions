@@ -1,4 +1,4 @@
-import { isScene, layoutIds } from "../src/options.ts"
+import { isEdition, isScene, layoutIds } from "../src/options.ts"
 
 // Relieve decorativo de la cabecera. Los niveles representan alturas de las piezas.
 export function relief() {
@@ -27,6 +27,86 @@ export function relief() {
 }
 export function layouts() {
   const designs: Record<(typeof layoutIds)[number], [string, string, string]> = {
+    atlas: [
+      "Atlas",
+      "Curvas de nivel a partir de las aportaciones por tramo.",
+      '<path d="M5 22Q1 8 19 5T38 18Q35 28 20 24T5 22ZM11 17Q18 7 28 12T26 20Z"/>',
+    ],
+    neon: [
+      "Neón",
+      "Letrero luminoso y perfil eléctrico del periodo.",
+      '<path d="M5 17H15L20 6L25 22L30 12H39M5 22H13"/>',
+    ],
+    vinilo: [
+      "Vinilo",
+      "Cada pista del disco muestra la intensidad de un tramo.",
+      '<path d="M22 3a11 11 0 1 1-1 0ZM22 11a3 3 0 1 1-1 0ZM15 13Q16 8 20 8"/>',
+    ],
+    pasaporte: [
+      "Pasaporte",
+      "Sellos de los cinco logros del periodo.",
+      '<path d="M9 3H34V25H9ZM21 7a6 6 0 1 1-1 0ZM17 22H26"/>',
+    ],
+    polaroid: [
+      "Polaroid",
+      "Paisaje instantáneo de máximos y mínimos de actividad.",
+      '<path d="M11 3L35 6L32 26L8 23ZM9 18L33 21M15 14L21 9L25 13"/>',
+    ],
+    tinta: [
+      "Tinta",
+      "Grabado monocromo de actividad por intervalos.",
+      '<path d="M5 21Q11 2 22 17T39 10M5 25Q11 6 21 21T39 15"/>',
+    ],
+    nave: [
+      "Nave",
+      "Panel de vuelo con telemetría diaria.",
+      '<path d="M5 21L11 7H33L39 21ZM22 9V17M15 14H29"/>',
+    ],
+    bonsai: [
+      "Bonsái",
+      "La copa crece con las contribuciones y el tronco con los días activos.",
+      '<path d="M16 24H28L30 21H14ZM22 21Q17 15 24 11M13 16Q4 14 15 9Q13 1 27 5Q38 5 31 12H25"/>',
+    ],
+    futbol: [
+      "Fútbol",
+      "Marcador con los meses de la temporada y sus aportes.",
+      '<path d="M4 5H40V23H4ZM22 5V23M4 10H10V18H4M40 10H34V18H40"/>',
+    ],
+    arcade: [
+      "Arcade",
+      "Una recreativa con una fila de invasores por nivel de actividad.",
+      '<path d="M10 19V11H15V7H29V11H34V19M15 16H29M18 7V4M26 7V4M13 22H17M27 22H31"/>',
+    ],
+    "reloj-arena": [
+      "Reloj de arena",
+      "Arena de la primera mitad arriba y de la segunda abajo.",
+      '<path d="M11 3H33M11 25H33M14 4C14 17 30 10 30 24M30 4C30 17 14 10 14 24"/>',
+    ],
+    cristal: [
+      "Cristal",
+      "Prismas superpuestos con alturas proporcionales a los aportes.",
+      '<path d="M7 11L17 4L32 8L37 19L22 25L8 21ZM7 11L22 15L32 8M22 15V25"/>',
+    ],
+    periodico: [
+      "Periódico",
+      "Portada con la actividad destacada en columnas.",
+      '<path d="M5 4H39V24H5ZM10 9H34M10 14H21V19H10ZM26 14H34M26 19H34"/>',
+    ],
+    mariposa: [
+      "Mariposa",
+      "Actividad anterior en el ala izquierda y actual en la derecha, con escala común.",
+      '<path d="M22 14C0-12 1 36 22 16C43 36 44-12 22 14ZM22 8V21"/>',
+    ],
+    expedicion: [
+      "Expedición",
+      "Ruta de avance hacia la meta, con cuatro campamentos.",
+      '<path d="M3 23L14 10L20 17L29 6L41 23ZM29 6V2H36"/>',
+    ],
+    museo: [
+      "Museo",
+      "Colección de trofeos iluminada por tus logros.",
+      '<path d="M5 10L22 3L39 10ZM10 14V21M22 14V21M34 14V21M6 24H38"/>',
+    ],
     universo: [
       "Universo",
       "Cada día ocupa un lugar en los brazos de una galaxia. Los puntos crecen con los aportes.",
@@ -276,7 +356,7 @@ export function layouts() {
   return layoutIds
     .map((value, i) => {
       const [name, description, graphic] = designs[value]
-      return `<label data-group="${i < 8 ? "clasicos" : i < 16 ? "creativos" : isScene(value) ? "escenas" : "anuales"}"><input name="layout" type="radio" value="${value}" data-tip="${description}"${i === 0 ? " checked" : ""}><svg aria-hidden="true" viewBox="0 0 44 28" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">${graphic}</svg>${name}</label>`
+      return `<label data-group="${i < 8 ? "clasicos" : i < 16 ? "creativos" : isEdition(value) ? "autor" : isScene(value) ? "escenas" : "anuales"}"><input name="layout" type="radio" value="${value}" data-tip="${description}"${i === 0 ? " checked" : ""}><svg aria-hidden="true" viewBox="0 0 44 28" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">${graphic}</svg>${name}</label>`
     })
     .join("")
 }

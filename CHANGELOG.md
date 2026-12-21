@@ -1,5 +1,10 @@
 # Historial de cambios
 
+## v3.10.0 · 64 diseños y siete formatos de tarjeta
+
+- Estrena 16 composiciones de Autor con métricas personalizables y gráficos calculados desde tu actividad.
+- Elige formatos cuadrado, panorámico, vertical, ultracompacto, banner, transparente o insignia desde Colores y diseño.
+
 ## v3.9.0 · Asistente de inserción en el README
 
 - Define el texto alternativo, la alineación, el tamaño y el enlace opcional a tu perfil desde el editor.
