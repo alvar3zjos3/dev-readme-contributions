@@ -111,3 +111,23 @@ La [tarjeta v2](https://dev-readme-contributions.vercel.app/api/v2/card?user=alv
 [Panel de ejemplo](https://dev-readme-contributions.vercel.app/api/v2/dashboard?user=alvar3zjos3&layouts=calendario,universo,metro,logros). `GET /api/v2/dashboard` devuelve JSON y añade `cards` con el identificador de diseño, la URL relativa y el SVG de cada tarjeta. Admite de uno a seis diseños distintos separados por comas en `layouts`, una cuenta y un periodo compartido. Por defecto solicita calendario, logros y resumen de los últimos 365 días. Obtiene un único calendario para el grupo. El número de solicitudes GraphQL depende de la paginación. Los parámetros específicos de bloques, resúmenes anuales e informes históricos se reservan para la ruta de tarjeta.
 
 El editor permite combinar cuentas, fechas y opciones distintas mediante peticiones a `/api/v2/card`. Conserva las vistas previas en memoria, procesa como máximo dos consultas en paralelo y elimina las repetidas. Revalida el panel visible cada minuto y se detiene al cerrar o perder la conexión. La aplicación instalable usa una lista explícita de archivos públicos. El trabajador de servicio solo consulta la caché si falla la red. Excluye las consultas de la API, las imágenes de perfil y las URL con parámetros de usuario.
+
+## Control del rendimiento y publicación
+
+El informe de rendimiento del editor usa `web-vitals` en el dispositivo. Muestra LCP (pintado del contenido principal), INP (respuesta al interactuar) y CLS (inestabilidad visual). Una medición individual no sustituye al percentil 75 de una población real. No se envían mediciones. La biblioteca y su licencia Apache 2.0 se sirven en el mismo dominio, en `/web-vitals.js` y `/web-vitals.txt`.
+
+La primera petición de GitHub descubre los años. Las siguientes omiten ese campo. El editor importa el informe al analizar, el explorador al abrirlo y las herramientas de color, GIF y Markdown al usarlas. Los anillos SVG agrupan los puntos de un mismo año para compartir el color. La protección frente a abuso incluye un máximo de 100 parámetros, el límite de URL, el control de solicitudes simultáneas, la lista opcional de usuarios y la cuota distribuida opcional. En comparaciones se valida a ambos usuarios antes de consultar y se contabilizan ambas lecturas.
+
+Ejecuta `npm run build` y después `npm run test:load`. El [ensayo local](../tests/load.ts) usa 96 peticiones en ocho grupos de doce, GitHub simulado y límites de 24 consultas agrupadas y 5 segundos de p95. Mide un máximo de 8 MB de salida, 145 kB de JavaScript y 80 kB de HTML del editor, los dos últimos con gzip. La galería comprueba el límite de 180 kB por SVG. El ensayo local no predice la latencia de Vercel. El flujo [de disponibilidad](../.github/workflows/monitor.yml) solicita el calendario real cada seis horas y registra salud y latencia.
+
+[Calidad y publicación](../.github/workflows/ci.yml) ejecuta CodeQL con consultas de seguridad ampliadas. Guarda el informe SARIF en los artefactos de la ejecución y bloquea errores y hallazgos de severidad alta o crítica. Las pruebas de navegador comprueban barras, solapamientos, animaciones, regresiones y navegación táctil desde 320 px.
+
+En Linux se empaqueta `.vercel/output` dos veces con orden, permisos y tiempos normalizados y se exige igualdad byte a byte. El inventario SPDX procede del archivo de bloqueo e incluye dependencias de desarrollo. Solo se conceden permisos de identidad y certificación al trabajo que firma los artefactos, y escritura de contenido al de publicación. Para comprobar los archivos descargados de una versión desde la v3.19.0 ejecuta estos comandos en su directorio.
+
+```sh
+sha256sum --check SHA256SUMS
+gh attestation verify vercel.tar.gz --repo alvar3zjos3/dev-readme-contributions --signer-workflow alvar3zjos3/dev-readme-contributions/.github/workflows/ci.yml
+gh attestation verify componentes.spdx.json --repo alvar3zjos3/dev-readme-contributions --signer-workflow alvar3zjos3/dev-readme-contributions/.github/workflows/ci.yml
+```
+
+El inventario incluye metadatos de creación. La reproducibilidad se comprueba sobre el paquete de la aplicación. La certificación identifica la compilación en GitHub. El dominio servido por Vercel se valida por separado antes de etiquetar.

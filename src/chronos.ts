@@ -43,11 +43,13 @@ export function archiveCard(calendar: Calendar, o: Options, stamp = "") {
     sum += total
     if (round) {
       chart += `<circle cx="207" cy="213" r="${radius}" fill="none" stroke="${p.ring}" stroke-opacity=".13"/>`
+      chart += `<g fill="${row % 2 ? p.fire : p.ring}">`
       for (const [w, n] of weeks.entries()) {
         if (!n) continue
         const t = (w / 54) * 2 * Math.PI
-        chart += `<circle cx="${Math.round(207 + Math.sin(t) * radius)}" cy="${Math.round(213 - Math.cos(t) * radius)}" r="${1 + Math.round(3 * Math.sqrt(n / (7 * peak)))}" fill="${row % 2 ? p.fire : p.ring}"/>`
+        chart += `<circle cx="${Math.round(207 + Math.sin(t) * radius)}" cy="${Math.round(213 - Math.cos(t) * radius)}" r="${1 + Math.round(3 * Math.sqrt(n / (7 * peak)))}"/>`
       }
+      chart += "</g>"
       const x = 420 + Math.floor(row / 12) * 161,
         top = 69 + (row % 12) * 25
       chart +=

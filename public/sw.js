@@ -31,6 +31,7 @@ const shell = [
   "/fuente.woff2",
   "/comunidad.json",
   "/marked.js",
+  "/web-vitals.js",
   "/gifenc.js",
 ]
 self.addEventListener("install", (event) =>

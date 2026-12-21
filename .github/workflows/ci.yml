@@ -51,6 +51,34 @@ jobs:
       - name: Comprobar la cobertura del motor
         if: runner.os == 'Linux'
         run: npm run test:coverage
+      - name: Medir presupuestos y concurrencia con datos locales
+        if: runner.os == 'Linux'
+        run: npm run test:load
+      - name: Repetir la compilación y generar el inventario de componentes
+        if: runner.os == 'Linux'
+        run: |
+          empaquetar() {
+            tar --sort=name --mtime=@0 --owner=0 --group=0 --numeric-owner --mode='u+rwX,go+rX,go-w' -cf - .vercel/output | gzip -n > "$1"
+          }
+          empaquetar original.tar.gz
+          npm run build
+          empaquetar vercel.tar.gz
+          cmp original.tar.gz vercel.tar.gz
+          npm sbom --package-lock-only --sbom-format=spdx > componentes.spdx.json
+          node -e "require('node:assert').ok(require('./componentes.spdx.json').packages.length > 1)"
+          sha256sum vercel.tar.gz componentes.spdx.json > SHA256SUMS
+      - name: Guardar el paquete reproducible y el inventario
+        if: runner.os == 'Linux'
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: paquete
+          path: |
+            componentes.spdx.json
+            vercel.tar.gz
+            SHA256SUMS
+          if-no-files-found: error
+          overwrite: true
+          retention-days: 7
       - name: Verificar la compilación local con la CLI de Vercel
         if: runner.os == 'Linux'
         run: |
@@ -87,6 +115,49 @@ jobs:
         if: matrix.suite == 'web'
         run: npx --no-install playwright install --with-deps chromium firefox webkit
       - run: npm run test:${{ matrix.suite }}
+  codeql:
+    name: Análisis CodeQL
+    runs-on: ubuntu-latest
+    timeout-minutes: 18
+    permissions:
+      contents: read
+      actions: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: github/codeql-action/init@536ab0cf61cdc964bbc218ac93b5274e7c297b2c # v4.39.7
+        with:
+          languages: javascript-typescript
+          build-mode: none
+          queries: security-extended
+      - uses: github/codeql-action/analyze@536ab0cf61cdc964bbc218ac93b5274e7c297b2c # v4.39.7
+        with:
+          upload: never
+          output: resultados
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: codeql
+          path: resultados/*.sarif
+          retention-days: 7
+          if-no-files-found: error
+          overwrite: true
+      - name: Detener la publicación ante hallazgos de seguridad altos o críticos
+        run: |
+          node --input-type=module <<'JS'
+          import fs from "node:fs"
+          for (const file of fs.readdirSync("resultados").filter(f=>f.endsWith(".sarif"))) {
+            for (const run of JSON.parse(fs.readFileSync("resultados/"+file)).runs) {
+              const severity=new Map([run.tool.driver,...run.tool.extensions??[]].flatMap(t=>(t.rules??[]).map(r=>[r.id,Number(r.properties?.["security-severity"])])))
+              for(const result of run.results) {
+                const level=severity.get(result.ruleId)
+                const location=result.locations?.[0]?.physicalLocation
+                console.log(result.ruleId,level,location?.artifactLocation?.uri,location?.region?.startLine)
+                if (level>=7 || result.level==="error") process.exitCode=1
+              }
+            }
+          }
+          JS
   security:
     name: Seguridad y flujos
     runs-on: ubuntu-latest
@@ -149,15 +220,46 @@ jobs:
           node-version-file: .nvmrc
           package-manager-cache: false
       - run: node scripts/produccion.ts
+  provenance:
+    name: Certificar y verificar el paquete de producción
+    needs: [quality, security, docker, browsers, codeql]
+    if: github.event_name == 'push' && github.repository_id == '1504392549'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: read
+      id-token: write
+      attestations: write
+    steps:
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: paquete
+      - run: sha256sum --check SHA256SUMS
+      - uses: actions/attest@1e69f48acb82d1966a394da916b4c1698aa569d6 # v4.2.2
+        id: firma
+        with:
+          subject-checksums: SHA256SUMS
+      - name: Verificar la identidad del flujo y el commit
+        env:
+          GH_TOKEN: ${{ github.token }}
+          BUNDLE: ${{ steps.firma.outputs.bundle-path }}
+        run: |
+          for archivo in vercel.tar.gz componentes.spdx.json; do
+            gh attestation verify "$archivo" --repo "$GITHUB_REPOSITORY" --bundle "$BUNDLE" --source-digest "$GITHUB_SHA" --signer-workflow "$GITHUB_REPOSITORY/.github/workflows/ci.yml"
+          done
   release:
     name: Publicar etiqueta verificada
-    needs: [quality, security, docker, browsers]
+    needs: [provenance]
     if: github.event_name == 'push' && startsWith(github.ref, 'refs/tags/v')
     runs-on: ubuntu-latest
     timeout-minutes: 5
     permissions:
       contents: write
     steps:
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: paquete
+      - run: sha256sum --check SHA256SUMS
       - name: Confirmar que la etiqueta estable pertenece a main
         shell: pwsh
         env:
@@ -175,4 +277,4 @@ jobs:
           if (-not $entry) { throw 'Faltan las notas de publicación en español' }
           $notes = "## " + $entry.Trim() + "`n`n[Abrir el generador](https://dev-readme-contributions.vercel.app/generador) · [Guía](https://github.com/$env:GITHUB_REPOSITORY/blob/$env:GITHUB_SHA/docs/estudio.md)"
           Set-Content -Path notas.md -Value $notes -Encoding utf8
-          gh release create $env:GITHUB_REF_NAME --repo $env:GITHUB_REPOSITORY --verify-tag --title $env:GITHUB_REF_NAME --notes-file notas.md
+          gh release create $env:GITHUB_REF_NAME vercel.tar.gz componentes.spdx.json SHA256SUMS --repo $env:GITHUB_REPOSITORY --verify-tag --title $env:GITHUB_REF_NAME --notes-file notas.md

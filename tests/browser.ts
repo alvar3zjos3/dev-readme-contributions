@@ -380,7 +380,9 @@ test("Estudio anual, configuración local, versión y estado del servicio en mó
   await page.locator("#embed-align").selectOption("center")
   await page.locator("#embed-width").selectOption("75%")
   const fragment = await page.locator("#code").inputValue()
-  assert.match(fragment, /github.com/)
+  const profileUrl = new URL(fragment.match(/<a href="([^"]+)">/)?.[1] ?? "")
+  assert.equal(profileUrl.origin, "https://github.com")
+  assert.equal(profileUrl.pathname, "/ana")
   await page.locator("#readme-open").click()
   await page.locator("#draft").fill("# Hola **mundo**\n\n{{tarjeta}}\n\n<script>alert(1)</script>")
   await page.locator("#paper strong").waitFor()
@@ -613,6 +615,12 @@ test("Estudio anual, configuración local, versión y estado del servicio en mó
   await page.locator("#export-project").click()
   const projectFile = await readFile(await (await complete).path())
   const project = JSON.parse(projectFile.toString())
+  await page.locator("#file").setInputFiles({
+    name: "extra.json",
+    mimeType: "application/json",
+    buffer: Buffer.from(JSON.stringify({ ...project, externo: true })),
+  })
+  await page.getByText(/Archivo de ajustes inválido/).waitFor()
   assert.equal(project.version, 2)
   assert.ok(project.frames.length > 1 && project.components.length === 1)
   await page

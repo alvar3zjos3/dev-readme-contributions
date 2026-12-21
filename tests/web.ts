@@ -93,7 +93,12 @@ async function mobileBar(page: Page) {
   await page.locator("#install").waitFor()
   for (const width of [320, 390, 412, 910]) {
     await page.setViewportSize({ width, height: 800 })
-    await page.evaluate(() => window.scrollTo(0, document.documentElement.scrollHeight))
+    await page.evaluate(async () => {
+      await new Promise<void>((resolve) =>
+        requestAnimationFrame(() => requestAnimationFrame(() => resolve())),
+      )
+      window.scrollTo(0, document.documentElement.scrollHeight)
+    })
     const bar = page.locator(".project-bar")
     assert.ok(await page.locator("#stage").evaluate((el) => el.getBoundingClientRect().bottom < 0))
     assert.equal(await page.locator("#floating").isVisible(), false)
@@ -106,7 +111,10 @@ async function mobileBar(page: Page) {
           row.height <= 68 &&
           Math.abs(row.bottom - innerHeight) <= 1 &&
           el.scrollWidth <= el.clientWidth + 1 &&
-          buttons.every((b) => b.top === buttons[0].top && b.height >= 44)
+          buttons.every(
+            (b, i) =>
+              b.top === buttons[0].top && b.height >= 44 && (i === 0 || buttons[i - 1].right <= b.left + 1),
+          )
         )
       }),
       `Una sola fila de accesos al bajar a ${width} px`,
@@ -161,6 +169,7 @@ try {
             ids.length,
             "Cada control del editor necesita un identificador único.",
           )
+          await page.locator("#perf-LCP").filter({ hasText: /ms/ }).waitFor({ state: "attached" })
           await visual(page, width)
           await audit(page)
           await page.locator("#open-dashboard").click()
