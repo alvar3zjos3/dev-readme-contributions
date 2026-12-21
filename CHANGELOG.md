@@ -1,5 +1,10 @@
 # Historial de cambios
 
+## v3.14.0 · Informe personal y proyecciones con incertidumbre
+
+- Analiza tu constancia, los periodos de crecimiento y descenso, la evolución por días, trimestres y semestres y las fechas de tus hitos.
+- Compara la actividad reciente con el historial. Revisa la proyección anual y los escenarios de cumplimiento de la meta con su método de cálculo.
+
 ## v3.13.0 · Constructor visual de precisión
 
 - Ajusta bloques en pasos de un cuarto de celda, selecciona por área y distribuye capas con guías. Aplica rotación, recortes, máscaras, bordes y degradados superpuestos.

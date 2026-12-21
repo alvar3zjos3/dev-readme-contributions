@@ -115,6 +115,12 @@ Las muestras de movimiento respetan la preferencia del dispositivo. La ayuda de 
 
 En **Análisis histórico y comparación** pulsa **Analizar perfiles**. El segundo usuario es opcional. Se incluyen años sin actividad desde el alta y los años anteriores que GitHub indique. El año en curso es parcial y se usa UTC. La comparación respeta la lista de acceso. Los commits, incidencias, propuestas de cambios y revisiones proceden de los totales anuales de GraphQL. GitHub aplica reglas de visibilidad y atribución distintas para el calendario, por lo que su suma puede diferir.
 
+### Informe personal
+
+En [Estadísticas](https://dev-readme-contributions.vercel.app/estadisticas) pulsa **Analizar perfiles** para consultar `insights.analysis`. La constancia expresa el porcentaje de días con actividad en los últimos 30 días disponibles desde el alta. El historial anterior excluye esa ventana. La diferencia entre meses, trimestres y semestres usa la media diaria para que se puedan comparar periodos de distinta duración. Se indican las fechas observadas en UTC y los periodos parciales.
+
+La previsión suma a los aportes actuales la media diaria del año multiplicada por los días restantes. Para una cuenta nueva se toma la fecha de creación. La fecha estimada redondea hacia arriba los días necesarios. El intervalo de escenarios aplica los percentiles 10 y 90 de las medias de hasta 52 bloques consecutivos de siete días completos, desde la fecha de corte hacia atrás. Con menos de cuatro semanas se omite. Es un análisis de sensibilidad al ritmo semanal. No representa una probabilidad de acierto, puede excluir la estimación central y no anticipa vacaciones o cambios futuros. Sin actividad se omite el trimestre destacado y no se calcula fecha de meta.
+
 [Consulta ampliada](https://dev-readme-contributions.vercel.app/api/v1/card?user=alvar3zjos3&type=json&insights=true&goal=1000) con `type=json&insights=true` y todo el historial. El índice de día comienza en lunes con 0. La fecha estimada divide los aportes que faltan por el promedio diario de este año y redondea hacia arriba. Se omite si ya se alcanzó la meta, el promedio es cero o la fecha supera diciembre.
 
 Por defecto, cada aporte suma un punto y cada día activo cinco adicionales. El nivel es uno más la parte entera de la raíz cuadrada de los puntos divididos entre cien. Los logros reconocen 1, 30, 100 y 365 días activos y la meta anual. Son indicadores del perfil para este proyecto.

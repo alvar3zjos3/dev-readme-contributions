@@ -2,7 +2,7 @@ import { analyse } from "./analysis.ts"
 import { type Options, week } from "./options.ts"
 
 export type Breakdown = { commits: number; issues: number; pullRequests: number; reviews: number }
-export type Calendar = Map<string, number> & { breakdown?: Record<string, Breakdown> }
+export type Calendar = Map<string, number> & { created?: string; breakdown?: Record<string, Breakdown> }
 const dayMs = 86_400_000
 const ordinal = (iso: string) => Date.parse(`${iso}T00:00:00Z`) / dayMs
 const isoDay = (day: number) => new Date(day * dayMs).toISOString().slice(0, 10)
