@@ -307,7 +307,7 @@ export function studio(form: HTMLFormElement, update: () => void) {
     const chosen = current()
     const family = chosen.parentElement?.dataset.group ?? "clasicos"
     input("blocks").disabled = chosen.value !== "libre"
-    const annual = family === "anuales" || family === "escenas"
+    const annual = family === "anuales" || family === "escenas" || family === "autor"
     if (chosen.parentElement?.hidden || index === -1) group(family)
     el("camera").hidden = chosen.value !== "ciudad"
     for (const [name, id] of [

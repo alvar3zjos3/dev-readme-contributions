@@ -1,6 +1,7 @@
 import { type Report, rank } from "./analysis.ts"
+import { edition } from "./editions.ts"
 import { compose } from "./free.ts"
-import { type extraLayouts, isScene, type Options, type Scene } from "./options.ts"
+import { type Edition, type extraLayouts, isEdition, isScene, type Options, type Scene } from "./options.ts"
 import { illustration } from "./scenes.ts"
 import type { Metric } from "./showcase.ts"
 import { center, symbol, text } from "./svg.ts"
@@ -205,7 +206,7 @@ function months(layout: Layout, r: Report, o: Options) {
   const previous = r.previousMonths.map((m) => m.total)
   const compare = layout === "evolucion"
   const step = 450 / Math.max(values.length, compare ? previous.length : 0)
-  const scale = 53 / peak(compare ? values.concat(previous) : values)
+  const scale = (layout === "torres" ? 42 : 53) / peak(compare ? values.concat(previous) : values)
   let svg = ""
   const points: string[] = []
   if (compare) svg += line("M22 103H473", p.stroke)
@@ -307,7 +308,7 @@ function grove(r: Report, p: Palette) {
     .join("")
 }
 
-function graphic(layout: Exclude<Layout, "libre" | Scene>, r: Report, o: Options) {
+function graphic(layout: Exclude<Layout, "libre" | Scene | Edition>, r: Report, o: Options) {
   const p = o.palette
   const es = o.locale.startsWith("es")
   const number = new Intl.NumberFormat(o.locale, { maximumFractionDigits: 1 })
@@ -418,6 +419,7 @@ function graphic(layout: Exclude<Layout, "libre" | Scene>, r: Report, o: Options
 }
 
 export function annual(layout: Layout, metrics: Metric[], r: Report, o: Options, stamp = "") {
+  if (isEdition(layout)) return edition(layout, metrics, r, o, stamp)
   if (isScene(layout)) return illustration(layout, metrics, r, o, stamp)
   const p = o.palette
   if (layout === "libre") return compose(metrics, r, o)

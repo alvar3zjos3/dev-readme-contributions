@@ -8,7 +8,7 @@ Muestra tus contribuciones, tu racha actual y tu mejor marca en el README de tu 
 
 [![Pruebas](https://github.com/alvar3zjos3/dev-readme-contributions/actions/workflows/ci.yml/badge.svg)](https://github.com/alvar3zjos3/dev-readme-contributions/actions/workflows/ci.yml)
 [![Última publicación](https://img.shields.io/github/v/release/alvar3zjos3/dev-readme-contributions?label=publicada&color=6848ef)](https://github.com/alvar3zjos3/dev-readme-contributions/releases/latest)
-[![Versión del proyecto](https://img.shields.io/badge/versi%C3%B3n-v3.9.0-956cff)](CHANGELOG.md)
+[![Versión del proyecto](https://img.shields.io/badge/versi%C3%B3n-v3.10.0-956cff)](CHANGELOG.md)
 [![Licencia MIT en español](https://img.shields.io/badge/licencia-MIT-6848ef)](LICENCIA.md)
 
 ![Tarjeta de actividad de alvar3zjos3](docs/tarjeta.svg)
@@ -21,7 +21,7 @@ Muestra tus contribuciones, tu racha actual y tu mejor marca en el README de tu 
 
 ## Usar la tarjeta
 
-Abre el [generador](https://dev-readme-contributions.vercel.app/generador), escribe tu usuario sin arroba y elige uno de los **48 diseños** o crea el tuyo con el constructor. En **Ver todos** puedes buscar entre **454 temas**. Prueba la tarjeta sobre fondo claro u oscuro y copia el código para tu README.
+Abre el [generador](https://dev-readme-contributions.vercel.app/generador), escribe tu usuario sin arroba y elige uno de los **64 diseños** o crea el tuyo con el constructor. En **Ver todos** puedes buscar entre **454 temas**. Prueba la tarjeta sobre fondo claro u oscuro y copia el código para tu README.
 
 Si prefieres editar el enlace, cambia `alvar3zjos3` por tu usuario. Si alojas tu propia instancia, el generador usa el dominio que tienes abierto.
 
@@ -60,6 +60,19 @@ La [guía del editor](docs/estudio.md) explica cómo leer tus estadísticas, def
 El [resumen anual](https://dev-readme-contributions.vercel.app/generador?user=alvar3zjos3#anual) compara cada mes con el del año anterior. Guarda la versión vertical para compartirla o copia la horizontal en tu README.
 
 ### Personaliza el diseño
+
+#### De autor
+
+| Diseño                                                                                                                                           | Diseño                                                                                                                                   |
+| ------------------------------------------------------------------------------------------------------------------------------------------------ | ---------------------------------------------------------------------------------------------------------------------------------------- |
+| [![Atlas](docs/atlas.svg)](https://dev-readme-contributions.vercel.app/generador?user=alvar3zjos3&layout=atlas&theme=cobalto)                    | [![Neón](docs/neon.svg)](https://dev-readme-contributions.vercel.app/generador?user=alvar3zjos3&layout=neon&theme=pulso)                 |
+| [![Vinilo](docs/vinilo.svg)](https://dev-readme-contributions.vercel.app/generador?user=alvar3zjos3&layout=vinilo&theme=tinta)                   | [![Pasaporte](docs/pasaporte.svg)](https://dev-readme-contributions.vercel.app/generador?user=alvar3zjos3&layout=pasaporte&theme=papel)  |
+| [![Polaroid](docs/polaroid.svg)](https://dev-readme-contributions.vercel.app/generador?user=alvar3zjos3&layout=polaroid&theme=rosa)              | [![Tinta](docs/tinta.svg)](https://dev-readme-contributions.vercel.app/generador?user=alvar3zjos3&layout=tinta&theme=papel)              |
+| [![Nave](docs/nave.svg)](https://dev-readme-contributions.vercel.app/generador?user=alvar3zjos3&layout=nave&theme=zafiro-carbon)                 | [![Bonsái](docs/bonsai.svg)](https://dev-readme-contributions.vercel.app/generador?user=alvar3zjos3&layout=bonsai&theme=ocaso)           |
+| [![Fútbol](docs/futbol.svg)](https://dev-readme-contributions.vercel.app/generador?user=alvar3zjos3&layout=futbol&theme=cobalto)                 | [![Arcade](docs/arcade.svg)](https://dev-readme-contributions.vercel.app/generador?user=alvar3zjos3&layout=arcade&theme=violeta-grafito) |
+| [![Reloj de arena](docs/reloj-arena.svg)](https://dev-readme-contributions.vercel.app/generador?user=alvar3zjos3&layout=reloj-arena&theme=cobre) | [![Cristal](docs/cristal.svg)](https://dev-readme-contributions.vercel.app/generador?user=alvar3zjos3&layout=cristal&theme=iris-prisma)  |
+| [![Periódico](docs/periodico.svg)](https://dev-readme-contributions.vercel.app/generador?user=alvar3zjos3&layout=periodico&theme=papel)          | [![Mariposa](docs/mariposa.svg)](https://dev-readme-contributions.vercel.app/generador?user=alvar3zjos3&layout=mariposa&theme=lirio)     |
+| [![Expedición](docs/expedicion.svg)](https://dev-readme-contributions.vercel.app/generador?user=alvar3zjos3&layout=expedicion&theme=cobre)       | [![Museo](docs/museo.svg)](https://dev-readme-contributions.vercel.app/generador?user=alvar3zjos3&layout=museo&theme=tinta)              |
 
 #### Calendario y actividad anual
 
@@ -173,7 +186,7 @@ Los enlaces anteriores siguen funcionando con colores renovados. Puedes buscar e
 
 En **Colores y diseño → Textos de la tarjeta** puedes cambiar los tres títulos. En **Colores**, elige el tono de cada elemento o escribe su valor hexadecimal. [Prueba «La mejor racha» en color coral](https://dev-readme-contributions.vercel.app/generador?user=alvar3zjos3&longest_label=La+mejor+racha&sideLabels=FFA277).
 
-Los 48 diseños llevan animaciones en SVG. Para una versión fija, marca **Desactivar animaciones** o añade `&disable_animations=true`. El generador respeta la preferencia del dispositivo de reducir el movimiento. Las imágenes PNG son estáticas.
+Los 64 diseños llevan animaciones en SVG. Para una versión fija, marca **Desactivar animaciones** o añade `&disable_animations=true`. El generador respeta la preferencia del dispositivo de reducir el movimiento. Las imágenes PNG son estáticas.
 
 ### Opciones
 
@@ -181,26 +194,27 @@ La [API v2](docs/arquitectura.md#api-v2-y-aplicación-instalable) puede generar 
 
 También puedes usar [la API v1](https://dev-readme-contributions.vercel.app/api/v1/card?user=alvar3zjos3&layout=calendario&type=json). Con un periodo definido, la respuesta JSON incluye el informe `report`. La [referencia del editor](docs/estudio.md#parámetros-del-editor) detalla las opciones de estilo, iconos, fuentes y movimiento.
 
-| Parámetro                                                                                 | Uso                                                                                                                                          |
-| ----------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------- |
-| `user`                                                                                    | Usuario de GitHub, sin arroba. Sin usuario se abre el generador en `/`.                                                                      |
-| `layout`                                                                                  | Nombre del [diseño](#personaliza-el-diseño) en minúsculas, por ejemplo `layout=fases`. Por defecto se usa `panorama`.                        |
-| `blocks`                                                                                  | Con `layout=libre`, combina hasta 12 elementos con [posición, color y movimiento](docs/estudio.md#constructor-libre).                        |
-| `period`, `year`, `goal`                                                                  | Hoy, últimos 7, 30 o 365 días o año natural. Ejemplos `period=week`, `year=2024` o `layout=objetivos&goal=1500`.                             |
-| `from`, `to`                                                                              | Fechas ISO incluidas, hasta 366 días. Por ejemplo `from=2026-05-01&to=2026-06-30`.                                                           |
-| `mode`                                                                                    | `daily` por días o `weekly` por semanas desde el domingo.                                                                                    |
-| `starting_year`                                                                           | Primer año incluido desde 2005 hasta el año en curso. Solo para diseños clásicos y creativos sin periodo.                                    |
-| `timezone`                                                                                | Zona IANA que determina el día actual. Por defecto se usa UTC. Ejemplo `Europe/Madrid`.                                                      |
-| `exclude_days`                                                                            | En modo diario, separa con comas los días de descanso, por ejemplo `sáb,dom` o `Sat,Sun`.                                                    |
-| `theme`                                                                                   | Identificador del [catálogo](docs/themes.md). Por defecto se usa `orbita`.                                                                   |
-| `background`                                                                              | Color o degradado de dos a cinco colores con ángulo en grados, por ejemplo `45,112233,334455`.                                               |
-| `border`, `stroke`, `ring`, `fire`                                                        | Borde, separadores, iconos principales y gráfico de actividad.                                                                               |
-| `total_label`, `current_label`, `longest_label`                                           | Títulos del total, la racha actual y la mejor racha. Hasta 32 caracteres cada uno.                                                           |
-| `currStreakNum`, `sideNums`, `currStreakLabel`, `sideLabels`, `dates`, `excludeDaysLabel` | Colores de cifras, títulos, fechas y descansos. Usa nombres CSS o hexadecimales de 3, 4, 6 u 8 cifras. En una URL omite `#` o escribe `%23`. |
-| `card_width`, `card_height`, `border_radius`                                              | Ancho 300–1200, alto 100–500 y radio 0–248 en píxeles. Por defecto, 495 × 195 (495 × 112 en Compacta) y radio 14.                            |
-| `hide_border`, `disable_animations`, `short_numbers`                                      | Usa `true` o `false` para ocultar el borde, desactivar la animación o abreviar las cifras.                                                   |
-| `hide_total_contributions`, `hide_current_streak`, `hide_longest_streak`                  | Ocultan bloques de métricas. Deja uno visible como mínimo.                                                                                   |
-| `date_format`                                                                             | Por ejemplo `d/m/Y` o `j M[ Y]`. Se omite la parte entre corchetes para el año actual. [Más detalles](docs/faq.md).                          |
+| Parámetro                                                                                 | Uso                                                                                                                                              |
+| ----------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `user`                                                                                    | Usuario de GitHub, sin arroba. Sin usuario se abre el generador en `/`.                                                                          |
+| `layout`                                                                                  | Nombre del [diseño](#personaliza-el-diseño) en minúsculas, por ejemplo `layout=fases`. Por defecto se usa `panorama`.                            |
+| `blocks`                                                                                  | Con `layout=libre`, combina hasta 12 elementos con [posición, color y movimiento](docs/estudio.md#constructor-libre).                            |
+| `period`, `year`, `goal`                                                                  | Hoy, últimos 7, 30 o 365 días o año natural. Ejemplos `period=week`, `year=2024` o `layout=objetivos&goal=1500`.                                 |
+| `from`, `to`                                                                              | Fechas ISO incluidas, hasta 366 días. Por ejemplo `from=2026-05-01&to=2026-06-30`.                                                               |
+| `mode`                                                                                    | `daily` por días o `weekly` por semanas desde el domingo.                                                                                        |
+| `starting_year`                                                                           | Primer año incluido desde 2005 hasta el año en curso. Solo para diseños clásicos y creativos sin periodo.                                        |
+| `timezone`                                                                                | Zona IANA que determina el día actual. Por defecto se usa UTC. Ejemplo `Europe/Madrid`.                                                          |
+| `exclude_days`                                                                            | En modo diario, separa con comas los días de descanso, por ejemplo `sáb,dom` o `Sat,Sun`.                                                        |
+| `theme`                                                                                   | Identificador del [catálogo](docs/themes.md). Por defecto se usa `orbita`.                                                                       |
+| `background`                                                                              | Color o degradado de dos a cinco colores con ángulo en grados, por ejemplo `45,112233,334455`.                                                   |
+| `border`, `stroke`, `ring`, `fire`                                                        | Borde, separadores, iconos principales y gráfico de actividad.                                                                                   |
+| `total_label`, `current_label`, `longest_label`                                           | Títulos del total, la racha actual y la mejor racha. Hasta 32 caracteres cada uno.                                                               |
+| `currStreakNum`, `sideNums`, `currStreakLabel`, `sideLabels`, `dates`, `excludeDaysLabel` | Colores de cifras, títulos, fechas y descansos. Usa nombres CSS o hexadecimales de 3, 4, 6 u 8 cifras. En una URL omite `#` o escribe `%23`.     |
+| `shape`                                                                                   | `square`, `wide`, `portrait`, `mini`, `banner`, `transparent` o `badge`. La insignia muestra la primera cifra visible en el orden elegido.       |
+| `card_width`, `card_height`, `border_radius`                                              | Ancho 300–1200, alto 100–500 (desde 48 en `mini` y `badge`) y radio 0–248 en píxeles. Por defecto, 495 × 195 (495 × 112 en Compacta) y radio 14. |
+| `hide_border`, `disable_animations`, `short_numbers`                                      | Usa `true` o `false` para ocultar el borde, desactivar la animación o abreviar las cifras.                                                       |
+| `hide_total_contributions`, `hide_current_streak`, `hide_longest_streak`                  | Ocultan bloques de métricas. Deja uno visible como mínimo.                                                                                       |
+| `date_format`                                                                             | Por ejemplo `d/m/Y` o `j M[ Y]`. Se omite la parte entre corchetes para el año actual. [Más detalles](docs/faq.md).                              |
 
 ## Desplegar en Vercel
 
@@ -232,6 +246,8 @@ La Action escribe un SVG con el entorno Node.js 24 de GitHub Actions. Se ejecuta
 Desde otro repositorio sustituye `./` por `alvar3zjos3/dev-readme-contributions@SHA_REVISADO` con un commit completo de 40 caracteres. La salida `steps.tarjeta.outputs.path` indica la ruta. El paso no publica ni confirma cambios por sí solo.
 
 ## Versiones del proyecto
+
+[Alcance y comprobaciones hasta la v4.0.0](docs/hoja-de-ruta.md)
 
 Abre el [historial con buscador](https://dev-readme-contributions.vercel.app/versiones) para descubrir cuándo llegó cada diseño. También puedes leer [todas las novedades](CHANGELOG.md) o consultar las [publicaciones de GitHub](https://github.com/alvar3zjos3/dev-readme-contributions/releases).
 

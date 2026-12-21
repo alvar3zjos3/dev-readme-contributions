@@ -3,7 +3,7 @@ import { decorate, families } from "./art.ts"
 import { dial, mosaic, panorama, relief, skyline } from "./charts.ts"
 import type { Icon } from "./icons.ts"
 import { motionCss } from "./motion.ts"
-import { extraLayouts, isScene, type Options } from "./options.ts"
+import { extraLayouts, isEdition, isScene, type Options } from "./options.ts"
 import { renderFeature } from "./showcase.ts"
 import type { Stats } from "./streak.ts"
 import { center, date, escapeXml, symbol, text } from "./svg.ts"
@@ -51,7 +51,7 @@ export function render(s: Stats, o: Options, previous?: string) {
     .map((c) => `${c.label}: ${c.value}, ${c.detail}`)
     .join(". ")
   const compact = o.layout === "compacta"
-  const height = (compact ? 112 : 195) + (s.excludedDays.length ? 19 : 0)
+  let height = (compact ? 112 : 195) + (s.excludedDays.length ? 19 : 0)
   const recent = period(s.recent, o, format)
   const { span, total: recentTotal } = recent
   const moving = o.animate && o.type === "svg"
@@ -237,7 +237,7 @@ export function render(s: Stats, o: Options, previous?: string) {
     if (feature.summary) desc = [desc, feature.summary].filter(Boolean).join(". ")
   }
 
-  if (!isScene(o.layout)) {
+  if (!isEdition(o.layout) && !isScene(o.layout)) {
     const name = "@" + o.user
     const when = stamp || (o.range ? `${o.range.from} – ${o.range.to}` : date(o.today, o))
     const right = (s: string) => `<g text-anchor="end">${s}</g>`
@@ -283,6 +283,91 @@ export function render(s: Stats, o: Options, previous?: string) {
     } else body = standard + body
   }
 
+  let canvasWidth = 495
+  const rest = s.excludedDays.length ? 19 : 0
+  if (o.shape === "badge" || o.shape === "mini") {
+    const badge = o.shape === "badge"
+    const visible = badge ? selected.slice(0, 1) : selected
+    desc = visible.map((m) => `${m.label}: ${m.value}, ${m.detail}`).join(". ")
+    canvasWidth = badge ? 300 : 495
+    height = (badge ? 52 : 64) + rest
+    const width = badge ? 300 : 360 / visible.length
+    body =
+      (badge ? "" : center("@" + o.user, 69, 34, p.sideLabels, 14, 122, 700)) +
+      visible
+        .map(({ i, label, value }, index) => {
+          const x = (badge ? 0 : 135) + width * index
+          return (
+            `<g class="emblema">${symbol(mark(i), x + 6, 17, hue(i), 18)}</g>` +
+            text(label, x + 28, 21, labelColor(i), 11, badge ? 165 : width - 32, 600) +
+            text(
+              format.format(value),
+              badge ? 204 : x + 28,
+              badge ? 34 : 42,
+              numberColor(i),
+              21,
+              badge ? 82 : width - 32,
+              700,
+            ) +
+            (badge ? text("@" + o.user, 28, 39, p.dates, 11, 166) : "")
+          )
+        })
+        .join("")
+    if (stamp) {
+      body += center(stamp, canvasWidth / 2, height - rest + 9, p.dates, 10, canvasWidth - 24)
+      height += 16
+    }
+  } else if (o.shape === "square" || o.shape === "portrait" || o.shape === "wide" || o.shape === "banner") {
+    const stacked = o.shape === "square" || o.shape === "portrait"
+    const portrait = o.shape === "portrait"
+    const banner = o.shape === "banner"
+    canvasWidth = stacked ? 495 : banner ? 780 : 720
+    height = (stacked ? (portrait ? 660 : 495) : 195) + rest
+    const offset = stacked ? 0 : 505,
+      top = stacked ? 216 : 15
+    const width = canvasWidth - offset
+    const step = (height - rest - top - 14) / selected.length
+    body =
+      `<g transform="translate(0 ${compact ? 41 : 0})">${body}</g>` +
+      (stacked ? line(18, 204, 477, 204) : line(501, 16, 501, 179)) +
+      selected
+        .map(({ i, label, value, detail }, j) => {
+          const x = offset + 14,
+            y = top + step * (j + 0.5)
+          const size = stacked ? 32 : 17
+          return (
+            `<rect x="${x}" y="${y - step / 2 + 3}" width="${width - 28}" height="${step - 6}" rx="9" fill="${hue(i)}" opacity=".1"/>` +
+            symbol(mark(i), x + 9, y - size / 2, hue(i), size) +
+            text(
+              label,
+              x + size + 17,
+              y - (stacked ? 5 : 3),
+              labelColor(i),
+              stacked ? 19 : 11,
+              stacked ? 244 : width - 128,
+              700,
+            ) +
+            text(
+              detail,
+              x + size + 17,
+              y + (stacked ? 21 : 13),
+              p.dates,
+              stacked ? 15 : 9,
+              stacked ? 242 : width - 128,
+            ) +
+            center(
+              format.format(value),
+              offset + width - (stacked ? 96 : 50),
+              y + (stacked ? 13 : 6),
+              numberColor(i),
+              stacked ? 36 : 18,
+              stacked ? 144 : 61,
+              700,
+            )
+          )
+        })
+        .join("")
+  }
   const excluded = o.excluded.map((n) =>
     new Intl.DateTimeFormat(o.locale, { weekday: "short", timeZone: "UTC" }).format(
       new Date(Date.UTC(2023, 0, n + 1)),
@@ -295,11 +380,11 @@ export function render(s: Stats, o: Options, previous?: string) {
       height - 11,
       p.excludeDaysLabel,
       12,
-      446,
+      canvasWidth - 44,
     )
   return `<svg xmlns="http://www.w3.org/2000/svg" width="${o.width}" height="${o.height}" role="img" aria-labelledby="titulo detalle" lang="${escapeXml(o.locale)}">
   <title id="titulo">${escapeXml(o.text.total)} · @${escapeXml(o.user)}</title><desc id="detalle">${escapeXml(stamp ? `${stamp}. ${desc}` : desc)}</desc>${style}${gradient}
-  <rect x=".5" y=".5" width="${o.width - 1}" height="${o.height - 1}" rx="${o.radius}" fill="${background}" stroke="${o.border ? p.border : "none"}"/>
-  <svg aria-hidden="true" width="100%" height="100%" viewBox="0 0 495 ${height}" font-family="${families[o.font]}">${decorate(body, o, height, moving)}</svg>
+  <rect x=".5" y=".5" width="${o.width - 1}" height="${o.height - 1}" rx="${o.radius}" fill="${o.shape === "transparent" ? "none" : background}" stroke="${o.border ? p.border : "none"}"/>
+  <svg aria-hidden="true" width="100%" height="100%" viewBox="0 0 ${canvasWidth} ${height}" font-family="${families[o.font]}">${decorate(body, o.shape === "transparent" ? { ...o, style: "base" } : o, height, moving, canvasWidth)}</svg>
 </svg>`
 }

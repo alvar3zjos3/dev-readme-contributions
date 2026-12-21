@@ -11,6 +11,22 @@ const trail = `.recorrido{animation:deslizar 5.4s ease-in-out infinite alternate
 const roofs = `.techo{animation:reflejar 3.8s ease-in-out infinite}
  @keyframes reflejar{0%,44%,100%{opacity:.22}22%{opacity:var(--power,.7)}}${trail}`
 const rules: Record<(typeof layoutIds)[number], string> = {
+  atlas: glow,
+  neon: glow,
+  vinilo: glow,
+  pasaporte: glow,
+  polaroid: glow,
+  tinta: glow,
+  nave: glow,
+  bonsai: glow,
+  futbol: glow,
+  arcade: glow,
+  "reloj-arena": glow,
+  cristal: glow,
+  periodico: glow,
+  mariposa: glow,
+  expedicion: glow,
+  museo: glow,
   universo: `.luz${sparkle}`,
   adn: glow,
   oceano: glow,

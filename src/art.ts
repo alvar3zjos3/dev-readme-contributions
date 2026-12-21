@@ -107,8 +107,9 @@ function accent(o: Options, h: number) {
       return `<g class="${o.effect === "pulse" ? "pulso" : "halo"}" fill="none" stroke="${p.ring}">${repeat(4, (i) => `<rect x="6" y="6" width="483" height="${h - 12}" rx="12" opacity="${1 / (i + 1)}" stroke-width="${1 + i * 3}"/>`)}</g>`
   }
 }
-export function decorate(body: string, o: Options, h: number, moving: boolean) {
-  const base = surface(o, h)
+export function decorate(body: string, o: Options, h: number, moving: boolean, width = 495) {
+  const fit = (s: string) => (width === 495 || !s ? s : `<g transform="scale(${width / 495} 1)">${s}</g>`)
+  const base = fit(surface(o, h))
   if (
     !moving ||
     (o.effect === "auto" && o.duration === "auto" && o.speed === "1" && o.intensity === "normal")
@@ -135,5 +136,5 @@ export function decorate(body: string, o: Options, h: number, moving: boolean) {
       },
     )
   }
-  return `<style>${effectsCss}</style><g class="${tempo} ${speed} t${o.duration} ${o.intensity}">${base}${accent(o, h)}${body}</g>`
+  return `<style>${effectsCss}</style><g class="${tempo} ${speed} t${o.duration} ${o.intensity}">${base}${fit(accent(o, h))}${body}</g>`
 }

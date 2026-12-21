@@ -1945,6 +1945,10 @@
   min-width: 0;
   font-size: 12px;
 }
+#groups button[value="autor"] {
+  grid-column: 1 / -1;
+}
+.layouts label[data-group="autor"],
 .layouts label[data-group="escenas"] {
   font-size: 11px;
   overflow-wrap: anywhere;
