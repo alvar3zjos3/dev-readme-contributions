@@ -1,8 +1,8 @@
 # Catálogo de temas
 
-En el [generador](https://dev-readme-contributions.vercel.app/generador), abre **Ver todos**. Puedes buscar por nombre o identificador y filtrar por fondo. Hay 522 temas. Si omites el parámetro, se usa Órbita. Para cambiar el tema en un enlace, añade `&theme=nube`. Se aceptan guiones bajos en lugar de guiones y se ignoran las mayúsculas.
+En el [generador](https://dev-readme-contributions.vercel.app/generador), abre **Ver todos**. Puedes buscar por nombre o identificador y filtrar por fondo. Hay 529 temas. Si omites el parámetro, se usa Órbita. Para cambiar el tema en un enlace, añade `&theme=nube`. Se aceptan guiones bajos en lugar de guiones y se ignoran las mayúsculas.
 
-El [motor de color](../src/themes.ts) combina 30 parejas de pigmentos y 17 acabados. Junto con las 12 composiciones base hay 185 fondos oscuros, 154 claros, 182 degradados y uno transparente. En este último, comprueba el contraste sobre el fondo de tu perfil.
+El [motor de color](../src/themes.ts) combina 30 parejas de pigmentos y 17 acabados. Junto con las 19 composiciones base hay 187 fondos oscuros, 156 claros, 185 degradados y uno transparente. En este último, comprueba el contraste sobre el fondo de tu perfil.
 
 Los enlaces antiguos se resuelven mediante [alias de entrada](../src/aliases.ts). Por ejemplo, la tarjeta de perfil que pide `stats-github-dark` ahora usa `zafiro-carbon` y `white` usa `zafiro-porcelana`. Los colores cambian. Busca el identificador anterior en el editor para ver su sustituto y copiar la URL actualizada.
 
@@ -19,6 +19,13 @@ Los enlaces antiguos se resuelven mediante [alias de entrada](../src/aliases.ts)
 | `pulso`                  | degradado     | `136,#170d30,#3b1237`         | `#ff9fca` | `#c89bff` |
 | `papel`                  | claro         | `#f6f9fc`                     | `#214c87` | `#a64235` |
 | `contraste`              | oscuro        | `#070712`                     | `#ffe88d` | `#97e7fd` |
+| `navidad`                | degradado     | `35,#360e20,#5a1223`          | `#ffe2a1` | `#ff98a0` |
+| `noche-de-halloween`     | oscuro        | `#1e0f25`                     | `#ffad45` | `#cb9eff` |
+| `primavera`              | claro         | `#fff2eb`                     | `#a50f56` | `#673398` |
+| `verano`                 | degradado     | `30,#0b2150,#10335c`          | `#ffe569` | `#65ddff` |
+| `otono`                  | oscuro        | `#311916`                     | `#ffb368` | `#ed9d9a` |
+| `invierno`               | claro         | `#e8f5fe`                     | `#1a4274` | `#14528b` |
+| `aniversario-de-github`  | degradado     | `135,#150e34,#352358`         | `#ffda82` | `#dc92ff` |
 | `transparente`           | transparente  | `#00000000`                   | `#7e66dd` | `#357fd8` |
 | `zafiro-carbon`          | oscuro        | `#0c121d`                     | `#81abf3` | `#8dbbf3` |
 | `zafiro-noche`           | oscuro        | `#151b35`                     | `#adcef7` | `#8eb4f4` |

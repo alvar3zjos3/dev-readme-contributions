@@ -8,7 +8,7 @@ Muestra tus contribuciones, tu racha actual y tu mejor marca en el README de tu 
 
 [![Pruebas](https://github.com/alvar3zjos3/dev-readme-contributions/actions/workflows/ci.yml/badge.svg)](https://github.com/alvar3zjos3/dev-readme-contributions/actions/workflows/ci.yml)
 [![Última publicación](https://img.shields.io/github/v/release/alvar3zjos3/dev-readme-contributions?label=publicada&color=6848ef)](https://github.com/alvar3zjos3/dev-readme-contributions/releases/latest)
-[![Versión del proyecto](https://img.shields.io/badge/versi%C3%B3n-v3.17.0-956cff)](CHANGELOG.md)
+[![Versión del proyecto](https://img.shields.io/badge/versi%C3%B3n-v3.18.0-956cff)](CHANGELOG.md)
 [![Licencia MIT en español](https://img.shields.io/badge/licencia-MIT-6848ef)](LICENCIA.md)
 
 ![Tarjeta de actividad de alvar3zjos3](docs/tarjeta.svg)
@@ -21,7 +21,7 @@ Muestra tus contribuciones, tu racha actual y tu mejor marca en el README de tu 
 
 ## Usar la tarjeta
 
-Abre el [generador](https://dev-readme-contributions.vercel.app/generador), escribe tu usuario sin arroba y elige uno de los **64 diseños** o crea el tuyo con el constructor. En **Ver todos** puedes buscar entre **522 temas**. Elige entre 76 opciones de idioma para los títulos de las métricas. El español se aplica de forma predeterminada. Prueba la tarjeta sobre fondo claro u oscuro y copia el código para tu README.
+Abre el [generador](https://dev-readme-contributions.vercel.app/generador), escribe tu usuario sin arroba y elige uno de los **64 diseños** o crea el tuyo con el constructor. En **Ver todos** puedes buscar entre **529 temas**. Elige entre 76 opciones de idioma para los títulos de las métricas. El español se aplica de forma predeterminada. Prueba la tarjeta sobre fondo claro u oscuro y copia el código para tu README.
 
 Si prefieres editar el enlace, cambia `alvar3zjos3` por tu usuario. Si alojas tu propia instancia, el generador usa el dominio que tienes abierto.
 
@@ -176,7 +176,7 @@ Cada escena adapta la firma y las métricas a la ilustración. Los intervalos se
 | [**Medallas · Lirio**](https://dev-readme-contributions.vercel.app/generador?user=alvar3zjos3&layout=medallas&theme=lirio) | [**Balance · Violeta Grafito**](https://dev-readme-contributions.vercel.app/generador?user=alvar3zjos3&layout=balance&theme=violeta-grafito) |
 | ![Insignias para las contribuciones y las dos rachas](docs/medallas.svg)                                                   | ![Comparación de dos periodos de 14 días](docs/balance.svg)                                                                                  |
 
-Las 16 tarjetas clásicas y creativas usan el historial completo de `@alvar3zjos3` hasta la fecha indicada en la portada. Puedes combinarlas con cualquiera de los [522 temas](docs/themes.md). Filtra por fondo oscuro, claro, degradado o transparente. Prueba [Iris Prisma](https://dev-readme-contributions.vercel.app/generador?user=alvar3zjos3&theme=iris-prisma) o [Zafiro Porcelana](https://dev-readme-contributions.vercel.app/generador?user=alvar3zjos3&theme=zafiro-porcelana).
+Las 16 tarjetas clásicas y creativas usan el historial completo de `@alvar3zjos3` hasta la fecha indicada en la portada. Puedes combinarlas con cualquiera de los [529 temas](docs/themes.md). Filtra por fondo oscuro, claro, degradado o transparente. Prueba [Iris Prisma](https://dev-readme-contributions.vercel.app/generador?user=alvar3zjos3&theme=iris-prisma) o [Zafiro Porcelana](https://dev-readme-contributions.vercel.app/generador?user=alvar3zjos3&theme=zafiro-porcelana).
 
 Los enlaces anteriores siguen funcionando con colores renovados. Puedes buscar el identificador antiguo en el editor para ver su equivalente. Los colores que hayas indicado manualmente tienen prioridad.
 

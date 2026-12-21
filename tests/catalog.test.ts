@@ -41,7 +41,7 @@ test("Las paletas son distintas y los textos y acentos alcanzan 4,5 a 1 sobre ca
       }
     }
   }
-  assert.equal(keys.size, 522)
+  assert.equal(keys.size, 529)
 })
 
 test("Los 443 alias se resuelven sin cadenas, colisiones ni pérdida de colores personalizados", () => {

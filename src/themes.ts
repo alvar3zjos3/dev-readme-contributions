@@ -17,7 +17,7 @@ export type Palette = {
   excludeDaysLabel: string
 }
 
-// Fondo, acento, gráfico, texto y fecha. Las doce composiciones base se dibujan a mano.
+// Fondo, acento, gráfico, texto y fecha. Las diecinueve composiciones base se dibujan a mano.
 const signatures: Record<string, Swatch> = {
   Órbita: ["32,#131329,#1d1b3d,#2b2250", "#c1adff", "#9f8cff", "#f7f5ff", "#c7c3e6"],
   Nube: ["#f3f6fe", "#354697", "#245ec0", "#141d3b", "#4a587c"],
@@ -30,6 +30,13 @@ const signatures: Record<string, Swatch> = {
   Pulso: ["136,#170d30,#3b1237", "#ff9fca", "#c89bff", "#fff0ff", "#dcbde4"],
   Papel: ["#f6f9fc", "#214c87", "#a64235", "#1b283d", "#495b73"],
   Contraste: ["#070712", "#ffe88d", "#97e7fd", "#fffdf7", "#dbe1fa"],
+  Navidad: ["35,#360e20,#5a1223", "#ffe2a1", "#ff98a0", "#fff7ef", "#fcd3be"],
+  "Noche de Halloween": ["#1e0f25", "#ffad45", "#cb9eff", "#fff4d8", "#dec6f8"],
+  Primavera: ["#fff2eb", "#a50f56", "#673398", "#331033", "#732853"],
+  Verano: ["30,#0b2150,#10335c", "#ffe569", "#65ddff", "#fffaf2", "#b5e7ff"],
+  Otoño: ["#311916", "#ffb368", "#ed9d9a", "#fff1d3", "#f1b294"],
+  Invierno: ["#e8f5fe", "#1a4274", "#14528b", "#081d34", "#364969"],
+  "Aniversario de GitHub": ["135,#150e34,#352358", "#ffda82", "#dc92ff", "#fffbec", "#e2cbfd"],
   Transparente: ["#00000000", "#7e66dd", "#357fd8", "#817faa", "#807f96"],
 }
 
