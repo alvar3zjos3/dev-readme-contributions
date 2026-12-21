@@ -385,6 +385,6 @@ export function render(s: Stats, o: Options, previous?: string) {
   return `<svg xmlns="http://www.w3.org/2000/svg" width="${o.width}" height="${o.height}" role="img" aria-labelledby="titulo detalle" lang="${escapeXml(o.locale)}">
   <title id="titulo">${escapeXml(o.text.total)} · @${escapeXml(o.user)}</title><desc id="detalle">${escapeXml(stamp ? `${stamp}. ${desc}` : desc)}</desc>${style}${gradient}
   <rect x=".5" y=".5" width="${o.width - 1}" height="${o.height - 1}" rx="${o.radius}" fill="${o.shape === "transparent" ? "none" : background}" stroke="${o.border ? p.border : "none"}"/>
-  <svg aria-hidden="true" width="100%" height="100%" viewBox="0 0 ${canvasWidth} ${height}" font-family="${families[o.font]}">${decorate(body, o.shape === "transparent" ? { ...o, style: "base" } : o, height, moving, canvasWidth)}</svg>
+  <svg aria-hidden="true" width="100%" height="100%" viewBox="0 0 ${canvasWidth} ${height}" font-family="${families[o.font]}">${decorate(body, o.shape === "transparent" ? { ...o, style: "base" } : o, height, moving, canvasWidth, !o.hidden[0] && s.totalContributions >= o.goal)}</svg>
 </svg>`
 }
