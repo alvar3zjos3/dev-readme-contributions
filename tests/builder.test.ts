@@ -1,6 +1,15 @@
 import assert from "node:assert/strict"
 import { test } from "node:test"
-import { blocks, geometry, initial, kinds, translate } from "../src/blocks.ts"
+import {
+  blocks,
+  distribute,
+  geometry,
+  initial,
+  kinds,
+  responsiveTemplate,
+  snap,
+  translate,
+} from "../src/blocks.ts"
 import { handler } from "../src/http.ts"
 import { parse } from "../src/options.ts"
 import { render } from "../src/render.ts"
@@ -137,4 +146,57 @@ test("Grupos, límites y capas ocultas con estilos seguros", () => {
     null,
   ])
     assert.throws(() => blocks(JSON.stringify([[...sample, invalid]])))
+})
+
+test("Variables dinámicas, recorte por bloque, borde y luz radial sin revelar cifras ocultas", () => {
+  const fx = [-22, "diamond", 10, 2, "abcdef", "fedcba"]
+  const item = [
+    "texto",
+    0.25,
+    0.25,
+    22,
+    3,
+    "",
+    "",
+    "{{username}} {{contributions}} {{longest_streak}} {{goal_percentage}}",
+    [90, false, "c0ffee", 0, false, false, fx],
+  ]
+  const draw = (hidden: boolean) => {
+    const o = parse(query([item], { goal: "10", hide_total_contributions: String(hidden) }), clock())
+    return render(calculate(new Map([[o.today, 5]]), o), o)
+  }
+  const card = draw(false)
+  assert.match(card, />ana 5 1 50</)
+  assert.match(card, /rotate\(-22/)
+  assert.match(card, /clip-path="url\(#c0\)"/)
+  assert.match(card, /stroke="#abcdef"/)
+  assert.match(card, /radialGradient/)
+  assert.match(draw(true), />ana — 1 —</)
+  for (const [index, bad] of [
+    [0, 181],
+    [1, "url(x)"],
+    [2, 41],
+    [3, -1],
+    [4, "red"],
+    [5, "javascript:"],
+  ] as const) {
+    const copy = structuredClone(fx)
+    copy[index] = bad
+    assert.throws(() =>
+      blocks(JSON.stringify([[...item.slice(0, 8), [100, false, "", 0, false, false, copy]]])),
+    )
+  }
+})
+test("Plantillas adaptables, guías inteligentes y separación uniforme", () => {
+  const list = responsiveTemplate(true).slice(2, 5)
+  assert.notDeepEqual(responsiveTemplate(true), responsiveTemplate(false))
+  for (const b of list) b[3] = 3
+  assert.equal(distribute(list, 1), true)
+  assert.deepEqual(
+    list.map((b) => b[1]),
+    [0, 8, 16],
+  )
+  assert.equal(snap(list, list[0], 1, 7.9), 8)
+  assert.equal(distribute(list.slice(0, 2), 1), false)
+  assert.doesNotThrow(() => blocks(JSON.stringify(responsiveTemplate(true))))
 })

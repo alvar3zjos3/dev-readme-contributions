@@ -3353,3 +3353,80 @@
     }
   }
 }
+
+@layer constructor {
+  .precision {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 14px;
+    align-items: center;
+    margin-block: 8px;
+  }
+  .precision button {
+    font-size: 12px;
+    min-height: 38px;
+  }
+  #marquee[aria-pressed="true"] {
+    color: var(--ink);
+    background: #514087;
+    border-radius: 8px;
+    padding: 6px;
+  }
+  .studio-options {
+    margin-block: 10px;
+    padding-block: 10px;
+    border-block: 1px solid var(--border);
+    min-width: 0;
+  }
+  .studio-options summary {
+    font-weight: 650;
+    font-size: 13px;
+    cursor: pointer;
+  }
+  .formats {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+    margin-block: 12px;
+    max-width: 100%;
+  }
+  .formats figure {
+    min-width: 0;
+    margin: 0;
+    font-size: 11px;
+    text-align: center;
+    flex: 320 1 0%;
+  }
+  .formats figure:nth-child(2) {
+    flex-grow: 495;
+  }
+  .formats figure:last-child {
+    flex-grow: 720;
+  }
+  .formats img {
+    display: block;
+    width: 100%;
+    margin-top: 5px;
+  }
+  #handles rect.area {
+    fill: #9172ff30;
+    stroke: #d6c6ff;
+    stroke-width: 1.5;
+    pointer-events: none;
+  }
+  @media (max-width: 600px) {
+    .formats {
+      flex-direction: column;
+      align-items: start;
+    }
+    .formats figure {
+      width: 44%;
+    }
+    .formats figure:nth-child(2) {
+      width: 68%;
+    }
+    .formats figure:last-child {
+      width: 100%;
+    }
+  }
+}

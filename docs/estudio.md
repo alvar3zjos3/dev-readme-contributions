@@ -135,7 +135,7 @@ Abre [el lienzo](https://dev-readme-contributions.vercel.app/generador?user=alva
 
 1. Puedes partir de la plantilla o elegir **Lienzo vacío**. Pulsa un elemento para añadirlo o arrástralo desde el panel de elementos. Se admiten 12 bloques, con un máximo de dos calendarios.
 2. Para mover el bloque, arrástralo en el lienzo o selecciónalo en **Capas** y edita su columna y su fila. Con el foco en el lienzo, usa las flechas para mover y Mayús con flechas para redimensionar. Las coordenadas visibles empiezan en 1.
-3. En **Propiedades**, ajusta el tamaño, escribe hasta 32 caracteres o elige un icono. Cada bloque admite color propio, latido, brillo o flotación. **Al fondo** y **Al frente** permiten superponer paneles, gráficos y textos. Usa **Deshacer** para recuperar lo eliminado durante la sesión.
+3. En **Propiedades**, ajusta el tamaño, escribe hasta 32 caracteres o elige un icono. Un bloque de texto que contenga una variable admite hasta 100 caracteres. Cada bloque admite color propio, latido, brillo o flotación. **Al fondo** y **Al frente** permiten superponer paneles, gráficos y textos. Usa **Deshacer** para recuperar lo eliminado durante la sesión.
 4. Pulsa **Listo** para volver al editor. Elige el tema, la meta, la tipografía, el fondo y el periodo. Puedes reabrir el lienzo, guardar la composición en la biblioteca, descargarla o copiar su enlace editable. El texto y el nombre de usuario forman parte del enlace. Evita incluir datos privados.
 
 El calendario se lee por semanas de lunes a domingo. El gráfico acumula aportes en hasta 48 bloques cronológicos de tamaño similar. La insignia sin texto propio muestra los logros desbloqueados sobre cinco. Los indicadores y la barra de meta se recalculan al consultar la tarjeta. «Ocultar total y gráfico» retira los bloques de total, calendario, gráfico y objetivo. Las etiquetas personalizadas son texto plano.
@@ -145,6 +145,14 @@ El calendario se lee por semanas de lunes a domingo. El gráfico acumula aportes
 Amplía el lienzo con dos dedos o con los botones de escala. Arrastra el espacio vacío para desplazarte. Pulsa el porcentaje para volver al 100 %. **Pantalla completa** expande el editor. Arrastra una esquina de la selección para ajustar el tamaño. Las guías aparecen cuando coinciden los centros o bordes. Los botones de centrado respetan la cuadrícula.
 
 Asigna el mismo grupo A, B, C o D a varias capas para moverlas juntas. Un grupo se detiene al llegar a un borde o si una capa está bloqueada. Puedes ocultar un elemento y recuperarlo desde **Capas**. El texto de un bloque oculto sigue en el enlace. Con el foco en el lienzo, usa Ctrl o ⌘ con D para duplicar, Z para deshacer y Mayús + Z para rehacer. Supr elimina la selección.
+
+**Edición de precisión.** Usa Alt con las flechas para desplazar un cuarto de celda. Durante el arrastre las guías atraen bordes y centros cercanos. Mantén Alt para desactivar el ajuste. Activa **Seleccionar área** y arrastra sobre las capas. Puedes moverlas juntas o repartir el espacio entre al menos tres bloques. Los bloqueados y ocultos se excluyen.
+
+**Forma y acabado** permite girar de −180° a 180°, recortar hasta un 40 % por lado, aplicar una máscara, añadir un borde y superponer luz radial al degradado lineal. La plantilla adaptable elige una distribución según el ancho disponible y el formato. En **Componentes y vista previa** puedes guardar hasta 24 selecciones y ver las proporciones relativas de 320, 495 y 720 píxeles en paralelo. Se ajustan al espacio disponible.
+
+En un bloque de texto puedes escribir `Hola, soy {{username}}`, `Este año he realizado {{contributions}} contribuciones.`, `Mi mejor racha es de {{longest_streak}} días.` o `He completado el {{goal_percentage}} % de mi objetivo.`. Los datos corresponden al periodo elegido. Elige el año natural y el modo diario para estos ejemplos. Una métrica oculta se muestra con una raya.
+
+**Guardar y recuperar** conserva hasta 60 estados del borrador en este navegador. Al recuperar el borrador se recuperan sus cambios si el estado coincide. Borrar el borrador elimina ese historial. Descarga el proyecto completo si deseas mover también el historial y los componentes. **Importar JSON** valida el archivo antes de sustituir el historial y combinar las bibliotecas. El JSON simple sigue siendo compatible.
 
 Cada bloque acepta un noveno campo opcional. Por ejemplo, `[80,true,"ffb5a3",1,false,false]` indica 80 % de opacidad, sombra, segundo color del degradado, grupo A, sin bloqueo y visible. Las composiciones anteriores siguen siendo válidas.
 

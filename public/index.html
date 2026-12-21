@@ -128,6 +128,7 @@
 <label>Mis diseños<select id="presets"><option value="">Biblioteca vacía</option></select></label>
 <div class="row"><button id="recover" class="link" type="button">Cargar diseño</button><button id="erase" class="link" type="button">Eliminar diseño</button></div><output id="stored"></output></div>
 <p>Guarda los ajustes y el nombre de usuario en un archivo JSON local.</p>
+<p>El proyecto completo incluye usuario, ajustes, historial y componentes. Revísalo antes de compartirlo.</p><button id="export-project" class="link" type="button">Descargar proyecto completo</button>
 <div class="row transfers"><button type="button" class="repo" id="export"><!-- i:descarga -->Exportar JSON</button><button type="button" class="repo" id="import">Importar JSON</button></div>
 <input hidden id="file" type="file" accept=".json,application/json"><p id="file-info" role="status"></p></details>
 <div class="draft-actions"><output id="draft-status"></output><button type="button" class="link" id="forget">Borrar borrador</button></div>
@@ -198,20 +199,34 @@
 <div class="row"><h2 id="builder-title"><!-- i:ajustes -->Constructor de tarjetas</h2><button class="square close" type="button" aria-label="Cerrar constructor">×</button></div>
 <div class="row build-actions"><div><button id="blank" class="link" type="button">Lienzo vacío</button><button id="template" class="link" type="button">Plantilla</button></div><div><button id="step-back" class="link" type="button">Deshacer</button><button id="step-next" class="link" type="button">Rehacer</button></div></div>
 <div class="workbench">
-<section><h3>Elementos <span class="swipe">Desliza para ver más →</span></h3><div id="pieces"></div><p>Arrastra los bloques o sus esquinas. Las flechas mueven y Mayús con flechas ajusta el tamaño. Usa dos dedos para ampliar.</p></section>
+<section><h3>Elementos <span class="swipe">Desliza para ver más →</span></h3><div id="pieces"></div><p>Arrastra los bloques o sus esquinas. Las flechas mueven y Mayús con flechas ajusta el tamaño. Alt y flechas ajustan un cuarto de celda. Usa dos dedos para ampliar.</p></section>
 <div class="desk">
 <div class="canvas-bar"><button type="button" class="link" id="zoom-out" aria-label="Alejar lienzo">−</button><button type="button" class="link" id="zoom-reset" title="Restablecer escala">100 %</button><button type="button" class="link" id="zoom-in" aria-label="Ampliar lienzo">+</button><button type="button" class="link" id="full-board" aria-pressed="false">Pantalla completa</button></div>
 <div id="board-scroll"><div id="drawing"><img id="scene" alt="Tarjeta en edición" hidden><svg id="handles" viewBox="0 0 495 195" role="application" aria-label="Mover el bloque con las flechas, cambiar el tamaño con Mayús y flechas"></svg></div></div>
 <div class="row"><output id="build-status"></output><span>24 × 8</span></div>
+<div class="precision"><button type="button" class="link" id="marquee" aria-pressed="false">Seleccionar área</button><button type="button" class="link" id="space-x">Distribuir ↔</button><button type="button" class="link" id="space-y">Distribuir ↕</button><button type="button" class="link" id="adapt-blocks">Plantilla adaptable</button></div>
+<details class="studio-options"><summary>Componentes y vista previa</summary>
+<p>Guarda el bloque actual o la selección para reutilizarlos en otro diseño. Los componentes se conservan en este dispositivo.</p>
+<div class="precision"><button type="button" class="link" id="part-save">Guardar componente</button><button type="button" class="link" id="part-add">Insertar</button><button type="button" class="link" id="part-remove">Quitar de la biblioteca</button></div>
+<label>Componentes<select id="block-parts"></select></label>
+<div class="formats"><figure>320 px<img id="small-preview" alt="Vista móvil" width="320" hidden></figure><figure>495 px<img id="normal-preview" alt="Vista de perfil" width="495" hidden></figure><figure>720 px<img id="large-preview" alt="Vista ampliada" width="720" hidden></figure></div></details>
 <label>Capas<select id="layers"></select></label>
 <div class="layer-bar"><button type="button" id="duplicate" class="link">Duplicar</button><button type="button" id="visibility" class="link">Ocultar</button><button type="button" id="lock" class="link">Bloquear</button><button type="button" id="center-x" class="link">Centrar ↔</button><button type="button" id="center-y" class="link">Centrar ↕</button></div>
 <div class="row build-actions"><button type="button" id="lower" class="link">Al fondo</button><button type="button" id="raise" class="link">Al frente</button><button type="button" id="remove-block" class="link">Eliminar</button></div>
 </div>
 <fieldset id="properties"><legend>Propiedades</legend>
-<label id="write-label">Texto<input id="caption" maxlength="32" placeholder="Predeterminado"></label>
+<label id="write-label">Texto<input id="caption" maxlength="100" placeholder="Predeterminado"></label>
+<label id="insert-variable">Insertar variable<select id="variable"><option value="">Elige una variable</option><option value="username">Usuario</option><option value="contributions">Contribuciones</option><option value="longest_streak">Mejor racha</option><option value="goal_percentage">Porcentaje de meta</option></select></label>
 <label hidden id="icon-label">Símbolo<select id="symbol"></select></label>
 <div class="pair"><label>Columna<input id="bx" type="number" min="1" max="24"></label><label>Fila<input id="by" type="number" min="1" max="8"></label>
 <label>Ancho<input id="bw" type="number" min="1" max="24"></label><label>Alto<input id="bh" type="number" min="1" max="8"></label></div>
+<details class="studio-options"><summary>Forma y acabado</summary>
+<label>Giro en grados<input type="number" min="-180" max="180" id="block-turn"></label>
+<label>Máscara<select id="mask"><option value="rect">Rectangular</option><option value="round">Redondeada</option><option value="ellipse">Elipse</option><option value="diamond">Rombo</option></select></label>
+<label>Recorte por lado (%)<input type="number" min="0" max="40" id="crop"></label>
+<label>Grosor del borde<input type="number" min="0" max="6" id="line-width"></label>
+<label>Color del borde<input type="color" id="outline-color"></label>
+<label class="row"><input type="checkbox" id="shine">Degradado radial sobre el bloque</label><label>Color de la luz<input type="color" id="light-color" value="#f8cfff"></label></details>
 <label>Movimiento<select id="move"><option value="">Ninguno</option><option value="latido">Latido</option><option value="brillo">Brillo</option><option value="flotar">Flotar</option></select></label>
 <div class="row"><label>Color<input type="color" id="paint" value="#b6a3ff"></label><button type="button" class="link" id="auto-tone">Usar tema</button></div>
 <label>Grupo de movimiento<select id="group-layer"><option value="0">Sin grupo</option><option value="1">A</option><option value="2">B</option><option value="3">C</option><option value="4">D</option></select></label>

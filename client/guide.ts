@@ -101,6 +101,7 @@ export function guide(form: HTMLFormElement, editor: ReturnType<typeof studio>) 
   button("forget").onclick = () => {
     try {
       localStorage.removeItem(name)
+      editor.forgetHistory()
     } catch {
       notice.textContent = "No se pudo borrar el borrador."
       return

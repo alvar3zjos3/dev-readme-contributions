@@ -28,7 +28,10 @@ export const symbols = [
 ] as const
 export type Kind = keyof typeof kinds
 // Opacidad, sombra, segundo color, grupo, bloqueo y visibilidad.
-export type Layer = [number, boolean, string, number, boolean, boolean]
+// Giro, máscara, recorte porcentual, grosor, borde y luz de la segunda capa.
+export type Finish = [number, "rect" | "round" | "ellipse" | "diamond", number, number, string, string]
+export const finish = (b: Block): Finish => b[8]?.[6] ?? [0, "rect", 0, 0, "bcafff", ""]
+export type Layer = [number, boolean, string, number, boolean, boolean, Finish?]
 export type Block = [Kind, number, number, number, number, string, string, string, Layer?]
 export const layer = (b: Block): Layer => b[8] ?? [100, false, "", 0, false, false]
 export function translate(list: Block[], active: Block, x: number, y: number) {
@@ -66,7 +69,28 @@ export function blocks(raw: string): Block[] {
     if (!Array.isArray(block) || (block.length !== 8 && block.length !== 9)) throw new Error()
     if (block.length === 9) {
       const style = block[8]
-      if (!Array.isArray(style) || style.length !== 6) throw new Error()
+      if (!Array.isArray(style) || ![6, 7].includes(style.length)) throw new Error()
+      if (style.length === 7) {
+        const fx = style[6]
+        if (!Array.isArray(fx) || fx.length !== 6) throw new Error()
+        const [turn, shape, clip, width, stroke, light] = fx
+        if (
+          !Number.isInteger(turn) ||
+          Math.abs(turn) > 180 ||
+          !["rect", "round", "ellipse", "diamond"].includes(shape) ||
+          !Number.isInteger(clip) ||
+          clip < 0 ||
+          clip > 40 ||
+          !Number.isInteger(width) ||
+          width < 0 ||
+          width > 6 ||
+          typeof stroke !== "string" ||
+          !/^([a-fA-F0-9]{6})$/.test(stroke) ||
+          typeof light !== "string" ||
+          !/^([a-fA-F0-9]{6})?$/.test(light)
+        )
+          throw new Error()
+      }
       const [alpha, shadow, second, group, locked, hidden] = style
       if (
         !Number.isInteger(alpha) ||
@@ -85,7 +109,7 @@ export function blocks(raw: string): Block[] {
     if (
       typeof kind !== "string" ||
       !Object.hasOwn(kinds, kind) ||
-      ![x, y, w, h].every(Number.isInteger) ||
+      ![x, y, w, h].every((n) => typeof n === "number" && Number.isInteger(n * 4)) ||
       x < 0 ||
       y < 0 ||
       w < 1 ||
@@ -96,7 +120,14 @@ export function blocks(raw: string): Block[] {
       !/^([a-fA-F0-9]{6})?$/.test(tone) ||
       !["", "latido", "brillo", "flotar"].includes(motion) ||
       typeof caption !== "string" ||
-      (caption !== "" && !validTitle(caption)) ||
+      (caption !== "" &&
+        !validTitle(caption) &&
+        !(
+          kind === "texto" &&
+          caption.length <= 100 &&
+          /\{\{(username|contributions|longest_streak|goal_percentage)\}\}/.test(caption) &&
+          !/[\p{Cc}\p{Cs}\p{Bidi_Control}\uFFFE\uFFFF]/u.test(caption)
+        )) ||
       (kind === "icono" && !symbols.some((s) => s === caption))
     )
       throw new Error()
@@ -106,4 +137,44 @@ export function blocks(raw: string): Block[] {
 }
 export function geometry([, x, y, w, h]: Block) {
   return { x: 18 + x * 19.125, y: 41 + y * 18, w: w * 19.125 - 3, h: h * 18 - 3 }
+}
+
+export const quarter = (n: number) => Math.round(n * 4) / 4
+// Conserva las capas exteriores y reparte el espacio libre. Las capas fijas no se desplazan.
+export function distribute(items: Block[], axis: 1 | 2) {
+  const ordered = items.filter((b) => !layer(b)[4] && !layer(b)[5]).sort((a, b) => a[axis] - b[axis])
+  const last = ordered.at(-1),
+    size = axis === 1 ? 3 : 4
+  if (!last || ordered.length < 3) return false
+  let p = ordered[0][axis]
+  const gap = (last[axis] + last[size] - p - ordered.reduce((n, b) => n + b[size], 0)) / (ordered.length - 1)
+  if (gap < 0) return false
+  for (const b of ordered) {
+    b[axis] = quarter(p)
+    p += b[size] + gap
+  }
+  return true
+}
+export function snap(list: Block[], b: Block, axis: 1 | 2, pos: number) {
+  const size = axis === 1 ? 3 : 4
+  const anchors = (n: number, w: number) => [n, n + w / 2, n + w]
+  const marks = [
+    ...anchors(0, axis === 1 ? 24 : 8),
+    ...list.filter((v) => v !== b && !layer(v)[5]).flatMap((v) => anchors(v[axis], v[size])),
+  ]
+  const candidates = anchors(pos, b[size]).flatMap((v) => marks.map((m) => m - v))
+  const offset = candidates.reduce((a, v) => (Math.abs(a) <= Math.abs(v) ? a : v))
+  return quarter(pos + (Math.abs(offset) < 0.22 ? offset : 0))
+}
+export function responsiveTemplate(tall: boolean): Block[] {
+  return tall
+    ? [
+        ["texto", 0, 0, 24, 1.5, "", "", "Hola, soy {{username}}"],
+        ["grafico", 0, 1.5, 24, 3, "", "brillo", ""],
+        ["total", 0, 4.5, 8, 2, "", "", ""],
+        ["racha", 8, 4.5, 8, 2, "", "", ""],
+        ["mejor", 16, 4.5, 8, 2, "", "", ""],
+        ["meta", 0, 6.5, 24, 1.5, "", "", "{{goal_percentage}} %"],
+      ]
+    : structuredClone(initial)
 }
