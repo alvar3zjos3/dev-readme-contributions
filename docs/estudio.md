@@ -207,6 +207,12 @@ Elige **Escenas** para ver estas 16 composiciones. Cuando una ilustración combi
 
 En **Puntos y niveles** puedes cambiar `xp_per` (1 a 100 por aporte), `xp_active` (0 a 500 por día activo) y `level_step` (1 a 10 000, por defecto 100). El nivel siguiente requiere tantos puntos como la base multiplicada por el cuadrado del nivel actual. La [tarjeta Logros](https://dev-readme-contributions.vercel.app/api/v1/card?user=alvar3zjos3&layout=logros&period=year&xp_per=2&goal=1000) usa solo el periodo visible. Las cinco insignias señalan el primer aporte, 7 días activos, 100 aportes, 30 días activos y la meta de aportes.
 
+En **Análisis histórico y comparación** se puede fijar la misión de aportes y días activos de la semana en curso desde el lunes UTC. Si eliges dos cuentas públicas distintas se suman sus aportes semanales para la meta de equipo. Una contribución de cada cuenta al mismo proyecto cuenta para ambas. El resultado depende de la actividad que GitHub haga visible. Los objetivos se calculan al consultar y no conceden permisos ni publican cambios.
+
+Las temporadas muestran el nivel de cada año por separado. Los rangos empiezan en Aprendiz (1), Explorador (10), Constructor (20), Especialista (30), Arquitecto (40), Maestro (50), Leyenda (75) y Élite (100). Indican actividad y constancia con tu configuración de puntos. No califican la calidad del código ni la experiencia profesional.
+
+La colección enlaza las tarjetas `award=estreno`, `semana`, `mes`, `centena`, `constancia` y `milenio` por 1, 7, 30, 100, 365 y 1000 días activos acumulados, además de `objetivo` para la meta del año. Por ejemplo, [trofeo de cien días](https://dev-readme-contributions.vercel.app/api/v2/card?user=alvar3zjos3&award=centena). Admite `theme`, `goal` y `type=png`. Las fechas se reconstruyen con el calendario disponible y pueden variar al editar la actividad. La rareza es una categoría del diseño.
+
 El análisis histórico calcula el nivel durante toda la vida del perfil. Desde el primer día de cada mes en UTC, `insights.challenges` cuenta aportes y días activos. Ajusta `monthly_goal` (1 a mil millones, 100 por defecto) y `active_goal` (1 a 31, 15 por defecto). Este último se limita a la duración real del mes. Los trofeos se obtienen al superar el mejor mes previo en aportes, días activos o días consecutivos dentro del mes, en ese orden. Un empate o la falta de una marca previa dejan el trofeo pendiente.
 
 ## Galería de la comunidad

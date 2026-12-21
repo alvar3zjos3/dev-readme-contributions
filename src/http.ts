@@ -5,6 +5,7 @@ import { insights } from "./analysis.ts"
 import { archive } from "./archive.ts"
 import { effectsCss } from "./art.ts"
 import { fetchCalendar } from "./github.ts"
+import { awardCard, journey } from "./journey.ts"
 import { motionCss } from "./motion.ts"
 import { monitor, sharedQuota } from "./operations.ts"
 import { authorize, Failure, layoutIds, type Options, parse } from "./options.ts"
@@ -290,7 +291,9 @@ export function handler(config: Config) {
           }),
         )
       }
-      const svg = o.type === "json" ? "" : render(stats, o)
+      const trophy = o.award ? journey(calendar, o.today, o.goal) : undefined
+      const draw = (stamp?: string) => (trophy ? awardCard(trophy, o, stamp) : render(stats, o, stamp))
+      const svg = o.type === "json" ? "" : draw()
       const data = o.insights ? { ...stats, insights: insights(calendar, o.today, o.goal, o.scoring) } : stats
       const asJson = (stamp?: string) =>
         JSON.stringify(
@@ -325,7 +328,7 @@ export function handler(config: Config) {
       res.setHeader("X-Data-Status", "actual")
       forget(key)
       // Marcamos el respaldo sin alterar la representación actual ni su ETag.
-      const saved = dashboard ? asJson(synced) : o.type === "json" ? body : render(stats, o, synced)
+      const saved = dashboard ? asJson(synced) : o.type === "json" ? body : draw(synced)
       backup.set(key, { body: saved, type, synced })
       bytes += Buffer.byteLength(saved)
       while (backup.size > 64 || bytes > 8 * 1024 * 1024) {

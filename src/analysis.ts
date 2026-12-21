@@ -1,4 +1,5 @@
 import { forecast } from "./forecast.ts"
+import { journey, levels, titleFor } from "./journey.ts"
 import type { Calendar } from "./streak.ts"
 
 export const periods = ["all", "day", "week", "month", "365", "year"] as const
@@ -205,6 +206,7 @@ export function insights(calendar: Calendar, today: string, goal: number, scorin
   )
   const classified = types.reduce((a, b) => a + b, 0)
 
+  const profile = rank(contributions, active, scoring)
   const best = annual.reduce((a, b) => (a.peak >= b.peak ? a : b))
   const month = annual.flatMap((a) => a.months).reduce((a, b) => (a.total >= b.total ? a : b))
   return {
@@ -229,7 +231,14 @@ export function insights(calendar: Calendar, today: string, goal: number, scorin
     bestMonth: active ? month.key : null,
     monthTotal: month.total,
     bestYear: active ? annual.reduce((a, b) => (a.total >= b.total ? a : b)).year : null,
-    ...rank(contributions, active, scoring),
+    ...profile,
+    title: titleFor(profile.level),
+    tree: levels.map((n) => ({ level: n, title: titleFor(n), reached: profile.level >= n })),
+    activity: journey(calendar, today, goal),
+    seasons: annual.map((a) => {
+      const score = rank(a.total, a.active, scoring)
+      return { year: a.year, total: a.total, active: a.active, ...score, title: titleFor(score.level) }
+    }),
     challenges: challenges(
       annual.flatMap((y) => y.months),
       scoring,

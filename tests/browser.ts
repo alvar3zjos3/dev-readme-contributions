@@ -404,6 +404,8 @@ test("Estudio anual, configuración local, versión y estado del servicio en mó
   await page.locator("#analyze").click()
   await page.getByText("@luz · Nivel", { exact: false }).waitFor()
   assert.equal(await page.locator("#charts tbody tr").count(), 8)
+  await page.getByText("Meta del equipo", { exact: false }).waitFor()
+  assert.equal(await page.locator("#charts a[href*='award=']").count(), 14)
   assert.equal(await page.locator("#charts").getByText("Informe personal", { exact: true }).count(), 2)
   await page.locator("#charts summary").filter({ hasText: "Comparación trimestral" }).first().click()
   assert.match(await page.locator("#charts details[open]").first().innerText(), /diferencia diaria/)

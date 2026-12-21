@@ -13,6 +13,52 @@ function overview(user: string, s: Summary) {
   add("h3", `@${user} · Nivel ${s.level}`)
   add("p", `${s.xp} puntos · Faltan ${s.next} para subir de nivel`)
   if (s.analysis) report(card, s.analysis)
+  if (s.activity) {
+    const { activity: a } = s
+    add("h4", "Misiones desde el lunes " + a.monday)
+    const lines = [
+      ["Aportes", a.week, "week-count"],
+      ["Días activos", a.days, "week-active"],
+    ] as const
+    for (const [label, value, id] of lines) {
+      const target = field(id).valueAsNumber
+      add("p", `${label} · ${value} / ${target}${value >= target ? " · Completada" : ""}`)
+    }
+    function drawer(name: string) {
+      const node = document.createElement("details")
+      node.className = "period-list"
+      const summary = document.createElement("summary")
+      summary.textContent = name
+      node.append(summary)
+      card.append(node)
+      return node
+    }
+    const progress = drawer("Progresión · " + s.title)
+    const tree = document.createElement("ol")
+    for (const entry of s.tree) {
+      const n = document.createElement("li")
+      n.textContent = `${entry.level} · ${entry.title} · ${entry.reached ? "Alcanzado" : "Pendiente"}`
+      tree.append(n)
+    }
+    progress.append(tree)
+    const seasons = drawer("Temporadas anuales")
+    for (const season of s.seasons.toReversed()) {
+      const item = document.createElement("p")
+      item.textContent = `${season.year} · ${season.title} · Nivel ${season.level} · ${season.xp} puntos · ${season.total} aportes`
+      seasons.append(item)
+    }
+    const collection = drawer("Colección de trofeos")
+    for (const item of a.collection.toSorted((a, b) => (b.unlock ?? "").localeCompare(a.unlock ?? ""))) {
+      const p = document.createElement("p")
+      const link = document.createElement("a")
+      link.href = "/api/v2/card?" + new URLSearchParams({ user, award: item.id, goal: String(s.goal) })
+      link.textContent = item.label
+      link.target = "_blank"
+      link.rel = "noopener noreferrer"
+      p.append(link, ` · ${item.rarity} · ${item.unlock ?? "En progreso"} · ${item.value} / ${item.goal}`)
+      collection.append(p)
+    }
+  }
   function meter(label: string, value: number, goal: number, won: boolean) {
     const tag = add("label", `${label} · ${value} / ${goal}${won ? " · ¡Conseguido!" : ""}`)
     const bar = document.createElement("progress")
@@ -130,11 +176,14 @@ export function comparison(login: HTMLInputElement) {
     field("monthly_goal"),
     field("active_goal"),
   ]
-  for (const input of [goal, other, ...rules]) input.addEventListener("input", reset)
+  const targets = ["week-count", "week-active", "team-count"].map(field)
+  for (const input of [goal, other, ...targets, ...rules]) input.addEventListener("input", reset)
   go.onclick = async () => {
     const users = [login.value.trim(), other.value.trim()].filter(Boolean)
     if (
       !login.value.trim() ||
+      new Set(users.map((u) => u.toLowerCase())).size !== users.length ||
+      targets.some((n) => !n.value || !n.checkValidity()) ||
       !goal.value ||
       !goal.validity.valid ||
       rules.some((field) => !field.validity.valid || !(field.value || field.placeholder)) ||
@@ -165,6 +214,21 @@ export function comparison(login: HTMLInputElement) {
       )
       signal.throwIfAborted()
       charts.replaceChildren(...profiles.map(({ user, info }) => overview(user, info)), table(profiles))
+      if (profiles.length === 2 && profiles.every((p) => p.info.activity)) {
+        const team = document.createElement("section")
+        const total = profiles.reduce((sum, p) => sum + p.info.activity.week, 0)
+        const target = field("team-count").valueAsNumber
+        const title = document.createElement("h3")
+        title.textContent = `Meta del equipo · ${total} / ${target}${total >= target ? " · Conseguida" : ""}`
+        const details = document.createElement("p")
+        details.textContent = profiles.map((p) => `@${p.user} · ${p.info.activity.week} aportes`).join(" + ")
+        const progress = document.createElement("progress")
+        progress.setAttribute("aria-label", "Progreso semanal de equipo")
+        progress.max = target
+        progress.value = Math.min(total, target)
+        team.append(title, details, progress)
+        charts.prepend(team)
+      }
       status.textContent =
         "Datos en UTC. Las categorías de GitHub pueden diferir del total. La estimación supone un ritmo constante."
     } catch {
