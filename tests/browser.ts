@@ -100,7 +100,7 @@ test("Generador en Chromium, sin credenciales ni datos de prueba en producción"
   await page.locator("#browse").click()
   assert.equal(await page.locator("#choices button").count(), 529)
   await page.locator("#source").selectOption("degradado")
-  assert.equal(await page.locator("#choices button").count(), 182)
+  assert.equal(await page.locator("#choices button").count(), 185)
   await page.locator("#search").fill("Ópalo_aurora")
   assert.equal(await page.locator("#choices button").textContent(), "Ópalo Aurora")
   await page.locator("#search").fill("sin_resultados")
