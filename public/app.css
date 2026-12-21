@@ -3451,3 +3451,41 @@
     font-variant-numeric: tabular-nums;
   }
 }
+
+@layer analysis {
+  .history-view {
+    margin-block: 14px;
+    min-width: 0;
+  }
+  .history-view summary {
+    font-weight: 700;
+    color: var(--accent);
+    cursor: pointer;
+  }
+  .history-view canvas,
+  .history-view img {
+    width: 100%;
+    display: block;
+    border-radius: 12px;
+    background: #101425;
+  }
+  .history-view canvas {
+    touch-action: none;
+    cursor: grab;
+  }
+  .history-view input[type="range"] {
+    width: 100%;
+    padding: 0;
+  }
+  .history-view .precision a,
+  .history-view .precision button {
+    font-size: 13px;
+    font-weight: 650;
+  }
+  .history-view output {
+    display: block;
+    font-variant-numeric: tabular-nums;
+    margin-block: 10px;
+    font-size: 13px;
+  }
+}

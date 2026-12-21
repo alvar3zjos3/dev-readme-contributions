@@ -13,6 +13,29 @@ function overview(user: string, s: Summary) {
   add("h3", `@${user} · Nivel ${s.level}`)
   add("p", `${s.xp} puntos · Faltan ${s.next} para subir de nivel`)
   if (s.analysis) report(card, s.analysis)
+  if (s.timeline) {
+    const box = document.createElement("details")
+    box.className = "history-view"
+    const summary = document.createElement("summary")
+    summary.textContent = "Historia y explorador 3D"
+    box.append(summary)
+    let loaded = false
+    box.ontoggle = async () => {
+      if (!box.open) {
+        box.dispatchEvent(new Event("pause-space"))
+        return
+      }
+      if (loaded) return
+      loaded = true
+      try {
+        const { explore } = await import("./space.js")
+        if (box.isConnected) explore(box, user, s.timeline)
+      } catch {
+        box.append("No se pudo cargar el explorador. Vuelve a analizar el perfil.")
+      }
+    }
+    card.append(box)
+  }
   if (s.activity) {
     const { activity: a } = s
     add("h4", "Misiones desde el lunes " + a.monday)

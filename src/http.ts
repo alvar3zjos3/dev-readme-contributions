@@ -4,6 +4,7 @@ import type { IncomingMessage, ServerResponse } from "node:http"
 import { insights } from "./analysis.ts"
 import { archive } from "./archive.ts"
 import { effectsCss } from "./art.ts"
+import { archiveCard } from "./chronos.ts"
 import { fetchCalendar } from "./github.ts"
 import { awardCard, journey } from "./journey.ts"
 import { motionCss } from "./motion.ts"
@@ -86,7 +87,14 @@ export function handler(config: Config) {
   async function live(o: Options, editing: boolean) {
     if (until > Date.now())
       throw new Failure(429, "Límite de GitHub alcanzado.", Math.ceil((until - Date.now()) / 1000))
-    const key = [o.user, o.insights, o.start, o.today, o.range?.previousFrom.slice(0, 4)].join(":")
+    const key = [
+      o.user,
+      o.insights,
+      o.archive !== "off",
+      o.start,
+      o.today,
+      o.range?.previousFrom.slice(0, 4),
+    ].join(":")
     let task = pending.get(key)
     const first = Number(o.range?.previousFrom.slice(0, 4) ?? o.start ?? 0)
     if (task) joined++
@@ -292,7 +300,12 @@ export function handler(config: Config) {
         )
       }
       const trophy = o.award ? journey(calendar, o.today, o.goal) : undefined
-      const draw = (stamp?: string) => (trophy ? awardCard(trophy, o, stamp) : render(stats, o, stamp))
+      const draw = (stamp?: string) =>
+        o.archive !== "off"
+          ? archiveCard(calendar, o, stamp)
+          : trophy
+            ? awardCard(trophy, o, stamp)
+            : render(stats, o, stamp)
       const svg = o.type === "json" ? "" : draw()
       const data = o.insights ? { ...stats, insights: insights(calendar, o.today, o.goal, o.scoring) } : stats
       const asJson = (stamp?: string) =>
