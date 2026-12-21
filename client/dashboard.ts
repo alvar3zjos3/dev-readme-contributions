@@ -549,6 +549,16 @@ export function dashboard(editor: ReturnType<typeof studio>, login: HTMLInputEle
   for (const event of ["online", "offline", "visibilitychange"])
     (event === "visibilitychange" ? document : window).addEventListener(event, () => void update())
   return {
+    snapshot: () => structuredClone(board),
+    read,
+    load(data: Board) {
+      stop()
+      board = data
+      history = timeline(board)
+      el("panel-count").textContent = String(board.items.length)
+      if (modal.open) render()
+      else save()
+    },
     current(url: string, adaptive: boolean) {
       const q = new URLSearchParams(url ? new URL(url).search : "")
       if (url && adaptive) q.set("theme", "auto")

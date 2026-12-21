@@ -1,6 +1,7 @@
 import { createHash } from "node:crypto"
 import { readFileSync } from "node:fs"
 import type { IncomingMessage, ServerResponse } from "node:http"
+import { account, type StudioAuth } from "./account.ts"
 import { insights } from "./analysis.ts"
 import { archive } from "./archive.ts"
 import { effectsCss } from "./art.ts"
@@ -19,6 +20,7 @@ import { yearMotion } from "./wrapped.ts"
 
 const version: string = JSON.parse(readFileSync(new URL("../package.json", import.meta.url), "utf8")).version
 type Config = {
+  studio?: StudioAuth
   token?: string
   users?: string
   transport?: typeof fetch
@@ -156,6 +158,10 @@ export function handler(config: Config) {
     }
     const json = "application/json; charset=utf-8"
     try {
+      if (req.url?.startsWith("/api/studio/")) {
+        if (req.url.length > 2048) throw new Failure(400, "Dirección demasiado larga.")
+        return await account(req, res, config.studio)
+      }
       if (req.method !== "GET" && req.method !== "HEAD") {
         res.setHeader("Allow", "GET, HEAD")
         throw new Failure(405, "Método no permitido.")
@@ -410,6 +416,12 @@ export function handler(config: Config) {
   }
 }
 export default handler({
+  studio: {
+    origin: process.env.STUDIO_ORIGIN,
+    client: process.env.STUDIO_CLIENT_ID,
+    secret: process.env.STUDIO_CLIENT_SECRET,
+    session: process.env.STUDIO_SESSION_SECRET,
+  },
   quota: sharedQuota(process.env.UPSTASH_REDIS_REST_URL, process.env.UPSTASH_REDIS_REST_TOKEN),
   token: process.env.TOKEN,
   users: process.env.WHITELIST,

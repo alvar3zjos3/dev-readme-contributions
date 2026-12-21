@@ -1,0 +1,170 @@
+import assert from "node:assert/strict"
+import { randomBytes } from "node:crypto"
+import { request } from "node:http"
+import { type TestContext, test } from "node:test"
+import { handler } from "../src/http.ts"
+import { listen } from "./fixture.ts"
+
+const origin = "https://studio.invalid"
+const revision = "1".repeat(40)
+async function setup(t: TestContext) {
+  const issued = randomBytes(26).toString("hex")
+  let writes = 0,
+    mode = ""
+  const api = await listen(
+    handler({
+      studio: {
+        origin,
+        client: "id",
+        secret: randomBytes(25).toString("hex"),
+        session: randomBytes(32).toString("base64url"),
+        transport: async (url, params) => {
+          const path = new URL(String(url))
+          assert.equal(params?.redirect, "error")
+          if (mode === "offline") throw Error()
+          if (path.origin === "https://github.com") {
+            assert.ok(params?.body instanceof URLSearchParams && params.body.get("code_verifier"))
+            return Response.json(mode === "rejected" ? {} : { access_token: issued })
+          }
+          assert.equal(path.origin, "https://api.github.com")
+          assert.equal(new Headers(params?.headers).get("authorization"), "Bearer " + issued)
+          if (path.pathname === "/user") return Response.json({ login: "ana" })
+          if (mode === "limited") return new Response(null, { status: 429 })
+          const base = "/repos/ana/dev-readme-studio"
+          if (path.pathname === base)
+            return Response.json({
+              name: "dev-readme-studio",
+              owner: { login: "ana" },
+              private: mode !== "public",
+            })
+          assert.equal(path.pathname, base + "/contents/proyectos/uno.json")
+          if (params?.method === "PUT") {
+            if (mode === "conflict") return new Response(null, { status: 409 })
+            const data = JSON.parse(String(params.body))
+            assert.equal(data.sha, revision)
+            assert.equal(JSON.parse(Buffer.from(data.content, "base64").toString()).format, 1)
+            writes++
+            return Response.json({ content: { sha: revision } })
+          }
+          if (mode === "absent") return new Response(null, { status: 404 })
+          return Response.json({
+            path: "proyectos/uno.json",
+            sha: revision,
+            type: mode === "invalid" ? "dir" : "file",
+            encoding: "base64",
+            content: Buffer.from('{"format":1}').toString("base64"),
+          })
+        },
+      },
+    }),
+  )
+  t.after(api.close)
+  let cookie = ""
+  async function send(path: string, body?: object, site = origin) {
+    return new Promise<{ status: number; data: Record<string, string>; location?: string }>(
+      (resolve, reject) => {
+        const call = request(
+          api.base + "/api/studio/" + path,
+          {
+            method: body ? "POST" : "GET",
+            headers: {
+              Host: "studio.invalid",
+              Origin: site,
+              Cookie: cookie,
+              "Content-Type": "application/json",
+              "X-Studio": "1",
+            },
+          },
+          (res) => {
+            let text = ""
+            res.on("data", (chunk) => {
+              text += chunk
+            })
+            res.on("end", () => {
+              const header = res.headers["set-cookie"]?.[0]
+              if (header) {
+                assert.match(header, /HttpOnly; Secure; SameSite=Lax/)
+                cookie = header.split(";")[0]
+              }
+              assert.ok(!text.includes(issued) && !cookie.includes(issued))
+              resolve({
+                status: res.statusCode ?? 0,
+                data: JSON.parse(text || "{}"),
+                location: res.headers.location,
+              })
+            })
+          },
+        )
+        call.on("error", reject)
+        call.end(body ? JSON.stringify(body) : undefined)
+      },
+    )
+  }
+  async function start() {
+    const url = new URL((await send("connect", {})).data.url)
+    assert.equal(url.origin, "https://github.com")
+    assert.equal(url.searchParams.get("code_challenge_method"), "S256")
+    assert.equal(url.searchParams.get("scope"), null)
+    return "callback?code=prueba&state=" + url.searchParams.get("state")
+  }
+  return {
+    send,
+    start,
+    simulate: (value: string) => {
+      mode = value
+    },
+    writes: () => writes,
+  }
+}
+test("OAuth exige origen, estado y PKCE. Al cerrar sesión el cliente no recibe el token", async (t) => {
+  const api = await listen(handler({}))
+  t.after(api.close)
+  assert.deepEqual(await (await fetch(api.base + "/api/studio/session")).json(), { enabled: false })
+  assert.equal((await fetch(api.base + "/api/studio/connect")).status, 503)
+  const { send, start, simulate } = await setup(t)
+  assert.equal((await send("connect", {}, "https://otro.invalid")).status, 403)
+  assert.equal((await send("project", {})).status, 401)
+  const redirect = await start()
+  assert.equal((await send("callback?code=falso")).status, 403)
+  assert.equal((await send(redirect)).location, "/generador#proyectos")
+  assert.equal((await send(redirect)).status, 403)
+  assert.equal((await send("session")).data.user, "ana")
+  assert.equal((await send("otro", {})).status, 404)
+  assert.equal((await send("logout", {})).status, 200)
+  assert.equal((await send("session")).data.user, undefined)
+  simulate("rejected")
+  assert.equal((await send(await start())).status, 401)
+  simulate("offline")
+  assert.equal((await send(await start())).status, 502)
+})
+test("Solo el propietario confirma la escritura privada con versión y ruta delimitadas", async (t) => {
+  const { send, start, simulate, writes } = await setup(t)
+  await send(await start())
+  const read = { id: "uno", operation: "read" },
+    write = { ...read, operation: "write", content: '{"format":1}', revision, confirm: "ana" }
+  for (const [mode, status] of [
+    ["public", 403],
+    ["limited", 429],
+    ["invalid", 422],
+    ["absent", 200],
+    ["", 200],
+  ] as const) {
+    simulate(mode)
+    assert.equal((await send("project", read)).status, status)
+  }
+  assert.equal((await send("project", read)).data.revision, revision)
+  for (const data of [
+    { id: "../otro" },
+    { revision: "forzada" },
+    { confirm: "luz" },
+    { content: "{}" },
+    { content: "texto" },
+  ])
+    assert.equal((await send("project", { ...write, ...data })).status, 400)
+  simulate("conflict")
+  assert.equal((await send("project", write)).status, 409)
+  assert.equal(writes(), 0)
+  simulate("")
+  assert.equal((await send("project", write)).data.revision, revision)
+  assert.equal(writes(), 1)
+})

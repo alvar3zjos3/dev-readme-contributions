@@ -3545,3 +3545,27 @@
   padding-block: 8px;
   max-width: 42rem;
 }
+
+#project-fields {
+  border: 0;
+  display: grid;
+  min-width: 0;
+  padding: 0;
+  gap: 14px;
+  margin: 12px 0;
+}
+#project-fields :is(input, select) {
+  max-width: 100%;
+  min-width: 0;
+  width: 100%;
+}
+#project-fields :is(label, details) {
+  min-width: 0;
+}
+#project-fields .row {
+  gap: 12px;
+  flex-wrap: wrap;
+}
+#project-note {
+  overflow-wrap: anywhere;
+}

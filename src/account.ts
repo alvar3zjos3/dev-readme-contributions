@@ -1,0 +1,223 @@
+import { createCipheriv, createDecipheriv, createHash, randomBytes } from "node:crypto"
+import type { IncomingMessage, ServerResponse } from "node:http"
+
+export type StudioAuth = {
+  origin?: string
+  client?: string
+  secret?: string
+  session?: string
+  transport?: typeof fetch
+}
+const cookie = "__Host-contributions"
+const login = /^[a-z0-9](?:[a-z0-9]|-(?=[a-z0-9])){0,38}$/i
+const sha = /^[a-f0-9]{40}$/
+const random = () => randomBytes(32).toString("base64url")
+type State = { until: number; verifier?: string; nonce?: string; user?: string; token?: string }
+function unpack(req: IncomingMessage, key: Buffer): State {
+  try {
+    const part = req.headers.cookie?.split(/;\s*/).find((x) => x.startsWith(cookie + "="))
+    const data = Buffer.from(part?.slice(cookie.length + 1) ?? "", "base64url")
+    const decrypt = createDecipheriv("aes-256-gcm", key, data.subarray(0, 12))
+    decrypt.setAuthTag(data.subarray(12, 28))
+    const state = JSON.parse(Buffer.concat([decrypt.update(data.subarray(28)), decrypt.final()]).toString())
+    if (state.until > Date.now()) return state
+  } catch {
+    /* Una sesión caducada o manipulada requiere autenticarse de nuevo. */
+  }
+  return { until: 0 }
+}
+function save(res: ServerResponse, key: Buffer, state: Omit<State, "until">, seconds: number) {
+  const iv = randomBytes(12),
+    cipher = createCipheriv("aes-256-gcm", key, iv)
+  const data = Buffer.concat([
+    cipher.update(JSON.stringify({ ...state, until: Date.now() + seconds * 1000 })),
+    cipher.final(),
+  ])
+  const value = Buffer.concat([iv, cipher.getAuthTag(), data]).toString("base64url")
+  res.setHeader(
+    "Set-Cookie",
+    `${cookie}=${value}; Max-Age=${seconds}; Path=/; HttpOnly; Secure; SameSite=Lax`,
+  )
+}
+async function body(req: IncomingMessage) {
+  const parts: Buffer[] = []
+  let bytes = 0
+  for await (const part of req) {
+    bytes += part.length
+    if (bytes > 750000) throw Error()
+    parts.push(part)
+  }
+  return JSON.parse(Buffer.concat(parts).toString("utf8"))
+}
+export async function account(req: IncomingMessage, res: ServerResponse, config: StudioAuth = {}) {
+  const { origin, secret, session, client, transport = fetch } = config
+  res.setHeader("Content-Type", "application/json; charset=utf-8")
+  const reply = (status: number, result: object) => {
+    res.statusCode = status
+    res.end(JSON.stringify(result))
+  }
+  const fail = (status: number, error: string) => reply(status, { error })
+  const url = new URL(req.url ?? "/", "https://local.invalid")
+  const action = url.pathname.slice("/api/studio/".length)
+  const check = action === "session" && req.method === "GET"
+  try {
+    if (
+      !origin ||
+      !secret ||
+      !session ||
+      !client ||
+      !/^https:\/\/[a-z0-9.-]+$/.test(origin) ||
+      session.length < 43 ||
+      new URL(origin).host !== req.headers.host
+    ) {
+      if (check) return reply(200, { enabled: false })
+      return fail(503, "El acceso opcional a GitHub no está configurado en este dominio.")
+    }
+    const key = createHash("sha256").update(session).digest(),
+      state = unpack(req, key)
+    if (check) return reply(200, { enabled: true, user: state.user })
+    const redirect_uri = origin + "/api/studio/callback"
+    const safe = {
+      redirect: "error" as const,
+      cache: "no-store" as const,
+      signal: AbortSignal.timeout(12000),
+    }
+    const api = (path: string, token: string, body?: object) =>
+      transport("https://api.github.com" + path, {
+        ...safe,
+        headers: {
+          Authorization: "Bearer " + token,
+          Accept: "application/vnd.github+json",
+          "Content-Type": "application/json",
+          "User-Agent": "Dev-Readme-Contributions",
+        },
+        ...(body ? { method: "PUT", body: JSON.stringify(body) } : {}),
+      })
+    if (action === "callback" && req.method === "GET") {
+      const code = url.searchParams.get("code")
+      if (
+        !code ||
+        code.length > 256 ||
+        !state.verifier ||
+        !state.nonce ||
+        url.searchParams.get("state") !== state.nonce
+      )
+        return fail(403, "La autorización caducó o se canceló. Vuelve al editor.")
+      save(res, key, {}, 0)
+      const exchange = await transport("https://github.com/login/oauth/access_token", {
+        ...safe,
+        method: "POST",
+        headers: { Accept: "application/json" },
+        body: new URLSearchParams({
+          client_id: client,
+          client_secret: secret,
+          code,
+          redirect_uri,
+          code_verifier: state.verifier,
+        }),
+      })
+      const token = exchange.ok && (await exchange.json()).access_token
+      if (typeof token !== "string" || !token || token.length > 1500)
+        return fail(401, "GitHub no autorizó el acceso.")
+      const profile = await api("/user", token)
+      const user = profile.ok && (await profile.json()).login
+      if (typeof user !== "string" || !login.test(user)) return fail(401, "No se pudo verificar la cuenta.")
+      save(res, key, { user, token }, 1800)
+      res.writeHead(303, { Location: "/generador#proyectos" })
+      res.end()
+      return
+    }
+    if (
+      req.method !== "POST" ||
+      req.headers.origin !== origin ||
+      req.headers["x-studio"] !== "1" ||
+      req.headers["content-type"] !== "application/json"
+    )
+      return fail(403, "Solicitud no autorizada.")
+    if (action === "connect") {
+      const nonce = random(),
+        verifier = random()
+      save(res, key, { nonce, verifier }, 600)
+      const query = new URLSearchParams({
+        client_id: client,
+        redirect_uri,
+        state: nonce,
+        code_challenge: createHash("sha256").update(verifier).digest("base64url"),
+        code_challenge_method: "S256",
+      })
+      return reply(200, { url: "https://github.com/login/oauth/authorize?" + query })
+    }
+    if (action === "logout") {
+      save(res, key, {}, 0)
+      return reply(200, { ok: true })
+    }
+    const { user, token } = state
+    if (!user || !token) return fail(401, "Vuelve a conectar tu cuenta de GitHub.")
+    if (action !== "project") return fail(404, "Operación desconocida.")
+    let input: Record<string, unknown>
+    try {
+      input = await body(req)
+    } catch {
+      return fail(400, "Archivo no válido o demasiado grande.")
+    }
+    const { id, operation, revision, content, confirm } = input ?? {}
+    if (typeof id !== "string" || !/^[a-z0-9][a-z0-9-]{0,47}$/.test(id))
+      return fail(400, "Revisa el identificador de proyecto.")
+    const repo = "dev-readme-studio",
+      path = "proyectos/" + id + ".json"
+    const root = `/repos/${user}/${repo}`
+    const info = await api(root, token)
+    if (info.status === 429 || info.headers.get("x-ratelimit-remaining") === "0")
+      return fail(429, "Límite de GitHub. Espera antes de volver a intentarlo.")
+    const meta = info.ok && (await info.json())
+    if (meta?.private !== true || meta.owner?.login !== user || meta.name !== repo || meta.fork)
+      return fail(
+        403,
+        "Instala la aplicación en tu repositorio privado dev-readme-studio, sin bifurcación y con una rama inicial.",
+      )
+    const target = root + "/contents/" + path
+    if (operation === "read") {
+      const file = await api(target, token)
+      if (file.status === 404) return reply(200, { revision: null, content: null })
+      if (!file.ok) return fail(502, "No se pudo leer el archivo de GitHub.")
+      const item = await file.json()
+      if (
+        item.type !== "file" ||
+        item.path !== path ||
+        item.encoding !== "base64" ||
+        !sha.test(item.sha) ||
+        item.size > 500000 ||
+        !item.content
+      )
+        return fail(422, "El archivo remoto no es compatible.")
+      return reply(200, { revision: item.sha, content: Buffer.from(item.content, "base64").toString("utf8") })
+    }
+    if (
+      operation !== "write" ||
+      confirm !== user ||
+      !(revision === null || (typeof revision === "string" && sha.test(revision))) ||
+      typeof content !== "string" ||
+      !content.trim() ||
+      Buffer.byteLength(content) > 500000
+    )
+      return fail(400, "Revisa la confirmación, el tamaño y la revisión del archivo.")
+    try {
+      if (JSON.parse(content).format !== 1) throw Error()
+    } catch {
+      return fail(400, "Proyecto no válido.")
+    }
+    const result = await api(target, token, {
+      message: "Actualizar proyecto " + id,
+      content: Buffer.from(content).toString("base64"),
+      ...(revision ? { sha: revision } : {}),
+    })
+    if (result.status === 409 || result.status === 422)
+      return fail(409, "Otra edición cambió el archivo. Descarga su versión antes de guardar.")
+    if (!result.ok) return fail(403, "Comprueba que la aplicación pueda escribir en el repositorio elegido.")
+    const revisionNew = (await result.json()).content?.sha
+    if (!sha.test(revisionNew)) return fail(502, "Comprueba el cambio en GitHub antes de repetirlo.")
+    reply(200, { revision: revisionNew })
+  } catch {
+    fail(502, "No se pudo completar la operación. Verifica el resultado en GitHub.")
+  }
+}

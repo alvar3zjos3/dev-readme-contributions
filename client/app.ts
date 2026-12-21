@@ -104,6 +104,21 @@ let timer = 0,
 let user = "",
   link = ""
 const panel = dashboard(editor, login)
+const projects = el<HTMLDetailsElement>("proyectos")
+projects.ontoggle = async () => {
+  if (!projects.open) return
+  try {
+    const { library } = await import("./projects.js")
+    library(editor, panel)
+    projects.ontoggle = null
+  } catch {
+    el("project-note").textContent = "No se pudieron cargar los proyectos. Cierra y abre esta sección."
+  }
+}
+if (location.hash === "#proyectos") {
+  projects.open = true
+  projects.scrollIntoView()
+}
 const helper = guide(form, editor)
 function display(text: string, kind = "") {
   status.textContent = text
