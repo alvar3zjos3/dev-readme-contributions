@@ -1,5 +1,5 @@
 import { blocks } from "../src/blocks.js"
-import { partsKey, readParts } from "./builder.js"
+import { partsStorage, readParts } from "./builder.js"
 import { showRhythm } from "./rhythm.js"
 
 const el = <T extends HTMLElement>(id: string) => document.getElementById(id) as T
@@ -103,7 +103,7 @@ export function studio(form: HTMLFormElement, update: () => void) {
     adaptive.checked = state.adaptive === "true"
     update()
   }
-  const historyKey = "contributions.historial.v1"
+  const historyStorage = "contributions.historial.v1"
   const history: string[] = []
   function timeline(data: unknown) {
     if (!Array.isArray(data) || data.length > 60) throw new Error()
@@ -111,7 +111,7 @@ export function studio(form: HTMLFormElement, update: () => void) {
   }
   function recover(serialized: string) {
     try {
-      const stored = localStorage.getItem(historyKey)
+      const stored = localStorage.getItem(historyStorage)
       if (!stored || stored.length > 500000) return false
       const saved = JSON.parse(stored)
       if (
@@ -131,13 +131,16 @@ export function studio(form: HTMLFormElement, update: () => void) {
   }
   function persistHistory() {
     try {
-      localStorage.setItem(historyKey, JSON.stringify({ frames: history.map((v) => JSON.parse(v)), index }))
+      localStorage.setItem(
+        historyStorage,
+        JSON.stringify({ frames: history.map((v) => JSON.parse(v)), index }),
+      )
     } catch {
       /* Se conserva la sesión en memoria. */
     }
   }
   function forgetHistory() {
-    localStorage.removeItem(historyKey)
+    localStorage.removeItem(historyStorage)
     history.splice(0, history.length, JSON.stringify(snapshot()))
     index = 0
     button("undo").disabled = button("redo").disabled = true
@@ -228,7 +231,7 @@ export function studio(form: HTMLFormElement, update: () => void) {
       options,
       frames,
       index: frames.findLastIndex((f) => JSON.stringify(f) === JSON.stringify(options)),
-      components: readParts(localStorage.getItem(partsKey) ?? "[]"),
+      components: readParts(localStorage.getItem(partsStorage) ?? "[]"),
     }
   }
   function importProject(data: string) {
@@ -239,7 +242,7 @@ export function studio(form: HTMLFormElement, update: () => void) {
     const frames = timeline(saved.frames)
     if (!Number.isInteger(saved.index) || frames[saved.index] !== JSON.stringify(options)) throw new Error()
     const incoming = readParts(JSON.stringify(saved.components))
-    const merged = readParts(localStorage.getItem(partsKey) ?? "[]")
+    const merged = readParts(localStorage.getItem(partsStorage) ?? "[]")
     const ids = new Set(merged.map((item) => JSON.stringify(item)))
     for (const c of incoming)
       if (!ids.has(JSON.stringify(c))) {
@@ -247,7 +250,7 @@ export function studio(form: HTMLFormElement, update: () => void) {
         ids.add(JSON.stringify(c))
       }
     readParts(JSON.stringify(merged))
-    localStorage.setItem(partsKey, JSON.stringify(merged))
+    localStorage.setItem(partsStorage, JSON.stringify(merged))
     window.dispatchEvent(new Event("components-imported"))
     history.splice(0, history.length, ...frames)
     index = saved.index

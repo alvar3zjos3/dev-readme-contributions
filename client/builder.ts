@@ -21,7 +21,7 @@ const input = (id: string) => el<HTMLInputElement>(id)
 const btn = (id: string) => el<HTMLButtonElement>(id)
 const select = (id: string) => el<HTMLSelectElement>(id)
 const clamp = (n: number, min: number, max: number) => Math.max(min, Math.min(max, n))
-export const partsKey = "contributions.piezas.v1"
+export const partsStorage = "contributions.piezas.v1"
 export function readParts(raw: string) {
   if (raw.length > 64000) throw new Error()
   const list: unknown = JSON.parse(raw)
@@ -75,7 +75,7 @@ export function builder(form: HTMLFormElement, update: () => void) {
   let parts: Block[][] = []
   function refreshParts() {
     try {
-      parts = readParts(localStorage.getItem(partsKey) ?? "[]")
+      parts = readParts(localStorage.getItem(partsStorage) ?? "[]")
     } catch {
       parts = []
     }
@@ -88,7 +88,7 @@ export function builder(form: HTMLFormElement, update: () => void) {
     try {
       const data = JSON.stringify(next)
       readParts(data)
-      localStorage.setItem(partsKey, data)
+      localStorage.setItem(partsStorage, data)
       refreshParts()
       components.selectedIndex = parts.length - 1
     } catch {

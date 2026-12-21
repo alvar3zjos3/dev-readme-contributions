@@ -82,7 +82,7 @@ const rules: Record<(typeof layoutIds)[number], string> = {
  .sello{transform-box:fill-box;transform-origin:center;animation:imprimir 3s ease-in-out infinite}
  @keyframes imprimir{50%{transform:rotate(-10deg) scale(1.13)}}`,
   panel: `.solapa{transform-box:fill-box;transform-origin:bottom;animation:voltear 3.4s ease-in-out infinite}
- @keyframes voltear{0%,46%,100%{transform:scaleY(1);opacity:.18}23%{transform:scaleY(-1);opacity:.38}}${waves}`,
+ @keyframes voltear{0%,100%{transform:scaleY(1);opacity:.18}50%{transform:scaleY(-1);opacity:.38}}${waves}`,
   medallas: `.brillo${sparkle}`,
   balance: `.reflejo{animation:avanzar 1.6s linear infinite}
  @keyframes avanzar{to{stroke-dashoffset:-30}}`,
