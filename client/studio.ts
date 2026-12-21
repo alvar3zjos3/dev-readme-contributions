@@ -1,4 +1,5 @@
 import { blocks } from "../src/blocks.js"
+import { partsStorage, readParts } from "./builder.js"
 import { showRhythm } from "./rhythm.js"
 
 const el = <T extends HTMLElement>(id: string) => document.getElementById(id) as T
@@ -102,10 +103,53 @@ export function studio(form: HTMLFormElement, update: () => void) {
     adaptive.checked = state.adaptive === "true"
     update()
   }
+  const historyStorage = "contributions.historial.v1"
   const history: string[] = []
+  function timeline(data: unknown) {
+    if (!Array.isArray(data) || data.length > 60) throw new Error()
+    return data.map((options) => JSON.stringify(validateSaved(JSON.stringify({ version: 1, options }))))
+  }
+  function recover(serialized: string) {
+    try {
+      const stored = localStorage.getItem(historyStorage)
+      if (!stored || stored.length > 500000) return false
+      const saved = JSON.parse(stored)
+      if (
+        !Number.isInteger(saved.index) ||
+        !Array.isArray(saved.frames) ||
+        saved.frames.length > 60 ||
+        JSON.stringify(saved.frames[saved.index]) !== serialized
+      )
+        return false
+      const frames = timeline(saved.frames)
+      history.splice(0, history.length, ...frames)
+      index = saved.index
+      return true
+    } catch {
+      return false
+    }
+  }
+  function persistHistory() {
+    try {
+      localStorage.setItem(
+        historyStorage,
+        JSON.stringify({ frames: history.map((v) => JSON.parse(v)), index }),
+      )
+    } catch {
+      /* Se conserva la sesión en memoria. */
+    }
+  }
+  function forgetHistory() {
+    localStorage.removeItem(historyStorage)
+    history.splice(0, history.length, JSON.stringify(snapshot()))
+    index = 0
+    button("undo").disabled = button("redo").disabled = true
+  }
   let index = -1
   function travel(delta: number) {
+    if (index + delta < 0 || index + delta >= history.length) return
     index += delta
+    persistHistory()
     restore(JSON.parse(history[index]))
   }
   button("undo").onclick = () => travel(-1)
@@ -172,14 +216,72 @@ export function studio(form: HTMLFormElement, update: () => void) {
     link.click()
     setTimeout(() => URL.revokeObjectURL(url), 1000)
   }
+  function project() {
+    const options = snapshot()
+    validateSaved(JSON.stringify({ version: 1, options }))
+    const frames = history.flatMap((frame) => {
+      try {
+        return [validateSaved(JSON.stringify({ version: 1, options: JSON.parse(frame) }))]
+      } catch {
+        return []
+      }
+    })
+    return {
+      version: 2,
+      options,
+      frames,
+      index: frames.findLastIndex((f) => JSON.stringify(f) === JSON.stringify(options)),
+      components: readParts(localStorage.getItem(partsStorage) ?? "[]"),
+    }
+  }
+  function importProject(data: string) {
+    if (data.length > 500000) throw new Error()
+    const saved = JSON.parse(data)
+    if (saved?.version !== 2) throw new Error()
+    const options = validateSaved(JSON.stringify({ version: 1, options: saved.options }))
+    const frames = timeline(saved.frames)
+    if (!Number.isInteger(saved.index) || frames[saved.index] !== JSON.stringify(options)) throw new Error()
+    const incoming = readParts(JSON.stringify(saved.components))
+    const merged = readParts(localStorage.getItem(partsStorage) ?? "[]")
+    const ids = new Set(merged.map((item) => JSON.stringify(item)))
+    for (const c of incoming)
+      if (!ids.has(JSON.stringify(c))) {
+        merged.push(c)
+        ids.add(JSON.stringify(c))
+      }
+    readParts(JSON.stringify(merged))
+    localStorage.setItem(partsStorage, JSON.stringify(merged))
+    window.dispatchEvent(new Event("components-imported"))
+    history.splice(0, history.length, ...frames)
+    index = saved.index
+    persistHistory()
+    restore(options)
+  }
+  button("export-project").onclick = () => {
+    try {
+      const href = URL.createObjectURL(new Blob([JSON.stringify(project())], { type: "application/json" }))
+      const link = document.createElement("a")
+      link.href = href
+      link.download = "proyecto-contribuciones.json"
+      link.click()
+      setTimeout(() => URL.revokeObjectURL(href), 1000)
+    } catch {
+      el("file-info").textContent = "Revisa los campos y el almacenamiento antes de exportar."
+    }
+  }
   const file = field("file")
   button("import").onclick = () => file.click()
   file.onchange = async () => {
     const data = file.files?.[0]
     if (!data) return
     try {
-      if (data.size > 12000) throw new Error()
-      applySaved(await data.text())
+      if (data.size > 500000) throw new Error()
+      const raw = await data.text()
+      if (JSON.parse(raw)?.version === 2) importProject(raw)
+      else {
+        if (data.size > 12000) throw new Error()
+        applySaved(raw)
+      }
       el("file-info").textContent = "Ajustes cargados. Puedes deshacer el cambio."
     } catch {
       el("file-info").textContent = "Archivo de ajustes inválido. Se conserva tu diseño."
@@ -220,7 +322,9 @@ export function studio(form: HTMLFormElement, update: () => void) {
     return options
   }
   function applySaved(data: string) {
-    restore(validateSaved(data))
+    const saved = validateSaved(data)
+    recover(JSON.stringify(saved))
+    restore(saved)
   }
   const stage = el("stage"),
     pinned = el<HTMLImageElement>("pinned"),
@@ -359,18 +463,20 @@ export function studio(form: HTMLFormElement, update: () => void) {
     gradient()
     favoriteLabel()
     const serialized = JSON.stringify(snapshot())
+    if (index === -1) recover(serialized)
     if (history[index] !== serialized) {
       history.splice(index + 1)
       history.push(serialized)
       if (history.length > 60) history.shift()
       index = history.length - 1
+      if (index > 0) persistHistory()
     }
     button("undo").disabled = index <= 0
     button("redo").disabled = index >= history.length - 1
     compare.disabled = Boolean(image.hidden)
     el("profile-name").textContent = `@${input("user").value}`
   }
-  return { sync, unpin, snapshot, applySaved, validateSaved }
+  return { sync, unpin, snapshot, applySaved, validateSaved, forgetHistory, project, importProject }
 }
 
 export function showReport(summary?: string) {

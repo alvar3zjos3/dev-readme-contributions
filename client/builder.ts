@@ -1,12 +1,17 @@
 import {
   type Block,
   blocks,
+  distribute,
+  finish,
   geometry,
   initial,
   type Kind,
   kinds,
   type Layer,
   layer,
+  quarter,
+  responsiveTemplate,
+  snap,
   symbols,
   translate,
 } from "../src/blocks.js"
@@ -16,6 +21,16 @@ const input = (id: string) => el<HTMLInputElement>(id)
 const btn = (id: string) => el<HTMLButtonElement>(id)
 const select = (id: string) => el<HTMLSelectElement>(id)
 const clamp = (n: number, min: number, max: number) => Math.max(min, Math.min(max, n))
+export const partsStorage = "contributions.piezas.v1"
+export function readParts(raw: string) {
+  if (raw.length > 64000) throw new Error()
+  const list: unknown = JSON.parse(raw)
+  if (!Array.isArray(list) || list.length > 24) throw new Error()
+  return list.map((item) => {
+    if (!Array.isArray(item) || !item.length) throw new Error()
+    return blocks(JSON.stringify(item))
+  })
+}
 const ns = "http://www.w3.org/2000/svg"
 const sizes: Record<Kind, [number, number]> = {
   total: [7, 3],
@@ -51,6 +66,89 @@ export function builder(form: HTMLFormElement, update: () => void) {
     pieces: Block[] = [],
     raw: string | undefined
   const current = () => pieces[selected]
+  let area: [number, number, number, number] | undefined
+  let marking = false
+  const picked = new Set<Block>()
+  const selection = () =>
+    picked.size ? pieces.filter((b) => picked.has(b)) : pieces.filter((b) => b === current())
+  const components = select("block-parts")
+  let parts: Block[][] = []
+  function refreshParts() {
+    try {
+      parts = readParts(localStorage.getItem(partsStorage) ?? "[]")
+    } catch {
+      parts = []
+    }
+    components.replaceChildren(
+      ...parts.map((part, i) => new Option(`${i + 1} · ${kinds[part[0][0]]} (${part.length})`, String(i))),
+    )
+    btn("part-add").disabled = btn("part-remove").disabled = !parts.length
+  }
+  function saveParts(next: Block[][]) {
+    try {
+      const data = JSON.stringify(next)
+      readParts(data)
+      localStorage.setItem(partsStorage, data)
+      refreshParts()
+      components.selectedIndex = parts.length - 1
+    } catch {
+      status.textContent = "No se pudo guardar el componente. Revisa el almacenamiento y el límite de 24."
+    }
+  }
+  refreshParts()
+  window.addEventListener("components-imported", refreshParts)
+  btn("part-save").onclick = () => saveParts([...parts, selection()])
+  btn("part-add").onclick = () => {
+    const component = parts[components.selectedIndex]
+    if (!component) return
+    selected = pieces.length
+    pieces.push(...structuredClone(component))
+    commit()
+  }
+  btn("part-remove").onclick = () => saveParts(parts.filter((_, i) => i !== components.selectedIndex))
+  btn("marquee").onclick = () => {
+    marking = !marking
+    picked.clear()
+    btn("marquee").setAttribute("aria-pressed", String(marking))
+    mark()
+  }
+  for (const [id, axis] of [
+    ["space-x", 1],
+    ["space-y", 2],
+  ] as const)
+    btn(id).onclick = () => {
+      if (distribute(selection(), axis)) commit()
+      else
+        status.textContent =
+          "Selecciona al menos tres bloques desbloqueados y deja espacio entre los extremos."
+    }
+  btn("adapt-blocks").onclick = () => {
+    const shape = (form.elements.namedItem("shape") as HTMLSelectElement).value
+    pieces = responsiveTemplate(["portrait", "square"].includes(shape) || dialog.clientWidth < 760)
+    selected = 0
+    commit()
+  }
+  for (const c of coords) c.step = "0.25"
+  select("variable").onchange = () => {
+    const key = select("variable").value
+    if (!key || !current()) return
+    if (caption.value === "Mi actividad") caption.value = ""
+    caption.setRangeText("{{" + key + "}}", caption.selectionStart ?? 0, caption.selectionEnd ?? 0, "end")
+    select("variable").value = ""
+    caption.dispatchEvent(new Event("input"))
+  }
+  for (const id of ["block-turn", "mask", "crop", "line-width", "outline-color", "shine", "light-color"])
+    el(id).onchange = () =>
+      changeStyle((s) => {
+        s[6] = [
+          input("block-turn").valueAsNumber,
+          select("mask").value as ReturnType<typeof finish>[1],
+          input("crop").valueAsNumber,
+          input("line-width").valueAsNumber,
+          input("outline-color").value.slice(1),
+          input("shine").checked ? input("light-color").value.slice(1) : "",
+        ]
+      })
   const names = [
     "Aportes",
     "Llama",
@@ -74,7 +172,8 @@ export function builder(form: HTMLFormElement, update: () => void) {
       const rect = document.createElementNS(ns, "rect")
       for (const [k, v] of Object.entries({ x, y, width: w, height: h, rx: 4, "data-index": i }))
         rect.setAttribute(k, String(v))
-      if (i === selected) rect.setAttribute("class", "picked")
+      if (finish(b)[0]) rect.setAttribute("transform", `rotate(${finish(b)[0]} ${x + w / 2} ${y + h / 2})`)
+      if (i === selected || picked.has(b)) rect.setAttribute("class", "picked")
       else if (current() && layer(b)[3] && layer(b)[3] === layer(current())[3])
         rect.setAttribute("class", "grouped")
       fragment.append(rect)
@@ -105,6 +204,18 @@ export function builder(form: HTMLFormElement, update: () => void) {
         handle.setAttribute("r", String(Math.min(7, h / 3, w / 3)))
         fragment.append(handle)
       }
+    }
+    if (area) {
+      const rect = document.createElementNS(ns, "rect")
+      for (const [k, v] of Object.entries({
+        class: "area",
+        x: 18 + 19.125 * area[0],
+        y: 41 + 18 * area[1],
+        width: area[2] * 19.125,
+        height: area[3] * 18,
+      }))
+        rect.setAttribute(k, String(v))
+      fragment.append(rect)
     }
     board.replaceChildren(fragment)
   }
@@ -147,6 +258,16 @@ export function builder(form: HTMLFormElement, update: () => void) {
     const [k, x, y, w, h, tone, movement, label] = b
     el("write-label").hidden = ["icono", "grafico", "calendario", "fondo"].includes(k)
     el("icon-label").hidden = k !== "icono"
+    el("insert-variable").hidden = k !== "texto"
+    caption.maxLength = k === "texto" ? 100 : 32
+    const [turn, shape, clip, width, stroke, light] = finish(b)
+    input("block-turn").value = String(turn)
+    select("mask").value = shape
+    input("crop").value = String(clip)
+    input("line-width").value = String(width)
+    input("outline-color").value = "#" + stroke
+    input("shine").checked = !!light
+    input("light-color").value = "#" + (light || "f8cfff")
     if (k === "icono") icon.value = label
     if (document.activeElement !== caption) caption.value = k === "icono" ? "" : label
     motion.value = movement
@@ -162,6 +283,7 @@ export function builder(form: HTMLFormElement, update: () => void) {
   }
   function sync() {
     if (raw !== field.value) {
+      picked.clear()
       try {
         pieces = blocks(field.value)
         raw = field.value
@@ -197,6 +319,7 @@ export function builder(form: HTMLFormElement, update: () => void) {
         "Límite de 12 bloques, dos calendarios y 32 caracteres por texto. Revisa el contenido."
       return
     }
+    picked.clear()
     status.textContent = "Actualizando…"
     show()
     update()
@@ -259,7 +382,7 @@ export function builder(form: HTMLFormElement, update: () => void) {
     const ctm = board.getScreenCTM()
     if (!ctm) return [0, 0]
     const p = new DOMPoint(e.clientX, e.clientY).matrixTransform(ctm.inverse())
-    return [Math.floor((p.x - 18) / 19.125), Math.floor((p.y - 41) / 18)]
+    return [quarter((p.x - 18) / 19.125), quarter((p.y - 41) / 18)]
   }
   board.ondragover = (e) => e.preventDefault()
   board.ondrop = (e) => {
@@ -346,6 +469,7 @@ export function builder(form: HTMLFormElement, update: () => void) {
     const [a, b] = touches.values()
     return Math.max(1, Math.hypot(a.clientX - b.clientX, a.clientY - b.clientY))
   }
+  let origin: [number, number] | undefined
   board.onpointerdown = (e) => {
     if (e.button !== 0) return
     board.setPointerCapture(e.pointerId)
@@ -356,6 +480,11 @@ export function builder(form: HTMLFormElement, update: () => void) {
         commit()
       }
       distance = gap()
+      return
+    }
+    if (marking || e.shiftKey) {
+      origin = point(e)
+      picked.clear()
       return
     }
     const target = e.target
@@ -377,6 +506,28 @@ export function builder(form: HTMLFormElement, update: () => void) {
       distance = next
       return
     }
+    if (origin) {
+      const [x, y] = point(e)
+      area = [
+        Math.min(origin[0], x),
+        Math.min(origin[1], y),
+        Math.abs(x - origin[0]),
+        Math.abs(y - origin[1]),
+      ]
+      picked.clear()
+      for (const b of pieces)
+        if (
+          !layer(b)[5] &&
+          !layer(b)[4] &&
+          b[1] < area[0] + area[2] &&
+          b[1] + b[3] > area[0] &&
+          b[2] < area[1] + area[3] &&
+          b[2] + b[4] > area[1]
+        )
+          picked.add(b)
+      mark()
+      return
+    }
     if (!drag) {
       scroll.scrollBy(prev.clientX - e.clientX, prev.clientY - e.clientY)
       return
@@ -387,8 +538,31 @@ export function builder(form: HTMLFormElement, update: () => void) {
       dx = x - drag.x,
       dy = y - drag.y
     const [, a, c, w, h] = drag.start
-    if (!drag.corner) translate(pieces, b, a + dx, c + dy)
-    else {
+    if (!drag.corner) {
+      if (picked.has(b)) {
+        const list = selection()
+        const mx = clamp(
+          a + dx - b[1],
+          Math.max(...list.map((v) => -v[1])),
+          Math.min(...list.map((v) => 24 - v[1] - v[3])),
+        )
+        const my = clamp(
+          c + dy - b[2],
+          Math.max(...list.map((v) => -v[2])),
+          Math.min(...list.map((v) => 8 - v[2] - v[4])),
+        )
+        for (const target of list) {
+          target[1] += mx
+          target[2] += my
+        }
+      } else
+        translate(
+          pieces,
+          b,
+          e.altKey ? a + dx : snap(pieces, b, 1, a + dx),
+          e.altKey ? c + dy : snap(pieces, b, 2, c + dy),
+        )
+    } else {
       const west = drag.corner.endsWith("w"),
         north = drag.corner.startsWith("n")
       b[1] = west ? clamp(a + dx, 0, a + w - 1) : a
@@ -400,6 +574,16 @@ export function builder(form: HTMLFormElement, update: () => void) {
   }
   board.onlostpointercapture = (e) => {
     touches.delete(e.pointerId)
+    if (origin) {
+      origin = undefined
+      area = undefined
+      marking = false
+      btn("marquee").setAttribute("aria-pressed", "false")
+      if (picked.size) selected = pieces.findIndex((b) => picked.has(b))
+      status.textContent = `${picked.size} bloques seleccionados`
+      show()
+      return
+    }
     if (drag) {
       drag = undefined
       commit()
@@ -407,7 +591,7 @@ export function builder(form: HTMLFormElement, update: () => void) {
   }
   function adjust(index: number, value: number) {
     const b = current()
-    if (!b || layer(b)[4] || !Number.isInteger(value)) return
+    if (!b || layer(b)[4] || !Number.isInteger(value * 4)) return
     if (index < 2) translate(pieces, b, index === 0 ? value - 1 : b[1], index === 1 ? value - 1 : b[2])
     if (index === 2) b[3] = clamp(value, 1, 24 - b[1])
     if (index === 3) b[4] = clamp(value, 1, 8 - b[2])
@@ -418,7 +602,7 @@ export function builder(form: HTMLFormElement, update: () => void) {
     if (dir < 0 || !current() || drag) return
     e.preventDefault()
     const i = Math.floor(dir / 2) + (e.shiftKey ? 2 : 0)
-    adjust(i, coords[i].valueAsNumber + (dir % 2 ? 1 : -1))
+    adjust(i, coords[i].valueAsNumber + (dir % 2 ? 1 : -1) * (e.altKey ? 0.25 : 1))
   }
   coords.forEach((c, i) => {
     c.onchange = () => adjust(i, c.valueAsNumber)
@@ -481,6 +665,11 @@ export function builder(form: HTMLFormElement, update: () => void) {
   }
   function preview(src?: string, q?: URLSearchParams) {
     scene.hidden = !src || q?.get("layout") !== "libre"
+    for (const id of ["small-preview", "normal-preview", "large-preview"]) {
+      const img = el<HTMLImageElement>(id)
+      img.hidden = scene.hidden
+      if (!scene.hidden && src) img.src = src
+    }
     if (!scene.hidden && src) {
       scene.src = src
       const h = q?.get("exclude_days") ? 214 : 195

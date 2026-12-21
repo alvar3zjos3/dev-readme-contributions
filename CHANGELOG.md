@@ -1,5 +1,10 @@
 # Historial de cambios
 
+## v3.13.0 · Constructor visual de precisión
+
+- Ajusta bloques en pasos de un cuarto de celda, selecciona por área y distribuye capas con guías. Aplica rotación, recortes, máscaras, bordes y degradados superpuestos.
+- Inserta variables dinámicas y componentes reutilizables, revisa varios tamaños y guarda proyectos completos con su historial de edición.
+
 ## v3.12.0 · Movimiento por diseño y controles de reproducción
 
 - Activa trazado progresivo, aparición por semanas, partículas, profundidad, iluminación, transiciones de cifras, lluvia, nieve o celebración al cumplir una meta.

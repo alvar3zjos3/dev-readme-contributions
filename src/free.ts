@@ -1,5 +1,5 @@
 import type { Report } from "./analysis.ts"
-import { type Block, geometry, type symbols } from "./blocks.ts"
+import { type Block, finish, geometry, type symbols } from "./blocks.ts"
 import type { Options } from "./options.ts"
 import type { Metric } from "./showcase.ts"
 import { center, symbol } from "./svg.ts"
@@ -26,7 +26,15 @@ export function compose(metrics: Metric[], r: Report, o: Options) {
   const p = o.palette
   const descriptions = new Set<string>()
   function paint(block: Block, index: number) {
-    const [kind, , , , , color, , caption] = block
+    const [kind, , , , , color, , template] = block
+    const caption = template.replace(
+      /\{\{(username|contributions|longest_streak|goal_percentage)\}\}/g,
+      (_, key: string) => {
+        if (key === "username") return o.user
+        if (key === "goal_percentage") return o.hidden[0] ? "—" : String(r.progress)
+        return metrics.find((m) => m.i === (key === "contributions" ? 0 : 2))?.number ?? "—"
+      },
+    )
     const { w, h } = geometry(block)
     const tone = block[8]?.[2] ? `url(#tinta${index})` : color ? `#${color}` : p.ring
     const middle = w / 2
@@ -100,7 +108,7 @@ export function compose(metrics: Metric[], r: Report, o: Options) {
   const svg = o.blocks
     .map((b, index) => {
       if (b[8]?.[5]) return ""
-      const { x, y } = geometry(b)
+      const { x, y, w, h } = geometry(b)
       const second = b[8]?.[2]
       const grad = second
         ? `<defs><linearGradient id="tinta${index}" x2="1" y2="1"><stop stop-color="${b[5] ? `#${b[5]}` : p.ring}"/><stop offset="1" stop-color="#${second}"/></linearGradient></defs>`
@@ -109,7 +117,26 @@ export function compose(metrics: Metric[], r: Report, o: Options) {
         ? `<defs><filter id="sombra${index}" x="-40%" y="-40%" width="180%" height="180%"><feDropShadow dx="0" dy="2" stdDeviation="1.4" flood-opacity=".5"/></filter></defs>`
         : ""
       const attr = b[8] ? ` opacity="${b[8][0] / 100}"${shadow ? ` filter="url(#sombra${index})"` : ""}` : ""
-      return `${grad}${shadow}<g transform="translate(${x} ${y})"${attr}><g class="${b[6]}">${paint(b, index)}</g></g>`
+      const content = paint(b, index)
+      if (!content) return ""
+      let inner = `<g class="${b[6]}">${content}</g>`
+      if (b[8]?.[6]) {
+        const [turn, mask, clip, width, stroke, light] = finish(b)
+        const dx = (w * clip) / 100,
+          dy = (h * clip) / 100
+        const edge =
+          mask === "ellipse"
+            ? `<ellipse cx="${w / 2}" cy="${h / 2}" rx="${w / 2 - dx}" ry="${h / 2 - dy}"/>`
+            : mask === "diamond"
+              ? `<path d="M${w / 2} ${dy}L${w - dx} ${h / 2}L${w / 2} ${h - dy}L${dx} ${h / 2}Z"/>`
+              : `<rect x="${dx}" y="${dy}" width="${w - 2 * dx}" height="${h - 2 * dy}" rx="${mask === "round" ? 10 : 0}"/>`
+        const shine = light
+          ? `<defs><radialGradient id="l${index}" cx=".2" cy=".2" r=".9"><stop stop-color="#${light}" stop-opacity=".7"/><stop offset="1" stop-color="#${light}" stop-opacity="0"/></radialGradient></defs><g fill="url(#l${index})">${edge}</g>`
+          : ""
+        const rim = width ? `<g fill="none" stroke="#${stroke}" stroke-width="${width}">${edge}</g>` : ""
+        inner = `<defs><clipPath id="c${index}">${edge}</clipPath></defs><g transform="rotate(${turn} ${w / 2} ${h / 2})"><g clip-path="url(#c${index})">${inner}${shine}</g>${rim}</g>`
+      }
+      return `${grad}${shadow}<g transform="translate(${x} ${y})"${attr}>${inner}</g>`
     })
     .join("")
   return {
