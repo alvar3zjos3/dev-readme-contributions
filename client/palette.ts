@@ -111,6 +111,7 @@ export function workshop(form: HTMLFormElement) {
     try {
       const { assist } = await import("./assist.js")
       assist(form, controls, (values) => write(values, 0))
+      ;(el("lab-fields") as HTMLFieldSetElement).disabled = false
       lab.ontoggle = null
     } catch {
       note.textContent = "No se pudo abrir el laboratorio. Reintenta con conexión."

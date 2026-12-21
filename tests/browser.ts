@@ -469,7 +469,7 @@ test("Estudio anual, configuración local, versión y estado del servicio en mó
   await page.getByText("Colores y diseño", { exact: true }).click()
   await page.locator("#seed-base").selectOption("light")
   await page.locator("#palette-lab summary").click()
-  await page.locator("#inspiration").setInputFiles("tests/web-1280.png")
+  await page.locator("#inspiration:enabled").setInputFiles("tests/web-1280.png")
   await page.locator("#pigments button").first().click()
   await page.locator("#vision").selectOption("d")
   await page.locator("#simulation").waitFor()

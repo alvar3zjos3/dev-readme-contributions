@@ -3523,3 +3523,12 @@
 #favorites-lab .row {
   justify-content: space-between;
 }
+
+#lab-fields {
+  display: grid;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  gap: 14px;
+  border: none;
+}

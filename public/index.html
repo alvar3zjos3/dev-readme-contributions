@@ -96,7 +96,7 @@
 <canvas id="sample-colors" width="510" height="90" aria-label="Muestra de los colores propuestos"></canvas>
 <div class="row"><button id="make-colors" class="repo" type="button">Aplicar paleta</button><button type="button" class="link" id="fix-text">Mejorar contraste</button></div>
 <output id="palette-note"></output></div>
-<details id="palette-lab"><summary>Laboratorio de color</summary>
+<details id="palette-lab"><summary>Laboratorio de color</summary><fieldset id="lab-fields" disabled>
 <label>Extraer tonos de una imagen <input id="inspiration" type="file" accept="image/png,image/webp,image/jpeg"></label>
 <small>PNG, WebP o JPEG de hasta 5 MB. Se procesa solo en tu navegador.</small>
 <div class="row" id="pigments"></div>
@@ -106,7 +106,7 @@
 <div class="row"><button id="keep-palette" type="button" class="link">Guardar en favoritos</button><button type="button" class="link" id="send-palette">Exportar JSON</button></div>
 <div id="favorites-lab"></div>
 <label>Importar paleta <input id="read-palette" type="file" accept="application/json,.json"></label>
-<output id="lab-note"></output></details>
+<output id="lab-note"></output></fieldset></details>
 <div class="gradient">
 <span>Degradado de fondo</span>
 <div class="row"><input type="color" aria-label="Inicio del degradado" id="start-color" value="#131329"><input type="color" aria-label="Fin del degradado" id="end-color" value="#533a92"><label>Ángulo<input type="range" min="0" max="360" id="angle" value="35"></label><output id="degrees">35°</output></div>
