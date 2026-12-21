@@ -1,5 +1,10 @@
 # Historial de cambios
 
+## v3.15.0 · Temporadas, trofeos y metas compartidas
+
+- Explora ocho rangos, las temporadas por año y un árbol de progreso con fechas de desbloqueo, rarezas y tarjetas individuales.
+- Define tu misión semanal de aportes y días activos. Al comparar dos perfiles públicos distintos puedes fijar también una meta conjunta.
+
 ## v3.14.0 · Informe personal y proyecciones con incertidumbre
 
 - Analiza tu constancia, los periodos de crecimiento y descenso, la evolución por días, trimestres y semestres y las fechas de tus hitos.

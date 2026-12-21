@@ -3,6 +3,7 @@ import { periods, timeWindow } from "./analysis.ts"
 import { type Block, blocks } from "./blocks.ts"
 import { cssColors } from "./colors.ts"
 import { colorValue, validTitle } from "./fields.ts"
+import { rewards } from "./journey.ts"
 import { wording } from "./language.ts"
 import { themes } from "./themes.ts"
 
@@ -168,6 +169,7 @@ export const layoutIds = [
 const allowed = new Set([
   "blocks",
   "insights",
+  "award",
   "rotation",
   "tilt",
   "year",
@@ -366,6 +368,14 @@ export function parse(params: URLSearchParams, now: Date) {
   const start = params.has("starting_year")
     ? num("starting_year", 2005, 2005, Number(today.slice(0, 4)))
     : undefined
+  const award = get("award")
+  if (
+    award &&
+    (!rewards.some((r) => r[0] === award) ||
+      type === "json" ||
+      [...params.keys()].some((k) => !["user", "award", "goal", "theme", "type"].includes(k)))
+  )
+    throw invalid()
   const insights = flag("insights")
   if (insights && (type !== "json" || range || start))
     throw new Failure(400, "El análisis requiere JSON y todo el historial.")
@@ -419,6 +429,7 @@ export function parse(params: URLSearchParams, now: Date) {
     shape,
     user,
     actual,
+    award,
     insights,
     blocks: pieces,
     rotation: num("rotation", 45, 0, 360),
