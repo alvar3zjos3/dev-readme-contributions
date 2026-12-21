@@ -231,7 +231,7 @@ test("Cada diseño se puede repetir sin interferir con los colores o títulos de
     const ids = Array.from(svg.matchAll(/ id="([^"]+)"/g), (match) => match[1])
     assert.equal(new Set(ids).size, ids.length, layout)
     for (const [, id] of svg.matchAll(/url\(#([^)]+)\)/g)) assert.ok(ids.includes(id), layout + " · " + id)
-    assert.doesNotMatch(svg, /<script|<foreignObject|<animate|@keyframes|<2026>/)
+    assert.doesNotMatch(svg, /<script|<foreignObject|<animate|@keyframes|<2026>/i)
   }
 })
 
