@@ -3,6 +3,7 @@
 ## v3.19.0 · Rendimiento, seguridad y compilaciones verificables
 
 - Mide la experiencia del editor en el dispositivo y comprueba los presupuestos, la concurrencia y la estabilidad del diseño móvil. Reduce las consultas y el peso de los archivos históricos.
+- Sirve recursos desde un catálogo fijo de rutas y valida las descargas de las herramientas antes de extraer únicamente los ejecutables.
 - Añade análisis CodeQL, inventario de componentes, compilación reproducible y verificación de procedencia antes de publicar.
 
 ## v3.18.0 · Relatos, insignias y formatos de descarga

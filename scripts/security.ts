@@ -1,7 +1,7 @@
 import assert from "node:assert/strict"
 import { execFileSync } from "node:child_process"
 import { createHash } from "node:crypto"
-import { mkdtempSync, rmSync, writeFileSync } from "node:fs"
+import { mkdtempSync, rmSync } from "node:fs"
 import { tmpdir } from "node:os"
 import { join } from "node:path"
 
@@ -31,8 +31,8 @@ try {
     assert.ok(res.ok, `No se pudo descargar ${name}`)
     const bytes = Buffer.from(await res.arrayBuffer())
     assert.equal(createHash("sha256").update(bytes).digest("hex"), hash)
-    writeFileSync(join(tmp, filename), bytes)
-    execFileSync("tar", ["-xzf", filename, name], { cwd: tmp })
+    // Solo se extrae el ejecutable fijado. El archivo comprimido verificado se pasa por la entrada estándar.
+    execFileSync("tar", ["-xzf", "-", "--", name], { cwd: tmp, input: bytes })
     execFileSync(join(tmp, name), name === "actionlint" ? [] : ["dir", "--redact", "--no-banner", "."], {
       stdio: "inherit",
     })
