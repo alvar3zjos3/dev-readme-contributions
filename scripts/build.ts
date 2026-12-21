@@ -33,7 +33,7 @@ json(join(output, "config.json"), {
       continue: true,
     },
     {
-      src: "^/(manifest[.]webmanifest|icon-192[.]png|icon-512[.]png|app[.]js|portada[.]js|guide[.]js|embed[.]js|palette[.]js|rhythm[.]js|calendar[.]js|workspace[.]js|dashboard[.]js|year[.]js|community[.]js|live[.]js|studio[.]js|builder[.]js|src/blocks[.]js|editor[.]js|media[.]js|gifenc[.]js|gifenc[.]txt|insights[.]js|assist[.]js|space[.]js|marked[.]js|marked[.]txt|status[.]js|src/fields[.]js|comunidad[.]json|app[.]css|icon[.]svg|portada[.]svg|solar[.]svg|frecuencia[.]svg|fuente[.]woff2|fuente[.]txt)$",
+      src: "^/(manifest[.]webmanifest|icon-192[.]png|icon-512[.]png|app[.]js|portada[.]js|guide[.]js|embed[.]js|palette[.]js|rhythm[.]js|calendar[.]js|workspace[.]js|dashboard[.]js|year[.]js|community[.]js|live[.]js|studio[.]js|builder[.]js|src/blocks[.]js|editor[.]js|media[.]js|gifenc[.]js|gifenc[.]txt|web-vitals[.]js|web-vitals[.]txt|insights[.]js|assist[.]js|space[.]js|marked[.]js|marked[.]txt|status[.]js|src/fields[.]js|comunidad[.]json|app[.]css|icon[.]svg|portada[.]svg|solar[.]svg|frecuencia[.]svg|fuente[.]woff2|fuente[.]txt)$",
       headers: {
         "X-Content-Type-Options": "nosniff",
         "Cache-Control": "public, max-age=0, must-revalidate",
@@ -84,6 +84,8 @@ for (const file of [
 ])
   copyFileSync(join("dist", "client", file), join(assets, file))
 copyFileSync("node_modules/gifenc/dist/gifenc.esm.js", join(assets, "gifenc.js"))
+copyFileSync("node_modules/web-vitals/dist/web-vitals.js", join(assets, "web-vitals.js"))
+copyFileSync("node_modules/web-vitals/LICENSE", join(assets, "web-vitals.txt"))
 copyFileSync("node_modules/gifenc/LICENSE.md", join(assets, "gifenc.txt"))
 copyFileSync("node_modules/marked/lib/marked.esm.js", join(assets, "marked.js"))
 copyFileSync("node_modules/marked/LICENSE", join(assets, "marked.txt"))

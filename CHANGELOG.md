@@ -1,5 +1,10 @@
 # Historial de cambios
 
+## v3.19.0 · Rendimiento, seguridad y compilaciones verificables
+
+- Mide la experiencia del editor en el dispositivo y comprueba los presupuestos, la concurrencia y la estabilidad del diseño móvil. Reduce las consultas y el peso de los archivos históricos.
+- Añade análisis CodeQL, inventario de componentes, compilación reproducible y verificación de procedencia antes de publicar.
+
 ## v3.18.0 · Relatos, insignias y formatos de descarga
 
 - Compara perfiles en un único SVG, reproduce la evolución desde el alta y publica el resumen del mes o el aniversario. Añade siete temas de temporada y seis insignias independientes.

@@ -216,6 +216,7 @@ export function handler(config: Config) {
       if ((!q.size && !card && !dashboard) || editor) {
         return send(200, "text/html; charset=utf-8", readFileSync(new URL("./index.html", import.meta.url)))
       }
+      if (q.size > 100) throw new Failure(400, "Demasiados parámetros.")
       const instant = now()
       q.sort()
       const identifier = (v2 ? pathname + "?" : "") + q.toString()

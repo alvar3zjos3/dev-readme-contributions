@@ -237,7 +237,7 @@ export function studio(form: HTMLFormElement, update: () => void) {
   function importProject(data: string) {
     if (data.length > 500000) throw new Error()
     const saved = JSON.parse(data)
-    if (saved?.version !== 2) throw new Error()
+    if (saved?.version !== 2 || Object.keys(saved).length !== 5) throw new Error()
     const options = validateSaved(JSON.stringify({ version: 1, options: saved.options }))
     const frames = timeline(saved.frames)
     if (!Number.isInteger(saved.index) || frames[saved.index] !== JSON.stringify(options)) throw new Error()
@@ -289,13 +289,15 @@ export function studio(form: HTMLFormElement, update: () => void) {
     file.value = ""
   }
   function validateSaved(data: string): Settings {
-    const { version, options } = JSON.parse(data)
+    const file = JSON.parse(data)
+    if (Object.keys(file).length !== 2) throw new Error()
+    const { version, options } = file
     if (version !== 1 || !options || typeof options !== "object" || Array.isArray(options)) throw new Error()
     for (const [name, value] of Object.entries(options)) {
       if (
         typeof value !== "string" ||
         value.length > (name === "blocks" ? 1500 : 100) ||
-        /\p{Cc}/u.test(value)
+        /[\p{Cc}\p{Cs}\p{Bidi_Control}]/u.test(value)
       )
         throw new Error()
       if (name === "adaptive" && value === "true") continue

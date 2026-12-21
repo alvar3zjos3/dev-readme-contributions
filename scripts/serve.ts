@@ -21,6 +21,8 @@ const assets = new Map([
   ["/space.js", "text/javascript"],
   ["/media.js", "text/javascript"],
   ["/gifenc.js", "text/javascript"],
+  ["/web-vitals.txt", "text/plain"],
+  ["/web-vitals.js", "text/javascript"],
   ["/gifenc.txt", "text/plain"],
   ["/editor.js", "text/javascript"],
   ["/builder.js", "text/javascript"],

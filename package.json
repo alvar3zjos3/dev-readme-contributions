@@ -18,6 +18,7 @@
     "docs:perfil": "npm run build && node scripts/profile.ts && biome format --write docs/perfil.json && npm run docs",
     "docs": "node scripts/docs.ts && biome format --write docs/themes.md",
     "test": "node --test tests/*.test.ts",
+    "test:load": "node tests/load.ts",
     "test:gallery": "node scripts/gallery.ts",
     "test:web": "node tests/web.ts",
     "test:safari": "node tests/safari.ts",
@@ -43,7 +44,8 @@
     "gifenc": "1.0.3",
     "marked": "18.4.2",
     "playwright": "1.66.1",
-    "typescript": "7.1.2"
+    "typescript": "7.1.2",
+    "web-vitals": "6.2.3"
   },
-  "version": "3.18.0"
+  "version": "3.19.0"
 }

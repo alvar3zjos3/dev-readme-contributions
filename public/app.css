@@ -3539,3 +3539,9 @@
   justify-items: start;
   overflow-wrap: anywhere;
 }
+
+.vitals {
+  font-size: 0.875rem;
+  padding-block: 8px;
+  max-width: 42rem;
+}

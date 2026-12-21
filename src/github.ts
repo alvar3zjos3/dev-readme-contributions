@@ -30,13 +30,14 @@ async function request(
   signal: AbortSignal,
   transport: typeof fetch,
   insights: boolean,
+  discovery: boolean,
 ) {
   // Los alias agrupan hasta cuatro ventanas anuales. El nombre viaja como variable.
   const fields = years
     .map(
       (y) => `y${y}: contributionsCollection(from:"${y}-01-01T00:00:00Z",to:"${y}-12-31T23:59:59Z"){
     ${insights ? "commits: totalCommitContributions issues: totalIssueContributions pullRequests: totalPullRequestContributions reviews: totalPullRequestReviewContributions" : ""}
-    contributionYears contributionCalendar { weeks { contributionDays {date contributionCount} } }
+    ${discovery ? "contributionYears" : ""} contributionCalendar { weeks { contributionDays {date contributionCount} } }
   }`,
     )
     .join(" ")
@@ -133,9 +134,10 @@ export async function fetchCalendar(
   const current = Number(o.today.slice(0, 4)),
     days: Calendar = new Map()
   if (o.insights) days.breakdown = {}
-  const page = (years: number[]) => request(o.user, years, token, signal, transport, o.insights)
+  const page = (years: number[], first = false) =>
+    request(o.user, years, token, signal, transport, o.insights, first)
   try {
-    const account = await page([current])
+    const account = await page([current], true)
     append(days, account, current, o.today)
     const created = new Date(account.createdAt).getUTCFullYear()
     const active = account[`y${current}`].contributionYears

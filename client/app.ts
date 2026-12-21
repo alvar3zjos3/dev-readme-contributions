@@ -5,7 +5,6 @@ import { dashboard } from "./dashboard.js"
 import { extras } from "./editor.js"
 import { embed } from "./embed.js"
 import { guide } from "./guide.js"
-import { comparison } from "./insights.js"
 import { refresh, retryDelay, type State, UpdateError } from "./live.js"
 import { media } from "./media.js"
 import { favorite, showReport, studio } from "./studio.js"
@@ -82,7 +81,21 @@ const drawing = builder(form, () => schedule(110))
 const tools = extras(form, editor)
 community(login, editor)
 year(form)
-const resetAnalysis = comparison(login)
+let clearReport: (() => void) | undefined
+const resetAnalysis = () => clearReport?.()
+const analyze = el<HTMLButtonElement>("analyze")
+analyze.onclick = async () => {
+  analyze.disabled = true
+  try {
+    const { comparison } = await import("./insights.js")
+    clearReport = comparison(login)
+    analyze.disabled = false
+    analyze.click()
+  } catch {
+    analyze.disabled = false
+    el("analysis-status").textContent = "No se pudo cargar el análisis. Vuelve a intentarlo."
+  }
+}
 let last: State | undefined
 let active: AbortController | undefined
 let timer = 0,
@@ -511,3 +524,15 @@ window.addEventListener("beforeinstallprompt", (event) => {
     await (event as Event & { prompt(): Promise<void> }).prompt()
   }
 })
+
+// Las mediciones permanecen en la página y solo describen la navegación actual.
+void import("./web-vitals.js")
+  .then(({ onLCP, onINP, onCLS }) => {
+    const show = ({ name, value }: { name: string; value: number }) => {
+      el("perf-" + name).textContent = name === "CLS" ? value.toFixed(3) : Math.round(value) + " ms"
+    }
+    for (const watch of [onLCP, onINP, onCLS]) watch(show, { reportAllChanges: true })
+  })
+  .catch(() => {
+    el("perf-status").textContent = "Medición no disponible."
+  })

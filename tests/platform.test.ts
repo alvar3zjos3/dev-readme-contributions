@@ -146,6 +146,7 @@ test("Identidad propia, superficie pública y dependencias con integridad", () =
     ["fuente.txt", "@fontsource-variable/plus-jakarta-sans/LICENSE"],
     ["gifenc.txt", "gifenc/LICENSE.md"],
     ["marked.txt", "marked/LICENSE"],
+    ["web-vitals.txt", "web-vitals/LICENSE"],
   ])
     assert.equal(read(join(output, "static", asset)), read(join("node_modules", source)))
   const fontLicense = join("node_modules", "dejavu-fonts-ttf", "LICENSE")
@@ -165,7 +166,7 @@ test("Identidad propia, superficie pública y dependencias con integridad", () =
     ...readdirSync(".github/workflows").map((name) => join(".github/workflows", name)),
   ]) {
     for (const match of read(file).matchAll(/uses:\s*([^\s]+)/g))
-      assert.match(match[1], /^(?:\.\/|[\w-]+\/[\w-]+@[0-9a-f]{40})$/)
+      assert.match(match[1], /^(?:\.\/|[\w-]+\/[\w-]+(?:\/(?:init|analyze))?@[0-9a-f]{40})$/)
   }
 })
 
