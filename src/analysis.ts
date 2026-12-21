@@ -1,3 +1,4 @@
+import { forecast } from "./forecast.ts"
 import type { Calendar } from "./streak.ts"
 
 export const periods = ["all", "day", "week", "month", "365", "year"] as const
@@ -187,9 +188,10 @@ export function insights(calendar: Calendar, today: string, goal: number, scorin
     })
   const current = annual.at(-1)
   if (!current) throw new Error("Falta el historial anual.")
-  const { total, year } = current
-  const days = span(`${year}-01-01`, today)
-  const remaining = total ? Math.ceil((Math.max(0, goal - total) * days) / total) : null
+  const start = calendar.created && calendar.created <= today ? calendar.created : annual[0].year + "-01-01"
+  const analysis = forecast(calendar, start, today, goal)
+  const { total } = current
+
   const weekdays = Array<number>(7).fill(0)
   for (const line of annual)
     line.weekdays.forEach((value, i) => {
@@ -235,7 +237,8 @@ export function insights(calendar: Calendar, today: string, goal: number, scorin
     active,
     goal,
     achieved: total >= goal,
-    estimate: remaining && remaining <= span(today, `${year}-12-31`) - 1 ? shift(today, remaining) : null,
+    analysis,
+    estimate: total >= goal ? null : analysis.estimate,
     badges: [active >= 1, active >= 30, active >= 100, active >= 365, total >= goal],
   }
 }

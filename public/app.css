@@ -3430,3 +3430,24 @@
     }
   }
 }
+
+@layer analysis {
+  .period-list {
+    padding-block: 12px;
+    border-bottom: 1px solid var(--border);
+    max-height: 360px;
+    overflow: auto;
+    scrollbar-width: thin;
+  }
+  .period-list summary {
+    font-size: 13px;
+    font-weight: 650;
+    color: var(--accent);
+    cursor: pointer;
+  }
+  .period-list p {
+    font-size: 13px;
+    line-height: 1.55;
+    font-variant-numeric: tabular-nums;
+  }
+}

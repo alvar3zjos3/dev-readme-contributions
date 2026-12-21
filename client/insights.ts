@@ -12,6 +12,7 @@ function overview(user: string, s: Summary) {
   }
   add("h3", `@${user} · Nivel ${s.level}`)
   add("p", `${s.xp} puntos · Faltan ${s.next} para subir de nivel`)
+  if (s.analysis) report(card, s.analysis)
   function meter(label: string, value: number, goal: number, won: boolean) {
     const tag = add("label", `${label} · ${value} / ${goal}${won ? " · ¡Conseguido!" : ""}`)
     const bar = document.createElement("progress")
@@ -174,4 +175,72 @@ export function comparison(login: HTMLInputElement) {
     }
   }
   return reset
+}
+
+function report(host: HTMLElement, r: Summary["analysis"]) {
+  const title = document.createElement("h4")
+  title.textContent = "Informe personal"
+  const intro = document.createElement("p")
+  intro.textContent = r.report
+  host.append(title, intro)
+  function section(label: string) {
+    const box = document.createElement("details")
+    box.className = "period-list"
+    const bar = document.createElement("summary")
+    bar.textContent = label
+    box.append(bar)
+    host.append(box)
+    return (value: string) => {
+      const p = document.createElement("p")
+      p.textContent = value
+      box.append(p)
+    }
+  }
+  const projection = section(`Previsión anual · ${r.projection.toLocaleString("es-ES")} aportes`)
+  projection(
+    "La previsión mantiene la media diaria desde enero o desde el alta si es posterior. Los escenarios usan los percentiles 10 y 90 de las medias de las últimas semanas completas de siete días. El ritmo puede cambiar.",
+  )
+  if (r.range) {
+    projection(
+      `Muestra de ${r.weeks} semanas. Los escenarios describen la variación observada y no garantizan un resultado.`,
+    )
+    r.range.forEach(
+      (v, i) =>
+        void projection(
+          `${i ? "Ritmo alto" : "Ritmo bajo"} · ${v.rate.toLocaleString("es-ES")} al día · ${v.projected} al cierre del año · ${v.estimate ? "Meta el " + v.estimate : "Meta fuera del año"}`,
+        ),
+    )
+  } else projection("Hacen falta cuatro semanas completas para calcular la variación.")
+  const daily = section("Actividad por día de la semana")
+  r.weekdays.forEach(
+    (n, i) =>
+      void daily(`${["Lunes", "Martes", "Miércoles", "Jueves", "Viernes", "Sábado", "Domingo"][i]} · ${n}`),
+  )
+  if (r.peak) {
+    const line = document.createElement("p")
+    line.textContent = `Trimestre con más aportes · ${r.peak.key} (${r.peak.total})`
+    host.append(line)
+  }
+  for (const [name, periods] of [
+    ["Tendencia mensual", r.monthly],
+    ["Comparación trimestral", r.quarterly],
+    ["Comparación semestral", r.halfYearly],
+  ] as const) {
+    const write = section(name)
+    write(
+      "La diferencia diaria se calcula frente al periodo anterior. Las fechas indican los periodos parciales.",
+    )
+    for (const v of periods.toReversed()) {
+      const delta =
+        v.delta === null
+          ? "Sin referencia"
+          : v.delta === 0
+            ? "Estable"
+            : `${v.delta > 0 ? "Crecimiento" : "Descenso"} de ${Math.abs(v.delta).toLocaleString("es-ES")} al día`
+      write(`${v.key} · ${v.from} – ${v.to} · ${v.total} aportes en ${v.active} días activos · ${delta}`)
+    }
+  }
+  const milestones = section("Calendario de hitos")
+  if (!r.milestones.length) milestones("Aún no hay hitos en el historial.")
+  for (const m of r.milestones.toReversed()) milestones(`${m.date} · ${m.label}`)
 }
