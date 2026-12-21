@@ -232,10 +232,13 @@ test("Generador en Chromium, sin credenciales ni datos de prueba en producción"
   assert.deepEqual(errors, [])
 })
 test("Todos los SVG cambian de fotograma en el navegador y respetan la reducción de movimiento", async (t) => {
-  const api = await listen(
-    handler({ clock, token: "privado", transport: mock({ "2026-03-07": 5, "2026-03-06": 2 }) }),
-  )
+  // Las dos series de 65 imágenes superarían juntas la cuota de 120 por minuto.
+  const instance = () =>
+    listen(handler({ clock, token: "privado", transport: mock({ "2026-03-07": 5, "2026-03-06": 2 }) }))
+  const api = await instance()
+  const stationary = await instance()
   t.after(api.close)
+  t.after(stationary.close)
   const browser = await chromium.launch({ executablePath: process.env.CHROMIUM_PATH })
   t.after(() => browser.close())
   const page = await browser.newPage({
@@ -246,18 +249,25 @@ test("Todos los SVG cambian de fotograma en el navegador y respetan la reducció
     layoutIds
       .map(
         (layout) =>
-          `<img alt="${layout}" src="${api.base}/?user=ana&layout=${layout}${paused ? "&disable_animations=true" : ""}">`,
+          `<img alt="${layout}" src="${paused ? stationary.base : api.base}/?user=ana&layout=${layout}${paused ? "&disable_animations=true" : ""}">`,
       )
       .join("")
-  await page.route(`${api.base}/visor*`, (r) =>
+  await page.route("**/visor-*", (r) =>
     r.fulfill({
       contentType: "text/html",
       body: `<body style="margin:0;display:grid;grid-template-columns:495px 495px;grid-auto-rows:195px">${images(r.request().url().endsWith("quieto"))}</body>`,
     }),
   )
   const show = async (mode: string) => {
-    await page.goto(`${api.base}/visor-${mode}`)
-    await page.evaluate(() => Promise.all(Array.from(document.images, (image) => image.decode())))
+    await page.goto(`${mode === "quieto" ? stationary.base : api.base}/visor-${mode}`)
+    await page.evaluate(() =>
+      Promise.all(
+        Array.from(document.images, async (image) => {
+          if (!image.naturalWidth) throw new Error("No se cargó " + image.src)
+          await image.decode()
+        }),
+      ),
+    )
   }
   // Un único fotograma para todas las tarjetas evita que la captura secuencial coincida con un ciclo completo.
   const frames = async () => {
