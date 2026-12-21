@@ -1,5 +1,10 @@
 # Historial de cambios
 
+## v3.17.0 · Paletas personales y simulación de color
+
+- Extrae colores de una imagen en el dispositivo y compara tres recomendaciones para el diseño elegido.
+- Simula tres tipos de daltonismo, guarda temas completos como favoritos e intercámbialos en JSON.
+
 ## v3.16.0 · Historia de la cuenta y explorador 3D
 
 - Compara todos los años en calendarios y anillos desde el alta. Usa las representaciones SVG o PNG en tu README.
