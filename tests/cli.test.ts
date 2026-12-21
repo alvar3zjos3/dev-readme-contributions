@@ -87,3 +87,30 @@ test("La Action genera el SVG sin intérprete de órdenes y sin imprimir la cred
     return err.stderr.includes("SVG")
   })
 })
+
+test("El archivo local respeta historias, insignias, trofeos y calendarios y autoriza a los dos perfiles", async (t) => {
+  const root = await mkdtemp(join(tmpdir(), "tarjetas-"))
+  t.after(() => rm(root, { recursive: true, force: true }))
+  const env = {
+    GITHUB_WORKSPACE: root,
+    TOKEN: "prueba",
+    GITHUB_REPOSITORY_OWNER: "ana",
+    WHITELIST: "ana,luz",
+  }
+  const transport = mock({}, new Date().getUTCFullYear())
+  const compare = "story=comparacion&peer=luz"
+  for (const [options, expected] of [
+    [compare, "@luz"],
+    ["story=evolucion", "@keyframes timeline"],
+    ["badge=racha", "Racha actual"],
+    ["award=estreno", "Primer día"],
+    ["archive=anillos", "Historia de @ana"],
+  ]) {
+    const target = await generate({ ...env, INPUT_OPTIONS: options }, transport)
+    assert.ok((await readFile(join(root, target), "utf8")).includes(expected), options)
+  }
+  await assert.rejects(
+    generate({ ...env, INPUT_OPTIONS: compare, WHITELIST: "ana" }, transport),
+    /no está permitido/,
+  )
+})

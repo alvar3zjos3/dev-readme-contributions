@@ -10,7 +10,7 @@ La [guía rápida](https://dev-readme-contributions.vercel.app/documentacion) te
 
 Cada cambio válido del formulario guarda un único borrador en este navegador, incluido el nombre de usuario. Al volver, pulsa **Recuperar borrador** antes de editar. Abrir un enlace conserva el borrador hasta que hagas un cambio. En un equipo compartido, pulsa **Borrar borrador** al terminar. Las configuraciones con nombre y el panel se guardan por separado.
 
-En móvil, la barra inferior te lleva a la vista previa, los ajustes, el panel y el código. También puedes abrir la [galería](https://dev-readme-contributions.vercel.app/galeria), los [temas](https://dev-readme-contributions.vercel.app/temas) o el [análisis](https://dev-readme-contributions.vercel.app/estadisticas) desde la portada.
+Pulsa el nombre del diseño bajo la imagen para abrir la lista completa sin salir de la vista previa. Las flechas bajo la tarjeta recorren los diseños del grupo actual. Al llegar al último vuelves al primero. La leyenda indica el diseño elegido y su posición. En móvil, la barra inferior te lleva a la vista previa, los ajustes, el panel y el código. También puedes abrir la [galería](https://dev-readme-contributions.vercel.app/galeria), los [temas](https://dev-readme-contributions.vercel.app/temas) o el [análisis](https://dev-readme-contributions.vercel.app/estadisticas) desde la portada.
 
 ## Explora tu actividad
 
@@ -250,6 +250,12 @@ El parámetro `wrapped=readme` genera la lámina de 900 × 508 y `wrapped=social
 
 Usa las flechas de la cabecera de **Mi panel** para deshacer y rehacer hasta 30 ediciones de la sesión. Al importar o recibir otra copia por sincronización, empieza un historial nuevo. Recargar la página conserva el panel guardado y borra su historial.
 
+### Una sola imagen SVG
+
+Abre **Una sola imagen SVG** en **Mi panel**. Comprueba el resultado en **Abrir SVG** y pulsa **Copiar Markdown**. Se respetan la distribución, el orden, los textos de las tarjetas y sus periodos. Cada petición a la imagen vuelve a consultar el calendario. GitHub puede guardar temporalmente una copia.
+
+Usa de una a seis tarjetas de la misma cuenta. Para combinar periodos elige una fecha de cierre común. El editor agrupa tarjetas con el mismo año, la misma fecha final explícita o sin esas dos opciones. El panel SVG omite el título exterior, pausa el movimiento y usa la variante oscura del tema automático. Si añades notas, encabezados, un año inicial o más de seis tarjetas, utiliza **Copiar panel** para conservar la composición en HTML.
+
 ### Guardar y sincronizar
 
 Los ajustes, textos y usuarios permanecen en el almacenamiento local de este navegador. Exporta una copia JSON antes de borrar los datos del sitio. El archivo incluye la biblioteca del panel. No escribas información privada que no quieras compartir en el README.
@@ -301,3 +307,16 @@ Guarda la tarjeta, el historial de edición, los componentes, el panel y el borr
 Para llevar una versión a otro dispositivo sin descargar archivos, abre **Sincronizar con GitHub** si tu instalación tiene [acceso opcional](arquitectura.md#conexión-opcional-a-github). Usa un repositorio privado propio llamado `dev-readme-studio`, sin bifurcación y con una rama inicial. Instala la GitHub App solo en él, guarda el trabajo local y conecta la cuenta. Envía la versión tras revisar el destino. En el segundo dispositivo usa el mismo nombre de proyecto y **Recuperar copia** antes de editar. Guarda el resultado localmente para añadirlo al historial de ese navegador. La sincronización es manual.
 
 El archivo `proyectos/nombre.json` conserva el historial de la tarjeta y el texto del borrador. El nombre pasa a minúsculas sin tildes y los espacios se convierten en guiones. Dos nombres con la misma forma normalizada identifican el mismo archivo. Las revisiones remotas quedan en los commits. Si hay un conflicto, descarga tu versión local, recupera la remota y concilia los cambios antes de volver a enviar. Cerrar sesión elimina la cookie local. Para revocar el permiso retira el acceso de la aplicación en GitHub.
+
+## Constructor del README
+
+1. Diseña tu tarjeta y abre **Añadir al README → Probar README**. Elige una sección, edita el contenido Markdown o importa tu archivo `.md` en UTF-8. Puedes dar formato al texto seleccionado y añadir títulos, tablas, citas, listas o enlaces.
+2. Usa **Insertar tarjeta** o **Insertar panel**. Cada aparición de `{{tarjeta}}` usa la presentación configurada. `{{panel}}` requiere un panel compatible con una sola imagen. La vista previa muestra los dos tipos de tarjeta y trata el HTML ajeno como texto. Las imágenes externas quedan representadas por sus descripciones.
+3. Copia el documento o descarga **README.md**. La salida completa admite 64 000 caracteres. Guarda una versión en **Mis proyectos** para conservar el borrador, el panel y el diseño juntos.
+4. Si la instalación permite [publicar con GitHub](arquitectura.md#publicación-con-consentimiento), conecta tu cuenta desde **Mis proyectos**. Autoriza el repositorio de tu perfil. Vuelve a abrir la versión y pulsa **Revisar publicación en GitHub**. Compara los dos textos completos y revisa el repositorio de destino. **Confirmar publicación** reemplaza todo el archivo. Si lo has cambiado desde otro dispositivo, revisa de nuevo la copia remota. También puedes cancelar y descargar una copia.
+
+### Compartir e instalar
+
+Selecciona una versión guardada y pulsa **Compartir versión por enlace**. Confirma la inclusión del proyecto completo. El navegador lo comprime y añade al fragmento del enlace, sin subirlo a un servicio de almacenamiento. **Cualquier persona con el enlace puede leer el borrador, los componentes y el historial**. Revisa antes el contenido. Si supera 9 kB comprimidos, usa el archivo JSON. Al abrir el enlace se valida el proyecto y se pide confirmación antes de cargarlo.
+
+Cuando el navegador permita instalar Studio, usa **Instalar aplicación**. Los accesos directos del sistema abren el editor, los proyectos, las estadísticas y el panel en los dispositivos compatibles. La aplicación conserva los recursos públicos para editar sin conexión. Las tarjetas actualizadas, la sincronización y la publicación requieren red. Al aparecer **Actualizar aplicación**, guarda el trabajo antes de recargar.

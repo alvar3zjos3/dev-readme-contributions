@@ -5,16 +5,17 @@ import { account, type StudioAuth } from "./account.ts"
 import { insights } from "./analysis.ts"
 import { archive } from "./archive.ts"
 import { effectsCss } from "./art.ts"
-import { archiveCard } from "./chronos.ts"
 import { fetchCalendar } from "./github.ts"
-import { awardCard, journey } from "./journey.ts"
+import { languages } from "./language.ts"
 import { motionCss } from "./motion.ts"
 import { monitor, sharedQuota } from "./operations.ts"
 import { authorize, Failure, layoutIds, type Options, parse } from "./options.ts"
+import { parsePanel, renderPanel } from "./panel.ts"
 import { releases } from "./releases.ts"
-import { render } from "./render.ts"
-import { storyCard, storyMotion } from "./stories.ts"
+import { cardRenderer, render } from "./render.ts"
+import { storyMotion } from "./stories.ts"
 import { type Calendar, calculate } from "./streak.ts"
+import { themeName, themes } from "./themes.ts"
 import { automaticCss, fontCss } from "./typography.ts"
 import { yearMotion } from "./wrapped.ts"
 
@@ -169,11 +170,36 @@ export function handler(config: Config) {
       const raw = req.url ?? "/"
       if (raw.length > 4096 || !raw.startsWith("/") || raw.startsWith("//") || raw.includes("\\"))
         throw new Failure(400, "Dirección no válida.")
-      const { pathname, searchParams: q } = new URL(raw, "http://local.invalid")
+      const { pathname: route, searchParams: q } = new URL(raw, "http://local.invalid")
+      const v3 = route.startsWith("/api/v3/")
+      const pathname = v3 ? route.replace("/api/v3/", "/api/v2/") : route
+      const composite = pathname === "/api/v2/panel.svg"
+      const activity = route === "/api/v3/activity"
+      if (v3) res.setHeader("X-Api-Version", "3")
+      if (route === "/api/v3/catalog") {
+        if (q.size) throw new Failure(400, "El catálogo no admite parámetros.")
+        return send(
+          200,
+          json,
+          JSON.stringify({
+            schemaVersion: 3,
+            version,
+            layouts: layoutIds,
+            themes: Object.keys(themes).map((id) => ({ id, name: themeName(id) })),
+            locales: languages,
+          }),
+        )
+      }
+      if (activity) {
+        if ([...q.keys()].some((k) => !["user", "goal", "xp_per", "xp_active", "level_step"].includes(k)))
+          throw new Failure(400, "Usa el perfil y las reglas de puntuación para pedir el historial.")
+        q.set("insights", "true")
+        q.set("type", "json")
+      }
       const v2 = pathname.startsWith("/api/v2/")
       const dashboard = pathname === "/api/v2/dashboard"
-      const card = pathname === "/api/v2/card" || pathname === "/api/v1/card"
-      if (v2) res.setHeader("X-Api-Version", "2")
+      const card = activity || pathname === "/api/v2/card" || pathname === "/api/v1/card"
+      if (v2 && !v3) res.setHeader("X-Api-Version", "2")
       if (pathname === "/api/v1/history" || pathname === "/api/v2/history")
         return send(200, json, JSON.stringify(await metrics()))
       if (pathname === "/api/v1/versions" || pathname === "/api/v2/versions")
@@ -193,8 +219,8 @@ export function handler(config: Config) {
             estado: "disponible",
             configurado: Boolean(config.token?.trim()),
             version,
-            api: v2 ? "v2" : "v1",
-            disponibles: ["v1", "v2"],
+            api: v3 ? "v3" : v2 ? "v2" : "v1",
+            disponibles: ["v1", "v2", "v3"],
             github: until > Date.now() ? "en espera" : github,
             consultas: reads,
             reutilizadas: reused,
@@ -217,15 +243,15 @@ export function handler(config: Config) {
         "/versiones",
         "/documentacion",
       ].includes(pathname)
-      if (!card && !dashboard && !editor && !["/", "/index", "/index.php"].includes(pathname))
+      if (!card && !dashboard && !composite && !editor && !["/", "/index", "/index.php"].includes(pathname))
         throw new Failure(404, "Ruta no encontrada.")
-      if ((!q.size && !card && !dashboard) || editor) {
+      if ((!q.size && !card && !dashboard && !composite) || editor) {
         return send(200, "text/html; charset=utf-8", readFileSync(new URL("./index.html", import.meta.url)))
       }
       if (q.size > 100) throw new Failure(400, "Demasiados parámetros.")
       const instant = now()
       q.sort()
-      const identifier = (v2 ? pathname + "?" : "") + q.toString()
+      const identifier = (v2 ? route + "?" : "") + q.toString()
       const panels: { config: Options; url: string }[] = []
       if (dashboard) {
         if (
@@ -245,11 +271,15 @@ export function handler(config: Config) {
         for (const layout of ids) {
           const options = new URLSearchParams(q)
           options.set("layout", layout)
-          panels.push({ config: parse(options, instant), url: "/api/v2/card?" + options })
+          panels.push({
+            config: parse(options, instant),
+            url: (v3 ? "/api/v3/card?" : "/api/v2/card?") + options,
+          })
         }
         q.set("type", "json")
       }
-      const o = parse(q, instant)
+      const panel = composite ? parsePanel(q, instant) : undefined
+      const o = panel?.source ?? parse(q, instant)
       authorize(o.user, config.users, o.peer || o.user)
       key = identifier
       if (Date.now() - windowStart >= 60000) {
@@ -272,7 +302,7 @@ export function handler(config: Config) {
       const { calendar } = primary
       const synced = other && other.synced < primary.synced ? other.synced : primary.synced
       const stats = calculate(calendar, o)
-      if (stats.report && !o.hidden[0] && req.headers["x-actualizacion"] === "1") {
+      if (!panel && stats.report && !o.hidden[0] && req.headers["x-actualizacion"] === "1") {
         const {
           from,
           to,
@@ -316,22 +346,17 @@ export function handler(config: Config) {
           }),
         )
       }
-      const trophy = o.award ? journey(calendar, o.today, o.goal) : undefined
-      const draw = (stamp?: string) =>
-        o.story !== "off" || o.badge !== "off"
-          ? storyCard(calendar, other?.calendar, o, stamp)
-          : o.archive !== "off"
-            ? archiveCard(calendar, o, stamp)
-            : trophy
-              ? awardCard(trophy, o, stamp)
-              : render(stats, o, stamp)
+      const draw = panel
+        ? (stamp?: string) => renderPanel(calendar, panel, stamp)
+        : cardRenderer(calendar, stats, o, other?.calendar)
       const svg = o.type === "json" ? "" : draw()
       const data = o.insights ? { ...stats, insights: insights(calendar, o.today, o.goal, o.scoring) } : stats
       const asJson = (stamp?: string) =>
         JSON.stringify(
           v2
             ? {
-                schemaVersion: 2,
+                schemaVersion: v3 ? 3 : 2,
+                ...(v3 ? { version, asOf: o.today } : {}),
                 user: o.user,
                 period: o.period,
                 data,

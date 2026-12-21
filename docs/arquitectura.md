@@ -110,6 +110,23 @@ La [tarjeta v2](https://dev-readme-contributions.vercel.app/api/v2/card?user=alv
 
 [Panel de ejemplo](https://dev-readme-contributions.vercel.app/api/v2/dashboard?user=alvar3zjos3&layouts=calendario,universo,metro,logros). `GET /api/v2/dashboard` devuelve JSON y añade `cards` con el identificador de diseño, la URL relativa y el SVG de cada tarjeta. Admite de uno a seis diseños distintos separados por comas en `layouts`, una cuenta y un periodo compartido. Por defecto solicita calendario, logros y resumen de los últimos 365 días. Obtiene un único calendario para el grupo. El número de solicitudes GraphQL depende de la paginación. Los parámetros específicos de bloques, resúmenes anuales e informes históricos se reservan para la ruta de tarjeta.
 
+### Panel en una imagen
+
+`GET /api/v2/panel.svg` devuelve un único SVG con una o dos columnas. Cada parámetro `card` es la consulta codificada de una tarjeta. Se conserva el orden de los parámetros repetidos. Ejemplo con JavaScript para un navegador en el dominio del generador
+
+```js
+const panel = new URL("/api/v2/panel.svg", location.origin)
+panel.searchParams.set("columns", "2")
+for (const layout of ["calendario", "logros"]) {
+  const card = new URLSearchParams({ user: "alvar3zjos3", layout })
+  panel.searchParams.append("card", card.toString())
+}
+```
+
+El servidor valida entre una y seis consultas antes de contactar con GitHub. Todas deben tener el mismo usuario y fecha de corte. Rechaza `type`, `insights`, `wrapped` y `starting_year` dentro de una tarjeta. La ruta con su consulta admite hasta 4096 caracteres. La configuración que necesita más historial determina qué años se descargan. Cada tarjeta calcula sus rachas sobre el calendario compartido. Los identificadores internos del SVG llevan un prefijo por posición. La respuesta mantiene ETag, fecha de sincronización, aviso de respaldo y controles de cuota de la API. El SVG compuesto es estático y el tema automático usa su variante oscura.
+
+### Editor y almacenamiento local
+
 El editor permite combinar cuentas, fechas y opciones distintas mediante peticiones a `/api/v2/card`. Conserva las vistas previas en memoria, procesa como máximo dos consultas en paralelo y elimina las repetidas. Revalida el panel visible cada minuto y se detiene al cerrar o perder la conexión. La aplicación instalable usa una lista explícita de archivos públicos. El trabajador de servicio solo consulta la caché si falla la red. Excluye las consultas de la API, las imágenes de perfil y las URL con parámetros de usuario.
 
 ## Control del rendimiento y publicación
@@ -142,3 +159,33 @@ La lectura de contribuciones sigue usando `TOKEN`. La integración personal se h
 4. Prueba con un repositorio privado de prueba llamado `dev-readme-studio` que tenga un primer commit. Guarda una versión y comprueba la recuperación desde otro navegador. Sincronizar siempre requiere una acción del usuario. La biblioteca local funciona sin conectar una cuenta.
 
 El flujo comprueba el origen de cada POST, el estado de un solo inicio y PKCE. La cookie cifrada y autenticada es segura, HttpOnly y SameSite=Lax. El inicio caduca a los diez minutos y la sesión a los treinta. El servidor no envía el token a los scripts ni sigue redirecciones de la API. Una escritura solo acepta al propietario autenticado y la revisión leída. Una creación sin revisión falla si el archivo ya existe. Al rotar el secreto de sesión se invalidan las sesiones anteriores. [Pruebas del flujo](../tests/account.test.ts).
+
+## API pública v3
+
+La raíz de producción es `https://dev-readme-contributions.vercel.app/api/v3`. Se admiten GET y HEAD sin enviar credenciales. Las rutas anteriores de v1 y v2 conservan sus contratos. La cabecera `X-Api-Version: 3` indica la revisión del contrato y `X-Project-Version` identifica la aplicación.
+
+| Ruta                                                                                                                                                                                                                         | Resultado                                                                                                                                                                                   |
+| ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| [`/catalog`](https://dev-readme-contributions.vercel.app/api/v3/catalog)                                                                                                                                                     | Listas `layouts`, `themes` y `locales`. Incluye la opción de diseño libre. No admite parámetros.                                                                                            |
+| [`/card`](https://dev-readme-contributions.vercel.app/api/v3/card?user=alvar3zjos3&layout=atlas)                                                                                                                             | Una tarjeta con los mismos parámetros visuales que en v2. SVG por defecto. Añade `type=png` para imagen fija o `type=json` para datos de una tarjeta estándar.                              |
+| [`/activity`](https://dev-readme-contributions.vercel.app/api/v3/activity?user=alvar3zjos3)                                                                                                                                  | JSON histórico. Requiere `user` y acepta `goal`, `xp_per`, `xp_active` y `level_step`. `data.insights.timeline` contiene `from` y `values` diarios consecutivos desde el alta.              |
+| [`/dashboard`](https://dev-readme-contributions.vercel.app/api/v3/dashboard?user=alvar3zjos3&layouts=atlas,metro)                                                                                                            | JSON con `cards` de una cuenta, hasta seis diseños distintos en `layouts` y un periodo compartido.                                                                                          |
+| `/panel.svg`                                                                                                                                                                                                                 | Imagen única de una cuenta y fecha de corte. Repite `card` con las consultas codificadas de los diseños. Las historias, insignias, trofeos y archivos históricos se solicitan por separado. |
+| [`/status`](https://dev-readme-contributions.vercel.app/api/v3/status), [`/history`](https://dev-readme-contributions.vercel.app/api/v3/history), [`/versions`](https://dev-readme-contributions.vercel.app/api/v3/versions) | Salud, muestras de disponibilidad y publicaciones, respectivamente.                                                                                                                         |
+
+En las respuestas JSON de `card`, `activity` y `dashboard` se incluyen `schemaVersion` (3), `version`, `asOf` (fecha de corte), `user`, `period` y `data`. El encabezado `X-Synced-At` informa de la lectura real. Conserva `ETag` y envía `If-None-Match` en la siguiente actualización. Un 304 conserva la respuesta anterior. Si `X-Data-Status` indica `anterior`, muestra el aviso y la fecha. Los errores JSON contienen `code` y `error` en las rutas de actividad. Corrige los parámetros en 400, comprueba los permisos en 403 y el perfil en 404, respeta `Retry-After` en 429 y evita descartar datos válidos ante un 5xx.
+
+```js
+const base = "https://dev-readme-contributions.vercel.app/api/v3/"
+const query = new URLSearchParams({ user: "alvar3zjos3", layout: "atlas", type: "json" })
+const response = await fetch(base + "card?" + query)
+if (!response.ok) throw new Error("No se pudo consultar la actividad.")
+const { data, asOf } = await response.json()
+console.log(asOf, data.totalContributions)
+```
+
+### Publicación con consentimiento
+
+Para habilitar la escritura del README sigue la [configuración de la GitHub App](#conexión-opcional-a-github). El usuario debe autorizarla para el repositorio público que lleva su nombre. No hace falta un repositorio privado para esta operación. Se comprueba que la cuenta sea la propietaria y que el repositorio no sea una bifurcación. La única ruta de escritura pública es `README.md` en la raíz y en la rama predeterminada. Se exige confirmación y, al editar un archivo existente, su revisión previa. Un conflicto conserva los cambios de GitHub.
+
+Las rutas con sesión bajo `/api/studio/` están separadas de la API de lectura. El navegador no envía el borrador a GitHub al previsualizar. El inicio de sesión, la transferencia de proyectos y la publicación de un README son acciones independientes.

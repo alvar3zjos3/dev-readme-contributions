@@ -4,7 +4,7 @@ import { join, resolve } from "node:path"
 import { parseArgs } from "node:util"
 import { fetchCalendar } from "./github.ts"
 import { authorize, Failure, parse } from "./options.ts"
-import { render } from "./render.ts"
+import { cardRenderer } from "./render.ts"
 import { calculate } from "./streak.ts"
 
 export function parameters(input: string) {
@@ -64,10 +64,14 @@ export async function generate(env: NodeJS.ProcessEnv, transport = fetch) {
   const q = parameters(env.INPUT_OPTIONS ?? "")
   if (!q.has("user") && env.GITHUB_REPOSITORY_OWNER) q.set("user", env.GITHUB_REPOSITORY_OWNER)
   const o = parse(q, new Date())
-  authorize(o.user, env.WHITELIST)
+  authorize(o.user, env.WHITELIST, o.peer || o.user)
   if (o.type !== "svg") throw new Failure(400, "La Action genera únicamente SVG.")
-  const days = await fetchCalendar(o, env.TOKEN || env.GITHUB_TOKEN, transport)
-  const body = render(calculate(days, o), o)
+  const token = env.TOKEN || env.GITHUB_TOKEN
+  const [days, other] = await Promise.all([
+    fetchCalendar(o, token, transport),
+    o.peer ? fetchCalendar({ ...o, user: o.peer }, token, transport) : undefined,
+  ])
+  const body = cardRenderer(days, calculate(days, o), o, other)()
   const path = await save(env.GITHUB_WORKSPACE ?? process.cwd(), env.INPUT_PATH ?? "profile/streak.svg", body)
   if (env.GITHUB_OUTPUT) await appendFile(env.GITHUB_OUTPUT, `path=${path}\n`)
   return path

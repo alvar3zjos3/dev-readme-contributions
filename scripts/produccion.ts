@@ -38,7 +38,17 @@ for (let n = 0; ; n++) {
     } finally {
       URL.revokeObjectURL(card.src)
     }
+    const catalog = await (await check("/api/v3/catalog")).json()
+    assert.equal(catalog.schemaVersion, 3)
+    assert.equal(catalog.layouts.length, 65)
+    const session = await (await check("/api/studio/session")).json()
+    assert.equal(typeof session.enabled, "boolean")
     const dashboard = await check("/api/v2/dashboard?user=alvar3zjos3&layouts=calendario,universo")
+    const combined = await check(
+      "/api/v2/panel.svg?card=user%3Dalvar3zjos3%26layout%3Dcalendario&card=user%3Dalvar3zjos3%26layout%3Dlogros",
+    )
+    assert.equal(combined.headers.get("x-data-status"), "actual")
+    assert.match(await combined.text(), /id="t1-titulo"/)
     const report = await dashboard.json()
     assert.equal(report.schemaVersion, 2)
     assert.equal(report.cards.length, 2)

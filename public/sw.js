@@ -68,3 +68,8 @@ self.addEventListener("fetch", (event) => {
     })(),
   )
 })
+
+self.addEventListener("message", (event) => {
+  if (event.origin !== self.location.origin || event.source?.type !== "window") return
+  if (event.data === "actualizar") event.waitUntil(self.skipWaiting())
+})

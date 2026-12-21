@@ -6,6 +6,7 @@ import { createServer } from "node:net"
 import { join, resolve } from "node:path"
 import { test } from "node:test"
 import { pathToFileURL } from "node:url"
+import { runInNewContext } from "node:vm"
 import type { handler } from "../src/http.ts"
 import { layoutIds } from "../src/options.ts"
 import { clock, listen, mock } from "./fixture.ts"
@@ -179,4 +180,43 @@ test("El archivo funciona sin GitHub, escapa las notas y rechaza duplicados", as
   assert.ok(html.includes("&lt;img src=x&gt;"))
   assert.throws(() => historyHtml(log + "\n" + log, current))
   assert.throws(() => historyHtml("", current))
+})
+
+test("Solo una ventana del mismo origen puede pedir la activación del nuevo servicio", () => {
+  const origin = "https://editor.invalid"
+  let activations = 0
+  let waits = 0
+  let message: (event: object) => void = () => assert.fail("Falta registrar la actualización")
+  const self = {
+    location: { origin },
+    addEventListener(name: string, handler: typeof message) {
+      if (name === "message") message = handler
+    },
+    skipWaiting() {
+      activations++
+      return Promise.resolve()
+    },
+  }
+  runInNewContext(read(join(output, "static", "sw.js")), { self })
+  const event = {
+    origin,
+    source: { type: "window" },
+    data: "actualizar",
+    waitUntil: () => {
+      waits++
+    },
+  }
+  for (const change of [
+    { origin: "https://otro.invalid" },
+    { origin: "" },
+    { source: null },
+    { source: { type: "worker" } },
+    { data: "otra" },
+  ])
+    message({ ...event, ...change })
+  assert.equal(activations, 0)
+  assert.equal(waits, 0)
+  message(event)
+  assert.equal(activations, 1)
+  assert.equal(waits, 1)
 })

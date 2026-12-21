@@ -7,6 +7,7 @@ const storage = "drc.proyectos.1"
 type Entry = { name: string; date: string; content: string }
 const valid = (s: unknown): s is string =>
   typeof s === "string" && s.length > 0 && s.length <= 40 && !/[\p{Cc}\p{Bidi_Control}\p{Cs}]/u.test(s)
+class ProjectFailure extends Error {}
 export async function call(action: string, input?: object) {
   const response = await fetch(
     "/api/studio/" + action,
@@ -21,7 +22,7 @@ export async function call(action: string, input?: object) {
       : { cache: "no-store", redirect: "error" },
   )
   const result = await response.json()
-  if (!response.ok) throw Error(result.error || "GitHub no está disponible.")
+  if (!response.ok) throw new ProjectFailure(result.error || "GitHub no está disponible.")
   return result
 }
 export function library(editor: ReturnType<typeof studio>, panel: ReturnType<typeof dashboard>) {
@@ -157,6 +158,65 @@ export function library(editor: ReturnType<typeof studio>, panel: ReturnType<typ
     link.click()
     setTimeout(() => URL.revokeObjectURL(link.href), 2000)
   }
+  const address = el<HTMLTextAreaElement>("project-address")
+  button("project-share").onclick = async () => {
+    address.hidden = true
+    if (!selected()) {
+      note.textContent = "Guarda y selecciona una versión antes de compartirla."
+      return
+    }
+    const { name, content } = selected()
+    if (
+      !confirm(
+        "¿Incluir el contenido completo de «" + name + "» en el enlace? Revísalo antes de compartirlo.",
+      )
+    )
+      return
+    try {
+      const data = await new Response(
+        new Blob([content]).stream().pipeThrough(new CompressionStream("gzip")),
+      ).bytes()
+      if (data.length > 9000) throw Error()
+      const fragment = btoa(String.fromCharCode(...data))
+        .replaceAll("+", "-")
+        .replaceAll("/", "_")
+        .replaceAll("=", "")
+      address.value = location.origin + "/generador#proyecto=" + fragment
+      address.hidden = false
+      note.textContent = "Copia el enlace. El proyecto va en el fragmento de la URL."
+      address.select()
+    } catch {
+      note.textContent = "No se pudo crear un enlace corto. Descarga el archivo JSON."
+    }
+  }
+  async function shared() {
+    if (!location.hash.startsWith("#proyecto=")) return
+    const fragment = location.hash.slice(10)
+    history.replaceState(null, "", location.pathname + "#proyectos")
+    try {
+      if (!/^[a-zA-Z0-9_-]{1,12000}$/.test(fragment)) throw Error()
+      const bytes = Uint8Array.from(atob(fragment.replaceAll("-", "+").replaceAll("_", "/")), (x) =>
+        x.charCodeAt(0),
+      )
+      const stream = new Blob([bytes]).stream().pipeThrough(new DecompressionStream("gzip")).getReader()
+      const parts: Uint8Array<ArrayBuffer>[] = []
+      let size = 0
+      for (;;) {
+        const { value, done } = await stream.read()
+        if (done) break
+        size += value.length
+        if (size > 500000) {
+          await stream.cancel()
+          throw Error()
+        }
+        parts.push(new Uint8Array(value))
+      }
+      restore(await new Blob(parts).text())
+    } catch {
+      note.textContent = "Enlace de proyecto no válido. Se conserva tu diseño."
+    }
+  }
+  void shared()
   button("project-remove").onclick = () => {
     const item = selected()
     if (!confirm("¿Eliminar esta versión local de «" + item.name + "»?")) return
@@ -203,6 +263,7 @@ export function library(editor: ReturnType<typeof studio>, panel: ReturnType<typ
       auth.textContent = "No se pudo consultar la sesión."
     }
   }
+  if (location.hash === "#proyectos") cloud.open = true
   cloud.ontoggle = () => {
     if (cloud.open) void session()
   }
@@ -211,10 +272,7 @@ export function library(editor: ReturnType<typeof studio>, panel: ReturnType<typ
     try {
       await task()
     } catch (e) {
-      note.textContent =
-        e instanceof Error && /^[A-ZÁÉÍÓÚ]/.test(e.message) && e.message.includes(" ")
-          ? e.message
-          : "Comprueba el proyecto y la conexión."
+      note.textContent = e instanceof ProjectFailure ? e.message : "Comprueba el proyecto y la conexión."
     } finally {
       fields.disabled = false
     }
@@ -237,7 +295,7 @@ export function library(editor: ReturnType<typeof studio>, panel: ReturnType<typ
   function id() {
     const name = input.value.trim().toLowerCase().normalize("NFD").replace(/\p{M}/gu, "").replaceAll(" ", "-")
     if (!/^[a-z0-9][a-z0-9-]{0,47}$/.test(name))
-      throw Error("Para sincronizar usa letras, números, espacios o guiones en el nombre.")
+      throw new ProjectFailure("Para sincronizar usa letras, números, espacios o guiones en el nombre.")
     return name
   }
   button("pull-project").onclick = () =>

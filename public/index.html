@@ -2,28 +2,28 @@
 <html lang="es">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="color-scheme" content="dark"><meta name="theme-color" content="#0d0e18">
+<meta name="color-scheme" content="dark"><meta name="theme-color" content="#0d1018">
 <title>Generador de contribuciones de GitHub · Dev Readme Contributions</title>
 <meta property="og:title" content="Dev Readme Contributions"><meta property="og:description" content="Comparte tus contribuciones y rachas de GitHub en español."><meta property="og:type" content="website">
 <meta name="description" content="Personaliza una tarjeta de contribuciones y rachas de GitHub para tu README.">
 <link rel="manifest" href="/manifest.webmanifest"><link rel="apple-touch-icon" href="/icon-192.png"><link rel="icon" href="/icon.svg"><link rel="stylesheet" href="/app.css"><script type="module" src="/app.js"></script>
 </head>
-<body>
+<body class="studio">
 <header><nav>
 <a class="brand" href="/"><img src="/icon.svg" width="36" height="36" alt="">Dev Readme <span>Contributions</span></a>
 <button type="button" class="version" id="releases" aria-haspopup="dialog" aria-label="Versiones del proyecto, vVERSION_ACTUAL">vVERSION_ACTUAL</button>
 <a class="guide" href="/documentacion"><!-- i:guia -->Guía</a>
 <a class="repo" href="https://github.com/alvar3zjos3/dev-readme-contributions" aria-label="Ver el código en GitHub"><!-- i:repositorio --><span>GitHub</span><!-- i:salir --></a>
-</nav></header>
+</nav></header><button class="repo" id="refresh-app" type="button" hidden>Actualizar aplicación</button>
 <main>
-<div class="intro"><div><h1>Tu actividad en <span>GitHub</span></h1>
-<p>Diseña tarjetas y combínalas en un panel para tu README.</p><button id="install" type="button" class="link" hidden><!-- i:descarga -->Instalar aplicación</button></div><!-- RELIEVE --></div>
+<div class="workspace-head"><div class="intro"><div><h1>Estudio de <span>tarjetas</span></h1>
+<p>Personaliza tu actividad de GitHub para el README.</p><button id="install" type="button" class="link" hidden><!-- i:descarga -->Instalar aplicación</button></div><!-- ESPECTRO --></div>
 <fieldset class="project-bar" aria-label="Espacio de trabajo">
 <button id="go-preview" type="button" class="link" aria-label="Vista previa"><!-- i:ojo -->Vista</button>
 <button id="go-settings" type="button" class="link"><!-- i:ajustes -->Personalizar</button>
 <button id="open-dashboard" type="button" aria-haspopup="dialog"><!-- i:aportes -->Mi panel <span id="panel-count">0</span></button>
 <button id="go-code" type="button" class="link"><!-- i:codigo -->Código</button>
-</fieldset>
+</fieldset></div>
 <div class="layout">
 <form class="panel" id="settings" tabindex="-1" autocomplete="off">
 <div class="row"><h2><!-- i:ajustes -->Personalizar</h2><button type="reset" class="link"><!-- i:limpiar -->Restablecer</button></div>
@@ -75,7 +75,7 @@
 <label>Curva<select name="easing"><option value="">Del diseño</option><option value="linear">Lineal</option><option value="ease">Suave</option><option value="ease-in">Acelerar</option><option value="ease-out">Frenar</option><option value="ease-in-out">Acelerar y frenar</option></select></label>
 <label>Semilla de partículas<input type="number" name="animation_seed" min="0" max="999999" placeholder="0"><small id="hint-animation_seed" role="status"></small></label>
 </div><p>El efecto por semanas se aprecia en Calendario. La celebración aparece al cumplir la meta del periodo.</p><fieldset id="effects-show" aria-label="Muestras de movimiento"></fieldset></fieldset></details>
-<details id="scores"><summary><!-- i:actividad -->Puntos y niveles<!-- i:flecha --></summary><p>Elige la puntuación para el análisis y la tarjeta Logros. La barra indica el avance al nivel siguiente.</p>
+<details id="scores"><summary><!-- i:marca -->Puntos y niveles<!-- i:flecha --></summary><p>Elige la puntuación para el análisis y la tarjeta Logros. La barra indica el avance al nivel siguiente.</p>
 <div class="pair"><label>XP por aporte<input type="number" name="xp_per" min="1" max="100" placeholder="1"><small role="status" id="hint-xp_per"></small></label><label>Extra por día activo<input type="number" name="xp_active" min="0" max="500" placeholder="5"><small role="status" id="hint-xp_active"></small></label><label>Base de nivel<input type="number" name="level_step" min="1" max="10000" placeholder="100"><small role="status" id="hint-level_step"></small></label></div></details>
 <details id="arrange"><summary><!-- i:aportes -->Orden e iconos<!-- i:flecha --></summary>
 <p>Arrastra las métricas o usa las flechas. Algunos diseños reservan una posición para el dato principal.</p>
@@ -132,14 +132,16 @@
 <label>Idioma de la tarjeta<select name="locale"><!-- IDIOMAS --></select></label><label>Formato de fecha<input name="date_format" placeholder="j M[ Y]" maxlength="24"></label>
 </details>
 
-<details id="proyectos"><summary><!-- i:codigo -->Mis proyectos<!-- i:flecha --></summary>
+<details id="proyectos"><summary><!-- i:repositorio -->Mis proyectos<!-- i:flecha --></summary>
 <p>Guarda la tarjeta, el panel, los componentes y el borrador del README en este navegador. Hasta doce revisiones por proyecto.</p>
 <fieldset id="project-fields" disabled>
 <label>Nombre del proyecto<input id="project-name" maxlength="40" placeholder="Mi perfil"></label>
 <button class="repo" id="project-save" type="button">Guardar versión</button>
 <label>Versiones locales<select id="project-list"></select></label>
 <div class="row"><button id="project-open" type="button" class="link">Abrir</button><button type="button" class="link" id="project-export">Descargar</button><button type="button" class="link" id="project-remove">Eliminar</button></div>
-<label>Importar archivo de proyecto<input id="project-file" type="file" accept=".json,application/json"></label>
+<button type="button" class="link" id="project-share">Compartir versión por enlace</button>
+<textarea id="project-address" hidden readonly rows="3" aria-label="Enlace del proyecto"></textarea>
+<p>El enlace incluye el diseño, los componentes, el historial y el borrador. Cualquiera que lo reciba podrá leerlos.</p><label>Importar archivo de proyecto<input id="project-file" type="file" accept=".json,application/json"></label>
 <details id="cloud"><summary>Sincronizar con GitHub</summary>
 <p id="cloud-state">Comprobando disponibilidad…</p>
 <button class="repo" hidden type="button" id="connect">Conectar GitHub</button>
@@ -148,7 +150,7 @@
 <div class="row"><button class="link" type="button" id="pull-project">Recuperar copia</button><button class="link" type="button" id="push-project">Enviar versión</button><button class="link" type="button" id="logout">Cerrar sesión</button></div>
 </div></details>
 </fieldset><output id="project-note"></output></details>
-<details><summary><!-- i:codigo -->Guardar y recuperar<!-- i:flecha --></summary>
+<details><summary><!-- i:descarga -->Guardar y recuperar<!-- i:flecha --></summary>
 <div class="library">
 <label>Nombre del diseño<input id="preset" maxlength="40" placeholder="Mi calendario"></label>
 <button class="repo" id="store" type="button">Guardar en este dispositivo</button>
@@ -171,12 +173,20 @@
 <button type="button" id="compare" aria-pressed="false"><!-- i:comparar -->Comparar</button>
 <button type="button" id="profile" aria-pressed="false"><!-- i:usuario -->Perfil</button></div>
 <p id="compare-hint" hidden>La primera tarjeta queda fija. Cambia el diseño para compararlas.</p>
+<div class="canvas-wrap">
 <div class="stage night" id="stage">
 <div id="profile-head" hidden><span>README.md</span><strong id="profile-name"></strong></div>
 <img id="pinned" alt="Tarjeta guardada para comparar" hidden>
 <div id="empty"><img src="/icon.svg" alt="" width="50" height="50"><strong>Tu tarjeta aparecerá aquí</strong><span>Escribe tu usuario para consultar GitHub.</span></div>
 <img id="card" alt="Vista previa de la tarjeta de contribuciones" hidden>
 </div>
+<div class="design-switch">
+<button type="button" class="square" id="previous-layout" aria-label="Diseño anterior" title="Diseño anterior"><!-- i:flecha --></button>
+<label class="direct-layout">
+<strong id="layout-name" aria-live="polite"></strong><span id="layout-info"></span><!-- i:flecha -->
+<select id="choose-layout" aria-label="Cambiar diseño en la vista previa"></select></label>
+<button type="button" class="square" id="next-layout" aria-label="Diseño siguiente" title="Diseño siguiente"><!-- i:flecha --></button>
+</div></div>
 <div id="daily" hidden><div class="row"><label for="day-index">Explorar el calendario</label><button type="button" class="link" id="open-month" aria-haspopup="dialog">Ver mes</button></div>
 <input aria-label="Día del calendario" type="range" min="0" id="day-index"><output id="day-text" for="day-index"></output></div>
 <div class="row toolbar">
@@ -294,6 +304,11 @@
 </div>
 <div class="row"><label for="board-code">Código para el README</label><button id="copy-board" class="link" type="button"><!-- i:copiar -->Copiar panel</button></div>
 <textarea id="board-code" readonly rows="4" placeholder="Añade un componente para generar el código."></textarea>
+<details id="single-panel"><summary><!-- i:aportes -->Una sola imagen SVG<!-- i:flecha --></summary>
+<p id="image-note"></p>
+<textarea id="image-code" rows="3" readonly aria-label="Markdown del panel SVG" hidden></textarea>
+<div class="row"><a href="/" id="panel-image" target="_blank" rel="noopener noreferrer" hidden>Abrir SVG<!-- i:salir --></a>
+<button id="copy-image" class="repo" type="button" disabled><!-- i:copiar -->Copiar Markdown</button></div></details>
 </div></div></dialog>
 <dialog id="yearbook" aria-labelledby="annual-title">
 <div class="row"><h2 id="annual-title">Mi año en GitHub</h2><button class="square close" type="button" aria-label="Cerrar resumen anual">×</button></div>
@@ -319,13 +334,24 @@
 </dialog>
 <dialog id="doc" aria-labelledby="doc-title"><div class="row"><h2 id="doc-title">Tu README completo</h2><button class="square close" type="button" aria-label="Cerrar documento">×</button></div>
 <p>Escribe o pega tu Markdown. Coloca {{tarjeta}} donde quieras mostrarla. Vista local sin cargar imágenes externas ni ejecutar HTML.</p>
-<label>Markdown<textarea id="draft" maxlength="64000" rows="6"># Mi perfil
+<div class="readme-tools"><label>Sección<select id="chapter"><option value="about">Presentación</option><option value="skills">Tecnologías</option><option value="projects">Proyectos destacados</option><option value="stats">Actividad</option><option value="contact">Contacto</option></select></label>
+<button id="chapter-add" class="repo" type="button">Añadir sección</button>
+<label class="link">Importar .md<input type="file" id="md-file" accept=".md,text/markdown,text/plain"></label></div>
+<fieldset class="readme-tools" id="write-tools"><legend>Formato del README</legend></fieldset>
+<div class="readme-grid"><div><label>Markdown<textarea id="draft" maxlength="64000" rows="6"># Mi perfil
 
 ## Actividad en GitHub
 
 {{tarjeta}}</textarea></label>
 <div class="row"><button class="link" id="insert" type="button">Insertar tarjeta</button><button class="repo" id="download-doc" type="button">Descargar README.md</button></div>
-<article id="paper"></article></dialog>
+<div class="row"><button id="review-profile" class="link" type="button">Revisar publicación en GitHub</button><button id="copy-doc" class="link" type="button">Copiar README</button></div>
+</div><div><h3>Vista previa</h3><article id="paper"></article></div></div>
+<output id="doc-note"></output>
+<section id="review-doc" hidden><h3 id="target-doc">Archivo de destino</h3>
+<div class="readme-grid"><label>Archivo actual<textarea id="old-doc" readonly rows="8"></textarea></label>
+<label>Propuesta pública<textarea id="new-doc" readonly rows="8"></textarea></label></div>
+<p>Se sustituirá todo el archivo en la rama predeterminada. Revisa los enlaces y los datos antes de publicar.</p>
+<div class="row"><button id="publish-doc" class="repo" type="button">Confirmar publicación</button><button id="stop-publish" class="link" type="button">Cancelar</button></div></section></dialog>
 <details class="vitals"><summary>Rendimiento en este dispositivo</summary><p id="perf-status">Valores locales de esta visita. Un guion indica que el navegador aún no ha enviado una medición.</p>
 <p>Carga principal (LCP) · <span id="perf-LCP">—</span></p><p>Respuesta al interactuar (INP) · <span id="perf-INP">—</span></p><p>Desplazamiento visual (CLS) · <span id="perf-CLS">—</span></p></details>
 <footer><span>Dev Readme Contributions · vVERSION_ACTUAL</span><a href="/estado">Estado del servicio</a><a href="https://github.com/alvar3zjos3/dev-readme-contributions/blob/main/docs/faq.md">Cómo se calcula la racha<!-- i:salir --></a></footer>

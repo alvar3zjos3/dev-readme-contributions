@@ -1,9 +1,10 @@
 import assert from "node:assert/strict"
 import { readFileSync } from "node:fs"
 import { test } from "node:test"
-import { card, markup, presetBoard, presets, readBoard, timeline } from "../client/workspace.ts"
+import { card, markup, panelLink, presetBoard, presets, readBoard, timeline } from "../client/workspace.ts"
 import { handler } from "../src/http.ts"
-import { parse } from "../src/options.ts"
+import { layoutIds, parse } from "../src/options.ts"
+import { parsePanel, renderPanel } from "../src/panel.ts"
 import { clock, listen, mock } from "./fixture.ts"
 
 test("API v2 comparte el calendario, conserva v1 y limita los paneles", async (t) => {
@@ -98,8 +99,20 @@ test("Rutas de Vercel, manifiesto instalable y recursos sin conexión", () => {
   const routes = JSON.parse(readFileSync(out + "config.json", "utf8")).routes
   for (const path of ["card", "dashboard", "status", "versions", "history"])
     assert.match("/api/v2/" + path, new RegExp(routes.at(-1).src))
-  for (const path of ["session", "connect", "callback", "project", "logout"])
+  for (const path of ["session", "connect", "callback", "project", "logout", "readme"])
     assert.match("/api/studio/" + path, new RegExp(routes.at(-1).src))
+  assert.match("/api/v2/panel.svg", new RegExp(routes.at(-1).src))
+  for (const name of [
+    "panel.svg",
+    "status",
+    "versions",
+    "history",
+    "activity",
+    "catalog",
+    "card",
+    "dashboard",
+  ])
+    assert.match("/api/v3/" + name, new RegExp(routes.at(-1).src))
   const manifest = JSON.parse(readFileSync(out + "static/manifest.webmanifest", "utf8"))
   assert.equal(manifest.display, "standalone")
   for (const px of [192, 512])
@@ -131,4 +144,127 @@ test("Plantillas independientes, títulos agrupados y límite de deshacer", () =
   assert.equal(h.before, false)
   assert.throws(() => h.move(-1))
   assert.throws(() => presetBoard(empty, "abc&token", 0))
+})
+
+test("Panel en una imagen, consultas compartidas, caché condicional y copia de emergencia", async (t) => {
+  let calls = 0
+  let broken = false
+  let count = 7
+  const app = await listen(
+    handler({
+      clock,
+      token: "prueba",
+      transport: async (url, init) => {
+        calls++
+        if (broken) return new Response("", { status: 500 })
+        return mock({ "2026-03-08": count }, 2025)(url, init)
+      },
+    }),
+  )
+  t.after(app.close)
+  const board = presetBoard(
+    readBoard(JSON.stringify({ version: 2, title: "", items: [], library: [], columns: 2 })),
+    "ana",
+    0,
+  )
+  const path = panelLink(board, app.base).url
+  assert.ok(path)
+  const res = await fetch(path)
+  assert.equal(res.status, 200)
+  assert.match(res.headers.get("content-type") ?? "", /svg/)
+  const svg = await res.text()
+  assert.match(svg, /width="1002" height="402"/)
+  assert.equal([...svg.matchAll(/id="t\d-titulo"/g)].length, 4)
+  const ids = [...svg.matchAll(/ id="([^"]+)"/g)].map((m) => m[1])
+  assert.equal(new Set(ids).size, ids.length)
+  for (const [, id] of svg.matchAll(/url\(#([^)]+)\)/g)) assert.ok(ids.includes(id))
+  assert.doesNotMatch(svg, /<script|<foreignObject|<animate|@keyframes/)
+  const cost = calls
+  await fetch(app.base + "/?" + board.items[0].value)
+  assert.equal(calls, cost * 2)
+  const headers = { "If-None-Match": String(res.headers.get("etag")) }
+  assert.equal((await fetch(path, { headers })).status, 304)
+  count++
+  const changed = await fetch(path, { headers })
+  assert.equal(changed.status, 200)
+  assert.notEqual(await changed.text(), svg)
+  const before = calls
+  for (const query of [
+    "",
+    "?columns=1",
+    "?card=user%3Dfoo&card=user%3Dbar",
+    "?card=user%3Dana&columns=3",
+    "?card=user%3Dana%26type%3Djson",
+    "?card=user%3Dana&card=user%3Dana%26year%3D2024",
+    "?card=user%3Dana&x=y",
+    "?" + "card=user%3Dana&".repeat(7),
+  ]) {
+    assert.equal((await fetch(app.base + "/api/v2/panel.svg" + query)).status, 400, query)
+  }
+  assert.equal(calls, before)
+  broken = true
+  const fallback = await fetch(path)
+  assert.equal(fallback.headers.get("x-data-status"), "anterior")
+  assert.match(await fallback.text(), /Sin actualizar/)
+  assert.ok(!panelLink({ ...board, items: [...board.items, { kind: "text", value: "Nota" }] }, app.base).url)
+  assert.ok(!panelLink({ ...board, items: [...board.items, card("user=luz")] }, app.base).url)
+})
+
+test("Cada diseño se puede repetir sin interferir con los colores o títulos del otro", () => {
+  const date = new Date("2026-03-08T12:00:00Z")
+  for (const layout of layoutIds) {
+    const cards = new URLSearchParams({ columns: "1" })
+    for (const theme of ["orbita", "auto"]) {
+      const query = new URLSearchParams({
+        user: "alvar3zjos3",
+        layout,
+        theme,
+        style: "blueprint",
+        total_label: "Aportes <2026> ✨",
+        card_height: "220",
+      })
+      cards.append("card", query.toString())
+    }
+    const svg = renderPanel(new Map([["2026-03-08", 16]]), parsePanel(cards, date))
+    assert.ok(svg.includes('viewBox="0 0 495 452"'), layout)
+    assert.ok(svg.includes("Aportes &lt;2026&gt; ✨"), layout)
+    const ids = Array.from(svg.matchAll(/ id="([^"]+)"/g), (match) => match[1])
+    assert.equal(new Set(ids).size, ids.length, layout)
+    for (const [, id] of svg.matchAll(/url\(#([^)]+)\)/g)) assert.ok(ids.includes(id), layout + " · " + id)
+    assert.doesNotMatch(svg, /<script|<foreignObject|<animate|@keyframes|<2026>/i)
+  }
+})
+
+test("API v3, catálogo público, historial detallado y compatibilidad v1 y v2", async (t) => {
+  const api = await listen(handler({ clock, token: "privado", transport: mock({ "2026-03-08": 4 }) }))
+  t.after(api.close)
+  const get = (path: string) => fetch(api.base + "/api/v3/" + path)
+  const catalog = await (await get("catalog")).json()
+  assert.equal(catalog.schemaVersion, 3)
+  assert.equal(catalog.themes.length, 529)
+  assert.equal(catalog.layouts.length, 65)
+  assert.ok(catalog.locales.includes("es"))
+  assert.equal((await get("catalog?user=ana")).status, 400)
+  const state = await (await get("status")).json()
+  assert.equal(state.api, "v3")
+  assert.deepEqual(state.disponibles, ["v1", "v2", "v3"])
+  const response = await get("activity?user=ana")
+  assert.equal(response.headers.get("x-api-version"), "3")
+  const result = await response.json()
+  assert.equal(result.data.insights.timeline.values.at(-1), 4)
+  assert.equal(result.asOf, "2026-03-08")
+  assert.equal((await get("activity?user=ana&type=svg")).status, 400)
+  const summary = await (await get("dashboard?user=ana&layouts=atlas,metro")).json()
+  assert.equal(summary.schemaVersion, 3)
+  assert.match(summary.cards[1].url, /^\/api\/v3\/card/)
+  assert.equal(
+    (await get("panel.svg?card=user%3Dana")).headers.get("content-type")?.split(";")[0],
+    "image/svg+xml",
+  )
+  for (const route of ["story=mes", "archive=anillos", "badge=nivel", "award=mes"])
+    assert.equal((await get("panel.svg?card=" + encodeURIComponent("user=ana&" + route))).status, 400)
+  const url = "card?user=ana&type=json"
+  const third = await (await get(url)).json()
+  assert.deepEqual(third.data, await (await fetch(api.base + "/api/v1/" + url)).json())
+  assert.deepEqual(third.data, (await (await fetch(api.base + "/api/v2/" + url)).json()).data)
 })

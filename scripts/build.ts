@@ -8,7 +8,7 @@ import { colorNames, effects, fonts, marks, paletteFor, styles } from "../src/op
 import { png } from "../src/png.ts"
 import { family, names as highlights, themeName, themes } from "../src/themes.ts"
 import { catalogue } from "./comunidad.ts"
-import { layouts, relief } from "./design.ts"
+import { layouts, spectrum } from "./design.ts"
 import { historyHtml } from "./historial.ts"
 
 const version: string = JSON.parse(readFileSync("package.json", "utf8")).version
@@ -43,7 +43,7 @@ json(join(output, "config.json"), {
     },
     { handle: "filesystem" },
     {
-      src: "^/(?:index[.]php|generador|panel|galeria|estadisticas|temas|documentacion|versiones|estado|api/v[12]/(?:card|status|versions|history)|api/v2/dashboard|api/studio/(?:session|connect|callback|project|logout)|healthz?)?$",
+      src: "^/(?:index[.]php|generador|panel|galeria|estadisticas|temas|documentacion|versiones|estado|api/v[12]/(?:card|status|versions|history)|api/v[23]/(?:dashboard|panel[.]svg)|api/v3/(?:card|status|versions|history|activity|catalog)|api/studio/(?:session|connect|callback|project|logout|readme)|healthz?)?$",
       dest: "/index",
     },
   ],
@@ -245,7 +245,7 @@ const html = readFileSync("public/index.html", "utf8")
     ]),
   )
   .replace("<!-- METRICAS -->", indicators.join(""))
-  .replace("<!-- RELIEVE -->", relief())
+  .replace("<!-- ESPECTRO -->", spectrum())
   .replace("NOMBRES_CSS", [...cssColors].join(" "))
   .replace("<!-- DISENOS -->", layouts())
   .replace("<!-- PALETAS -->", paletas.join(""))
