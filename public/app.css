@@ -30,7 +30,8 @@
       500 14px / 1.5 Jakarta,
       system-ui,
       sans-serif;
-    background: radial-gradient(ellipse at 68% 0%, #1b2b494d, transparent 58%), #0c0f17;
+    background:
+      radial-gradient(ellipse at 68% 0%, #1b2b494d, transparent 58%), #0c0f17;
     min-height: 100vh;
     accent-color: var(--accent);
   }
@@ -1386,7 +1387,8 @@
       box-shadow: 0 0 10px var(--accent);
     }
     #effects-show [value="particles"] i {
-      background: radial-gradient(circle, var(--accent) 2px, transparent 2.5px) 0 0 / 8px 7px;
+      background: radial-gradient(circle, var(--accent) 2px, transparent 2.5px)
+        0 0 / 8px 7px;
       animation-name: fly;
     }
     #effects-show [value="counter"] i {
@@ -2547,7 +2549,8 @@
 
 @layer inicio {
   .cover {
-    background: radial-gradient(ellipse at 75% 16%, #1c2546 0, transparent 47%), #0c0f17;
+    background:
+      radial-gradient(ellipse at 75% 16%, #1c2546 0, transparent 47%), #0c0f17;
   }
   .story {
     display: grid;
@@ -2598,7 +2601,8 @@
     padding: 0 6%;
     border: 1px solid #354060;
     border-radius: 20px;
-    background: radial-gradient(ellipse at 25% 35%, #3d4c83, transparent 65%), #1c203c;
+    background:
+      radial-gradient(ellipse at 25% 35%, #3d4c83, transparent 65%), #1c203c;
     overflow: hidden;
   }
   .wave {
@@ -2842,7 +2846,12 @@
   .draft-actions :where(button) {
     min-height: 36px;
   }
-  #settings label[data-edited] :is(input:not([type="checkbox"]), select):not([aria-invalid="true"], :focus) {
+  #settings
+    label[data-edited]
+    :is(input:not([type="checkbox"]), select):not(
+      [aria-invalid="true"],
+      :focus
+    ) {
     border-color: #8a93c4;
   }
   #settings fieldset[data-edited] > legend::after {

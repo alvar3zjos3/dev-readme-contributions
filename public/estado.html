@@ -1,15 +1,110 @@
 <!doctype html>
 <html lang="es">
-<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Estado del servicio · Dev Readme Contributions</title>
-<link rel="icon" href="/icon.svg"><link rel="stylesheet" href="/app.css"><script type="module" src="/status.js"></script></head>
-<body><header><nav><a class="brand" href="/"><img src="/icon.svg" width="36" height="36" alt="">Dev Readme <span>Contributions</span></a><a href="/">Generador</a></nav></header>
-<main id="health"><div class="intro"><div><h1>Estado del <span>servicio</span></h1><p>Dev Readme Contributions · vVERSION_ACTUAL · API v1 y v2</p></div></div>
-<section class="panel"><div class="row"><h2 id="status" role="status">Comprobando la API…</h2><button class="repo" id="check" type="button">Actualizar</button></div>
-<dl class="facts"><div><dt>Acceso a GitHub</dt><dd id="github">—</dd></div><div><dt>Consultas</dt><dd id="reads">—</dd></div><div><dt>Fallos</dt><dd id="fail">—</dd></div><div><dt>Tiempo medio de GitHub</dt><dd id="latency">—</dd></div><div><dt>Ediciones reutilizadas</dt><dd id="reuse">—</dd></div><div><dt>Lecturas agrupadas</dt><dd id="joins">—</dd></div><div><dt>Respaldos</dt><dd id="fallbacks">—</dd></div><div><dt>Espera por cuota</dt><dd id="cooldown">—</dd></div></dl>
-<p id="time"></p><p>Son lecturas de la instancia que respondió a esta consulta. Pueden reiniciarse al cambiar de instancia. Las comprobaciones de estado no consumen cuota de GitHub.</p></section>
-<section class="panel" id="historical"><h2>Historial de disponibilidad</h2><p id="latest">Consultando las mediciones…</p>
-<p id="outage" role="status"></p><ol id="signals" aria-label="Últimas 28 pruebas, de más antigua a más reciente"></ol>
-<div class="scroll"><table><caption>Calendario de producción · GitHub Actions</caption><thead><tr><th>Periodo</th><th>Muestras</th><th>Disponible</th><th>Mediana</th><th>P95</th></tr></thead><tbody id="probes"></tbody></table></div>
-<p>Una prueba programada cada seis horas. Los tiempos se calculan sobre las respuestas válidas. El 95 % tardó como máximo el tiempo P95. Los periodos sin muestras quedan en blanco.</p></section>
-<footer><a href="/">Volver al generador</a><a href="/api/v1/status">Consultar JSON</a></footer></main></body></html>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Estado del servicio · Dev Readme Contributions</title>
+    <link rel="icon" href="/icon.svg" />
+    <link rel="stylesheet" href="/app.css" />
+    <script type="module" src="/status.js"></script>
+  </head>
+  <body>
+    <header>
+      <nav>
+        <a class="brand" href="/"
+          ><img src="/icon.svg" width="36" height="36" alt="" />Dev Readme
+          <span>Contributions</span></a
+        ><a href="/">Generador</a>
+      </nav>
+    </header>
+    <main id="health">
+      <div class="intro">
+        <div>
+          <h1>Estado del <span>servicio</span></h1>
+          <p>Dev Readme Contributions · vVERSION_ACTUAL · API v1 y v2</p>
+        </div>
+      </div>
+      <section class="panel">
+        <div class="row">
+          <h2 id="status" role="status">Comprobando la API…</h2>
+          <button class="repo" id="check" type="button">Actualizar</button>
+        </div>
+        <dl class="facts">
+          <div>
+            <dt>Acceso a GitHub</dt>
+            <dd id="github">—</dd>
+          </div>
+          <div>
+            <dt>Consultas</dt>
+            <dd id="reads">—</dd>
+          </div>
+          <div>
+            <dt>Fallos</dt>
+            <dd id="fail">—</dd>
+          </div>
+          <div>
+            <dt>Tiempo medio de GitHub</dt>
+            <dd id="latency">—</dd>
+          </div>
+          <div>
+            <dt>Ediciones reutilizadas</dt>
+            <dd id="reuse">—</dd>
+          </div>
+          <div>
+            <dt>Lecturas agrupadas</dt>
+            <dd id="joins">—</dd>
+          </div>
+          <div>
+            <dt>Respaldos</dt>
+            <dd id="fallbacks">—</dd>
+          </div>
+          <div>
+            <dt>Espera por cuota</dt>
+            <dd id="cooldown">—</dd>
+          </div>
+        </dl>
+        <p id="time"></p>
+        <p>
+          Son lecturas de la instancia que respondió a esta consulta. Pueden
+          reiniciarse al cambiar de instancia. Las comprobaciones de estado no
+          consumen cuota de GitHub.
+        </p>
+      </section>
+      <section class="panel" id="historical">
+        <h2>Historial de disponibilidad</h2>
+        <p id="latest">Consultando las mediciones…</p>
+        <p id="outage" role="status"></p>
+        <ol
+          id="signals"
+          aria-label="Últimas 28 pruebas, de más antigua a más reciente"
+        ></ol>
+        <div class="scroll">
+          <table>
+            <caption>
+              Calendario de producción · GitHub Actions
+            </caption>
+            <thead>
+              <tr>
+                <th>Periodo</th>
+                <th>Muestras</th>
+                <th>Disponible</th>
+                <th>Mediana</th>
+                <th>P95</th>
+              </tr>
+            </thead>
+            <tbody id="probes"></tbody>
+          </table>
+        </div>
+        <p>
+          Una prueba programada cada seis horas. Los tiempos se calculan sobre
+          las respuestas válidas. El 95 % tardó como máximo el tiempo P95. Los
+          periodos sin muestras quedan en blanco.
+        </p>
+      </section>
+      <footer>
+        <a href="/">Volver al generador</a
+        ><a href="/api/v1/status">Consultar JSON</a>
+      </footer>
+    </main>
+  </body>
+</html>
