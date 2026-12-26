@@ -356,6 +356,30 @@
                 id="effects-show"
                 aria-label="Muestras de movimiento"
               ></fieldset>
+              <input type="text" hidden maxlength="192" name="keyframes" id="track-data" />
+              <details id="motion-track">
+                <summary>Línea de tiempo<!-- i:flecha --></summary>
+                <p>Prueba un ciclo sobre una captura de la tarjeta. El SVG combina este movimiento con el efecto elegido.</p>
+                <div class="row">
+                  <button type="button" class="repo" id="track-new">Balanceo</button>
+                  <button type="button" class="repo" id="track-zoom">Acercamiento</button>
+                  <button type="button" class="link" id="track-clear">Quitar secuencia</button>
+                </div>
+                <output id="track-warning"></output>
+                <div id="track-edit" hidden>
+                  <div class="motion-stage"><canvas id="track-canvas" width="495" height="195" aria-label="Muestra de movimiento"></canvas></div>
+                  <label>Posición del ciclo <output id="track-position"></output>
+                    <input type="range" min="0" max="100" step="1" value="0" id="track-cursor" />
+                  </label>
+                  <div class="row">
+                    <button id="track-play" class="repo" type="button">Reproducir</button>
+                    <button id="track-add" class="link" type="button">Añadir aquí</button>
+                  </div>
+                  <fieldset id="track-points" aria-label="Fotogramas"></fieldset>
+                  <div id="track-fields" class="pair"></div>
+                  <button type="button" id="track-delete" class="link">Eliminar fotograma</button>
+                </div>
+              </details>
             </fieldset>
           </details>
           <details id="scores">

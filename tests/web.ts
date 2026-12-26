@@ -183,7 +183,7 @@ try {
           document.querySelector<HTMLTextAreaElement>("#code")?.value.includes("layout=ciudad"),
         )
         await page.locator("[name=disable_animations]").uncheck()
-        await page.locator("#art summary").click()
+        await page.locator("#art > summary").click()
         await page.locator("#effects-show [value=neon]").click()
         await page.waitForFunction(() =>
           document.querySelector<HTMLTextAreaElement>("#code")?.value.includes("animation=neon"),

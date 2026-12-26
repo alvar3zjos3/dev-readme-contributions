@@ -1,3 +1,4 @@
+import { pose } from "./fields.ts"
 import type { Options } from "./options.ts"
 
 export const families = {
@@ -172,9 +173,25 @@ function accent(o: Options, h: number, won: boolean) {
       return `<g class="${o.effect === "pulse" ? "pulso" : "halo"}" fill="none" stroke="${p.ring}">${repeat(4, (i) => `<rect x="6" y="6" width="483" height="${h - 12}" rx="12" opacity="${1 / (i + 1)}" stroke-width="${1 + i * 3}"/>`)}</g>`
   }
 }
+export function sequenceCss(o: Options) {
+  if (!o.sequence.length || !o.animate || o.type !== "svg") return ""
+  const duration = (o.duration === "auto" ? 4 : Number(o.duration)) / Number(o.speed)
+  const loop = o.loop === "true" ? "infinite" : o.loop === "false" ? "1" : o.loop
+  const easing = o.easing === "auto" ? "ease-in-out" : o.easing
+  const steps = o.sequence
+    .map((row) => {
+      const { transform, opacity } = pose(row)
+      return `${row[0]}%{transform:${transform};opacity:${opacity}}`
+    })
+    .join("")
+  return `@media (prefers-reduced-motion:no-preference){.trayecto{transform-origin:center;animation:recorrer ${duration}s ${easing} ${o.delay}s ${loop} both}@keyframes recorrer{${steps}}}`
+}
 export function decorate(body: string, o: Options, h: number, moving: boolean, width = 495, won = false) {
   const fit = (s: string) => (width === 495 || !s ? s : `<g transform="scale(${width / 495} 1)">${s}</g>`)
   const base = fit(surface(o, h))
+  const css = moving ? sequenceCss(o) : ""
+  const wrap = (content: string) =>
+    css ? `<style>${css}</style><g class="trayecto">${content}</g>` : content
   if (
     !moving ||
     (o.effect === "auto" &&
@@ -185,7 +202,7 @@ export function decorate(body: string, o: Options, h: number, moving: boolean, w
       o.delay === 0 &&
       o.easing === "auto")
   )
-    return base + body
+    return base + wrap(body)
   const tempo = o.speed === "1" && o.duration === "auto" ? "" : "ritmo"
   const speed = { "0.5": "lento", "1": "", "1.5": "rapido", "2": "doble" }[o.speed]
   const control = `control ${o.delay ? "espera" : ""} espera${o.delay} veces${o.loop === "false" ? 1 : o.loop} curva-${o.easing}`
@@ -230,5 +247,5 @@ export function decorate(body: string, o: Options, h: number, moving: boolean, w
       },
     )
   }
-  return `<style>${effectsCss}</style><g class="${tempo} ${speed} t${o.duration} ${o.intensity} ${control}">${base}${fit(accent(o, h, won))}${body}</g>`
+  return `<style>${effectsCss}</style><g class="${tempo} ${speed} t${o.duration} ${o.intensity} ${control}">${base}${fit(accent(o, h, won))}${wrap(body)}</g>`
 }

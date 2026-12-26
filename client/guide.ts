@@ -24,6 +24,7 @@ export function guide(form: HTMLFormElement, editor: ReturnType<typeof studio>) 
       ? ""
       : input.value) !== base(input)
   const target = (c: HTMLInputElement | HTMLSelectElement) => {
+    if (c.name === "keyframes") return element("motion-track")
     if (c.name === "theme") return button("browse")
     if (c.name === "order") return element("items")
     if (c.name === "blocks") return button("open-builder")
@@ -31,6 +32,7 @@ export function guide(form: HTMLFormElement, editor: ReturnType<typeof studio>) 
     return c.labels?.[0] ?? c
   }
   const label = (c: HTMLInputElement | HTMLSelectElement) => {
+    if (c.name === "keyframes") return "Línea de tiempo y fotogramas"
     if (c.name === "layout") return "Diseño"
     if (c.name === "mode") return "Frecuencia de la racha"
     if (c.name === "order") return "Orden de las métricas"
