@@ -45,6 +45,7 @@ La [galería del README](../README.md#de-autor) y las [versiones publicadas](htt
 | 4.3     | Revisión de diferencias, PR en el perfil propio o publicación directa con confirmación. [Revisión y permisos](../tests/account.test.ts).                                                                                                                                                                                                           |
 | 4.4     | Línea de tiempo, hasta ocho fotogramas, reproducción y movimiento reducido. [Validación](../tests/motion.test.ts) y [animación real del SVG](../tests/browser.ts).                                                                                                                                                                                 |
 | 4.5     | Colecciones personales, JSON, comprobación de acceso y sincronización manual de favoritos. [Biblioteca](../tests/community.test.ts), [autorización](../tests/account.test.ts) y [recorrido](../tests/browser.ts).                                                                                                                                  |
+| 4.6     | Buscador de proyectos, portada y editor adaptables e indexación de páginas públicas. [Sincronización](../tests/browser.ts) y [metadatos](../tests/platform.test.ts).                                                                                                                                                                               |
 
 ## Alcance de las comprobaciones
 

@@ -5,6 +5,9 @@ import { pathToFileURL } from "node:url"
 
 const output = resolve(".vercel", "output")
 const assets = new Map([
+  ["/robots.txt", "text/plain; charset=utf-8"],
+  ["/sitemap.xml", "application/xml; charset=utf-8"],
+  ["/compartir.png", "image/png"],
   ["/comunidad.json", "application/json"],
   ["/sw.js", "text/javascript"],
   ["/manifest.webmanifest", "application/manifest+json"],

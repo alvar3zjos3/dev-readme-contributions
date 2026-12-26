@@ -84,6 +84,31 @@ async function setup(t: TestContext) {
             })
           if (path.pathname === base + "/commits/inicial")
             return new Response(null, { status: mode === "empty" ? 409 : 200 })
+          if (path.pathname === base + "/contents/proyectos") {
+            assert.equal(params?.method, undefined)
+            if (mode === "first") return new Response(null, { status: 404 })
+            if (mode === "bad-folder") return Response.json({ type: "file" })
+            if (mode === "throttled") return new Response(null, { status: 429 })
+            if (mode === "no-access") return new Response(null, { status: 403 })
+            if (mode === "timeout") throw Error()
+            if (mode === "unavailable") return new Response(null, { status: 503 })
+            const item = (name: string) => ({ name, type: "file", path: "proyectos/" + name, url: "privado" })
+            if (mode === "many")
+              return Response.json(Array.from({ length: 1000 }, (_, i) => item("prueba-" + i + ".json")))
+            return Response.json([
+              item("perfil-2026.json"),
+              item("diseno.json"),
+              item("diseno.json"),
+              item("../otro.json"),
+              item("otro.txt"),
+              item("<svg>.json"),
+              { ...item("ajeno.json"), path: "otro/ajeno.json" },
+              { ...item("carpeta.json"), type: "dir" },
+              { ...item("alias.json"), type: "symlink" },
+              { ...item("repo.json"), submodule_git_url: "repositorio" },
+              null,
+            ])
+          }
           const file = mode.startsWith("gallery") ? "biblioteca/galeria.json" : "proyectos/uno.json"
           assert.equal(path.pathname, base + "/contents/" + file)
           if (params?.method === "PUT") {
@@ -293,4 +318,33 @@ test("Diagnóstico de solo lectura y biblioteca privada con revisión y ruta fij
   simulate("gallery")
   assert.equal((await send("gallery", write)).data.revision, revision)
   assert.equal(writes(), 1)
+})
+
+test("El índice de proyectos exige la cuenta correcta y devuelve solo identificadores seguros", async (t) => {
+  const { send, start, simulate, writes } = await setup(t)
+  const list = { operation: "list", confirm: "ana" }
+  assert.equal((await send("project", list)).status, 401)
+  await send(await start())
+  assert.equal((await send("project", { ...list, confirm: "otra" })).status, 409)
+  assert.deepEqual((await send("project", list)).data, {
+    projects: ["diseno", "perfil-2026"],
+    partial: false,
+  })
+  simulate("first")
+  assert.deepEqual((await send("project", list)).data, { projects: [], partial: false })
+  simulate("many")
+  const data = (await send("project", list)).data
+  assert.ok(data.partial && data.projects.length === 1000)
+  for (const [mode, status] of [
+    ["public", 403],
+    ["no-access", 403],
+    ["throttled", 429],
+    ["bad-folder", 502],
+    ["timeout", 502],
+    ["unavailable", 502],
+  ] as const) {
+    simulate(mode)
+    assert.equal((await send("project", list)).status, status)
+  }
+  assert.equal(writes(), 0)
 })

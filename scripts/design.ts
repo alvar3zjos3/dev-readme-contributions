@@ -251,3 +251,18 @@ export const gallery: Record<(typeof layoutIds)[number], string> = {
   medallas: "miel-carbon",
   balance: "arrecife-noche",
 }
+
+// Curvas de nivel del fondo de la portada. Las líneas comparten la misma cuadrícula de control.
+export function landscape() {
+  const lines = Array.from({ length: 64 }, (_, i) => {
+    const t = i / 63
+    const y = 120 + t * 212
+    const h = (n: number) => Math.round(n)
+    const v = Math.sin(Math.PI * t)
+    const d = `M0 ${h(y + 75)}C150 ${h(y + 86)} 177 ${h(y - 87 + 165 * t)} 300 ${h(y - 15 + 99 * v)}S500 ${h(y - 168 + 278 * t)} 634 ${h(y - 56 + 45 * v)}S820 ${h(y + 66 - 186 * t)} 934 ${h(y - 12 + 78 * t)}`
+    return `<path opacity="${(0.28 + 0.55 * v).toFixed(2)}" d="${d}"/>`
+  })
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 934 480" fill="none">
+    <defs><linearGradient id="luz"><stop stop-color="#111" stop-opacity="0"/><stop offset=".35" stop-color="#7c7c7c"/><stop offset=".62" stop-color="#eee"/><stop offset=".86" stop-color="#aaa"/><stop offset="1" stop-color="#292929" stop-opacity="0"/></linearGradient></defs>
+    <g stroke="url(#luz)" stroke-width=".92">${lines.join("")}</g></svg>`
+}

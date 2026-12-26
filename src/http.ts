@@ -13,6 +13,7 @@ import { authorize, Failure, layoutIds, type Options, parse } from "./options.ts
 import { parsePanel, renderPanel } from "./panel.ts"
 import { releases } from "./releases.ts"
 import { cardRenderer, render } from "./render.ts"
+import { pageHtml, pages } from "./site.ts"
 import { storyMotion } from "./stories.ts"
 import { type Calendar, calculate } from "./streak.ts"
 import { themeName, themes } from "./themes.ts"
@@ -155,6 +156,13 @@ export function handler(config: Config) {
     let key = ""
     res.setHeader("X-Project-Version", version)
     for (const [k, v] of Object.entries(safeHeaders)) res.setHeader(k, v)
+    res.setHeader("X-Robots-Tag", "noindex")
+    function page(path: string, file: "index" | "portada" | "estado") {
+      const template = readFileSync(new URL(`./${file}.html`, import.meta.url), "utf8")
+      const html = pageHtml(template, path)
+      if (path !== "/estado") res.removeHeader("X-Robots-Tag")
+      send(200, "text/html; charset=utf-8", html)
+    }
     function send(code: number, type: string, body: string | Uint8Array) {
       res.statusCode = code
       res.setHeader("Content-Type", type)
@@ -208,8 +216,7 @@ export function handler(config: Config) {
         return send(200, json, JSON.stringify(await metrics()))
       if (pathname === "/api/v1/versions" || pathname === "/api/v2/versions")
         return send(200, json, JSON.stringify({ version, archive, ...(await history()) }))
-      if (pathname === "/estado")
-        return send(200, "text/html; charset=utf-8", readFileSync(new URL("./estado.html", import.meta.url)))
+      if (pathname === "/estado") return page("/estado", "estado")
       if (
         pathname === "/health" ||
         pathname === "/healthz" ||
@@ -236,21 +243,13 @@ export function handler(config: Config) {
             fecha: now().toISOString(),
           }),
         )
-      if (pathname === "/" && !q.size)
-        return send(200, "text/html; charset=utf-8", readFileSync(new URL("./portada.html", import.meta.url)))
-      const editor = [
-        "/generador",
-        "/galeria",
-        "/panel",
-        "/estadisticas",
-        "/temas",
-        "/versiones",
-        "/documentacion",
-      ].includes(pathname)
+      if (pathname === "/" && [...q.keys()].every((k) => /^(?:utm_[a-z_]+|gclid|fbclid)$/.test(k)))
+        return page("/", "portada")
+      const editor = pathname !== "/" && pages.has(pathname)
       if (!card && !dashboard && !composite && !editor && !["/", "/index", "/index.php"].includes(pathname))
         throw new Failure(404, "Ruta no encontrada.")
       if ((!q.size && !card && !dashboard && !composite) || editor) {
-        return send(200, "text/html; charset=utf-8", readFileSync(new URL("./index.html", import.meta.url)))
+        return page(editor ? pathname : "/generador", "index")
       }
       if (q.size > 100) throw new Failure(400, "Demasiados parámetros.")
       const instant = now()

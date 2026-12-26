@@ -165,7 +165,7 @@ export async function account(req: IncomingMessage, res: ServerResponse, config:
     }
     const { operation, revision, content, confirm } = input ?? {}
     const id =
-      action === "project" && operation === "check"
+      action === "project" && (operation === "check" || operation === "list")
         ? "acceso"
         : publication
           ? "readme"
@@ -192,6 +192,34 @@ export async function account(req: IncomingMessage, res: ServerResponse, config:
           ? "Autoriza la aplicación en el repositorio público de tu perfil."
           : "Instala la aplicación en tu repositorio privado dev-readme-studio, sin bifurcación y con una rama inicial.",
       )
+    if (action === "project" && operation === "list") {
+      if (confirm !== user) return fail(409, "La sesión cambió. Vuelve a abrir Mis proyectos.")
+      // Una sola consulta de directorio. Nunca se envían objetos completos, enlaces ni rutas al cliente.
+      const folder = await api(root + "/contents/proyectos", token)
+      if (folder.status === 401) return fail(401, "Vuelve a conectar tu cuenta de GitHub.")
+      if (folder.status === 429 || folder.headers.get("x-ratelimit-remaining") === "0")
+        return fail(429, "Límite de GitHub. Espera antes de actualizar la lista.")
+      if (folder.status === 403) return fail(403, "Revisa el permiso de lectura de contenido en GitHub.")
+      if (folder.status === 404) return reply(200, { projects: [], partial: false })
+      if (!folder.ok) return fail(502, "No se pudo consultar la lista de proyectos.")
+      const entries = await folder.json()
+      if (!Array.isArray(entries) || entries.length > 1000)
+        return fail(502, "La carpeta de proyectos no es válida.")
+      const projects = new Set<string>()
+      for (const entry of entries) {
+        if (
+          entry?.type !== "file" ||
+          entry.submodule_git_url ||
+          entry.target ||
+          typeof entry.name !== "string" ||
+          entry.path !== "proyectos/" + entry.name ||
+          !/^[a-z0-9][a-z0-9-]{0,47}\.json$/.test(entry.name)
+        )
+          continue
+        projects.add(entry.name.slice(0, -5))
+      }
+      return reply(200, { projects: [...projects].sort(), partial: entries.length === 1000 })
+    }
     if (!publication && !gallery && operation === "check") {
       if (input.confirm !== user) return fail(409, "La sesión cambió. Vuelve a abrir Mis proyectos.")
       const branch = meta.default_branch
@@ -208,6 +236,8 @@ export async function account(req: IncomingMessage, res: ServerResponse, config:
     const target = root + "/contents/" + path
     const propose = publication && operation === "propose"
     if (gallery && confirm !== user) return fail(409, "La sesión cambió. Vuelve a conectar tu cuenta.")
+    if (action === "project" && operation === "read" && confirm !== undefined && confirm !== user)
+      return fail(409, "La sesión cambió. Vuelve a abrir Mis proyectos.")
     if (operation === "read") {
       const file = await api(publication ? root + "/readme" : target, token)
       if (file.status === 404) return reply(200, { revision: null, content: null })

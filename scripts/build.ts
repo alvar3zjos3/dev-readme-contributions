@@ -7,9 +7,10 @@ import { languages } from "../src/language.ts"
 import { colorNames, effects, fonts, layoutIds, marks, paletteFor, styles } from "../src/options.ts"
 import { place } from "../src/panel.ts"
 import { png } from "../src/png.ts"
+import { pages, site } from "../src/site.ts"
 import { family, names as highlights, themeName, themes } from "../src/themes.ts"
 import { catalogue } from "./comunidad.ts"
-import { gallery, header, layouts, relief } from "./design.ts"
+import { gallery, header, landscape, layouts, relief } from "./design.ts"
 import { historyHtml } from "./historial.ts"
 
 const version: string = JSON.parse(readFileSync("package.json", "utf8")).version
@@ -34,7 +35,7 @@ json(join(output, "config.json"), {
       continue: true,
     },
     {
-      src: "^/(manifest[.]webmanifest|muestras[.]png|icon-192[.]png|icon-512[.]png|app[.]js|portada[.]js|guide[.]js|embed[.]js|palette[.]js|rhythm[.]js|calendar[.]js|workspace[.]js|dashboard[.]js|year[.]js|community[.]js|live[.]js|studio[.]js|builder[.]js|src/blocks[.]js|editor[.]js|media[.]js|gifenc[.]js|gifenc[.]txt|web-vitals[.]js|web-vitals[.]txt|insights[.]js|projects[.]js|assist[.]js|space[.]js|marked[.]js|marked[.]txt|status[.]js|src/fields[.]js|comunidad[.]json|app[.]css|icon[.]svg|portada[.]svg|solar[.]svg|frecuencia[.]svg|fuente[.]woff2|fuente[.]txt)$",
+      src: "^/(robots[.]txt|sitemap[.]xml|compartir[.]png|manifest[.]webmanifest|muestras[.]png|icon-192[.]png|icon-512[.]png|app[.]js|portada[.]js|guide[.]js|embed[.]js|palette[.]js|rhythm[.]js|calendar[.]js|workspace[.]js|dashboard[.]js|year[.]js|community[.]js|live[.]js|studio[.]js|builder[.]js|src/blocks[.]js|editor[.]js|media[.]js|gifenc[.]js|gifenc[.]txt|web-vitals[.]js|web-vitals[.]txt|insights[.]js|projects[.]js|assist[.]js|space[.]js|marked[.]js|marked[.]txt|status[.]js|src/fields[.]js|comunidad[.]json|app[.]css|icon[.]svg|portada[.]svg|solar[.]svg|frecuencia[.]svg|fuente[.]woff2|fuente[.]txt)$",
       headers: {
         "X-Content-Type-Options": "nosniff",
         "Cache-Control": "public, max-age=0, must-revalidate",
@@ -91,6 +92,31 @@ copyFileSync("node_modules/web-vitals/LICENSE", join(assets, "web-vitals.txt"))
 copyFileSync("node_modules/gifenc/LICENSE.md", join(assets, "gifenc.txt"))
 copyFileSync("node_modules/marked/lib/marked.esm.js", join(assets, "marked.js"))
 copyFileSync("node_modules/marked/LICENSE", join(assets, "marked.txt"))
+writeFileSync(
+  join(assets, "robots.txt"),
+  `User-agent: *\nAllow: /\nDisallow: /api/studio/\nSitemap: ${site}/sitemap.xml\n`,
+)
+const entries = [...pages.keys()]
+  .filter((path) => path !== "/estado")
+  .map((path) => `  <url><loc>${site}${path}</loc></url>`)
+writeFileSync(
+  join(assets, "sitemap.xml"),
+  `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${entries.join("\n")}\n</urlset>\n`,
+)
+const skyline = relief().replace("<svg ", '<svg x="548" y="84" width="650" height="420" ')
+writeFileSync(
+  join(assets, "compartir.png"),
+  await png(`<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630">
+  <rect width="1200" height="630" fill="#060606"/>
+  <path d="M66 110h1068M66 522h1068" stroke="#424242"/>
+  <g font-family="DejaVu Sans" fill="white">
+    <text x="66" y="77" font-size="26" font-weight="bold">Dev Readme Contributions</text>
+    <text x="64" y="259" font-size="80" letter-spacing="-5" font-weight="bold">Tu GitHub,</text>
+    <text x="64" y="351" font-size="80" letter-spacing="-5" font-weight="bold">en tarjetas.</text>
+    <text x="68" y="430" fill="#ccc" font-size="24">Contribuciones y rachas para tu README</text>
+    <text x="66" y="581" fill="#ddd" font-size="22">dev-readme-contributions.vercel.app</text>
+  </g>${skyline}</svg>`),
+)
 const symbol = readFileSync("public/icon.svg", "utf8")
 for (const n of [192, 512])
   writeFileSync(
@@ -228,7 +254,7 @@ writeFileSync(
     .replaceAll("VERSION_ACTUAL", version)
     .replace("DATE_ACTUAL", cover.date)
     .replace("SELECTOR_PORTADA", selector)
-    .replace("<!-- RELIEVE -->", relief())
+    .replace("<!-- ONDAS -->", landscape())
     .replace("<!-- NAVEGACION -->", header(version))
     .replace(
       "OPCIONES_PORTADA",

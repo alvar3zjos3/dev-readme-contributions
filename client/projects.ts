@@ -7,7 +7,15 @@ const storage = "drc.proyectos.1"
 type Entry = { name: string; date: string; content: string }
 const valid = (s: unknown): s is string =>
   typeof s === "string" && s.length > 0 && s.length <= 40 && !/[\p{Cc}\p{Bidi_Control}\p{Cs}]/u.test(s)
-class ProjectFailure extends Error {}
+class ProjectFailure extends Error {
+  status: number
+  constructor(message: string, status = 0) {
+    super(message)
+    this.status = status
+  }
+}
+const normalize = (s: string) =>
+  s.trim().toLowerCase().normalize("NFD").replace(/\p{M}/gu, "").replaceAll(" ", "-")
 export async function call(action: string, input?: object) {
   const response = await fetch(
     "/api/studio/" + action,
@@ -22,7 +30,7 @@ export async function call(action: string, input?: object) {
       : { cache: "no-store", redirect: "error" },
   )
   const result = await response.json()
-  if (!response.ok) throw new ProjectFailure(result.error || "GitHub no está disponible.")
+  if (!response.ok) throw new ProjectFailure(result.error || "GitHub no está disponible.", response.status)
   return result
 }
 export function library(editor: ReturnType<typeof studio>, panel: ReturnType<typeof dashboard>) {
@@ -35,7 +43,18 @@ export function library(editor: ReturnType<typeof studio>, panel: ReturnType<typ
   fields.disabled = false
   fields.addEventListener("input", (e) => e.stopPropagation())
   let items: Entry[] = []
+  const finder = el<HTMLInputElement>("remote-search")
+  const results = el("remote-projects")
+  const count = el("remote-count")
+  const info = el("remote-info")
+  let names: string[] = []
+  let request = 0
+  function suggest() {
+    const choices = new Set([...items.map((v) => v.name), ...names.filter((name) => name.length <= 40)])
+    el("project-names").replaceChildren(...Array.from(choices, (name) => new Option(name, name)))
+  }
   function update() {
+    suggest()
     list.replaceChildren(
       ...items.map(
         (e, i) => new Option(`${e.name} · ${new Date(e.date).toLocaleString("es-ES")}`, String(i)),
@@ -248,13 +267,90 @@ export function library(editor: ReturnType<typeof studio>, panel: ReturnType<typ
   let user = "",
     remote = "",
     revision: string | null = null
+  function displayProjects() {
+    const query = normalize(finder.value)
+    const matching = names.filter((name) => name.includes(query))
+    count.textContent = !names.length
+      ? ""
+      : matching.length
+        ? `${matching.length} de ${names.length} · Elige una copia para abrirla.`
+        : "No hay proyectos que coincidan."
+    results.replaceChildren(
+      ...matching.map((name) => {
+        const entry = document.createElement("button")
+        entry.type = "button"
+        entry.textContent = name
+        entry.setAttribute("aria-label", "Abrir proyecto " + name)
+        entry.onclick = () => run(() => pull(name))
+        return entry
+      }),
+    )
+  }
+  finder.oninput = displayProjects
+  finder.onkeydown = (e) => {
+    if (e.key === "Enter" || e.key === "ArrowDown") {
+      e.preventDefault()
+      const first = results.querySelector("button")
+      if (e.key === "Enter" && results.childElementCount === 1) first?.click()
+      else first?.focus()
+    }
+  }
+  function resetList() {
+    request++
+    names = []
+    finder.value = ""
+    info.textContent = ""
+    revision = null
+    remote = ""
+    suggest()
+    displayProjects()
+  }
+  async function refreshProjects() {
+    if (!user) return
+    const seq = ++request
+    info.textContent = "Buscando proyectos en GitHub…"
+    button("remote-refresh").disabled = true
+    try {
+      const result = await call("project", { operation: "list", confirm: user })
+      if (seq !== request) return
+      if (
+        !Array.isArray(result.projects) ||
+        result.projects.length > 1000 ||
+        !result.projects.every(
+          (name: unknown) => typeof name === "string" && /^[a-z0-9][a-z0-9-]{0,47}$/.test(name),
+        )
+      )
+        throw Error()
+      names = result.projects
+      suggest()
+      displayProjects()
+      info.textContent = result.partial
+        ? "Lista parcial de GitHub. Puedes recuperar otras copias por su nombre."
+        : names.length
+          ? ""
+          : "Aún no tienes proyectos en GitHub. Ponle nombre al primero y pulsa Enviar versión."
+    } catch (e) {
+      if (seq !== request) return
+      if (e instanceof ProjectFailure && [401, 403, 409].includes(e.status)) {
+        resetList()
+        if (e.status !== 403) {
+          user = ""
+          el("cloud-tools").hidden = true
+          button("connect").hidden = false
+          auth.textContent = e.message
+        }
+      }
+      info.textContent =
+        e instanceof ProjectFailure ? e.message : "No se pudo actualizar la lista. Vuelve a intentarlo."
+    } finally {
+      if (seq === request || !names.length) button("remote-refresh").disabled = false
+    }
+  }
+  button("remote-refresh").onclick = () => void refreshProjects()
   async function session() {
     try {
       const result = await call("session")
-      if (user !== result.user) {
-        revision = null
-        remote = ""
-      }
+      if (user !== result.user) resetList()
       user = result.user ?? ""
       button("connect").hidden = !result.enabled || Boolean(user)
       el("cloud-tools").hidden = !user
@@ -263,14 +359,26 @@ export function library(editor: ReturnType<typeof studio>, panel: ReturnType<typ
         : result.enabled
           ? "Necesitas una GitHub App instalada en tu repositorio privado dev-readme-studio."
           : "El acceso opcional a GitHub está desactivado. Puedes transferir proyectos con archivos JSON."
+      if (user) await refreshProjects()
     } catch {
+      resetList()
+      el("cloud-tools").hidden = true
       auth.textContent = "No se pudo consultar la sesión."
     }
   }
   if (location.hash === "#proyectos") cloud.open = true
-  cloud.ontoggle = () => {
-    if (cloud.open) void session()
+  let pending = false
+  const activate = async () => {
+    if (!cloud.open || pending) return
+    pending = true
+    try {
+      await session()
+    } finally {
+      pending = false
+    }
   }
+  cloud.ontoggle = activate
+  if (cloud.open) void activate()
   async function run(task: () => Promise<void>) {
     fields.disabled = true
     try {
@@ -304,24 +412,23 @@ export function library(editor: ReturnType<typeof studio>, panel: ReturnType<typ
       await session()
     })
   function id() {
-    const name = input.value.trim().toLowerCase().normalize("NFD").replace(/\p{M}/gu, "").replaceAll(" ", "-")
+    const name = normalize(input.value)
     if (!/^[a-z0-9][a-z0-9-]{0,47}$/.test(name))
       throw new ProjectFailure("Para sincronizar usa letras, números, espacios o guiones en el nombre.")
     return name
   }
-  button("pull-project").onclick = () =>
-    run(async () => {
-      const key = id()
-      const data = await call("project", { operation: "read", id: key })
-      if (!data.content) {
-        note.textContent = "Aún no existe una copia remota."
-        return
-      }
-      if (restore(data.content)) {
-        remote = user + "/" + key
-        revision = data.revision
-      }
-    })
+  async function pull(key: string) {
+    const data = await call("project", { operation: "read", id: key, confirm: user })
+    if (!data.content) {
+      note.textContent = "Aún no existe una copia remota."
+      return
+    }
+    if (restore(data.content)) {
+      remote = user + "/" + key
+      revision = data.revision
+    }
+  }
+  button("pull-project").onclick = () => run(() => pull(id()))
   button("push-project").onclick = () =>
     run(async () => {
       const key = id(),
@@ -342,5 +449,7 @@ export function library(editor: ReturnType<typeof studio>, panel: ReturnType<typ
       revision = saved.revision
       remote = user + "/" + key
       note.textContent = "Versión sincronizada con GitHub."
+      finder.value = ""
+      await refreshProjects()
     })
 }
