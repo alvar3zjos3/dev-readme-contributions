@@ -51,13 +51,22 @@ test("Los fotogramas admiten solo transformaciones numéricas, ordenadas y acota
     middle = "50,-5,2,95,-3,75"
   const sequence = [start, middle, end].join(";")
   const svg = image("keyframes=" + sequence)
+  const custom = svg.match(/class="trayecto"/)
+  assert.ok(custom)
+  const id = svg.match(/\.trayecto\{[^}]*animation:([\w-]+)/)?.[1]
+  assert.ok(id)
+  for (const layout of layoutIds) {
+    const composed = image("layout=" + layout + "&keyframes=" + sequence)
+    const animations = [...composed.matchAll(/@keyframes\s+([\w-]+)/g)].map((m) => m[1])
+    assert.equal(animations.filter((name) => name === id).length, 1, layout)
+  }
   assert.match(svg, /50%\{transform:translate\(-5px,2px\) scale\(0.95\) rotate\(-3deg\);opacity:0.75\}/)
   assert.match(
     image("keyframes=" + sequence + "&speed=2&delay=1&loop=false&easing=linear"),
-    /animation:recorrer 2s linear 1s 1 both/,
+    /animation:trayectoStudio 2s linear 1s 1 both/,
   )
-  assert.doesNotMatch(image("keyframes=" + sequence + "&disable_animations=true"), /trayecto|recorrer/)
-  assert.doesNotMatch(image("keyframes=" + sequence + "&type=png"), /trayecto|recorrer/)
+  assert.doesNotMatch(image("keyframes=" + sequence + "&disable_animations=true"), /trayecto|trayectoStudio/)
+  assert.doesNotMatch(image("keyframes=" + sequence + "&type=png"), /trayecto|trayectoStudio/)
   for (const s of [
     start,
     middle + ";" + end,

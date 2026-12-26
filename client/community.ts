@@ -54,7 +54,7 @@ export function community(login: HTMLInputElement, editor: ReturnType<typeof stu
   const compare = el<HTMLButtonElement>("compare-picks")
   const selection = el("side-by-side")
   const pinned = el("gallery-pinned")
-  const folderKey = "contributions.colecciones.v1",
+  const folderStorage = "contributions.colecciones.v1",
     note = el("shelf-note")
   const button = (key: string) => el<HTMLButtonElement>("shelf-" + key)
   const name = el<HTMLInputElement>("shelf-name"),
@@ -64,7 +64,7 @@ export function community(login: HTMLInputElement, editor: ReturnType<typeof stu
     folders = collectionFile(
       JSON.stringify({
         format: 1,
-        folders: JSON.parse(localStorage.getItem(folderKey) ?? "[]"),
+        folders: JSON.parse(localStorage.getItem(folderStorage) ?? "[]"),
         favorites: [],
         themes: [],
       }),
@@ -95,7 +95,7 @@ export function community(login: HTMLInputElement, editor: ReturnType<typeof stu
   function persist(message: string) {
     note.textContent = message
     try {
-      localStorage.setItem(folderKey, JSON.stringify(folders))
+      localStorage.setItem(folderStorage, JSON.stringify(folders))
       localStorage.setItem(favoritesStorage, JSON.stringify([...stars]))
     } catch {
       note.textContent = "Cambios en memoria. Descarga el JSON antes de salir."
