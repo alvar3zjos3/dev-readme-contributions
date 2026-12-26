@@ -2,6 +2,7 @@ import assert from "node:assert/strict"
 import { readFileSync } from "node:fs"
 import { setTimeout as wait } from "node:timers/promises"
 import { refresh } from "../client/live.ts"
+import { googleVerification } from "../src/site.ts"
 
 const version = JSON.parse(readFileSync("package.json", "utf8")).version
 const base = "https://dev-readme-contributions.vercel.app"
@@ -24,7 +25,14 @@ for (let n = 0; ; n++) {
     }
     const status = await (await check("/api/v3/status")).json()
     assert.ok(status.configurado && status.version === version)
-    assert.match(await (await check("/")).text(), /href="\/generador"/)
+    const home = await (await check("/")).text()
+    assert.match(home, /href="\/generador"/)
+    assert.ok(
+      home
+        .split("</head>")[0]
+        .includes(`<meta name="google-site-verification" content="${googleVerification}">`),
+      "Falta la etiqueta de Search Console en la portada.",
+    )
     const editor = await (await check("/generador")).text()
     assert.match(editor, /id="find-setting"/)
     assert.match(editor, /id="remote-search"/)
