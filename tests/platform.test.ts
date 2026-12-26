@@ -236,3 +236,54 @@ test("Solo una ventana del mismo origen puede pedir la activación del nuevo ser
   assert.equal(activations, 1)
   assert.equal(waits, 1)
 })
+
+test("Páginas públicas con metadatos propios, mapa del sitio y privacidad de la API", async (t) => {
+  const runtime: { handler: typeof handler } = await import(pathToFileURL(join(fn, "src/http.js")).href)
+  const api = await listen(runtime.handler({ token: "privado", clock, transport: mock() }))
+  t.after(api.close)
+  const origin = "https://dev-readme-contributions.vercel.app"
+  const sitemap = read(join(output, "static/sitemap.xml"))
+  const robots = read(join(output, "static/robots.txt"))
+  assert.ok(
+    robots.includes("Sitemap: " + origin + "/sitemap.xml") && robots.includes("Disallow: /api/studio/"),
+  )
+  const image = readFileSync(join(output, "static/compartir.png"))
+  assert.deepEqual([image.readUInt32BE(16), image.readUInt32BE(20)], [1200, 630])
+  const paths = [
+    "/",
+    "/generador",
+    "/panel",
+    "/temas",
+    "/galeria",
+    "/documentacion",
+    "/estadisticas",
+    "/versiones",
+  ]
+  const titles = new Set()
+  const summaries = new Set()
+  assert.deepEqual(
+    [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1]).sort(),
+    paths.map((p) => origin + p).sort(),
+  )
+  for (const path of paths) {
+    const res = await fetch(api.base + path + (path === "/" ? "?utm_source=prueba" : "?user=privado"))
+    assert.equal(res.headers.get("x-robots-tag"), null)
+    const html = await res.text()
+    assert.ok(html.includes(`rel="canonical" href="${origin}${path}"`))
+    assert.ok(html.includes(`property="og:image" content="${origin}/compartir.png"`))
+    assert.ok(html.includes('name="twitter:card" content="summary_large_image"'))
+    const head = html.split("</head>")[0]
+    assert.doesNotMatch(head, /privado|TITULO_PAGINA|localhost/)
+    const graph = JSON.parse(head.match(/application\/ld\+json">([^<]+)<\/script>/)?.[1] ?? "{}")["@graph"]
+    assert.equal(graph[1].url, origin + path)
+    assert.equal(head.split("<title>").length, 2)
+    assert.ok(head.includes(`<title>${graph[1].name}</title>`))
+    titles.add(graph[1].name)
+    summaries.add(graph[1].description)
+  }
+  assert.equal(titles.size, paths.length)
+  assert.equal(summaries.size, paths.length)
+  for (const path of ["/estado", "/api/v3/status", "/api/studio/session", "/?user=ana", "/no-existe"]) {
+    assert.equal((await fetch(api.base + path)).headers.get("x-robots-tag"), "noindex")
+  }
+})

@@ -105,7 +105,22 @@ let timer = 0,
 let user = "",
   link = ""
 const panel = dashboard(editor, login)
+for (const shortcut of form.querySelectorAll<HTMLButtonElement>("[data-jump]")) {
+  shortcut.onclick = () => {
+    const section = el(shortcut.dataset.jump ?? "")
+    if (section instanceof HTMLDetailsElement) section.open = true
+    const target = section.querySelector("summary") ?? section
+    target.focus({ preventScroll: true })
+    target.scrollIntoView({ block: "start" })
+  }
+}
 const projects = el<HTMLDetailsElement>("proyectos")
+el("projects-shortcut").onclick = () => {
+  projects.open = true
+  el<HTMLDetailsElement>("cloud").open = true
+  projects.querySelector("summary")?.focus({ preventScroll: true })
+  projects.scrollIntoView({ block: "start" })
+}
 projects.ontoggle = async () => {
   if (!projects.open) return
   try {

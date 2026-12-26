@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="495" height="195" role="img" aria-labelledby="titulo detalle" lang="es">
-  <title id="titulo">Contribuciones · @alvar3zjos3</title><desc id="detalle">Contribuciones: 626, Desde 30 jul 2025. Racha actual: 1, 26 dic. Mejor racha: 11, 15 jun – 25 jun</desc><style>@media (prefers-reduced-motion:no-preference){
+  <title id="titulo">Contribuciones · @alvar3zjos3</title><desc id="detalle">Contribuciones: 629, Desde 30 jul 2025. Racha actual: 1, 26 dic. Mejor racha: 11, 15 jun – 25 jun</desc><style>@media (prefers-reduced-motion:no-preference){
  .emblema{animation:respirar 3s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
  @keyframes respirar{0%,100%{transform:scale(.91)}50%{transform:scale(1.13)}}
  .solapa{transform-box:fill-box;transform-origin:bottom;animation:voltear 3.4s ease-in-out infinite}
@@ -21,7 +21,7 @@
       </g><g transform="translate(114.16666666666667 77)">
         <rect width="34" height="57" rx="5" fill="#a9a9a9" opacity=".12"/>
         <rect width="34" height="28" rx="4" fill="#a9a9a9" class="solapa d2" opacity=".18"/>
-        <g text-anchor="middle"><text x="17" y="40" fill="#ffffff" font-size="33" font-weight="700" >6</text></g>
+        <g text-anchor="middle"><text x="17" y="40" fill="#ffffff" font-size="33" font-weight="700" >9</text></g>
         <path d="M0 28H34" stroke="#454545" stroke-width="1.5"/>
         <path d="M1 26v4m32 0v-4" stroke="#bdbdbd" stroke-width="1.5"/>
       </g><g text-anchor="middle"><text x="95.16666666666667" y="159" fill="#bdbdbd" font-size="10.5" font-weight="400" >Desde 30 jul 2025</text></g><g text-anchor="middle"><text x="247.5" y="62" fill="#ffffff" font-size="12" font-weight="600" >Racha actual</text></g><g transform="translate(230.5 77)">

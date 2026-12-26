@@ -5,19 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="color-scheme" content="dark" />
     <meta name="theme-color" content="#000000" />
-    <title>
-      Generador de contribuciones de GitHub · Dev Readme Contributions
-    </title>
-    <meta property="og:title" content="Dev Readme Contributions" />
-    <meta
-      property="og:description"
-      content="Comparte tus contribuciones y rachas de GitHub en español."
-    />
-    <meta property="og:type" content="website" />
-    <meta
-      name="description"
-      content="Personaliza una tarjeta de contribuciones y rachas de GitHub para tu README."
-    />
+    <!-- META -->
     <link rel="manifest" href="/manifest.webmanifest" />
     <link rel="apple-touch-icon" href="/icon-192.png" />
     <link
@@ -44,13 +32,14 @@
       <div class="workspace-head">
         <div class="intro">
           <div>
-            <h1>Editor de tarjetas<span>.</span></h1>
-            <p>Personaliza tu tarjeta y copia el código para tu README.</p>
+            <h1>TITULO_PAGINA<span>.</span></h1>
+            <p>RESUMEN_PAGINA</p>
             <button id="install" type="button" class="link" hidden>
               <!-- i:descarga -->Instalar aplicación
             </button>
           </div>
         </div>
+        <button type="button" class="repo" id="projects-shortcut" aria-controls="proyectos"><!-- i:repositorio -->Mis proyectos</button>
         <fieldset class="project-bar" aria-label="Espacio de trabajo">
           <button
             id="go-preview"
@@ -79,6 +68,92 @@
               <!-- i:limpiar -->Restablecer
             </button>
           </div>
+          <fieldset class="section-jumps" aria-label="Ir a un ajuste">
+            <button type="button" data-jump="layouts-section">Diseños</button>
+            <button type="button" data-jump="themes-section">Temas</button>
+            <button type="button" data-jump="art">Animación</button>
+            <button type="button" data-jump="colors-section">Colores</button>
+          </fieldset>
+          <details id="proyectos">
+            <summary>
+              <!-- i:repositorio -->Mis proyectos<!-- i:flecha -->
+            </summary>
+            <p>
+              Cada versión reúne la tarjeta, el panel y el borrador del README.
+            </p>
+            <fieldset id="project-fields" disabled>
+              <label
+                >Nombre del proyecto<input
+                  id="project-name"
+                  maxlength="40"
+                  placeholder="Mi perfil" list="project-names" autocomplete="off"
+              /></label>
+              <output id="project-note" aria-live="polite"></output>
+              <datalist id="project-names"></datalist>
+              <details id="cloud">
+                <summary>Sincronizar con GitHub <!-- i:flecha --></summary>
+                <p id="cloud-state">Comprobando disponibilidad…</p>
+                <button class="repo" hidden type="button" id="connect"><!-- i:repositorio -->Conectar GitHub</button>
+                <div id="cloud-tools" hidden>
+                  <div class="remote-header">
+                    <label for="remote-search">Proyectos de GitHub</label>
+                    <button class="link" id="remote-refresh" type="button"><!-- i:sincronizar -->Actualizar lista</button>
+                  </div>
+                  <input id="remote-search" type="search" placeholder="Buscar por nombre…" maxlength="48"
+                    autocomplete="off" autocapitalize="off" spellcheck="false" aria-controls="remote-projects" />
+                  <p id="remote-count" role="status"></p>
+                  <fieldset id="remote-projects" aria-label="Copias disponibles"></fieldset>
+                  <p id="remote-info" role="status"></p>
+                  <div class="remote-actions">
+                    <button class="repo" type="button" id="push-project">Enviar versión</button>
+                    <button class="repo" type="button" id="pull-project">Recuperar copia</button>
+                  </div>
+                  <div class="remote-actions">
+                    <button class="link" type="button" id="check-repo">Comprobar acceso</button>
+                    <button class="link" type="button" id="logout">Cerrar sesión</button>
+                  </div>
+                </div>
+                <a class="cloud-guide" href="https://github.com/alvar3zjos3/dev-readme-contributions/blob/main/docs/arquitectura.md#conexión-opcional-a-github" target="_blank" rel="noopener noreferrer">Configurar la GitHub App <!-- i:salir --></a>
+              </details>
+              <h3>En este dispositivo</h3>
+              <button class="repo" id="project-save" type="button">
+                Guardar versión
+              </button>
+              <label
+                >Versiones locales<select id="project-list"></select
+              ></label>
+              <div class="row">
+                <button id="project-open" type="button" class="link">
+                  Abrir</button
+                ><button type="button" class="link" id="project-export">
+                  Descargar</button
+                ><button type="button" class="link" id="project-remove">
+                  Eliminar
+                </button>
+              </div>
+              <button type="button" class="link" id="project-share">
+                Compartir versión por enlace
+              </button>
+              <textarea
+                id="project-address"
+                hidden
+                readonly
+                rows="3"
+                aria-label="Enlace del proyecto"
+              ></textarea>
+              <p>
+                El enlace incluye el diseño, los componentes, el historial y el
+                borrador. Cualquiera que lo reciba podrá leerlos.
+              </p>
+              <label
+                >Importar archivo de proyecto<input
+                  id="project-file"
+                  type="file"
+                  accept=".json,application/json"
+              /></label>
+
+            </fieldset>
+          </details>
           <div class="edit-tools">
             <input
               type="search"
@@ -128,7 +203,7 @@
               >
             </div>
           </fieldset>
-          <fieldset>
+          <fieldset id="layouts-section" tabindex="-1">
             <legend>Diseño</legend>
             <div class="switch" id="groups">
               <button type="button" value="clasicos">Clásicos</button
@@ -225,7 +300,7 @@
           <select hidden aria-label="Tema" name="theme">
             <!-- TEMAS -->
           </select>
-          <div class="row themes">
+          <div class="row themes" id="themes-section" tabindex="-1">
             <span>Tema <b id="theme-name"></b></span
             ><button
               type="button"
@@ -438,7 +513,7 @@
             </select>
             <div id="items"><!-- METRICAS --></div>
           </details>
-          <details>
+          <details id="colors-section">
             <summary>
               <!-- i:paleta -->Colores y diseño<!-- i:flecha -->
             </summary>
@@ -712,86 +787,6 @@
             /></label>
           </details>
 
-          <details id="proyectos">
-            <summary>
-              <!-- i:repositorio -->Mis proyectos<!-- i:flecha -->
-            </summary>
-            <p>
-              Guarda la tarjeta, el panel, los componentes y el borrador del
-              README en este navegador. Hasta doce revisiones por proyecto.
-            </p>
-            <fieldset id="project-fields" disabled>
-              <label
-                >Nombre del proyecto<input
-                  id="project-name"
-                  maxlength="40"
-                  placeholder="Mi perfil"
-              /></label>
-              <button class="repo" id="project-save" type="button">
-                Guardar versión
-              </button>
-              <label
-                >Versiones locales<select id="project-list"></select
-              ></label>
-              <div class="row">
-                <button id="project-open" type="button" class="link">
-                  Abrir</button
-                ><button type="button" class="link" id="project-export">
-                  Descargar</button
-                ><button type="button" class="link" id="project-remove">
-                  Eliminar
-                </button>
-              </div>
-              <button type="button" class="link" id="project-share">
-                Compartir versión por enlace
-              </button>
-              <textarea
-                id="project-address"
-                hidden
-                readonly
-                rows="3"
-                aria-label="Enlace del proyecto"
-              ></textarea>
-              <p>
-                El enlace incluye el diseño, los componentes, el historial y el
-                borrador. Cualquiera que lo reciba podrá leerlos.
-              </p>
-              <label
-                >Importar archivo de proyecto<input
-                  id="project-file"
-                  type="file"
-                  accept=".json,application/json"
-              /></label>
-              <details id="cloud">
-                <summary>Sincronizar con GitHub</summary>
-                <p>
-                  <a href="https://github.com/alvar3zjos3/dev-readme-contributions/blob/main/docs/arquitectura.md#conexión-opcional-a-github" target="_blank" rel="noopener noreferrer">Configurar la GitHub App</a>
-                </p>
-                <p id="cloud-state">Comprobando disponibilidad…</p>
-                <button class="repo" hidden type="button" id="connect">
-                  Conectar GitHub
-                </button>
-                <div id="cloud-tools" hidden>
-                  <p>
-                    Elige el mismo nombre en cada dispositivo. Solo se
-                    transfiere la versión actual. Guarda tu trabajo antes de
-                    recuperar otra copia.
-                  </p>
-                  <div class="row">
-                    <button class="repo" type="button" id="check-repo">Comprobar acceso</button>
-                    <button class="link" type="button" id="pull-project">
-                      Recuperar copia</button
-                    ><button class="link" type="button" id="push-project">
-                      Enviar versión</button
-                    ><button class="link" type="button" id="logout">
-                      Cerrar sesión
-                    </button>
-                  </div>
-                </div>
-              </details>
-            </fieldset>
-            <output id="project-note"></output>
-          </details>
           <details>
             <summary>
               <!-- i:descarga -->Guardar y recuperar<!-- i:flecha -->

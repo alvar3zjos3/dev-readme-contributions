@@ -1,5 +1,11 @@
 # Historial de cambios
 
+## v4.6.0 · Proyectos a la vista y nuevo diseño del estudio
+
+- Busca en tus proyectos privados al conectar GitHub. Abre una copia sin recordar el nombre exacto.
+- Nueva portada, accesos directos del editor y controles adaptados a pantallas pequeñas.
+- Títulos y descripciones por página, vista previa al compartir, datos estructurados y mapa del sitio.
+
 ## v4.5.0 · Colecciones y sincronización de favoritos
 
 - La verificación recorre los archivos de Git y los recursos desplegables. La galería deja un enlace de revisión manual cuando GitHub impide a Actions abrir PR.

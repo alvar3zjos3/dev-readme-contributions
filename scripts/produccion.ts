@@ -27,6 +27,21 @@ for (let n = 0; ; n++) {
     assert.match(await (await check("/")).text(), /href="\/generador"/)
     const editor = await (await check("/generador")).text()
     assert.match(editor, /id="find-setting"/)
+    assert.match(editor, /id="remote-search"/)
+    assert.ok(editor.includes(`rel="canonical" href="${base}/generador"`))
+    const sitemap = await fetch(base + "/sitemap.xml", {
+      redirect: "error",
+      signal: AbortSignal.timeout(10000),
+    })
+    assert.equal(sitemap.status, 200)
+    const xml = await sitemap.text()
+    assert.ok(xml.includes(`<loc>${base}/generador</loc>`) && !xml.includes("/api/"))
+    const robots = await fetch(base + "/robots.txt", {
+      redirect: "error",
+      signal: AbortSignal.timeout(10000),
+    })
+    assert.equal(robots.status, 200)
+    assert.ok((await robots.text()).includes(`Sitemap: ${base}/sitemap.xml`))
     assert.ok(
       editor.includes('href="https://github.com/alvar3zjos3/dev-readme-contributions"'),
       "El despliegue enlaza a otro repositorio.",

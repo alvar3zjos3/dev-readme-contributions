@@ -1096,6 +1096,10 @@ test("Mis proyectos vuelve de OAuth, verifica lectura y evita sobrescribir una e
   })
   await page.route("**/api/studio/project", (r) => {
     const data = r.request().postDataJSON()
+    if (data.operation === "list") {
+      assert.equal(data.confirm, "ana")
+      return r.fulfill({ json: { projects: content ? ["diseno-1", "otro"] : [], partial: false } })
+    }
     if (data.operation === "check") return r.fulfill({ json: { readable: data.confirm === "ana" } })
     if (data.operation === "read") return r.fulfill({ json: { content, revision } })
     if (data.operation !== "write" || data.id !== "diseno-1" || data.confirm !== "ana") return r.abort()
@@ -1104,7 +1108,13 @@ test("Mis proyectos vuelve de OAuth, verifica lectura y evita sobrescribir una e
     content = data.content
     return r.fulfill({ json: { revision } })
   })
-  await page.goto(origin + "/generador#proyectos")
+  await page.goto(origin + "/generador")
+  for (const target of ["layouts-section", "themes-section", "art", "colors-section"]) {
+    await page.locator(`[data-jump="${target}"]`).click()
+    assert.ok(await page.locator("#" + target).evaluate((el) => el.contains(document.activeElement)))
+  }
+  await page.locator("#projects-shortcut").click()
+  await page.locator("#remote-info").filter({ hasText: "Aún no tienes proyectos" }).waitFor()
   await page.locator("#check-repo").click()
   await page.locator("#project-note").filter({ hasText: "Puedes leer ana/dev-readme-studio" }).waitFor()
   assert.equal(revisions.length, 0)
@@ -1113,10 +1123,16 @@ test("Mis proyectos vuelve de OAuth, verifica lectura y evita sobrescribir una e
   await page.locator("#push-project").click()
   await page.getByText("Versión sincronizada con GitHub.").waitFor()
   assert.equal(JSON.parse(content).name, "Diseño 1")
+  await page.goto(origin + "/generador#proyectos")
   await page.reload()
-  await page.locator("#project-name:enabled").fill("Diseño 1")
+  await page.getByRole("button", { name: "Abrir proyecto otro" }).waitFor()
+  assert.equal(await page.locator("#project-names option").count(), 2)
+  await page.locator("#remote-search").fill("ausente")
+  await page.getByText("No hay proyectos que coincidan.").waitFor()
+  await page.locator("#remote-search").fill("SEÑO 1")
+  assert.equal(await page.locator("#remote-projects button").count(), 1)
   page.once("dialog", (d) => d.accept())
-  await page.locator("#pull-project").click()
+  await page.locator("#remote-search").press("Enter")
   await page.getByText("Versión abierta.", { exact: true }).waitFor()
   page.once("dialog", (d) => d.accept())
   await page.locator("#push-project").click()
@@ -1125,4 +1141,6 @@ test("Mis proyectos vuelve de OAuth, verifica lectura y evita sobrescribir una e
   await page.locator("#logout").click()
   await page.locator("#connect").waitFor()
   assert.ok(await page.locator("#cloud-tools").isHidden())
+  assert.equal(await page.locator("#remote-projects button").count(), 0)
+  assert.equal(await page.locator("#project-names option").count(), 0)
 })
