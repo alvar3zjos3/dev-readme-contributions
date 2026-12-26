@@ -1,8 +1,17 @@
 import assert from "node:assert/strict"
 import { execFileSync } from "node:child_process"
 import { once } from "node:events"
-import { existsSync, lstatSync, readdirSync, readFileSync } from "node:fs"
-import { join, posix } from "node:path"
+import {
+  closeSync,
+  constants,
+  existsSync,
+  fstatSync,
+  lstatSync,
+  openSync,
+  readdirSync,
+  readFileSync,
+} from "node:fs"
+import { join, posix, relative } from "node:path"
 import { inflateSync } from "node:zlib"
 import { server } from "./serve.ts"
 
@@ -23,13 +32,24 @@ assert.equal(
   "Hay rutas incompatibles entre sistemas.",
 )
 const decoder = new TextDecoder("utf-8", { fatal: true })
+// Comprueba y lee el mismo descriptor, incluso si cambia la ruta durante la auditoría.
+function readRegular(path: string) {
+  const fd = openSync(path, constants.O_RDONLY | (constants.O_NOFOLLOW ?? 0) | (constants.O_NONBLOCK ?? 0))
+  try {
+    const file = fstatSync(fd, { bigint: true })
+    const entry = lstatSync(path, { bigint: true })
+    assert.ok(file.isFile() && entry.isFile() && file.dev === entry.dev && file.ino === entry.ino, path)
+    return readFileSync(fd)
+  } finally {
+    closeSync(fd)
+  }
+}
 function audit(path: string) {
-  assert.ok(lstatSync(path).isFile(), path)
   assert.ok(
     !path.split("/").some((part) => /^\.env(?:\.|$)/.test(part) && part !== ".env.example"),
     "Hay un archivo de entorno en Git.",
   )
-  const data = readFileSync(path)
+  const data = readRegular(path)
   assert.ok(data.length, path)
   if (path.endsWith(".png")) {
     assert.equal(data.subarray(0, 8).toString("hex"), "89504e470d0a1a0a", path)
@@ -81,7 +101,7 @@ function audit(path: string) {
 for (const path of entries) console.log(`${path} · ${audit(path)}`)
 
 const output = ".vercel/output"
-const config = JSON.parse(readFileSync(join(output, "config.json"), "utf8"))
+const config = JSON.parse(readRegular(join(output, "config.json")).toString("utf8"))
 const headers = config.routes
   .filter((r: { headers?: object }) => r.headers)
   .map((r: { src: string }) => new RegExp(r.src))
@@ -93,10 +113,12 @@ let assets = 0
 try {
   const address = app.address()
   assert.ok(address && typeof address !== "string")
-  for (const entry of readdirSync(root, { recursive: true, encoding: "utf8" })) {
-    const file = join(root, entry)
-    if (!lstatSync(file).isFile()) continue
-    const path = "/" + entry.replaceAll("\\", "/")
+  for (const entry of readdirSync(root, { recursive: true, withFileTypes: true })) {
+    if (entry.isDirectory()) continue
+    assert.ok(entry.isFile(), entry.name)
+    const file = join(entry.parentPath, entry.name)
+    const expected = readRegular(file)
+    const path = "/" + relative(root, file).replaceAll("\\", "/")
     assert.ok(
       headers.some((rule: RegExp) => rule.test(path)),
       path + " sin cabeceras en Vercel",
@@ -104,7 +126,7 @@ try {
     const response: Response = await fetch(`http://127.0.0.1:${address.port}${path}`)
     assert.equal(response.status, 200, path)
     assert.equal(response.headers.get("x-content-type-options"), "nosniff", path)
-    assert.ok(readFileSync(file).equals(Buffer.from(await response.arrayBuffer())), path)
+    assert.ok(expected.equals(Buffer.from(await response.arrayBuffer())), path)
     assets++
   }
   assert.ok(assets > 0)
