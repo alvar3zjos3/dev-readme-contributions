@@ -31,7 +31,28 @@ async function setup(t: TestContext) {
           if (path.pathname === "/user") return Response.json({ login: "ana" })
           if (mode === "limited") return new Response(null, { status: 429 })
           if (path.pathname === "/repos/ana/ana")
-            return Response.json({ name: "ana", owner: { login: "ana" }, private: mode === "private" })
+            return Response.json({
+              name: "ana",
+              default_branch: "perfil",
+              owner: { login: "ana" },
+              private: mode === "private",
+            })
+          if (path.pathname === "/repos/ana/ana/commits/perfil") return Response.json({ sha: revision })
+          if (path.pathname === "/repos/ana/ana/git/refs") {
+            const data = JSON.parse(String(params?.body))
+            assert.equal(params?.method, "POST")
+            assert.match(data.ref, /^refs\/heads\/studio\/readme-[a-f0-9]{20}$/)
+            assert.equal(data.sha, revision)
+            return Response.json({})
+          }
+          if (path.pathname === "/repos/ana/ana/pulls") {
+            const data = JSON.parse(String(params?.body))
+            assert.equal(params?.method, "POST")
+            assert.equal(data.base, "perfil")
+            assert.match(data.head, /^studio\/readme-[a-f0-9]{20}$/)
+            return mode === "denied" ? new Response(null, { status: 403 }) : Response.json({ number: 7 })
+          }
+          if (path.search) assert.equal(path.search, "?ref=" + revision)
           if (path.pathname === "/repos/ana/ana/readme")
             return Response.json({
               type: "file",
@@ -45,6 +66,8 @@ async function setup(t: TestContext) {
             if (mode === "conflict") return new Response(null, { status: 409 })
             const data = JSON.parse(String(params.body))
             assert.equal(data.sha, revision)
+            if (mode === "proposal" || mode === "denied") assert.match(data.branch, /^studio\/readme-/)
+            else assert.equal(data.branch, undefined)
             assert.equal(Buffer.from(data.content, "base64").toString(), "# Perfil")
             writes++
             return Response.json({ content: { sha: revision } })
@@ -208,4 +231,22 @@ test("Solo publica README.md en el perfil propio tras la confirmación y sin pis
   simulate("")
   assert.equal((await send("readme", command)).data.revision, revision)
   assert.equal(writes(), 1)
+})
+
+test("El PR verifica la revisión y solo escribe en una rama nueva del perfil", async (t) => {
+  const { send, start, simulate, writes } = await setup(t)
+  await send(await start())
+  const command = { operation: "propose", confirm: "ana/README.md", revision, content: "# Perfil" }
+  simulate("proposal")
+  assert.equal((await send("project", { ...command, id: "uno", confirm: "ana" })).status, 400)
+  assert.equal((await send("readme", { ...command, confirm: "otra/README.md" })).status, 400)
+  assert.equal((await send("readme", { ...command, revision: null })).status, 409)
+  assert.equal((await send("readme", { ...command, revision: "2".repeat(40) })).status, 409)
+  assert.equal((await send("readme", { ...command, content: "Antes" })).status, 422)
+  assert.equal(writes(), 0)
+  assert.equal((await send("readme", command)).data.number, 7)
+  assert.equal(writes(), 1)
+  simulate("denied")
+  assert.match((await send("readme", command)).data.error, /rama studio\/readme-/)
+  assert.equal(writes(), 2)
 })

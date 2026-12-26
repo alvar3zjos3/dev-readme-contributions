@@ -333,7 +333,28 @@ export function extras(form: HTMLFormElement, editor: ReturnType<typeof studio>,
       if (!doc.open) return
       revision = before.revision
       input("old-doc").value = before.content ?? "Se creará el archivo."
-      input("new-doc").value = documentText()
+      const proposed = documentText()
+      input("new-doc").value = proposed
+      const old = before.content?.split("\n") ?? [],
+        next = proposed.split("\n")
+      let first = 0
+      while (first < old.length && old[first] === next[first]) first++
+      while (old.length > first && next.length > first && old.at(-1) === next.at(-1)) {
+        old.pop()
+        next.pop()
+      }
+      const removed = old.slice(first),
+        added = next.slice(first)
+      const same = !removed.length && !added.length
+      el("diff-summary").textContent = same
+        ? "Sin cambios respecto a GitHub."
+        : `Bloque modificado desde la línea ${first + 1} · −${removed.length} / +${added.length} líneas`
+      el("doc-diff").textContent = [
+        ...removed.map((line: string) => "− " + line),
+        ...added.map((line) => "+ " + line),
+      ].join("\n")
+      button("propose-doc").disabled = button("publish-doc").disabled = same
+      note.textContent = ""
       el("target-doc").textContent = owner + "/" + owner + "/README.md"
       review.hidden = false
       review.scrollIntoView()
@@ -343,24 +364,49 @@ export function extras(form: HTMLFormElement, editor: ReturnType<typeof studio>,
       action.disabled = false
     }
   }
-  button("publish-doc").onclick = async () => {
-    const publish = button("publish-doc")
+  async function submit(proposal: boolean) {
+    const publish = button("publish-doc"),
+      propose = button("propose-doc"),
+      start = button("review-profile")
     if (review.hidden || publish.disabled) return
-    publish.disabled = true
+    if (
+      !proposal &&
+      !window.confirm("¿Reemplazar ahora el README público de @" + owner + " sin abrir un PR?")
+    )
+      return
+    start.disabled = publish.disabled = propose.disabled = true
+    note.textContent = proposal ? "Creando la propuesta…" : "Publicando…"
     try {
       const content = input("new-doc").value
       if (content !== documentText()) throw Error()
       const { call } = await import("./projects.js")
-      await call("readme", { operation: "write", content, revision, confirm: owner + "/README.md" })
-      note.textContent = "README publicado en el perfil de @" + owner + "."
-    } catch {
+      const result = await call("readme", {
+        operation: proposal ? "propose" : "write",
+        content,
+        revision,
+        confirm: owner + "/README.md",
+      })
+      if (proposal) {
+        if (!Number.isSafeInteger(result.number) || result.number < 1) throw Error()
+        const link = document.createElement("a")
+        link.href = `https://github.com/${encodeURIComponent(owner)}/${encodeURIComponent(owner)}/pull/${result.number}`
+        link.textContent = "Revisar el PR #" + result.number + " en GitHub"
+        link.target = "_blank"
+        link.rel = "noopener noreferrer"
+        note.replaceChildren(link)
+      } else note.textContent = "README publicado en el perfil de @" + owner + "."
+    } catch (error) {
       note.textContent =
-        "No se pudo confirmar la publicación. Revisa el archivo en GitHub antes de repetirla."
+        error instanceof Error && error.message.startsWith("No se pudo confirmar el PR.")
+          ? error.message
+          : "No se pudo confirmar la publicación. Revisa el archivo en GitHub antes de repetirla."
     } finally {
       review.hidden = true
-      publish.disabled = false
+      start.disabled = publish.disabled = propose.disabled = false
     }
   }
+  button("propose-doc").onclick = () => submit(true)
+  button("publish-doc").onclick = () => submit(false)
   const bar = input("day-index")
   const month = calendar(bar)
   function inspect(src?: string, summary?: string) {

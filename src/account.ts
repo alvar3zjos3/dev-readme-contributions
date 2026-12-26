@@ -82,7 +82,7 @@ export async function account(req: IncomingMessage, res: ServerResponse, config:
       cache: "no-store" as const,
       signal: AbortSignal.timeout(12000),
     }
-    const api = (path: string, token: string, body?: object) =>
+    const api = (path: string, token: string, body?: object, method = "PUT") =>
       transport("https://api.github.com" + path, {
         ...safe,
         headers: {
@@ -91,7 +91,7 @@ export async function account(req: IncomingMessage, res: ServerResponse, config:
           "Content-Type": "application/json",
           "User-Agent": "Dev-Readme-Contributions",
         },
-        ...(body ? { method: "PUT", body: JSON.stringify(body) } : {}),
+        ...(body ? { method, body: JSON.stringify(body) } : {}),
       })
     if (action === "callback" && req.method === "GET") {
       const code = url.searchParams.get("code")
@@ -180,6 +180,7 @@ export async function account(req: IncomingMessage, res: ServerResponse, config:
           : "Instala la aplicación en tu repositorio privado dev-readme-studio, sin bifurcación y con una rama inicial.",
       )
     const target = root + "/contents/" + path
+    const propose = publication && operation === "propose"
     if (operation === "read") {
       const file = await api(publication ? root + "/readme" : target, token)
       if (file.status === 404) return reply(200, { revision: null, content: null })
@@ -197,7 +198,7 @@ export async function account(req: IncomingMessage, res: ServerResponse, config:
       return reply(200, { revision: item.sha, content: Buffer.from(item.content, "base64").toString("utf8") })
     }
     if (
-      operation !== "write" ||
+      (!propose && operation !== "write") ||
       confirm !== (publication ? user + "/README.md" : user) ||
       !(revision === null || (typeof revision === "string" && sha.test(revision))) ||
       typeof content !== "string" ||
@@ -220,17 +221,77 @@ export async function account(req: IncomingMessage, res: ServerResponse, config:
       } catch {
         return fail(400, "Proyecto no válido.")
       }
-    const result = await api(target, token, {
-      message: publication ? "Actualizar el README del perfil desde Studio" : "Actualizar proyecto " + id,
-      content: Buffer.from(content).toString("base64"),
-      ...(revision ? { sha: revision } : {}),
-    })
-    if (result.status === 409 || result.status === 422)
-      return fail(409, "Otra edición cambió el archivo. Descarga su versión antes de guardar.")
-    if (!result.ok) return fail(403, "Comprueba que la aplicación pueda escribir en el repositorio elegido.")
-    const revisionNew = (await result.json()).content?.sha
-    if (!sha.test(revisionNew)) return fail(502, "Comprueba el cambio en GitHub antes de repetirlo.")
-    reply(200, { revision: revisionNew })
+    let branch = ""
+    if (propose) {
+      const base = meta.default_branch
+      if (typeof base !== "string" || !base || base.length > 255)
+        return fail(422, "El perfil necesita una rama inicial.")
+      const ref = await api(root + "/commits/" + encodeURIComponent(base), token)
+      const commit = ref.ok && (await ref.json()).sha
+      if (!sha.test(commit)) return fail(502, "No se pudo verificar la rama de destino.")
+      const latest = await api(root + "/readme?ref=" + commit, token)
+      if (!latest.ok && latest.status !== 404) return fail(502, "No se pudo comprobar el README.")
+      if (latest.ok) {
+        const file = await latest.json()
+        if (file.type !== "file" || file.path !== path || !revision || file.sha !== revision)
+          return fail(409, "Se modificó el README. Vuelve a revisar la publicación.")
+        if (
+          file.encoding !== "base64" ||
+          !file.content ||
+          Buffer.from(file.content, "base64").toString("utf8") === content
+        )
+          return fail(422, "Comprueba que el README sea compatible y tenga cambios.")
+      } else if (revision !== null) return fail(409, "El archivo ya no existe. Revisa los cambios.")
+      branch = "studio/readme-" + randomBytes(10).toString("hex")
+      const created = await api(
+        root + "/git/refs",
+        token,
+        { ref: "refs/heads/" + branch, sha: commit },
+        "POST",
+      )
+      if (!created.ok) return fail(403, "Comprueba el permiso para crear ramas en tu perfil.")
+    }
+    try {
+      const result = await api(target, token, {
+        ...(propose ? { branch } : {}),
+        message: publication ? "Actualizar el README del perfil desde Studio" : "Actualizar proyecto " + id,
+        content: Buffer.from(content).toString("base64"),
+        ...(revision ? { sha: revision } : {}),
+      })
+      if (propose) {
+        if (!result.ok) throw Error()
+        const submitted = await api(
+          root + "/pulls",
+          token,
+          {
+            title: "Actualizar el README del perfil",
+            head: branch,
+            base: meta.default_branch,
+            body: "Propuesta creada desde Dev Readme Contributions. Revisa el archivo completo antes de fusionar.",
+          },
+          "POST",
+        )
+        const number = submitted.ok && (await submitted.json()).number
+        if (!Number.isSafeInteger(number) || number < 1) throw Error()
+        return reply(201, { number })
+      }
+      if (result.status === 409 || result.status === 422)
+        return fail(409, "Otra edición cambió el archivo. Descarga su versión antes de guardar.")
+      if (!result.ok)
+        return fail(403, "Comprueba que la aplicación pueda escribir en el repositorio elegido.")
+      const revisionNew = (await result.json()).content?.sha
+      if (!sha.test(revisionNew)) return fail(502, "Comprueba el cambio en GitHub antes de repetirlo.")
+      reply(200, { revision: revisionNew })
+    } catch (error) {
+      if (propose)
+        return fail(
+          502,
+          "No se pudo confirmar el PR. Revisa la rama " +
+            branch +
+            " y el permiso de solicitudes de incorporación en GitHub.",
+        )
+      throw error
+    }
   } catch {
     fail(502, "No se pudo completar la operación. Verifica el resultado en GitHub.")
   }
