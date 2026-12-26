@@ -159,7 +159,7 @@ export function handler(config: Config) {
     res.setHeader("X-Robots-Tag", "noindex")
     function page(path: string, file: "index" | "portada" | "estado") {
       const template = readFileSync(new URL(`./${file}.html`, import.meta.url), "utf8")
-      const html = pageHtml(template, path, req.headers.host)
+      const html = pageHtml(template, path)
       if (path !== "/estado") res.removeHeader("X-Robots-Tag")
       send(200, "text/html; charset=utf-8", html)
     }
