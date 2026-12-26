@@ -1144,9 +1144,53 @@
   .stage.profile {
     gap: 17px;
   }
-  #pinned {
-    width: min(100%, 548px);
+  #pinned:not([hidden]) {
+    display: contents;
   }
+  #stage.comparing {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: center;
+    padding: 16px;
+    gap: 12px;
+  }
+  :where(#stage.comparing) #profile-head {
+    grid-column: 1 / -1;
+  }
+  #pinned figure {
+    width: 100%;
+    margin: 0;
+    min-width: 0;
+  }
+  #pinned img {
+    display: block;
+    width: 100%;
+    max-height: 300px;
+    object-fit: contain;
+  }
+  #pinned figcaption,
+  #compare-hint:not([hidden]) {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  #pinned :where(figcaption) button,
+  #compare-hint button {
+    min-height: 40px;
+    font-size: 12px;
+    color: inherit;
+    overflow-wrap: anywhere;
+  }
+  #compare-hint #pin-next:disabled {
+    opacity: 0.55;
+  }
+  @media (max-width: 700px) {
+    #stage.comparing {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+
   .stage.profile {
     background: #fff;
     border-color: #d8d8d8;

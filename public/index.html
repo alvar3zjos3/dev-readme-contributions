@@ -874,15 +874,17 @@
                 <!-- i:usuario -->Perfil
               </button>
             </div>
-            <p id="compare-hint" hidden>
-              La primera tarjeta queda fija. Cambia el diseño para compararlas.
-            </p>
+            <div id="compare-hint" hidden>
+              <span role="status" id="compare-count"></span>
+              <button type="button" class="repo" id="pin-next">Fijar actual</button>
+              <button type="button" class="link" id="end-compare">Terminar</button>
+            </div>
             <div class="canvas-wrap">
               <div class="stage night" id="stage">
                 <div id="profile-head" hidden>
                   <span>README.md</span><strong id="profile-name"></strong>
                 </div>
-                <img id="pinned" alt="Tarjeta guardada para comparar" hidden />
+                <div id="pinned" hidden></div>
                 <div id="empty">
                   <img src="/icon.svg" alt="" width="50" height="50" /><strong
                     >Tu tarjeta aparecerá aquí</strong
@@ -1747,7 +1749,7 @@
         <div class="gallery-strip">
           <p id="catalogue-status" role="status"></p>
           <button type="button" class="repo" id="compare-picks" disabled>
-            Comparar · 0/2
+            Comparar · 0/4
           </button>
         </div>
         <section id="side-by-side" aria-label="Comparar diseños" hidden>

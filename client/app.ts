@@ -357,6 +357,7 @@ async function load(q: URLSearchParams, editing: boolean) {
       candidate = ""
     }
     last = next
+    editor.rendered(url)
     el<HTMLButtonElement>("compare").disabled = false
     showReport(next.summary)
     tools.inspect(next.src, next.summary)

@@ -1,5 +1,10 @@
 # Historial de cambios
 
+## v4.2.0 · Comparador de cuatro tarjetas
+
+- Fija hasta tres capturas en el editor, recupera sus ajustes y compáralas con la tarjeta en edición.
+- La galería mantiene hasta cuatro diseños seleccionados al filtrar o cambiar de colección.
+
 ## v4.1.0 · Carbón, nueva interfaz del estudio
 
 - Estrena una portada con relieve isométrico, navegación compartida y un espacio de edición oscuro en negro, blanco y grises.
