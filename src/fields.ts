@@ -60,3 +60,35 @@ export function pose([, x, y, scale, rotate, opacity]: number[]) {
     opacity: opacity / 100,
   }
 }
+
+export type Shelf = { name: string; items: string[] }
+export type CollectionFile = { format: 1; folders: Shelf[]; favorites: string[]; themes: string[] }
+export function collectionFile(text: string): CollectionFile {
+  if (text.length > 100000) throw Error()
+  const file = JSON.parse(text)
+  const name = (v: unknown) =>
+    typeof v === "string" && /^[\p{L}\p{N}][\p{L}\p{N} ._-]{0,49}$/u.test(v) && v === v.trim()
+  const list = (v: unknown, limit: number) =>
+    Array.isArray(v) && v.length <= limit && v.every(name) && new Set(v).size === v.length
+  if (
+    file?.format !== 1 ||
+    Object.keys(file).length !== 4 ||
+    !list(file.favorites, 65) ||
+    !list(file.themes, 650) ||
+    !Array.isArray(file.folders) ||
+    file.folders.length > 20
+  )
+    throw Error()
+  const seen = new Set<string>()
+  for (const item of file.folders) {
+    if (
+      !name(item?.name) ||
+      Object.keys(item).length !== 2 ||
+      !list(item.items, 65) ||
+      seen.has(item.name.toLowerCase())
+    )
+      throw Error()
+    seen.add(item.name.toLowerCase())
+  }
+  return file
+}

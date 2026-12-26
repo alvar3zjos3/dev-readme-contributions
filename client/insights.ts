@@ -54,7 +54,7 @@ function overview(user: string, s: Summary, peer?: string) {
     if (peer) links.unshift(["Comparar con @" + peer, "story=comparacion&peer=" + encodeURIComponent(peer)])
     for (const [label, query] of links) {
       const a = document.createElement("a")
-      a.href = "/api/v2/card?user=" + encodeURIComponent(user) + "&" + query
+      a.href = "/api/v3/card?user=" + encodeURIComponent(user) + "&" + query
       a.textContent = label
       a.target = "_blank"
       a.rel = "noopener noreferrer"
@@ -125,7 +125,7 @@ function overview(user: string, s: Summary, peer?: string) {
     for (const item of a.collection.toSorted((a, b) => (b.unlock ?? "").localeCompare(a.unlock ?? ""))) {
       const p = document.createElement("p")
       const link = document.createElement("a")
-      link.href = "/api/v2/card?" + new URLSearchParams({ user, award: item.id, goal: String(s.goal) })
+      link.href = "/api/v3/card?" + new URLSearchParams({ user, award: item.id, goal: String(s.goal) })
       link.textContent = item.label
       link.target = "_blank"
       link.rel = "noopener noreferrer"
@@ -276,13 +276,13 @@ export function comparison(login: HTMLInputElement) {
         users.map(async (user) => {
           const params = new URLSearchParams({ user, goal: goal.value, type: "json", insights: "true" })
           for (const field of rules) params.set(field.name || field.id, field.value || field.placeholder)
-          const res = await fetch(`/api/v1/card?${params}`, {
+          const res = await fetch(`/api/v3/card?${params}`, {
             headers: { "X-Actualizacion": "1" },
             signal,
             cache: "no-store",
           })
           if (!res.ok) throw new Error()
-          const info: Summary = (await res.json()).insights
+          const info: Summary = (await res.json()).data.insights
           return { user, info }
         }),
       )

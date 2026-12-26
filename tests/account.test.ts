@@ -29,6 +29,8 @@ async function setup(t: TestContext) {
           assert.equal(path.origin, "https://api.github.com")
           assert.equal(new Headers(params?.headers).get("authorization"), "Bearer " + issued)
           if (path.pathname === "/user") return Response.json({ login: "ana" })
+          if (mode === "expired") return new Response(null, { status: 401 })
+          if (mode === "service") return new Response(null, { status: 503 })
           if (mode === "limited") return new Response(null, { status: 429 })
           if (path.pathname === "/repos/ana/ana")
             return Response.json({
@@ -76,12 +78,16 @@ async function setup(t: TestContext) {
           if (path.pathname === base)
             return Response.json({
               name: "dev-readme-studio",
+              default_branch: "inicial",
               owner: { login: "ana" },
               private: mode !== "public",
             })
-          assert.equal(path.pathname, base + "/contents/proyectos/uno.json")
+          if (path.pathname === base + "/commits/inicial")
+            return new Response(null, { status: mode === "empty" ? 409 : 200 })
+          const file = mode.startsWith("gallery") ? "biblioteca/galeria.json" : "proyectos/uno.json"
+          assert.equal(path.pathname, base + "/contents/" + file)
           if (params?.method === "PUT") {
-            if (mode === "conflict") return new Response(null, { status: 409 })
+            if (mode === "conflict" || mode === "gallery-conflict") return new Response(null, { status: 409 })
             const data = JSON.parse(String(params.body))
             assert.equal(data.sha, revision)
             assert.equal(JSON.parse(Buffer.from(data.content, "base64").toString()).format, 1)
@@ -90,7 +96,7 @@ async function setup(t: TestContext) {
           }
           if (mode === "absent") return new Response(null, { status: 404 })
           return Response.json({
-            path: "proyectos/uno.json",
+            path: file,
             sha: revision,
             type: mode === "invalid" ? "dir" : "file",
             encoding: "base64",
@@ -249,4 +255,42 @@ test("El PR verifica la revisión y solo escribe en una rama nueva del perfil", 
   simulate("denied")
   assert.match((await send("readme", command)).data.error, /rama studio\/readme-/)
   assert.equal(writes(), 2)
+})
+
+test("Diagnóstico de solo lectura y biblioteca privada con revisión y ruta fijas", async (t) => {
+  const { send, start, simulate, writes } = await setup(t)
+  await send(await start())
+  const check = { operation: "check", confirm: "ana" }
+  assert.equal((await send("project", check)).data.readable, true)
+  assert.equal((await send("project", { ...check, confirm: "otro" })).status, 409)
+  simulate("expired")
+  assert.equal((await send("project", check)).status, 401)
+  simulate("service")
+  assert.equal((await send("project", check)).status, 502)
+  simulate("empty")
+  assert.equal((await send("project", check)).status, 422)
+  simulate("public")
+  assert.equal((await send("gallery", { operation: "read", confirm: "ana" })).status, 403)
+  simulate("gallery")
+  assert.equal((await send("gallery", { operation: "read", confirm: "otro" })).status, 409)
+  assert.equal((await send("gallery", { operation: "read", confirm: "ana" })).data.revision, revision)
+  const write = {
+    operation: "write",
+    id: "../README.md",
+    revision,
+    confirm: "ana",
+    content: JSON.stringify({
+      format: 1,
+      folders: [{ name: "Código", items: ["Luz"] }],
+      favorites: [],
+      themes: ["carbon"],
+    }),
+  }
+  assert.equal((await send("gallery", { ...write, content: '{"format":1}' })).status, 400)
+  simulate("gallery-conflict")
+  assert.equal((await send("gallery", write)).status, 409)
+  assert.equal(writes(), 0)
+  simulate("gallery")
+  assert.equal((await send("gallery", write)).data.revision, revision)
+  assert.equal(writes(), 1)
 })

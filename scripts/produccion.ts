@@ -17,7 +17,12 @@ async function check(path: string) {
 }
 for (let n = 0; ; n++) {
   try {
-    const status = await (await check("/api/v1/status")).json()
+    for (const n of [1, 2, 3]) {
+      const probe = await check(`/api/v${n}/status`)
+      assert.equal(probe.headers.get("x-api-version"), String(n))
+      assert.equal((await probe.json()).api, "v" + n)
+    }
+    const status = await (await check("/api/v3/status")).json()
     assert.ok(status.configurado && status.version === version)
     assert.match(await (await check("/")).text(), /href="\/generador"/)
     const editor = await (await check("/generador")).text()
@@ -51,6 +56,11 @@ for (let n = 0; ; n++) {
     assert.match(await combined.text(), /id="t1-titulo"/)
     const report = await dashboard.json()
     assert.equal(report.schemaVersion, 2)
+    const current = await check("/api/v3/card?user=alvar3zjos3&layout=calendario&type=json")
+    const activity = await current.json()
+    assert.equal(activity.schemaVersion, 3)
+    assert.equal(activity.data.report.values.length, 365)
+    assert.equal(current.headers.get("x-data-status"), "actual")
     assert.equal(report.cards.length, 2)
     assert.equal(dashboard.headers.get("x-data-status"), "actual")
     console.log(`Producción v${version} verificada.`)

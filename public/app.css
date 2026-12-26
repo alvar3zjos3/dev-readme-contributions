@@ -4587,7 +4587,6 @@
 }
 #motion-track .row {
   flex-wrap: wrap;
-  gap: 0.55rem;
   margin-block: 0.8rem;
 }
 #motion-track input[type="range"] {
@@ -4631,4 +4630,44 @@
   width: 100%;
   height: auto;
   display: block;
+}
+
+#my-shelves {
+  border-block: 1px solid #444;
+  margin-block: 1rem;
+  padding-block: 0.7rem;
+}
+#shelf-tools {
+  margin: 0;
+  border: 0;
+  min-width: 0;
+  padding: 0;
+}
+#shelf-tools .row {
+  flex-wrap: wrap;
+  justify-content: flex-start;
+  gap: 0.9rem;
+  margin-block: 0.85rem;
+}
+#shelf-tools label {
+  min-width: 0;
+  max-width: 100%;
+}
+#motion-track input[type="range"] {
+  margin-inline: 0;
+}
+#motion-track .row button,
+#shelf-tools .row button,
+#cloud-tools .row button {
+  min-height: 44px;
+}
+#motion-track .row,
+#cloud-tools .row {
+  justify-content: flex-start;
+  gap: 0.8rem;
+  flex-wrap: wrap;
+}
+#collection .shelf-remove {
+  grid-column: 1 / -1;
+  min-height: 44px;
 }

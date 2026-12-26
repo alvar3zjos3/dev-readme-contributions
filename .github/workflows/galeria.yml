@@ -59,7 +59,13 @@ jobs:
           git switch -c "$branch"
           git commit -m "docs: actualizar actividad pública y capturas"
           git -c credential.helper= -c 'credential.helper=!gh auth git-credential' push origin "HEAD:refs/heads/$branch"
-          if ! gh pr create --head "$branch" --base main --title "Actualizar la galería de @alvar3zjos3" --body "Imágenes regeneradas con actividad pública. Revisa las composiciones, las referencias PNG y la fecha antes de fusionar."; then
-            echo "No se pudo crear el PR. [Revisar la rama](https://github.com/$GITHUB_REPOSITORY/compare/main...$branch?expand=1). El parche se conserva siete días." >> "$GITHUB_STEP_SUMMARY"
+          enlace="https://github.com/$GITHUB_REPOSITORY/compare/main...$branch?expand=1"
+          if resultado=$(gh pr create --head "$branch" --base main --title "Actualizar la galería de @alvar3zjos3" --body "Imágenes regeneradas con actividad pública. Revisa las composiciones, las referencias PNG y la fecha antes de fusionar." 2>&1); then
+            echo "Propuesta creada en $resultado" >> "$GITHUB_STEP_SUMMARY"
+          elif [[ "$resultado" == *"GitHub Actions is not permitted to create or approve pull requests"* ]]; then
+            echo "::warning::GitHub requiere abrir el PR manualmente. El resumen contiene la rama validada."
+            echo "GitHub impide a Actions abrir PR. [Revisar los cambios y abrir el PR]($enlace). El parche se conserva siete días." >> "$GITHUB_STEP_SUMMARY"
+          else
+            echo "Error al crear el PR. [Revisar la rama]($enlace). El parche se conserva siete días." >> "$GITHUB_STEP_SUMMARY"
             exit 1
           fi

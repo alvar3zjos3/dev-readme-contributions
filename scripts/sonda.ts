@@ -4,13 +4,13 @@ const start = performance.now()
 let ok = false
 try {
   const res = await fetch(
-    "https://dev-readme-contributions.vercel.app/api/v1/card?user=alvar3zjos3&layout=calendario&type=json",
+    "https://dev-readme-contributions.vercel.app/api/v3/card?user=alvar3zjos3&layout=calendario&type=json",
     { redirect: "error", signal: AbortSignal.timeout(18000) },
   )
   ok =
     res.ok &&
     res.headers.get("x-data-status") === "actual" &&
-    (await res.json()).report?.values?.length === 365
+    (await res.json()).data?.report?.values?.length === 365
 } catch {
   ok = false
 }

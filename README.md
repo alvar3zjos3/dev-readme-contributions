@@ -8,12 +8,12 @@ Muestra tus contribuciones, tu racha actual y tu mejor marca en el README de tu 
 
 [![Pruebas](https://github.com/alvar3zjos3/dev-readme-contributions/actions/workflows/ci.yml/badge.svg)](https://github.com/alvar3zjos3/dev-readme-contributions/actions/workflows/ci.yml)
 [![Última publicación](https://img.shields.io/github/v/release/alvar3zjos3/dev-readme-contributions?label=publicada&color=303030)](https://github.com/alvar3zjos3/dev-readme-contributions/releases/latest)
-[![Versión del proyecto](https://img.shields.io/badge/versi%C3%B3n-v4.4.0-424242)](CHANGELOG.md)
+[![Versión del proyecto](https://img.shields.io/badge/versi%C3%B3n-v4.5.0-424242)](CHANGELOG.md)
 [![Licencia MIT en español](https://img.shields.io/badge/licencia-MIT-303030)](LICENCIA.md)
 
 ![Tarjeta de actividad de alvar3zjos3](docs/tarjeta.svg)
 
-<sub>Actividad pública de @alvar3zjos3 · 2026-12-20 (UTC). Abre el generador para consultar las cifras actuales.</sub>
+<sub>Actividad pública de @alvar3zjos3 · 2026-12-26 (UTC). Abre el generador para consultar las cifras actuales.</sub>
 
 [**Crear mi tarjeta**](https://dev-readme-contributions.vercel.app/generador) · [Portada](https://dev-readme-contributions.vercel.app/) · [Diseños](#personaliza-el-diseño) · [Temas](docs/themes.md) · [Editor avanzado](docs/estudio.md) · [Versiones](https://dev-readme-contributions.vercel.app/versiones) · [Estado](https://dev-readme-contributions.vercel.app/estado) · [Vercel](#desplegar-en-vercel) · [Preguntas frecuentes](docs/faq.md)
 
@@ -23,7 +23,7 @@ Muestra tus contribuciones, tu racha actual y tu mejor marca en el README de tu 
 
 [Abre Studio](https://dev-readme-contributions.vercel.app/generador) para diseñar una tarjeta, combinar hasta seis en una sola imagen o escribir tu README. En **Mis proyectos** puedes recuperar versiones y compartirlas por enlace o archivo. El editor funciona sin cuenta.
 
-[Constructor del README](docs/estudio.md#constructor-del-readme) · [Mis proyectos](docs/estudio.md#mis-proyectos) · [API v3](docs/arquitectura.md#api-pública-v3) · [Historial de entregas](docs/hoja-de-ruta.md)
+[Constructor del README](docs/estudio.md#constructor-del-readme) · [Mis proyectos](docs/estudio.md#mis-proyectos) · [API v3](docs/arquitectura.md#api-pública-v3) · [Funciones y pruebas por versión](docs/hoja-de-ruta.md) · [Colecciones personales](docs/estudio.md#colecciones-personales)
 
 ## Usar la tarjeta
 
@@ -196,9 +196,9 @@ Los 64 diseños llevan animaciones en SVG. Para una versión fija, marca **Desac
 
 ### Opciones
 
-La [API v2](docs/arquitectura.md#api-v2-y-aplicación-instalable) puede generar hasta seis tarjetas de una cuenta en una sola respuesta. [Prueba el panel en JSON](https://dev-readme-contributions.vercel.app/api/v2/dashboard?user=alvar3zjos3&layouts=calendario,universo,metro,logros). Para trabajar sin conexión, [instala la aplicación](docs/estudio.md#instalación-y-uso-sin-conexión) y organiza los componentes guardados.
+La [API v3](docs/arquitectura.md#api-pública-v3) puede generar hasta seis tarjetas de una cuenta en una sola respuesta. [Prueba el panel en JSON](https://dev-readme-contributions.vercel.app/api/v3/dashboard?user=alvar3zjos3&layouts=calendario,universo,metro,logros). Para trabajar sin conexión, [instala la aplicación](docs/estudio.md#instalación-y-uso-sin-conexión) y organiza los componentes guardados.
 
-También puedes usar [la API v1](https://dev-readme-contributions.vercel.app/api/v1/card?user=alvar3zjos3&layout=calendario&type=json). Con un periodo definido, la respuesta JSON incluye el informe `report`. La [referencia del editor](docs/estudio.md#parámetros-del-editor) detalla las opciones de estilo, iconos, fuentes y movimiento.
+Consulta [el calendario en JSON](https://dev-readme-contributions.vercel.app/api/v3/card?user=alvar3zjos3&layout=calendario&type=json). Con un periodo definido encontrarás el informe en `data.report`. Los enlaces anteriores de v1 y v2 siguen disponibles con sus formatos originales. La [referencia del editor](docs/estudio.md#parámetros-del-editor) detalla las opciones de estilo, iconos, fuentes y movimiento.
 
 | Parámetro                                                                                 | Uso                                                                                                                                              |
 | ----------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------ |

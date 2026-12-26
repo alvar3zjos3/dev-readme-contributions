@@ -13,7 +13,7 @@ const host = "https://dev-readme-contributions.vercel.app"
 const user = "alvar3zjos3"
 async function activity(period: "all" | "365") {
   const params = new URLSearchParams({ user, type: "json", period })
-  const response = await fetch(`${host}/api/v1/card?${params}`, {
+  const response = await fetch(`${host}/api/v3/card?${params}`, {
     redirect: "error",
     cache: "no-store",
     signal: AbortSignal.timeout(20000),
@@ -22,7 +22,7 @@ async function activity(period: "all" | "365") {
   assert.equal(response.headers.get("x-data-status"), "actual", "Se ha recibido una copia antigua.")
   const synced = response.headers.get("x-synced-at")
   assert.ok(synced && Number.isFinite(Date.parse(synced)))
-  return { synced, stats: (await response.json()) as Stats }
+  return { synced, stats: (await response.json()).data as Stats }
 }
 
 const [all, year] = await Promise.all([activity("all"), activity("365")])
@@ -67,7 +67,7 @@ try {
     await page.route("**/*", async (route) => {
       const url = new URL(route.request().url())
       if (url.origin !== host) return route.abort()
-      if (["/", "/api/v2/card"].includes(url.pathname) && url.searchParams.has("user")) {
+      if (["/", "/api/v3/card"].includes(url.pathname) && url.searchParams.has("user")) {
         const o = parse(url.searchParams, date)
         assert.equal(o.user, user)
         assert.deepEqual(o.range, options.range)

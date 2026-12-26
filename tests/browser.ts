@@ -551,6 +551,7 @@ test("Estudio anual, configuración local, versión y estado del servicio en mó
   await page.locator("#motion-track > summary").click()
   await page.locator("#track-new").click()
   await has("keyframes=")
+  assert.ok(await page.locator("#motion-track").evaluate((e) => e.scrollWidth <= e.clientWidth + 1))
   await page.locator("#track-play").click()
   await page.getByRole("button", { name: "Pausar", exact: true }).click()
   await page.locator("#track-cursor").fill("25")
@@ -770,6 +771,47 @@ test("Estudio anual, configuración local, versión y estado del servicio en mó
   await page.locator("#gallery-pinned .link").first().click()
   assert.equal(await page.locator("#gallery-pinned article").count(), 3)
   assert.ok(await page.locator("#community").evaluate((e) => e.scrollWidth <= e.clientWidth + 1))
+  await page.locator("#my-shelves > summary").click()
+  await page.locator("#shelf-name").fill("Selección")
+  await page.locator("#shelf-new").click()
+  await page.locator("#shelf-add").click()
+  await page.locator("#shelf-show").click()
+  assert.equal(await page.locator("#collection article").count(), 3)
+  await page.locator("#shelf-name").fill("Colección móvil")
+  await page.locator("#shelf-rename").click()
+  await page.locator("#collection .shelf-remove").first().click()
+  assert.equal(await page.locator("#collection article").count(), 2)
+  assert.ok(await page.locator("#community").evaluate((e) => e.scrollWidth <= e.clientWidth + 1))
+  const exported = page.waitForEvent("download")
+  await page.locator("#shelf-export").click()
+  const backup = await readFile(await (await exported).path())
+  assert.equal(JSON.parse(backup.toString()).folders[0].name, "Colección móvil")
+  page.once("dialog", (d) => d.accept())
+  await page.locator("#shelf-delete").click()
+  page.once("dialog", (d) => d.accept())
+  await page
+    .locator("#shelf-file")
+    .setInputFiles({ name: "copia.json", mimeType: "application/json", buffer: backup })
+  await page.getByText("Biblioteca recuperada.", { exact: true }).waitFor()
+  await page.route("**/api/studio/session", (r) => r.fulfill({ json: { enabled: true, user: "ana" } }))
+  const revisions: (string | null)[] = []
+  await page.route("**/api/studio/gallery", (r) => {
+    const incoming = r.request().postDataJSON()
+    if (incoming.operation === "write") revisions.push(incoming.revision)
+    return r.fulfill({ json: { content: backup.toString(), revision: "2".repeat(40) } })
+  })
+  for (const action of ["push", "pull", "push"]) {
+    page.once("dialog", (d) => d.accept())
+    await page.locator("#shelf-" + action).click()
+    await page
+      .locator("#shelf-note")
+      .filter({ hasText: action === "push" ? "Biblioteca sincronizada" : "Biblioteca recuperada" })
+      .waitFor()
+  }
+  assert.deepEqual(revisions, [null, "2".repeat(40)])
+  await page.unroute("**/api/studio/session")
+  await page.unroute("**/api/studio/gallery")
+  await page.locator("#my-shelves > summary").click()
   await page.locator("#clear-picks").click()
   assert.equal(await page.locator("#side-by-side").isVisible(), false)
   await page.locator("#collections").selectOption("Cosmos")
@@ -796,6 +838,9 @@ test("Estudio anual, configuración local, versión y estado del servicio en mó
   await has("user=luz")
   await page.goto(`${base}/estado`)
   await page.getByText("API disponible").waitFor()
+  // El estado inicia dos lecturas independientes. Verifica ambas antes de cerrar el servidor.
+  await page.locator("#probes tr").first().waitFor()
+  await page.locator("#studio-status").filter({ hasText: "Integración con GitHub desactivada" }).waitFor()
   assert.deepEqual(errors, [])
 })
 
@@ -948,7 +993,7 @@ test("Portada, guía, búsqueda sin tildes y recuperación de un borrador local"
   page.setDefaultTimeout(5000)
   const errors: string[] = []
   page.on("pageerror", (e) => errors.push(e.message))
-  await page.route("**/api/v1/versions", (route) => route.fulfill({ json: [] }))
+  await page.route("**/api/v3/versions", (route) => route.fulfill({ json: [] }))
   await page.goto(base)
   assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth))
   for (const [name, layout] of [
@@ -1021,4 +1066,63 @@ test("El SVG servido autoriza solo la secuencia compilada y respeta el movimient
   assert.equal(await trace.evaluate((e) => getComputedStyle(e).animationName), "recorrer")
   await page.emulateMedia({ reducedMotion: "reduce" })
   assert.equal(await name(), "none")
+})
+
+test("Mis proyectos vuelve de OAuth, verifica lectura y evita sobrescribir una edición remota", async (t) => {
+  const app = await server()
+  app.listen(0, "127.0.0.1")
+  await once(app, "listening")
+  t.after(() => {
+    app.close()
+    app.closeAllConnections()
+  })
+  const address = app.address()
+  if (!address || typeof address === "string") throw Error()
+  const origin = "http://127.0.0.1:" + address.port
+  const browser = await chromium.launch({ executablePath: process.env.CHROMIUM_PATH })
+  t.after(() => browser.close())
+  const page = await browser.newPage({ viewport: { width: 360, height: 780 }, serviceWorkers: "block" })
+  page.setDefaultTimeout(7500)
+  let connected = true,
+    content = ""
+  const revisions: (string | null)[] = []
+  const revision = "a".repeat(40)
+  await page.route("**/api/studio/session", (r) =>
+    r.fulfill({ json: { enabled: true, user: connected ? "ana" : undefined } }),
+  )
+  await page.route("**/api/studio/logout", (r) => {
+    connected = false
+    return r.fulfill({ json: { ok: true } })
+  })
+  await page.route("**/api/studio/project", (r) => {
+    const data = r.request().postDataJSON()
+    if (data.operation === "check") return r.fulfill({ json: { readable: data.confirm === "ana" } })
+    if (data.operation === "read") return r.fulfill({ json: { content, revision } })
+    if (data.operation !== "write" || data.id !== "diseno-1" || data.confirm !== "ana") return r.abort()
+    revisions.push(data.revision)
+    if (content) return r.fulfill({ status: 409, json: { error: "Otra edición cambió el archivo." } })
+    content = data.content
+    return r.fulfill({ json: { revision } })
+  })
+  await page.goto(origin + "/generador#proyectos")
+  await page.locator("#check-repo").click()
+  await page.locator("#project-note").filter({ hasText: "Puedes leer ana/dev-readme-studio" }).waitFor()
+  assert.equal(revisions.length, 0)
+  await page.locator("#project-name").fill("Diseño 1")
+  page.once("dialog", (d) => d.accept())
+  await page.locator("#push-project").click()
+  await page.getByText("Versión sincronizada con GitHub.").waitFor()
+  assert.equal(JSON.parse(content).name, "Diseño 1")
+  await page.reload()
+  await page.locator("#project-name:enabled").fill("Diseño 1")
+  page.once("dialog", (d) => d.accept())
+  await page.locator("#pull-project").click()
+  await page.getByText("Versión abierta.", { exact: true }).waitFor()
+  page.once("dialog", (d) => d.accept())
+  await page.locator("#push-project").click()
+  await page.getByText("Otra edición cambió el archivo.").waitFor()
+  assert.deepEqual(revisions, [null, revision])
+  await page.locator("#logout").click()
+  await page.locator("#connect").waitFor()
+  assert.ok(await page.locator("#cloud-tools").isHidden())
 })

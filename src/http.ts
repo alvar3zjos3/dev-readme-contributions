@@ -178,6 +178,7 @@ export function handler(config: Config) {
       const pathname = v3 ? route.replace("/api/v3/", "/api/v2/") : route
       const composite = pathname === "/api/v2/panel.svg"
       const activity = route === "/api/v3/activity"
+      if (route.startsWith("/api/v1/")) res.setHeader("X-Api-Version", "1")
       if (v3) res.setHeader("X-Api-Version", "3")
       if (route === "/api/v3/catalog") {
         if (q.size) throw new Failure(400, "El catálogo no admite parámetros.")

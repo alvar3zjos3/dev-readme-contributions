@@ -324,3 +324,16 @@ El archivo `proyectos/nombre.json` conserva el historial de la tarjeta y el text
 Selecciona una versión guardada y pulsa **Compartir versión por enlace**. Confirma la inclusión del proyecto completo. El navegador lo comprime y añade al fragmento del enlace, sin subirlo a un servicio de almacenamiento. **Cualquier persona con el enlace puede leer el borrador, los componentes y el historial**. Revisa antes el contenido. Si supera 9 kB comprimidos, usa el archivo JSON. Al abrir el enlace se valida el proyecto y se pide confirmación antes de cargarlo.
 
 Cuando el navegador permita instalar Studio, usa **Instalar aplicación**. Los accesos directos del sistema abren el editor, los proyectos, las estadísticas y el panel en los dispositivos compatibles. La aplicación conserva los recursos públicos para editar sin conexión. Las tarjetas actualizadas, la sincronización y la publicación requieren red. Al aparecer **Actualizar aplicación**, guarda el trabajo antes de recargar.
+
+## Colecciones personales
+
+Abre **Galería de la comunidad → Mis colecciones**. Crea una colección, fija entre uno y cuatro diseños de cualquier grupo y pulsa **Añadir fijados**. Puedes repetirlo sin duplicarlos. **Ver colección** filtra la galería y permite quitar diseños. Puedes cambiar el nombre o eliminar una de tus 20 colecciones. Los diseños originales siguen disponibles.
+
+**Descargar JSON** incluye tus colecciones y los favoritos de la galería y del selector de temas. **Importar JSON** valida el archivo y pide confirmación antes de reemplazar la biblioteca local. Los proyectos, el borrador del README y las paletas personalizadas se gestionan por separado.
+
+### Sincronizar la biblioteca
+
+1. [Configura la GitHub App](arquitectura.md#conexión-opcional-a-github). Conecta tu cuenta en **Mis proyectos → Sincronizar con GitHub** y pulsa **Comprobar acceso**. Esta prueba consulta la rama inicial del repositorio privado sin escribir en él.
+2. En **Mis colecciones**, pulsa **Enviar a GitHub** para guardar la primera versión en `dev-readme-studio/biblioteca/galeria.json`. Confirma la cuenta de destino. El envío es manual.
+3. En otro navegador descarga primero tu copia local en JSON y pulsa **Recuperar de GitHub**. Confirma para reemplazar la biblioteca local. La copia recuperada conserva la revisión necesaria para el próximo envío.
+4. Si hay cambios simultáneos se detiene el envío. Guarda tu JSON local, recupera la revisión remota y descarga también esa copia. Puedes importar la que quieras conservar y confirmar el siguiente envío. Si no has recuperado la revisión vigente, el servidor rechaza la sustitución.

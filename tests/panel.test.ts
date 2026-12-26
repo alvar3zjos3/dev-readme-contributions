@@ -99,7 +99,7 @@ test("Rutas de Vercel, manifiesto instalable y recursos sin conexión", () => {
   const routes = JSON.parse(readFileSync(out + "config.json", "utf8")).routes
   for (const path of ["card", "dashboard", "status", "versions", "history"])
     assert.match("/api/v2/" + path, new RegExp(routes.at(-1).src))
-  for (const path of ["session", "connect", "callback", "project", "logout", "readme"])
+  for (const path of ["session", "connect", "callback", "project", "logout", "readme", "gallery"])
     assert.match("/api/studio/" + path, new RegExp(routes.at(-1).src))
   assert.match("/api/v2/panel.svg", new RegExp(routes.at(-1).src))
   for (const name of [
@@ -247,6 +247,11 @@ test("API v3, catálogo público, historial detallado y compatibilidad v1 y v2",
   assert.equal((await get("catalog?user=ana")).status, 400)
   const state = await (await get("status")).json()
   assert.equal(state.api, "v3")
+  for (const n of [1, 2, 3]) {
+    const response = await fetch(api.base + "/api/v" + n + "/status")
+    assert.equal(response.headers.get("x-api-version"), String(n))
+    assert.equal((await response.json()).api, "v" + n)
+  }
   assert.deepEqual(state.disponibles, ["v1", "v2", "v3"])
   const response = await get("activity?user=ana")
   assert.equal(response.headers.get("x-api-version"), "3")

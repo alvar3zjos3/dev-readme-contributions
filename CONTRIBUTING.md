@@ -20,7 +20,7 @@ Para cambiar el catálogo edita `src/themes.ts` y ejecuta `npm run docs`. Conser
 
 Usa commits convencionales (`feat`, `fix`, `docs`, `test` o `ci`) y explica cualquier cambio incompatible. Actualiza [el historial](CHANGELOG.md). La CI comprueba las ramas propuestas a `main`. Configura los controles de calidad, seguridad y contenedor como obligatorios en las reglas de la rama. Revisa las propuestas de Dependabot y los SHA antes de integrar.
 
-Actualiza la versión en `package.json`, `package-lock.json`, la insignia del README y el encabezado del historial. `npm run check:docs` comprueba la insignia y el historial. La web y la API toman el número del paquete durante la compilación.
+Actualiza la versión en `package.json`, `package-lock.json`, la insignia del README y el encabezado del historial. Añade la entrega con un enlace a su prueba en la [matriz de funciones](docs/hoja-de-ruta.md). `npm run check:docs` comprueba la insignia, el historial y la matriz. La web y la API toman el número del paquete durante la compilación.
 
 Para una publicación, una persona autorizada crea una etiqueta estable `vX.Y.Z` sobre un commit de `main`. El flujo valida de nuevo la matriz y la coincidencia de la etiqueta con la versión del paquete y su relación con la rama antes de crear las notas en GitHub. Protege las etiquetas mediante reglas del repositorio. La publicación no mueve etiquetas mayores ni despliega servicios con credenciales personales.
 
@@ -52,6 +52,6 @@ Ejecuta `npm run check` y abre la galería después de compilar. Comprueba la vi
 
 ## Preparar una versión
 
-Desde la rama de trabajo, ejecuta `npm run version:next -- minor "Título en español" "Primera novedad" "Segunda novedad"`. Usa `patch` para correcciones compatibles, `minor` para funciones compatibles y `major` para una versión mayor. Revisa el manifiesto, el archivo de bloqueo, la insignia y el historial antes de abrir el PR. La integración permite conservar la versión o avanzar un paso. El asistente local deja la publicación pendiente. Al subir una etiqueta estable que coincida con el paquete, GitHub verifica el código y prepara las notas en español con la entrada correspondiente de [CHANGELOG.md](CHANGELOG.md).
+Desde la rama de trabajo, ejecuta `npm run version:next -- minor "Título en español" "Primera novedad" "Segunda novedad"`. Usa `patch` para correcciones compatibles, `minor` para funciones compatibles y `major` para una versión mayor. Revisa el manifiesto, el archivo de bloqueo, la insignia y el historial. Completa la matriz de funciones antes de abrir el PR. La integración permite conservar la versión o avanzar un paso. El asistente local deja la publicación pendiente. Al subir una etiqueta estable que coincida con el paquete, GitHub verifica el código y prepara las notas en español con la entrada correspondiente de [CHANGELOG.md](CHANGELOG.md).
 
 Cuando añadas un diseño, revisa sus imágenes antes de ejecutar `node scripts/gallery.ts --actualizar`. Confirma la referencia nueva con `npm run test:gallery`.
