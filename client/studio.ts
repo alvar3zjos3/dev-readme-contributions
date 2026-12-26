@@ -1,4 +1,5 @@
 import { blocks } from "../src/blocks.js"
+import { frames } from "../src/fields.js"
 import { partsStorage, readParts } from "./builder.js"
 import { showRhythm } from "./rhythm.js"
 
@@ -323,7 +324,7 @@ export function studio(form: HTMLFormElement, update: () => void) {
     for (const [name, value] of Object.entries(options)) {
       if (
         typeof value !== "string" ||
-        value.length > (name === "blocks" ? 1500 : 100) ||
+        value.length > (name === "blocks" ? 1500 : name === "keyframes" ? 192 : 100) ||
         /[\p{Cc}\p{Cs}\p{Bidi_Control}]/u.test(value)
       )
         throw new Error()
@@ -338,6 +339,7 @@ export function studio(form: HTMLFormElement, update: () => void) {
         if (value !== "true") throw new Error()
       } else {
         if (name === "blocks") blocks(value)
+        if (name === "keyframes") frames(value)
         const clone = target.cloneNode() as HTMLInputElement
         clone.value = value
         if (

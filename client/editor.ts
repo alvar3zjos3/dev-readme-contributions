@@ -1,4 +1,5 @@
 import type { Token } from "marked"
+import { frames, pose } from "../src/fields.js"
 import { calendar } from "./calendar.js"
 import type { embed } from "./embed.js"
 import { workshop } from "./palette.js"
@@ -103,6 +104,171 @@ function library(editor: ReturnType<typeof studio>) {
     }
   }
 }
+function motionEditor(form: HTMLFormElement, image: HTMLImageElement) {
+  const settings = el<HTMLDetailsElement>("motion-track"),
+    data = input("track-data"),
+    cursor = input("track-cursor"),
+    points = el("track-points"),
+    stage = el<HTMLCanvasElement>("track-canvas")
+  let rows: number[][] = [],
+    index = 0,
+    animation: Animation | undefined,
+    seen: string | undefined,
+    raf = 0
+  const get = (name: string) => (form.elements.namedItem(name) as HTMLSelectElement).value
+  const length = () => (1000 * Number(get("animation_duration") || 4)) / Number(get("animation_speed") || 1)
+  const play = button("track-play")
+  const bounds: [string, number, number][] = [
+    ["Tiempo (%)", 0, 100],
+    ["Horizontal", -30, 30],
+    ["Vertical", -20, 20],
+    ["Escala (%)", 75, 110],
+    ["Giro (°)", -10, 10],
+    ["Opacidad (%)", 25, 100],
+  ]
+  function point() {
+    el("track-position").textContent = cursor.value + " %"
+    button("track-add").disabled = rows.length >= 8 || rows.some((row) => row[0] === cursor.valueAsNumber)
+  }
+  function stop() {
+    cancelAnimationFrame(raf)
+    animation?.pause()
+    play.textContent = "Reproducir"
+  }
+  function seek() {
+    stop()
+    if (animation) animation.currentTime = (length() * cursor.valueAsNumber) / 100
+    point()
+  }
+  cursor.oninput = seek
+  play.onclick = () => {
+    if (!animation) return
+    if (animation.playState === "running") return stop()
+    if (cursor.valueAsNumber === 100) animation.currentTime = 0
+    animation.play()
+    play.textContent = "Pausar"
+    function tick() {
+      if (!animation) return
+      cursor.valueAsNumber = Math.round((100 * Number(animation.currentTime)) / length())
+      point()
+      if (animation.playState === "running") raf = requestAnimationFrame(tick)
+      else stop()
+    }
+    tick()
+  }
+  function save() {
+    data.value = rows.map((row) => row.join(",")).join(";")
+    data.dispatchEvent(new Event("input", { bubbles: true }))
+  }
+  const sliders = bounds.map(([title, min, max], i) => {
+    const label = document.createElement("label"),
+      control = document.createElement("input"),
+      value = document.createElement("output")
+    control.type = "range"
+    control.id = "track-" + i
+    control.min = String(min)
+    control.max = String(max)
+    label.append(title + " ", value, control)
+    el("track-fields").append(label)
+    control.oninput = () => {
+      rows[index][i] = control.valueAsNumber
+      cursor.valueAsNumber = rows[index][0]
+      save()
+    }
+    return { control, value }
+  })
+  settings.addEventListener("input", (e) => e.stopPropagation())
+  function choose(i: number) {
+    index = i
+    cursor.valueAsNumber = rows[i][0]
+    seen = undefined
+    sync()
+  }
+  function sync() {
+    if (!settings.open || data.matches(":disabled")) return stop()
+    const signature = [data.value, length(), get("easing")].join("|")
+    if (signature === seen) return
+    seen = signature
+    stop()
+    animation?.cancel()
+    animation = undefined
+    el("track-warning").textContent = ""
+    try {
+      rows = frames(data.value)
+    } catch {
+      rows = []
+      el("track-warning").textContent = "Secuencia inválida. Elige un movimiento o quita la secuencia."
+    }
+    el("track-edit").hidden = !rows.length
+    button("track-clear").disabled = !data.value
+    if (!rows.length) return
+    index = Math.min(index, rows.length - 1)
+    points.replaceChildren(
+      ...rows.map(([t], i) => {
+        const b = document.createElement("button")
+        b.type = "button"
+        b.textContent = t + " %"
+        b.setAttribute("aria-pressed", String(index === i))
+        b.onclick = () => {
+          choose(i)
+          points.querySelectorAll("button")[i].focus()
+        }
+        return b
+      }),
+    )
+    const edge = !index || index === rows.length - 1
+    button("track-delete").disabled = edge
+    sliders.forEach(({ control, value }, i) => {
+      if (!i) {
+        control.disabled = edge
+        control.min = String(edge ? 0 : rows[index - 1][0] + 1)
+        control.max = String(edge ? 100 : rows[index + 1][0] - 1)
+      }
+      control.value = value.textContent = String(rows[index][i])
+    })
+    animation = stage.animate(
+      rows.map((row) => ({ offset: row[0] / 100, ...pose(row), easing: get("easing") || "ease-in-out" })),
+      { duration: length(), fill: "both" },
+    )
+    seek()
+  }
+  function capture() {
+    if (!settings.open || !image.naturalWidth || !image.complete) return
+    stage.width = 495
+    stage.height = Math.round((495 * image.naturalHeight) / image.naturalWidth)
+    stage.getContext("2d")?.drawImage(image, 0, 0, stage.width, stage.height)
+  }
+  image.addEventListener("load", capture)
+  settings.ontoggle = () => {
+    seen = undefined
+    sync()
+    capture()
+  }
+  button("track-delete").onclick = () => {
+    rows.splice(index, 1)
+    index--
+    cursor.valueAsNumber = rows[index][0]
+    save()
+  }
+  button("track-add").onclick = () => {
+    const time = cursor.valueAsNumber
+    const copy = rows[index].slice()
+    copy[0] = time
+    index = rows.findIndex((row) => row[0] > time)
+    rows.splice(index, 0, copy)
+    save()
+  }
+  function preset(value: string) {
+    rows = frames(value)
+    index = rows.length ? 1 : 0
+    cursor.valueAsNumber = rows[index]?.[0] ?? 0
+    save()
+  }
+  button("track-new").onclick = () => preset("0,0,0,100,0,100;50,0,-5,96,1,95;100,0,0,100,0,100")
+  button("track-zoom").onclick = () => preset("0,0,0,85,0,55;65,0,0,100,0,100;100,0,0,85,0,55")
+  button("track-clear").onclick = () => preset("")
+  return sync
+}
 export function extras(form: HTMLFormElement, editor: ReturnType<typeof studio>, board: () => Board) {
   library(editor)
   const contrast = workshop(form)
@@ -124,6 +290,7 @@ export function extras(form: HTMLFormElement, editor: ReturnType<typeof studio>,
     doc = el<HTMLDialogElement>("doc")
   const image = el<HTMLImageElement>("card"),
     floating = el<HTMLImageElement>("floating")
+  const motion = motionEditor(form, image)
   let visible = true
   function pin() {
     floating.hidden = visible || !floating.hasAttribute("src") || form.getBoundingClientRect().bottom < 140
@@ -455,6 +622,7 @@ export function extras(form: HTMLFormElement, editor: ReturnType<typeof studio>,
   return {
     inspect,
     controls(valid: boolean) {
+      motion()
       for (const b of samples) b.setAttribute("aria-pressed", String(b.value === animate.value))
       el("contrast").textContent = valid ? contrast() : ""
     },

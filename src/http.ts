@@ -4,7 +4,7 @@ import type { IncomingMessage, ServerResponse } from "node:http"
 import { account, type StudioAuth } from "./account.ts"
 import { insights } from "./analysis.ts"
 import { archive } from "./archive.ts"
-import { effectsCss } from "./art.ts"
+import { effectsCss, sequenceCss } from "./art.ts"
 import { fetchCalendar } from "./github.ts"
 import { languages } from "./language.ts"
 import { motionCss } from "./motion.ts"
@@ -31,7 +31,7 @@ type Config = {
   releaseTransport?: typeof fetch
   timeout?: number
 }
-// La CSP solo admite las animaciones constantes, nunca estilos procedentes de la consulta.
+// Los fotogramas se compilan desde números validados. Solo su respuesta autoriza ese estilo concreto.
 const styleHashes = [
   ...new Set([storyMotion, yearMotion, automaticCss, fontCss, effectsCss, ...layoutIds.map(motionCss)]),
 ]
@@ -81,7 +81,10 @@ export function handler(config: Config) {
   let quota = 120
   let windowStart = Date.now()
   // Respaldo acotado y separado por opciones. Solo se usa ante fallos transitorios.
-  const backup = new Map<string, { body: string | Uint8Array; type: string; synced: string }>()
+  const backup = new Map<
+    string,
+    { body: string | Uint8Array; type: string; synced: string; policy: string }
+  >()
   let bytes = 0
   function forget(key: string) {
     const old = backup.get(key)
@@ -386,14 +389,21 @@ export function handler(config: Config) {
       forget(key)
       // Marcamos el respaldo sin alterar la representación actual ni su ETag.
       const saved = dashboard ? asJson(synced) : o.type === "json" ? body : draw(synced)
-      backup.set(key, { body: saved, type, synced })
+      const sequence = sequenceCss(o)
+      const policy = sequence
+        ? imagePolicy.replace(
+            "style-src ",
+            `style-src 'sha256-${createHash("sha256").update(sequence).digest("base64")}' `,
+          )
+        : imagePolicy
+      backup.set(key, { body: saved, type, synced, policy })
       bytes += Buffer.byteLength(saved)
       while (backup.size > 64 || bytes > 8 * 1024 * 1024) {
         const oldest = backup.keys().next()
         if (oldest.done) break
         forget(oldest.value)
       }
-      res.setHeader("Content-Security-Policy", imagePolicy)
+      res.setHeader("Content-Security-Policy", policy)
       const match = req.headers["if-none-match"]
         ?.split(",")
         .some((s) => s.trim().replace(/^W\//, "") === tag || s.trim() === "*")
@@ -413,7 +423,7 @@ export function handler(config: Config) {
         res.setHeader("X-Synced-At", prev.synced)
         res.setHeader("X-Data-Status", "anterior")
         res.setHeader("X-Upstream-Status", failure.status)
-        res.setHeader("Content-Security-Policy", imagePolicy)
+        res.setHeader("Content-Security-Policy", prev.policy)
         if (prev.type === "image/png" && typeof prev.body === "string") {
           try {
             const png = await (await import("./png.ts")).png(prev.body)

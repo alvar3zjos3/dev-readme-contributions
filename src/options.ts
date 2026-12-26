@@ -2,7 +2,7 @@ import { resolveTheme } from "./aliases.ts"
 import { periods, timeWindow } from "./analysis.ts"
 import { type Block, blocks } from "./blocks.ts"
 import { cssColors } from "./colors.ts"
-import { colorValue, validTitle } from "./fields.ts"
+import { colorValue, frames, validTitle } from "./fields.ts"
 import { rewards } from "./journey.ts"
 import { wording } from "./language.ts"
 import { themes } from "./themes.ts"
@@ -193,6 +193,7 @@ const allowed = new Set([
   "loop",
   "easing",
   "animation_seed",
+  "keyframes",
   "animation_speed",
   "animation_duration",
   "animation_intensity",
@@ -272,6 +273,12 @@ export function parse(params: URLSearchParams, now: Date) {
   const flag = (k: string) => one(k, ["false", "true"]) === "true"
   const user = get("user").toLowerCase()
   if (!login.test(user)) throw new Failure(400, "Escribe un usuario de GitHub válido, sin arroba.")
+  let sequence: number[][]
+  try {
+    sequence = frames(get("keyframes"))
+  } catch {
+    throw new Failure(400, "Revisa los fotogramas de la tarjeta.")
+  }
   const layout = one("layout", layoutIds)
   let pieces: Block[] = []
   if (params.has("blocks") && layout !== "libre")
@@ -480,6 +487,7 @@ export function parse(params: URLSearchParams, now: Date) {
     font: one("font", fonts),
     order: one("order", ["012", "021", "102", "120", "201", "210"]),
     icons: [one("total_icon", marks), one("current_icon", marks), one("longest_icon", marks)],
+    sequence,
     effect: one("animation", effects),
     delay: num("delay", 0, 0, 10),
     loop: one("loop", ["true", "false", "1", "2", "3", "5"]),

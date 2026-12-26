@@ -4581,3 +4581,54 @@
   color: #eee;
   border-radius: 0.6rem;
 }
+
+#motion-track {
+  min-width: 0;
+}
+#motion-track .row {
+  flex-wrap: wrap;
+  gap: 0.55rem;
+  margin-block: 0.8rem;
+}
+#motion-track input[type="range"] {
+  width: 100%;
+  min-width: 0;
+  accent-color: white;
+  padding: 0;
+  height: 36px;
+}
+#track-points {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0.3rem;
+  padding: 0;
+  margin: 1rem 0;
+  border: 0;
+}
+#track-points button {
+  min-height: 44px;
+  padding: 0.25rem;
+  border: 1px solid #494949;
+  border-radius: 0.45rem;
+  color: white;
+  background: #141414;
+}
+#track-points [aria-pressed="true"] {
+  background: #eee;
+  color: black;
+}
+#motion-track output {
+  font-variant-numeric: tabular-nums;
+}
+.motion-stage {
+  background: repeating-linear-gradient(90deg, #222 0 1px, transparent 1px 10%), #0d0d0d;
+  overflow: hidden;
+  padding: 1rem;
+  border-radius: 0.65rem;
+  margin-block: 1rem;
+}
+#track-canvas {
+  width: 100%;
+  height: auto;
+  display: block;
+}

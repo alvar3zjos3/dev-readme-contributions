@@ -539,7 +539,7 @@ test("Estudio anual, configuración local, versión y estado del servicio en mó
   await page.locator("#redo").click()
   await has("goal=80")
   await page.locator("#compare").click()
-  await page.locator("#art summary").click()
+  await page.locator("#art > summary").click()
   for (const [k, v] of [
     ["font", "jakarta"],
     ["style", "glass"],
@@ -548,6 +548,22 @@ test("Estudio anual, configuración local, versión y estado del servicio en mó
   ])
     await page.locator(`[name=${k}]`).selectOption(v)
   await has("animation_speed=2")
+  await page.locator("#motion-track > summary").click()
+  await page.locator("#track-new").click()
+  await has("keyframes=")
+  await page.locator("#track-play").click()
+  await page.getByRole("button", { name: "Pausar", exact: true }).click()
+  await page.locator("#track-cursor").fill("25")
+  await page.locator("#track-add").click()
+  assert.equal(await page.locator("#track-points button").count(), 4)
+  await page.locator("#track-1").fill("7")
+  await has("25%2C7")
+  await page.locator("#track-delete").click()
+  assert.equal(await page.locator("#track-points button").count(), 3)
+  await page.locator("#track-clear").click()
+  await ready()
+  assert.equal(await page.locator("#track-data").inputValue(), "")
+  await page.locator("#motion-track > summary").click()
   await page.locator("#arrange summary").click()
   await page.getByRole("button", { name: "Bajar Total" }).click()
   await has("order=102")
@@ -988,4 +1004,19 @@ test("Portada, guía, búsqueda sin tildes y recuperación de un borrador local"
     await page.locator(`#${id}[open]`).waitFor()
   }
   assert.deepEqual(errors, [])
+})
+
+test("El SVG servido autoriza solo la secuencia compilada y respeta el movimiento reducido", async (t) => {
+  const api = await listen(handler({ clock, token: "privado", transport: mock() }))
+  t.after(api.close)
+  const browser = await chromium.launch({ executablePath: process.env.CHROMIUM_PATH })
+  t.after(() => browser.close())
+  const page = await browser.newPage()
+  const url = api.base + "/?user=ana&keyframes=0,0,0,100,0,100;60,10,0,95,0,60;100,0,0,100,0,100"
+  await page.goto(url)
+  const group = page.locator(".trayecto")
+  const name = () => group.evaluate((g) => getComputedStyle(g).animationName)
+  assert.equal(await name(), "recorrer")
+  await page.emulateMedia({ reducedMotion: "reduce" })
+  assert.equal(await name(), "none")
 })

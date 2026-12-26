@@ -24,3 +24,39 @@ export function localeKey(locale: string, available: ReadonlySet<string>) {
   const [base, script] = normalized.split("-")
   return [normalized, `${base}-${script}`, base, defaults[base]].find((id) => available.has(id))
 }
+
+// Porcentaje del ciclo, posición X e Y, escala, giro y opacidad. Solo enteros acotados.
+export function frames(value: string) {
+  if (!value) return []
+  if (value.length > 192) throw Error()
+  const items = value.split(";")
+  if (items.length < 2 || items.length > 8) throw Error()
+  const ranges = [
+    [0, 100],
+    [-30, 30],
+    [-20, 20],
+    [75, 110],
+    [-10, 10],
+    [25, 100],
+  ]
+  let last = -1
+  const rows = items.map((item, i) => {
+    const parts = item.split(",")
+    if (parts.length !== 6) throw Error()
+    const row = parts.map((n, k) => {
+      if (!/^-?\d{1,3}$/.test(n) || Number(n) < ranges[k][0] || Number(n) > ranges[k][1]) throw Error()
+      return Number(n)
+    })
+    if (row[0] <= last || (!i && row[0] !== 0)) throw Error()
+    last = row[0]
+    return row
+  })
+  if (last !== 100) throw Error()
+  return rows
+}
+export function pose([, x, y, scale, rotate, opacity]: number[]) {
+  return {
+    transform: `translate(${x}px,${y}px) scale(${scale / 100}) rotate(${rotate}deg)`,
+    opacity: opacity / 100,
+  }
+}

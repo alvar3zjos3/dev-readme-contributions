@@ -44,3 +44,31 @@ test("Partículas repetibles, objetivo cumplido, semanas, trazado y transición 
   for (const variant of ["&disable_animations=true", "&type=png"])
     assert.doesNotMatch(image(calendar + variant), /@keyframes|class="semana/)
 })
+
+test("Los fotogramas admiten solo transformaciones numéricas, ordenadas y acotadas", () => {
+  const start = "0,0,0,100,0,100",
+    end = "100,0,0,100,0,100",
+    middle = "50,-5,2,95,-3,75"
+  const sequence = [start, middle, end].join(";")
+  const svg = image("keyframes=" + sequence)
+  assert.match(svg, /50%\{transform:translate\(-5px,2px\) scale\(0.95\) rotate\(-3deg\);opacity:0.75\}/)
+  assert.match(
+    image("keyframes=" + sequence + "&speed=2&delay=1&loop=false&easing=linear"),
+    /animation:recorrer 2s linear 1s 1 both/,
+  )
+  assert.doesNotMatch(image("keyframes=" + sequence + "&disable_animations=true"), /trayecto|recorrer/)
+  assert.doesNotMatch(image("keyframes=" + sequence + "&type=png"), /trayecto|recorrer/)
+  for (const s of [
+    start,
+    middle + ";" + end,
+    start + ";" + middle,
+    sequence + ";" + end,
+    "0,0,0,1,1,1;" + end,
+    sequence.replace("-5", "url(bad)"),
+    sequence.replace("-3", "11"),
+    sequence.replace("95", ""),
+    "1".repeat(193),
+  ]) {
+    assert.throws(() => image("keyframes=" + encodeURIComponent(s)), /fotogramas/)
+  }
+})
