@@ -4,7 +4,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="color-scheme" content="dark" />
-    <meta name="theme-color" content="#0d1018" />
+    <meta name="theme-color" content="#000000" />
     <title>
       Generador de contribuciones de GitHub · Dev Readme Contributions
     </title>
@@ -20,50 +20,36 @@
     />
     <link rel="manifest" href="/manifest.webmanifest" />
     <link rel="apple-touch-icon" href="/icon-192.png" />
+    <link
+      rel="preload"
+      as="font"
+      type="font/woff2"
+      href="/fuente.woff2"
+      crossorigin
+    />
     <link rel="icon" href="/icon.svg" />
     <link rel="stylesheet" href="/app.css" />
     <script type="module" src="/app.js"></script>
   </head>
   <body class="studio">
-    <header>
-      <nav>
-        <a class="brand" href="/"
-          ><img src="/icon.svg" width="36" height="36" alt="" />Dev Readme
-          <span>Contributions</span></a
-        >
-        <button
-          type="button"
-          class="version"
-          id="releases"
-          aria-haspopup="dialog"
-          aria-label="Versiones del proyecto, vVERSION_ACTUAL"
-        >
-          vVERSION_ACTUAL
-        </button>
-        <a class="guide" href="/documentacion"><!-- i:guia -->Guía</a>
-        <a
-          class="repo"
-          href="https://github.com/alvar3zjos3/dev-readme-contributions"
-          aria-label="Ver el código en GitHub"
-          ><!-- i:repositorio --><span>GitHub</span
-          ><!-- i:salir --></a
-        >
-      </nav>
-    </header>
-    <button class="repo" id="refresh-app" type="button" hidden>
+    <!-- NAVEGACION --><button
+      class="repo"
+      id="refresh-app"
+      type="button"
+      hidden
+    >
       Actualizar aplicación
     </button>
-    <main>
+    <main id="contenido">
       <div class="workspace-head">
         <div class="intro">
           <div>
-            <h1>Estudio de <span>tarjetas</span></h1>
-            <p>Personaliza tu actividad de GitHub para el README.</p>
+            <h1>Editor de tarjetas<span>.</span></h1>
+            <p>Personaliza tu tarjeta y copia el código para tu README.</p>
             <button id="install" type="button" class="link" hidden>
               <!-- i:descarga -->Instalar aplicación
             </button>
           </div>
-          <!-- ESPECTRO -->
         </div>
         <fieldset class="project-bar" aria-label="Espacio de trabajo">
           <button
@@ -153,6 +139,7 @@
             </div>
             <div class="layouts" id="layouts"><!-- DISENOS --></div>
             <p id="layout-tip" aria-live="polite"></p>
+            <button type="button" class="link" id="sample-theme">Usar tema de la muestra</button>
           </fieldset>
           <input
             name="blocks"
@@ -467,8 +454,8 @@
             <fieldset id="tones" data-names="NOMBRES_CSS">
               <legend>Colores</legend>
               <p>
-                Usa el selector o escribe un color como #A78BFA. Para un
-                degradado de fondo, prueba 45,15142A,4A3180.
+                Usa el selector o escribe un color como #ffffff. Para un
+                degradado de fondo, prueba 45,171717,424242.
               </p>
               <div class="workshop">
                 <h3>Paleta a medida</h3>
@@ -477,7 +464,7 @@
                     >Color base<input
                       id="seed-color"
                       type="color"
-                      value="#9473ff"
+                      value="#8b8b8b"
                   /></label>
                   <label
                     >Fondo<select id="seed-base">
@@ -557,12 +544,12 @@
                     type="color"
                     aria-label="Inicio del degradado"
                     id="start-color"
-                    value="#131329"
+                    value="#131313"
                   /><input
                     type="color"
                     aria-label="Fin del degradado"
                     id="end-color"
-                    value="#533a92"
+                    value="#4a4a4a"
                   /><label
                     >Ángulo<input
                       type="range"
@@ -919,8 +906,7 @@
                 </button>
                 <label class="direct-layout">
                   <strong id="layout-name" aria-live="polite"></strong
-                  ><span id="layout-info"></span
-                  ><!-- i:flecha -->
+                  ><span id="layout-info"></span><!-- i:flecha -->
                   <select
                     id="choose-layout"
                     aria-label="Cambiar diseño en la vista previa"
@@ -1445,7 +1431,7 @@
                 >Color de la luz<input
                   type="color"
                   id="light-color"
-                  value="#f8cfff"
+                  value="#e0e0e0"
               /></label>
             </details>
             <label
@@ -1458,7 +1444,7 @@
             >
             <div class="row">
               <label
-                >Color<input type="color" id="paint" value="#b6a3ff" /></label
+                >Color<input type="color" id="paint" value="#ffffff" /></label
               ><button type="button" class="link" id="auto-tone">
                 Usar tema
               </button>
@@ -1481,7 +1467,7 @@
             ><label class="row"
               ><input type="checkbox" id="blend" />Degradado</label
             ><label id="blend-label"
-              >Segundo color<input type="color" id="tone-end" value="#ffb5a3"
+              >Segundo color<input type="color" id="tone-end" value="#c9c9c9"
             /></label>
           </fieldset>
         </div>
@@ -1821,8 +1807,7 @@
 
 ## Actividad en GitHub
 
-{{tarjeta}}</textarea
-              >
+{{tarjeta}}</textarea>
             </label>
             <div class="row">
               <button class="link" id="insert" type="button">
@@ -1944,7 +1929,7 @@
       </button>
       <p>
         Usa tu nombre de GitHub sin la arroba. Los ajustes modificados llevan
-        una marca violeta. Puedes recuperar tu último borrador en este
+        una marca blanca. Puedes recuperar tu último borrador en este
         dispositivo.
       </p>
       <button type="button" data-step="discover">2. Prueba un diseño</button>

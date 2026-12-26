@@ -74,7 +74,7 @@ export function media(form: HTMLFormElement, image: HTMLImageElement) {
         for (let i = 0; i < frames; i++) {
           if (src !== image.src || !valid) throw new Error()
           info.textContent = `Fotograma ${i + 1} de ${frames}`
-          ctx.fillStyle = "#10111e"
+          ctx.fillStyle = "#121212"
           ctx.fillRect(0, 0, w, h)
           ctx.drawImage(image, 0, 0, w, h)
           if (frames > 1) {

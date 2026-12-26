@@ -54,10 +54,10 @@ export function archiveCard(calendar: Calendar, o: Options, stamp = "") {
         top = 69 + (row % 12) * 25
       chart +=
         text(String(y), x, top, row % 2 ? p.fire : p.ring, 14, 54, 700) +
-        text(String(total), x + 60, top, p.sideLabels, 14, 87)
+        `<g text-anchor="end">${text(String(total), x + 133, top, p.sideLabels, 17, 78, 700)}</g>`
     } else {
       chart +=
-        text(String(y), 19, 85 + row * 90, p.sideLabels, 17, 68, 700) +
+        text(String(y), 19, 85 + row * 90, p.sideLabels, 21, 68, 700) +
         text(String(total), 19, 108 + row * 90, p.dates, 13, 71)
       bins.forEach((d, i) => {
         if (d)
@@ -65,5 +65,5 @@ export function archiveCard(calendar: Calendar, o: Options, stamp = "") {
       })
     }
   }
-  return `<svg xmlns="http://www.w3.org/2000/svg" width="760" height="${height}" viewBox="0 0 760 ${height}" role="img" lang="es"><title>Historia de @${o.user} · ${sum} contribuciones</title><rect width="760" height="${height}" rx="15" fill="${p.background.split(",")[1] ?? p.background}"/><g font-family="DejaVu Sans,sans-serif">${text("@" + o.user, 22, 32, p.sideLabels, 18, 328, 700)}${center(stamp ? "Sin actualizar · " + stamp.slice(0, 16) : from + " – " + o.today, 570, 31, p.dates, 14, 320)}${chart}</g></svg>`
+  return `<svg xmlns="http://www.w3.org/2000/svg" width="760" height="${height}" viewBox="0 0 760 ${height}" role="img" lang="es"><title>Historia de @${o.user} · ${sum} contribuciones</title><rect width="760" height="${height}" rx="15" fill="${p.background.split(",")[1] ?? p.background}"/><g font-family="DejaVu Sans,sans-serif"><path d="M20 44H740" stroke="${p.stroke}"/><path d="M20 44H89" stroke="${p.ring}" stroke-width="3"/>${text("@" + o.user, 20, 32, p.sideLabels, 22, 328, 700)}${center(stamp ? "Sin actualizar · " + stamp.slice(0, 16) : from + " – " + o.today, 570, 31, p.dates, 14, 320)}${chart}</g></svg>`
 }

@@ -12,6 +12,7 @@ export function panorama(recent: number[], p: Palette, moving: boolean) {
       return `C${mid} ${prev.y} ${mid} ${y} ${x} ${y}`
     })
     .join("")
+  const stems = data.map(({ x, y }) => `M${x} 93V${y}`).join("")
   const dots = data
     .map(({ x, y }, i) => (recent[i] ? `<circle cx="${x}" cy="${y}" r="2.6" fill="${p.ring}"/>` : ""))
     .join("")
@@ -20,7 +21,7 @@ export function panorama(recent: number[], p: Palette, moving: boolean) {
     : ""
   return `<defs><linearGradient id="area" x2="0" y2="1"><stop stop-color="${p.fire}" stop-opacity=".6"/><stop offset="1" stop-color="${p.fire}" stop-opacity="0"/></linearGradient></defs>
  <path d="M207 49h261M207 71h261M207 93h261" stroke="${p.stroke}" stroke-dasharray="3 4" opacity=".7"/>
- <path d="${path}L467.55 93H207Z" fill="url(#area)"/><path d="${path}" stroke="${p.fire}" stroke-width="2.4" stroke-linecap="round" fill="none"/>${dots}${trace}`
+ <path d="${stems}" stroke="${p.ring}" stroke-width="5" opacity=".22"/><path d="${path}L467.55 93H207Z" fill="url(#area)"/><path d="${path}" stroke="${p.fire}" stroke-width="2.4" stroke-linecap="round" fill="none"/>${dots}${trace}`
 }
 
 export function mosaic(recent: number[], p: Palette) {
@@ -29,7 +30,7 @@ export function mosaic(recent: number[], p: Palette) {
     .map((count, i) => {
       const col = i % 7,
         row = Math.floor(i / 7)
-      return `<rect class="celda d${col + row}" x="${22 + col * 28}" y="${51 + row * 25}" width="23" height="20" rx="5" fill="${count ? p.fire : p.stroke}" opacity="${count ? 0.35 + 0.65 * Math.sqrt(count / peak) : 0.72}"/>`
+      return `<rect class="celda d${col + row}" x="${22 + col * 28}" y="${51 + row * 25}" width="24" height="21" rx="${count ? 10 : 2}" fill="${count ? p.fire : p.stroke}" opacity="${count ? 0.35 + 0.65 * Math.sqrt(count / peak) : 0.72}"/>`
     })
     .join("")
 }
@@ -40,8 +41,8 @@ export function skyline(recent: number[], p: Palette) {
     .map((count, i) => {
       const height = count ? 8 + 53 * Math.sqrt(count / peak) : 3
       const x = 22 + 16.25 * i
-      const rect = `x="${x}" y="${159 - height}" width="12" height="${height}" rx="${count ? 4 : 1.5}"`
-      return `<rect ${rect} fill="${count ? p.fire : p.stroke}"/><rect class="barra d${Math.floor(i / 3)}" ${rect} fill="${p.ring}" opacity=".22"/>`
+      const rect = `x="${x}" y="${159 - height}" width="12" height="${height}" rx="1"`
+      return `<path d="M${x} ${155 - height}h12" stroke="${p.ring}" stroke-width="2"/><rect ${rect} fill="${count ? p.fire : p.stroke}"/><rect class="barra d${Math.floor(i / 3)}" ${rect} fill="${p.ring}" opacity=".22"/>`
     })
     .join("")
 }
@@ -58,7 +59,7 @@ export function relief(recent: number[], p: Palette) {
       const h = count ? 8 + Math.round(22 * Math.sqrt(count / peak)) : 4
       return `<g transform="translate(${x} ${y})"><g class="pieza d${col + row}">
       <path d="M-18 -${h}l18-8 18 8v${h}l-18 8-18-8Z" fill="${count ? p.fire : p.stroke}"/>
-      <path d="M0 ${8 - h}l18-8v${h}l-18 8Z" fill="#121127" opacity=".37"/>
+      <path d="M0 ${8 - h}l18-8v${h}l-18 8Z" fill="#141414" opacity=".37"/>
       <path d="M-18 -${h}l18-8 18 8-18 8Z" fill="${count ? p.ring : p.dates}" opacity="${count ? 0.96 : 0.32}"/>
      </g></g>`
     })

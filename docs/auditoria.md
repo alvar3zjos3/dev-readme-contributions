@@ -4,6 +4,19 @@
 
 Esta revisión abarca la web, la función de Vercel, la Action y las opciones de la API. Para consultar las pruebas y reproducir la compilación, sigue la [guía de contribución](../CONTRIBUTING.md).
 
+## Verificación del estudio monocromo
+
+La interfaz utiliza negro, blanco y grises. El selector muestra las 64 composiciones y la plantilla libre con sus temas sugeridos. La compilación genera una sola lámina estática a partir del [perfil de muestra](perfil.json). Cambiar el diseño conserva el tema elegido. El botón **Usar tema de la muestra** aplica la sugerencia y desactiva el tema automático. Los colores manuales siguen teniendo prioridad.
+
+| Comprobación           | Alcance                                                                                                                              |
+| ---------------------- | ------------------------------------------------------------------------------------------------------------------------------------ |
+| `npm run test:gallery` | Compara los PNG de referencia y genera los SVG con cada tema y cada idioma por separado.                                             |
+| `npm run test:browser` | Recorre el editor, prueba el cambio de tema, la exportación, el panel, el trabajo sin conexión y el movimiento reducido en Chromium. |
+| `npm run test:web`     | Comprueba referencias móviles y de escritorio, accesibilidad y navegación en Chromium, Firefox y WebKit.                             |
+| `npm run test:load`    | Mide el paquete de producción y la concurrencia con datos locales.                                                                   |
+
+Las pruebas de escritura en GitHub usan respuestas simuladas. El [estado del servicio](https://dev-readme-contributions.vercel.app/estado) indica si está habilitada la integración opcional. Guardar y exportar proyectos en el dispositivo funciona sin ella. Para activar la sincronización remota, consulta la [configuración de la aplicación de GitHub](arquitectura.md#conexión-opcional-a-github).
+
 ## Compatibilidad funcional
 
 | Elemento                                                                                                        | Estado y decisión                                                                                                                                                                                                                               |
@@ -11,7 +24,7 @@ Esta revisión abarca la web, la función de Vercel, la Action y las opciones de
 | `user`, `starting_year`, `timezone`                                                                             | Mejorado. Perfil validado, año desde 2005 y corte local con UTC por defecto. Considera el historial comunicado por GitHub, incluso anterior a la creación de la cuenta.                                                                         |
 | `mode=daily`, `mode=weekly`, `exclude_days`                                                                     | Refactorizado con paridad en el cálculo. Periodo abierto, semana desde el domingo y descansos diarios. Acepta abreviaturas españolas e inglesas. Se rechazan combinaciones contradictorias.                                                     |
 | Total, primera fecha, longitud y fechas de rachas actual y máxima                                               | Refactorizado con paridad. Se conserva la primera marca en empates. Las fechas sin actividad son nulas. Se añaden los últimos 28 días.                                                                                                          |
-| `theme`                                                                                                         | 529 temas de generación local. Los identificadores anteriores siguen siendo entradas válidas, con paletas nuevas.                                                                                                                               |
+| `theme`                                                                                                         | 534 temas de generación local. Los identificadores anteriores siguen siendo entradas válidas, con paletas nuevas.                                                                                                                               |
 | `layout`                                                                                                        | Hay 16 [diseños por periodo](estudio.md). Diez diseños representan los últimos 28 días. Anillo compara las rachas. Lista, Compacta, Terminal, Panel y Medallas presentan las cifras. Consulta la [guía de lectura](faq.md#cómo-leo-el-gráfico). |
 | `background`, `border`, `stroke`, `ring`, `fire`                                                                | Refactorizados. Colores CSS, hexadecimal con transparencia y degradados acotados. Los dos últimos identificadores se aplican ahora a iconos y barras.                                                                                           |
 | `total_label`, `current_label`, `longest_label`                                                                 | Textos independientes de los colores. Longitud limitada, controles rechazados y escape XML al presentar el texto.                                                                                                                               |

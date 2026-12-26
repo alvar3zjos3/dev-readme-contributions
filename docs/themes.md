@@ -1,13 +1,18 @@
 # Catálogo de temas
 
-En el [generador](https://dev-readme-contributions.vercel.app/generador), abre **Ver todos**. Puedes buscar por nombre o identificador y filtrar por fondo. Hay 529 temas. Si omites el parámetro, se usa Órbita. Para cambiar el tema en un enlace, añade `&theme=nube`. Se aceptan guiones bajos en lugar de guiones y se ignoran las mayúsculas.
+En el [generador](https://dev-readme-contributions.vercel.app/generador), abre **Ver todos**. Puedes buscar por nombre o identificador y filtrar por fondo. Hay 534 temas. El editor empieza con Carbón. Las tarjetas sin tema usan Carbón. Elige `theme=orbita` para recuperar la paleta anterior. Para cambiar el tema en un enlace, añade `&theme=nube`. Se aceptan guiones bajos en lugar de guiones y se ignoran las mayúsculas.
 
-El [motor de color](../src/themes.ts) combina 30 parejas de pigmentos y 17 acabados. Junto con las 19 composiciones base hay 187 fondos oscuros, 156 claros, 185 degradados y uno transparente. En este último, comprueba el contraste sobre el fondo de tu perfil.
+El [motor de color](../src/themes.ts) combina 30 parejas de pigmentos y 17 acabados. Junto con las 24 composiciones base hay 190 fondos oscuros, 157 claros, 186 degradados y uno transparente. En este último, comprueba el contraste sobre el fondo de tu perfil.
 
 Los enlaces antiguos se resuelven mediante [alias de entrada](../src/aliases.ts). Por ejemplo, la tarjeta de perfil que pide `stats-github-dark` ahora usa `zafiro-carbon` y `white` usa `zafiro-porcelana`. Los colores cambian. Busca el identificador anterior en el editor para ver su sustituto y copiar la URL actualizada.
 
 | Tema                     | Tipo de fondo | Fondo                         | Icono     | Actividad |
 | ------------------------ | ------------- | ----------------------------- | --------- | --------- |
+| `carbon`                 | oscuro        | `#080808`                     | `#ffffff` | `#bcbcbc` |
+| `negativo`               | oscuro        | `#000000`                     | `#cecece` | `#ffffff` |
+| `plata`                  | oscuro        | `#1c1c1c`                     | `#e7e7e7` | `#a9a9a9` |
+| `acero`                  | degradado     | `35,#050505,#222222,#101010`  | `#ffffff` | `#b8b8b8` |
+| `positivo`               | claro         | `#f8f8f8`                     | `#161616` | `#424242` |
 | `orbita`                 | degradado     | `32,#131329,#1d1b3d,#2b2250`  | `#c1adff` | `#9f8cff` |
 | `nube`                   | claro         | `#f3f6fe`                     | `#354697` | `#245ec0` |
 | `ocaso`                  | oscuro        | `#31182a`                     | `#ffbd91` | `#ff8796` |

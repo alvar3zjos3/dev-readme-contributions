@@ -18,12 +18,17 @@ if (pick && form && login && link && image) {
     image.alt = "Actividad de @alvar3zjos3 · " + option.textContent
     image.src = option.dataset.image ?? "/portada.svg"
     for (const button of options) button.setAttribute("aria-pressed", String(button === option))
-    login.oninput = () => login.setCustomValidity("")
+    const error = document.getElementById("try-error")
+    login.oninput = () => {
+      login.setCustomValidity("")
+      if (error) error.textContent = ""
+    }
     form.onsubmit = (e) => {
       e.preventDefault()
       const user = login.value.trim().replace(/^@/, "")
       if (!/^[a-z0-9](?:[a-z0-9]|-(?=[a-z0-9])){0,38}$/i.test(user)) {
         login.setCustomValidity("Escribe tu usuario de GitHub, sin espacios ni guiones consecutivos.")
+        if (error) error.textContent = login.validationMessage
         login.reportValidity()
         return
       }

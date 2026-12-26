@@ -227,8 +227,8 @@ const allowed = new Set([
   ...keys,
 ])
 export function paletteFor(params: URLSearchParams) {
-  const id = resolveTheme(params.get("theme") ?? "orbita")
-  const theme = id === "auto" ? "orbita" : id
+  const id = resolveTheme(params.get("theme") ?? "carbon")
+  const theme = id === "auto" ? "carbon" : id
   if (!Object.hasOwn(themes, theme)) throw new Failure(400, "Elige un tema del catálogo.")
   const palette = { ...themes[theme] }
   for (const k of keys) {

@@ -33,7 +33,7 @@ export function parsePanel(q: URLSearchParams, now: Date) {
   return { source, items, columns: Math.min(Number(columns), items.length) }
 }
 
-function place(card: string, i: number, x: number, y: number) {
+export function place(card: string, i: number, x: number, y: number) {
   const prefix = "t" + i + "-"
   // Solo atributos de las etiquetas generadas. Se conserva literalmente el texto de las etiquetas del usuario.
   return card.replace(/^<svg /, '<svg x="' + x + '" y="' + y + '" ').replace(/<[^>]+>/g, (tag) =>

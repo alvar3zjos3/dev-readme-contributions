@@ -17,8 +17,13 @@ export type Palette = {
   excludeDaysLabel: string
 }
 
-// Fondo, acento, gráfico, texto y fecha. Las diecinueve composiciones base se dibujan a mano.
+// Fondo, acento, gráfico, texto y fecha. Las composiciones base se dibujan a mano.
 const signatures: Record<string, Swatch> = {
+  Carbón: ["#080808", "#ffffff", "#bcbcbc", "#f4f4f4", "#ababab"],
+  Negativo: ["#000000", "#cecece", "#ffffff", "#ffffff", "#b3b3b3"],
+  Plata: ["#1c1c1c", "#e7e7e7", "#a9a9a9", "#ffffff", "#bdbdbd"],
+  Acero: ["35,#050505,#222222,#101010", "#ffffff", "#b8b8b8", "#f7f7f7", "#bcbcbc"],
+  Positivo: ["#f8f8f8", "#161616", "#424242", "#101010", "#575757"],
   Órbita: ["32,#131329,#1d1b3d,#2b2250", "#c1adff", "#9f8cff", "#f7f5ff", "#c7c3e6"],
   Nube: ["#f3f6fe", "#354697", "#245ec0", "#141d3b", "#4a587c"],
   Ocaso: ["#31182a", "#ffbd91", "#ff8796", "#fff1f6", "#efbed3"],
@@ -156,7 +161,7 @@ function register(title: string, [background, ring, fire, ink, muted]: Swatch) {
     excludeDaysLabel: muted,
   }
   titles.set(slug, title)
-  if (titles.size <= 8) names[slug] = title
+  if (["carbon", "negativo", "plata", "acero", "positivo"].includes(slug)) names[slug] = title
 }
 for (const [title, swatch] of Object.entries(signatures)) register(title, swatch)
 for (const [pigment, pair] of Object.entries(pigments))

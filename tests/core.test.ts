@@ -108,8 +108,8 @@ test("Toda la iconografía usa la misma cuadrícula segura", () => {
   assert.throws(() => icon("constructor" as Icon))
   assert.throws(() => icon("error", NaN))
 })
-test("Los 529 temas y 76 opciones de idioma mantienen un SVG seguro", () => {
-  assert.equal(Object.keys(themes).length, 529)
+test("Los 534 temas y 76 opciones de idioma mantienen un SVG seguro", () => {
+  assert.equal(Object.keys(themes).length, 534)
   assert.equal(languages.length, 76)
   for (const q of [
     ...Object.keys(themes).map((s) => `&theme=${s}`),
@@ -132,12 +132,12 @@ for (const theme of ["papel", "pulso", "contraste"])
     assert.equal(createHash("sha256").update(svg).digest("hex"), expected[theme])
   })
 
-test("Órbita es la paleta inicial y los enlaces anteriores siguen funcionando", () => {
+test("Carbón es la paleta inicial y los enlaces anteriores siguen funcionando", () => {
   assert.equal(themeName("orbita"), "Órbita")
   assert.equal(themeName("azafran-carbon"), "Azafrán Carbón")
   assert.deepEqual(opts("&theme=stats-github-dark").palette, themes["zafiro-carbon"])
   assert.deepEqual(opts("&theme=white").palette, themes["zafiro-porcelana"])
-  assert.deepEqual(opts().palette, themes.orbita)
+  assert.deepEqual(opts().palette, themes.carbon)
   assert.notDeepEqual(opts("&theme=STATS_TOKYONIGHT").palette, opts("&theme=tokyonight").palette)
   assert.equal(opts().layout, "panorama")
   assert.match(render(calculate(activity, opts()), opts("&background=191831")), /fill="#191831"/)

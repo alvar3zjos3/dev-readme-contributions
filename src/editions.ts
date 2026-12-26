@@ -32,8 +32,19 @@ export function edition(id: Edition, metrics: Metric[], r: Report, o: Options, s
         const step = width / metrics.length,
           mid = x + (i + 0.5) * step
         return (
+          (["expedicion", "tinta", "mariposa"].includes(id)
+            ? symbol(m.mark, mid - step / 2 + 12, y - 13, m.hue, 17)
+            : "") +
           (boxes ? paint(`M${mid - step / 2 + 3} ${y - 29}h${step - 6}v54h-${step - 6}Z`, m.hue, 0.1) : "") +
-          center(m.number, mid, y, m.ink, 24, step - 16, 700) +
+          center(
+            m.number,
+            mid,
+            y,
+            m.ink,
+            29,
+            step - (["expedicion", "tinta", "mariposa"].includes(id) ? 64 : 16),
+            700,
+          ) +
           center(m.label, mid, y + 17, m.title, 11, step - 12, 600)
         )
       })
@@ -43,9 +54,12 @@ export function edition(id: Edition, metrics: Metric[], r: Report, o: Options, s
       .map((m, i) => {
         const cy = y + (h * (i + 0.5)) / metrics.length
         return (
-          symbol(m.mark, x, cy - 9, m.hue, 17) +
+          (i ? line(`M${x} ${cy - h / metrics.length / 2}h${w}`, p.stroke, 1, 0.76) : "") +
+          (["atlas", "vinilo", "arcade"].includes(id)
+            ? text(`0${i + 1}`, x, cy + 3, p.dates, 10, 19, 600)
+            : symbol(m.mark, x, cy - 9, m.hue, 17)) +
           text(m.label, x + 23, cy + 4, m.title, 11, w - 90, 600) +
-          center(m.number, x + w - 31, cy + 6, m.ink, 18, 61, 700)
+          center(m.number, x + w - 31, cy + 8, m.ink, 24, 61, 700)
         )
       })
       .join("")
@@ -62,6 +76,114 @@ export function edition(id: Edition, metrics: Metric[], r: Report, o: Options, s
     series(n)
       .map((v, i) => `${Math.round(x + (i * w) / (n - 1))} ${Math.round(y - v * h)}`)
       .join("L")
+  // El papel y los materiales son parte de cada edición. Ninguna textura simula actividad.
+  const paper = () => {
+    switch (id) {
+      case "atlas":
+        return (
+          many(10, (i) => line(`M${15 + 22 * i} 12V183M11 ${15 + i * 18}h215`, c, 0.65, 0.16)) +
+          line("M23 154v9h46v-9M46 157v6M236 14V181", a, 1.4, 0.75) +
+          line("M249 73H475", p.stroke)
+        )
+      case "neon":
+        return (
+          many(14, (i) => line(`M${i * 40 - 15} 101L${113 + i * 21} 44`, a, 1, 0.17)) +
+          many(7, (i) => line(`M18 ${46 + i * i * 1.6}H477`, a, 1, 0.24)) +
+          dot(247, 71, 35, a, 0.1)
+        )
+      case "vinilo":
+        return (
+          paint("M294 1H480L494 15V180L480 194H294Z", c, 0.075) +
+          many(16, (i) => line(`M302 ${14 + i * 11}h10m162 0h12`, c, 0.8, 0.42)) +
+          many(4, (i) => dot(i % 2 ? 480 : 307, i < 2 ? 14 : 181, 2, c, 0.6))
+        )
+      case "pasaporte":
+        return (
+          many(15, (i) => line(`M245 ${i * 11 + 19}q62 -24 117 0t119 0`, b, 0.9, 0.22)) +
+          line("M13 14H221V64H13ZM253 12H481V182H253Z", c, 1, 0.43) +
+          many(19, (i) => line(`M231 ${10 + i * 9.5}h12`, a, 1, 0.6))
+        )
+      case "polaroid":
+        return (
+          paint("M14 30L206 9L229 163L31 185Z", a, 0.22) +
+          paint("M9 55L45 14L56 22L20 64ZM173 171L211 131L226 142L188 182Z", b, 0.57) +
+          line("M244 146H472", b, 1, 0.5)
+        )
+      case "tinta":
+        return (
+          dot(392, 90, 35, b, 0.18) +
+          many(25, (i) => dot(60 + i * 15, 75 + Math.sin(i * 2.7) * 16, 1 + (i % 3), b, 0.2)) +
+          line("M14 16h27v27H14ZM19 22l16 16M19 38l16-16", b, 1.6, 0.68)
+        )
+      case "nave":
+        return (
+          paint("M0 58L43 31H452L495 58V122H469L439 45H57L24 122H0Z", a, 0.15) +
+          line("M170 112H210L219 119H275L284 112H324", b, 2) +
+          many(14, (i) => line(`M${102 + i * 22} 42v5`, a, 1, 0.85))
+        )
+      case "bonsai":
+        return (
+          dot(124, 82, 73, a, 0.08) +
+          dot(165, 49, 32, b, 0.18) +
+          line("M28 144H211M244 58H476", c, 1, 0.3) +
+          many(4, (i) => pathSeal(i))
+        )
+      case "futbol":
+        return (
+          line("M22 119V60H473V119ZM248 60V119M22 69H53V108H22M473 69H442V108H473", a, 1, 0.42) +
+          `<circle cx="248" cy="89" r="20" fill="none" stroke="${a}" opacity=".37"/>` +
+          many(11, (i) => paint(`M${22 + 41 * i} 60h20V119h-20Z`, a, 0.06))
+        )
+      case "arcade":
+        return (
+          paint("M23 15H240L252 139H11Z", b, 0.07) +
+          many(28, (i) => line(`M27 ${18 + i * 4.3}h210`, b, 0.6, 0.22)) +
+          paint("M11 139H252L239 179H23Z", a, 0.14) +
+          line("M274 148H479", a, 1, 0.56)
+        )
+      case "reloj-arena":
+        return (
+          many(9, (i) => line(`M${304 + i * 3} 25v145M${474 - i * 3} 25v145`, a, 1, 0.18)) +
+          many(21, (i) => dot(365 + i * 2.2, 158 - (i % 4) * 3, 1, b, 0.57)) +
+          line("M23 44H282M23 153H282", a, 1, 0.43)
+        )
+      case "cristal":
+        return (
+          many(15, (i) => line(`M106 159L${i * 16} 17`, a, 0.7, 0.27)) +
+          paint("M24 161L136 183L233 161Z", a, 0.16) +
+          line("M243 18V124", c, 2, 0.61)
+        )
+      case "periodico":
+        return (
+          line("M15 19H480M15 179H480M171 85V137M324 85V137", c, 0.8, 0.72) +
+          many(9, (i) => line(`M21 ${27 + i * 5}h21m410 0h21`, c, 1, 0.63))
+        )
+      case "mariposa":
+        return [-1, 1]
+          .map(
+            (flip) =>
+              `<g transform="translate(247 0) scale(${flip} 1)">${paint("M1 63Q230 -54 188 52Q175 71 135 65Q185 135 1 98Z", a, 0.12)}${many(9, (i) => line(`M7 67L${134 + i * 6} ${i * 11 + 8}`, b, 1, 0.16))}</g>`,
+          )
+          .join("")
+      case "expedicion":
+        return (
+          many(9, (i) =>
+            line(
+              `M8 ${69 + i * 5}L72 ${44 + i * 4}L177 ${82 + i * 3}L297 ${38 + i * 8}L409 ${74 + i * 5}L487 ${42 + i * 7}`,
+              a,
+              1,
+              0.25,
+            ),
+          ) + line("M20 115H475", b, 1, 0.4)
+        )
+      case "museo":
+        return (
+          line("M14 35H481M14 38H481M15 164H480", a, 1, 0.52) +
+          many(4, (i) => paint(`M${12 + i * 155} 42h7v116h-7Z`, c, 0.1))
+        )
+    }
+  }
+  const pathSeal = (i: number) => line(`M${222 + i * 3} 35v${12 + (i % 2) * 4}`, b, 2, 0.9)
   const picture = () => {
     switch (id) {
       case "atlas": {
@@ -316,7 +438,7 @@ export function edition(id: Edition, metrics: Metric[], r: Report, o: Options, s
                   symbol(m.mark, x - 21, 58, m.hue, 42) +
                   line(`M${x - 52} 108h104`, a, 4) +
                   center(m.label, x, 128, m.title, 11, step - 9, 600) +
-                  center(m.number, x, 154, m.ink, 21, step - 9, 700)
+                  center(m.number, x, 154, m.ink, 25, step - 9, 700)
                 )
               })
               .join("") +
@@ -325,5 +447,9 @@ export function edition(id: Edition, metrics: Metric[], r: Report, o: Options, s
         )
     }
   }
-  return { svg: picture() }
+  const art = paper() + picture()
+  const technical = ["nave", "neon", "atlas", "futbol", "vinilo"].includes(id)
+  return {
+    svg: technical && o.font === "sans" ? `<g font-family="DejaVu Sans Mono,monospace">${art}</g>` : art,
+  }
 }

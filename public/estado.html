@@ -3,25 +3,27 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="dark" />
+    <meta name="theme-color" content="#000000" />
     <title>Estado del servicio · Dev Readme Contributions</title>
+    <link
+      rel="preload"
+      as="font"
+      type="font/woff2"
+      href="/fuente.woff2"
+      crossorigin
+    />
     <link rel="icon" href="/icon.svg" />
     <link rel="stylesheet" href="/app.css" />
     <script type="module" src="/status.js"></script>
   </head>
   <body>
-    <header>
-      <nav>
-        <a class="brand" href="/"
-          ><img src="/icon.svg" width="36" height="36" alt="" />Dev Readme
-          <span>Contributions</span></a
-        ><a href="/">Generador</a>
-      </nav>
-    </header>
+    <!-- NAVEGACION -->
     <main id="health">
-      <div class="intro">
+      <div class="intro" id="contenido">
         <div>
           <h1>Estado del <span>servicio</span></h1>
-          <p>Dev Readme Contributions · vVERSION_ACTUAL · API v1 y v2</p>
+          <p>Dev Readme Contributions · vVERSION_ACTUAL · API v1, v2 y v3</p>
         </div>
       </div>
       <section class="panel">
@@ -64,6 +66,9 @@
           </div>
         </dl>
         <p id="time"></p>
+        <p id="studio-status" role="status">
+          Comprobando la conexión opcional con GitHub…
+        </p>
         <p>
           Son lecturas de la instancia que respondió a esta consulta. Pueden
           reiniciarse al cambiar de instancia. Las comprobaciones de estado no
@@ -102,8 +107,8 @@
         </p>
       </section>
       <footer>
-        <a href="/">Volver al generador</a
-        ><a href="/api/v1/status">Consultar JSON</a>
+        <a href="/generador">Volver al generador</a
+        ><a href="/api/v3/status">Consultar JSON</a>
       </footer>
     </main>
   </body>

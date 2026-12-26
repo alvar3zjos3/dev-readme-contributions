@@ -23,7 +23,7 @@ export function embed(link: string, format: string, settings: Settings) {
   const direct = adaptive ? variant("auto") : link
   const image =
     '<img src="' +
-    html(adaptive ? variant("nube") : link) +
+    html(adaptive ? variant("positivo") : link) +
     '" alt="' +
     html(alt) +
     '"' +
@@ -31,7 +31,7 @@ export function embed(link: string, format: string, settings: Settings) {
     ">"
   const content = adaptive
     ? '<picture>\n  <source media="(prefers-color-scheme: dark)" srcset="' +
-      html(variant("orbita")) +
+      html(variant("carbon")) +
       '">\n  ' +
       image +
       "\n</picture>"

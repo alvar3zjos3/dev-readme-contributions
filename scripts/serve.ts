@@ -8,6 +8,7 @@ const assets = new Map([
   ["/comunidad.json", "application/json"],
   ["/sw.js", "text/javascript"],
   ["/manifest.webmanifest", "application/manifest+json"],
+  ["/muestras.png", "image/png"],
   ["/icon-192.png", "image/png"],
   ["/icon-512.png", "image/png"],
   ["/app.css", "text/css"],

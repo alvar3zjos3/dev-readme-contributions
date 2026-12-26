@@ -36,6 +36,12 @@ export function studio(form: HTMLFormElement, update: () => void) {
     for (const item of layouts)
       if (item.parentElement) item.parentElement.hidden = item.parentElement.dataset.group !== id
   }
+  const sampleTheme = button("sample-theme")
+  sampleTheme.onclick = () => {
+    theme.value = current().dataset.theme ?? "carbon"
+    adaptive.checked = false
+    update()
+  }
   const chooser = el<HTMLSelectElement>("choose-layout")
   for (const button of groups) {
     const group = document.createElement("optgroup")
@@ -113,7 +119,8 @@ export function studio(form: HTMLFormElement, update: () => void) {
   function restore(state: Settings) {
     for (const c of controls) {
       const value = state[c.name] ?? ""
-      if (c instanceof HTMLSelectElement) c.value = value || c.options[0].value
+      if (c instanceof HTMLSelectElement)
+        c.value = value || (c.name === "theme" ? "carbon" : c.options[0].value)
       else if (c.type === "checkbox") c.checked = value === "true"
       else if (c.type === "radio") c.checked = value ? value === c.value : c.defaultChecked
       else c.value = c.type === "range" && !value ? c.defaultValue : value
@@ -372,7 +379,7 @@ export function studio(form: HTMLFormElement, update: () => void) {
     el("profile-head").hidden = !on
   }
   adaptive.oninput = () => {
-    if (adaptive.checked) theme.value = "orbita"
+    if (adaptive.checked) theme.value = "carbon"
   }
   const lookup = field("find-release")
   const published = el("published")
@@ -431,6 +438,8 @@ export function studio(form: HTMLFormElement, update: () => void) {
   if (location.hash === "#versiones") button("releases").click()
   function sync() {
     const chosen = current()
+    sampleTheme.disabled = !adaptive.checked && theme.value === chosen.dataset.theme
+    sampleTheme.textContent = sampleTheme.disabled ? "Tema de la muestra aplicado" : "Usar tema de la muestra"
     const family = chosen.parentElement?.dataset.group ?? "clasicos"
     input("blocks").disabled = chosen.value !== "libre"
     const annual = family === "anuales" || family === "escenas" || family === "autor"

@@ -55,7 +55,7 @@ export function yearbook(s: Stats, o: Options, background: string, gradient: str
     .map(([name, value], i) => {
       const x = 32 + (vertical ? i % 2 : i) * (vertical ? 243 : 212),
         y = vertical ? 618 + Math.floor(i / 2) * 93 : 370
-      return label(name, x, y, 190, 13) + bold(value, x, y + 34, 189, 25)
+      return label(name, x, y, 190, 13) + bold(value, x, y + 35, 189, 29)
     })
     .join("")
   const cx = vertical ? 415 : 763,
@@ -72,9 +72,9 @@ export function yearbook(s: Stats, o: Options, background: string, gradient: str
   const sub = vertical ? 822 : 465
   const date = stamp || `${r.from} – ${r.to}`
   return `<svg xmlns="http://www.w3.org/2000/svg" width="${vertical ? 1080 : w}" height="${vertical ? 1920 : h}" viewBox="0 0 ${w} ${h}" role="img" aria-labelledby="tit det" lang="es"><title id="tit">${title}</title><desc id="det">${notes}</desc>${o.animate && o.type === "svg" ? `<style>${yearMotion}</style>` : ""}${gradient}
-<rect width="${w}" height="${h}" rx="${vertical ? 0 : 22}" fill="${background}"/><g font-family="DejaVu Sans, Arial, sans-serif">${rosette}
+<rect width="${w}" height="${h}" rx="${vertical ? 0 : 22}" fill="${background}"/><g font-family="DejaVu Sans, Arial, sans-serif"><path d="M16 ${graph + 42}H${w - 16}V${sub - 36}H16Z" fill="${ink}" opacity=".055"/>${rosette}
 ${bold("MI AÑO EN GITHUB", 32, vertical ? 60 : 43, 242, 16, accent)}
-${bold(year, 29, vertical ? 164 : 118, 240, vertical ? 96 : 77)}
+<g font-family="DejaVu Serif,serif">${bold(year, 27, vertical ? 164 : 122, 240, vertical ? 101 : 87)}</g>
 ${bold(num(r.total), vertical ? 32 : 277, vertical ? 242 : 105, vertical ? 263 : 336, vertical ? 58 : 62, accent)}
 ${label(r.total === 1 ? "contribución" : "contribuciones", vertical ? 36 : 282, vertical ? 268 : 132, 215, 18)}
 ${label(`${yearBefore}  ·  ${num(r.previous)} ${r.previous === 1 ? "aporte" : "aportes"}`, 34, y + 10, 219, 15)}

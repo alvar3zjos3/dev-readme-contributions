@@ -23,8 +23,9 @@ function columns(metrics: Metric[], p: Palette, y: number) {
       const x = 247.5 + step * (i - (metrics.length - 1) / 2)
       return (
         (i ? `<path stroke="${p.stroke}" d="M${x - step / 2} ${y - 13}v42"/>` : "") +
-        center(m.label, x, y, m.title, 11.5, step - 19, 600) +
-        center(m.number, x, y + 29, m.ink, 24, step - 20, 700)
+        symbol(m.mark, x - step / 2 + 12, y + 1, m.hue, 18) +
+        text(m.label, x - step / 2 + 40, y - 1, m.title, 10, step - 48, 600) +
+        text(m.number, x - step / 2 + 39, y + 28, m.ink, 28, step - 49, 700)
       )
     })
     .join("")
@@ -60,10 +61,10 @@ function ledger(metrics: Metric[], p: Palette) {
       const y = 42 + (i + 0.5) * height
       return (
         (i ? `<path d="M201 ${y - height / 2}H473" stroke="${p.stroke}"/>` : "") +
-        symbol(m.mark, 201, y - 10, m.hue, 20) +
+        text(`0${i + 1}`, 201, y + 3, p.dates, 10, 20, 600) +
         text(m.label, 231, y - 3, m.title, 12, 148, 600) +
         text(m.detail, 231, y + 14, p.dates, 10.5, 148) +
-        `<g text-anchor="end">${text(m.number, 473, y + 8, m.ink, 24, 85, 700)}</g>`
+        `<g text-anchor="end">${text(m.number, 473, y + 8, m.ink, 30, 85, 700)}</g>`
       )
     })
     .join("")
@@ -76,7 +77,8 @@ function ticket(metrics: Metric[], { days, p, span, total }: Period) {
   const side = 393.5
   const bar = metrics.some((m) => m.i === 0)
   let svg =
-    `<path d="M28 43H302a8 8 0 0 0 16 0H467Q477 43 477 53V171Q477 181 467 181H318a8 8 0 0 0-16 0H28Q18 181 18 171V53Q18 43 28 43Z" fill="${p.fire}" fill-opacity=".06" stroke="${p.stroke}" stroke-width="1.5"/>
+    `<path d="M28 43H302a8 8 0 0 0 16 0H467Q477 43 477 53V171Q477 181 467 181H318a8 8 0 0 0-16 0H28Q18 181 18 171V53Q18 43 28 43Z" fill="${p.fire}" fill-opacity=".11" stroke="${p.stroke}" stroke-width="1.5"/>
+    <path d="M318 44H467Q476 44 476 53V171Q476 180 466 180H318Z" fill="${p.ring}" opacity=".11"/>
     <path d="M310 56V168" stroke="${p.dates}" opacity=".7" stroke-width="1.5" stroke-dasharray="3 5"/>
     <g class="sello">${symbol(main.mark, side - 14, 57, main.hue, 28)}</g>` +
     center(main.label, side, 102, main.title, 12, 138, 600) +
@@ -173,8 +175,14 @@ export function renderFeature(
   o: Options,
 ): { svg: string; summary?: string } {
   const p = o.palette
-  if (layout === "panel") return { svg: scoreboard(metrics, p) }
-  if (layout === "medallas") return { svg: awards(metrics, p) }
+  if (layout === "panel")
+    return {
+      svg: `<g font-family="DejaVu Sans Mono,monospace"><path d="M18 42H477M18 174H477" stroke="${p.stroke}" stroke-width="2" stroke-dasharray="2 4"/>${scoreboard(metrics, p)}</g>`,
+    }
+  if (layout === "medallas")
+    return {
+      svg: `<g font-family="DejaVu Serif,serif">${metrics.map((m, i) => `<path d="M${247.5 + 456 * ((i + 0.5) / metrics.length - 0.5) - 53} 38h106v77l-53 22-53-22Z" fill="${m.hue}" opacity=".09"/>`).join("")}${awards(metrics, p)}</g>`,
+    }
   const summary = `${data.span} · ${data.total}`
   if (layout === "billete") return { svg: ticket(metrics, data), summary: o.hidden[0] ? undefined : summary }
   // Al ocultar el total se oculta también cualquier serie derivada del calendario.
@@ -191,7 +199,7 @@ export function renderFeature(
     const rest = metrics.slice(1)
     const top =
       text(m.label, 22, 60, m.title, 12, 162, 600) +
-      text(m.number, 21, 94, m.ink, 32, 158, 700) +
+      text(m.number, 20, 97, m.ink, 39, 158, 700) +
       text(m.detail, 22, 113, p.dates, 11, 161) +
       graph.svg
     return {

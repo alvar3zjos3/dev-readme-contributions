@@ -1,5 +1,12 @@
 # Historial de cambios
 
+## v4.1.0 · Carbón, nueva interfaz del estudio
+
+- Estrena una portada con relieve isométrico, navegación compartida y un espacio de edición oscuro en negro, blanco y grises.
+- Cambia la composición de los 64 diseños y de la plantilla del constructor. El selector muestra miniaturas a color y permite aplicar el tema sugerido sin perder los ajustes personalizados.
+- Las tarjetas sin tema ahora usan Carbón. Se mantienen los temas explícitos, incluido `theme=orbita`. El modo automático alterna entre Carbón y Positivo.
+- Consulta las tres versiones de la API y el estado de la conexión opcional con GitHub desde la página de estado.
+
 ## v4.0.0 · Dev Readme Contributions Studio
 
 - El estudio reúne el constructor, la galería revisada, el selector de diseños, los proyectos compartibles y los paneles de hasta seis tarjetas en un solo SVG.

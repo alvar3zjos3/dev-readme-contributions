@@ -234,7 +234,7 @@ export function builder(form: HTMLFormElement, update: () => void) {
     el("alpha-label").textContent = opacity + " %"
     input("shadow").checked = shadow
     input("blend").checked = !!end
-    input("tone-end").value = end ? "#" + end : "#ffb5a3"
+    input("tone-end").value = end ? "#" + end : "#c9c9c9"
     el("blend-label").hidden = !end
     select("group-layer").value = String(group)
     btn("lower").disabled = !b || locked || selected === 0
@@ -271,7 +271,7 @@ export function builder(form: HTMLFormElement, update: () => void) {
     if (k === "icono") icon.value = label
     if (document.activeElement !== caption) caption.value = k === "icono" ? "" : label
     motion.value = movement
-    color.value = tone ? `#${tone}` : "#b6a3ff"
+    color.value = tone ? `#${tone}` : "#ffffff"
     ;[x + 1, y + 1, w, h].forEach((value, i) => {
       coords[i].value = String(value)
       coords[i].max = String([25 - w, 9 - h, 24 - x, 8 - y][i])

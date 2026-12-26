@@ -3,12 +3,12 @@
   "short_name": "Contribuciones",
   "description": "Tarjetas y paneles de actividad para tu README de GitHub.",
   "id": "/generador",
-  "start_url": "/generador#panel",
+  "start_url": "/generador",
   "scope": "/",
   "lang": "es",
   "display": "standalone",
-  "theme_color": "#0d1018",
-  "background_color": "#0d1018",
+  "theme_color": "#000000",
+  "background_color": "#000000",
   "icons": [
     {
       "src": "/icon-192.png",

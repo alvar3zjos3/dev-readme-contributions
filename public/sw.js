@@ -26,6 +26,7 @@ const shell = [
   "/src/fields.js",
   "/app.css",
   "/icon.svg",
+  "/muestras.png",
   "/icon-192.png",
   "/icon-512.png",
   "/manifest.webmanifest",

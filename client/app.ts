@@ -29,6 +29,7 @@ const empty = el("empty")
 const theme = form.elements.namedItem("theme") as HTMLSelectElement
 const excluded = form.elements.namedItem("exclude_days") as HTMLInputElement
 const original = new URLSearchParams(location.search)
+// Los enlaces guardados sin tema conservan el aspecto histórico de la API.
 const adaptive = el<HTMLInputElement>("adaptive")
 if (original.get("theme") === "auto") adaptive.checked = true
 if (original.has("from") && !original.has("period")) original.set("period", "custom")
@@ -193,8 +194,8 @@ function validateFields() {
     input.setAttribute("aria-invalid", String(bad))
     hint.textContent = bad
       ? background
-        ? "Usa #A78BFA o un degradado como 45,15142A,4A3180."
-        : "Usa un color como #A78BFA. Puedes cambiar el texto en «Textos de la tarjeta»."
+        ? "Usa #ffffff o un degradado como 45,171717,424242."
+        : "Usa un color como #ffffff. Puedes cambiar el texto en «Textos de la tarjeta»."
       : ""
     if (context && color) {
       context.fillStyle = color.split(",")[1] ?? color
@@ -277,11 +278,11 @@ function schedule(delay = 0) {
       !(key === "tilt" && v === "30") &&
       !(key === "mode" && v === "daily") &&
       !(key === "layout" && v === "panorama") &&
-      !(key === "theme" && v === "orbita")
+      !(key === "theme" && v === "carbon")
     )
       q.set(key, v === "on" && form.querySelector(`input[type="checkbox"][name="${key}"]`) ? "true" : v)
   }
-  if (adaptive.checked) q.set("theme", el("stage").classList.contains("night") ? "orbita" : "nube")
+  if (adaptive.checked) q.set("theme", el("stage").classList.contains("night") ? "carbon" : "positivo")
   const next = q.get("user") ?? ""
   if (next !== user) {
     resetAnalysis()

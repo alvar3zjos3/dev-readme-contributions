@@ -7,9 +7,9 @@
 Muestra tus contribuciones, tu racha actual y tu mejor marca en el README de tu perfil.
 
 [![Pruebas](https://github.com/alvar3zjos3/dev-readme-contributions/actions/workflows/ci.yml/badge.svg)](https://github.com/alvar3zjos3/dev-readme-contributions/actions/workflows/ci.yml)
-[![Última publicación](https://img.shields.io/github/v/release/alvar3zjos3/dev-readme-contributions?label=publicada&color=6848ef)](https://github.com/alvar3zjos3/dev-readme-contributions/releases/latest)
-[![Versión del proyecto](https://img.shields.io/badge/versi%C3%B3n-v4.0.0-956cff)](CHANGELOG.md)
-[![Licencia MIT en español](https://img.shields.io/badge/licencia-MIT-6848ef)](LICENCIA.md)
+[![Última publicación](https://img.shields.io/github/v/release/alvar3zjos3/dev-readme-contributions?label=publicada&color=303030)](https://github.com/alvar3zjos3/dev-readme-contributions/releases/latest)
+[![Versión del proyecto](https://img.shields.io/badge/versi%C3%B3n-v4.1.0-424242)](CHANGELOG.md)
+[![Licencia MIT en español](https://img.shields.io/badge/licencia-MIT-303030)](LICENCIA.md)
 
 ![Tarjeta de actividad de alvar3zjos3](docs/tarjeta.svg)
 
@@ -27,7 +27,7 @@ Muestra tus contribuciones, tu racha actual y tu mejor marca en el README de tu 
 
 ## Usar la tarjeta
 
-Abre el [generador](https://dev-readme-contributions.vercel.app/generador), escribe tu usuario sin arroba y elige uno de los **64 diseños** o crea el tuyo con el constructor. En **Ver todos** puedes buscar entre **529 temas**. Elige entre 76 opciones de idioma para los títulos de las métricas. El español se aplica de forma predeterminada. Prueba la tarjeta sobre fondo claro u oscuro y copia el código para tu README.
+Abre el [generador](https://dev-readme-contributions.vercel.app/generador), escribe tu usuario sin arroba y elige uno de los **64 diseños** o crea el tuyo con el constructor. Cada miniatura muestra una combinación de diseño y tema. Cambiar de diseño conserva tus colores. Pulsa **Usar tema de la muestra** para aplicar la paleta sugerida. Los colores personalizados prevalecen sobre el tema. En **Ver todos** puedes buscar entre **534 temas**. Elige entre 76 opciones de idioma para los títulos de las métricas. El español se aplica de forma predeterminada. Prueba la tarjeta sobre fondo claro u oscuro y copia el código para tu README.
 
 Si prefieres editar el enlace, cambia `alvar3zjos3` por tu usuario. Si alojas tu propia instancia, el generador usa el dominio que tienes abierto.
 
@@ -69,120 +69,120 @@ El [resumen anual](https://dev-readme-contributions.vercel.app/generador?user=al
 
 #### De autor
 
-| Diseño                                                                                                                                           | Diseño                                                                                                                                   |
-| ------------------------------------------------------------------------------------------------------------------------------------------------ | ---------------------------------------------------------------------------------------------------------------------------------------- |
-| [![Atlas](docs/atlas.svg)](https://dev-readme-contributions.vercel.app/generador?user=alvar3zjos3&layout=atlas&theme=cobalto)                    | [![Neón](docs/neon.svg)](https://dev-readme-contributions.vercel.app/generador?user=alvar3zjos3&layout=neon&theme=pulso)                 |
-| [![Vinilo](docs/vinilo.svg)](https://dev-readme-contributions.vercel.app/generador?user=alvar3zjos3&layout=vinilo&theme=tinta)                   | [![Pasaporte](docs/pasaporte.svg)](https://dev-readme-contributions.vercel.app/generador?user=alvar3zjos3&layout=pasaporte&theme=papel)  |
-| [![Polaroid](docs/polaroid.svg)](https://dev-readme-contributions.vercel.app/generador?user=alvar3zjos3&layout=polaroid&theme=rosa)              | [![Tinta](docs/tinta.svg)](https://dev-readme-contributions.vercel.app/generador?user=alvar3zjos3&layout=tinta&theme=papel)              |
-| [![Nave](docs/nave.svg)](https://dev-readme-contributions.vercel.app/generador?user=alvar3zjos3&layout=nave&theme=zafiro-carbon)                 | [![Bonsái](docs/bonsai.svg)](https://dev-readme-contributions.vercel.app/generador?user=alvar3zjos3&layout=bonsai&theme=ocaso)           |
-| [![Fútbol](docs/futbol.svg)](https://dev-readme-contributions.vercel.app/generador?user=alvar3zjos3&layout=futbol&theme=cobalto)                 | [![Arcade](docs/arcade.svg)](https://dev-readme-contributions.vercel.app/generador?user=alvar3zjos3&layout=arcade&theme=violeta-grafito) |
-| [![Reloj de arena](docs/reloj-arena.svg)](https://dev-readme-contributions.vercel.app/generador?user=alvar3zjos3&layout=reloj-arena&theme=cobre) | [![Cristal](docs/cristal.svg)](https://dev-readme-contributions.vercel.app/generador?user=alvar3zjos3&layout=cristal&theme=iris-prisma)  |
-| [![Periódico](docs/periodico.svg)](https://dev-readme-contributions.vercel.app/generador?user=alvar3zjos3&layout=periodico&theme=papel)          | [![Mariposa](docs/mariposa.svg)](https://dev-readme-contributions.vercel.app/generador?user=alvar3zjos3&layout=mariposa&theme=lirio)     |
-| [![Expedición](docs/expedicion.svg)](https://dev-readme-contributions.vercel.app/generador?user=alvar3zjos3&layout=expedicion&theme=cobre)       | [![Museo](docs/museo.svg)](https://dev-readme-contributions.vercel.app/generador?user=alvar3zjos3&layout=museo&theme=tinta)              |
+| Diseño                                                                                                                                           | Diseño                                                                                                                                         |
+| ------------------------------------------------------------------------------------------------------------------------------------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------- |
+| [![Atlas](docs/atlas.svg)](https://dev-readme-contributions.vercel.app/generador?user=alvar3zjos3&layout=atlas&theme=marea-carbon)               | [![Neón](docs/neon.svg)](https://dev-readme-contributions.vercel.app/generador?user=alvar3zjos3&layout=neon&theme=pulso)                       |
+| [![Vinilo](docs/vinilo.svg)](https://dev-readme-contributions.vercel.app/generador?user=alvar3zjos3&layout=vinilo&theme=granate-eclipse)         | [![Pasaporte](docs/pasaporte.svg)](https://dev-readme-contributions.vercel.app/generador?user=alvar3zjos3&layout=pasaporte&theme=papel)        |
+| [![Polaroid](docs/polaroid.svg)](https://dev-readme-contributions.vercel.app/generador?user=alvar3zjos3&layout=polaroid&theme=duna-marfil)       | [![Tinta](docs/tinta.svg)](https://dev-readme-contributions.vercel.app/generador?user=alvar3zjos3&layout=tinta&theme=positivo)                 |
+| [![Nave](docs/nave.svg)](https://dev-readme-contributions.vercel.app/generador?user=alvar3zjos3&layout=nave&theme=verano)                        | [![Bonsái](docs/bonsai.svg)](https://dev-readme-contributions.vercel.app/generador?user=alvar3zjos3&layout=bonsai&theme=otono)                 |
+| [![Fútbol](docs/futbol.svg)](https://dev-readme-contributions.vercel.app/generador?user=alvar3zjos3&layout=futbol&theme=marea-tormenta)          | [![Arcade](docs/arcade.svg)](https://dev-readme-contributions.vercel.app/generador?user=alvar3zjos3&layout=arcade&theme=azafran-carbon)        |
+| [![Reloj de arena](docs/reloj-arena.svg)](https://dev-readme-contributions.vercel.app/generador?user=alvar3zjos3&layout=reloj-arena&theme=cobre) | [![Cristal](docs/cristal.svg)](https://dev-readme-contributions.vercel.app/generador?user=alvar3zjos3&layout=cristal&theme=glaciar-tormenta)   |
+| [![Periódico](docs/periodico.svg)](https://dev-readme-contributions.vercel.app/generador?user=alvar3zjos3&layout=periodico&theme=positivo)       | [![Mariposa](docs/mariposa.svg)](https://dev-readme-contributions.vercel.app/generador?user=alvar3zjos3&layout=mariposa&theme=algodon-eclipse) |
+| [![Expedición](docs/expedicion.svg)](https://dev-readme-contributions.vercel.app/generador?user=alvar3zjos3&layout=expedicion&theme=duna-noche)  | [![Museo](docs/museo.svg)](https://dev-readme-contributions.vercel.app/generador?user=alvar3zjos3&layout=museo&theme=miel-carbon)              |
 
 #### Calendario y actividad anual
 
 Estos 16 diseños y el constructor libre muestran los últimos 365 días de `@alvar3zjos3`. El total puede diferir del de Panorama, que incluye todo el historial. Abre un diseño para ver tus cifras y elige un año natural si quieres comparar enero con diciembre.
 
-| [Calendario](https://dev-readme-contributions.vercel.app/generador?user=alvar3zjos3&layout=calendario&theme=orbita) | [Ciudad 3D](https://dev-readme-contributions.vercel.app/generador?user=alvar3zjos3&layout=ciudad&theme=iris-prisma) |
-| ------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------- |
-| ![Un cuadro por día, de lunes a domingo. La intensidad indica cuántas contribuciones hubo.](docs/calendario.svg)    | ![Una torre por día. La altura crece con la actividad de cada fecha.](docs/ciudad.svg)                              |
+| [Calendario](https://dev-readme-contributions.vercel.app/generador?user=alvar3zjos3&layout=calendario&theme=carbon) | [Ciudad 3D](https://dev-readme-contributions.vercel.app/generador?user=alvar3zjos3&layout=ciudad&theme=carbon) |
+| ------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------- |
+| ![Un cuadro por día, de lunes a domingo. La intensidad indica cuántas contribuciones hubo.](docs/calendario.svg)    | ![Una torre por día. La altura crece con la actividad de cada fecha.](docs/ciudad.svg)                         |
 
-| [Torres 3D](https://dev-readme-contributions.vercel.app/generador?user=alvar3zjos3&layout=torres&theme=cobalto)   | [Objetivos](https://dev-readme-contributions.vercel.app/generador?user=alvar3zjos3&layout=objetivos&theme=cobre) |
-| ----------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------- |
-| ![Totales por mes en columnas tridimensionales. El primer y el último mes pueden ser parciales.](docs/torres.svg) | ![Progreso hacia la meta de contribuciones del periodo.](docs/objetivos.svg)                                     |
+| [Torres 3D](https://dev-readme-contributions.vercel.app/generador?user=alvar3zjos3&layout=torres&theme=cobre)     | [Objetivos](https://dev-readme-contributions.vercel.app/generador?user=alvar3zjos3&layout=objetivos&theme=miel-eclipse) |
+| ----------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------- |
+| ![Totales por mes en columnas tridimensionales. El primer y el último mes pueden ser parciales.](docs/torres.svg) | ![Progreso hacia la meta de contribuciones del periodo.](docs/objetivos.svg)                                            |
 
-| [Evolución](https://dev-readme-contributions.vercel.app/generador?user=alvar3zjos3&layout=evolucion&theme=lirio)   | [Logros](https://dev-readme-contributions.vercel.app/generador?user=alvar3zjos3&layout=logros&theme=pulso) |
-| ------------------------------------------------------------------------------------------------------------------ | ---------------------------------------------------------------------------------------------------------- |
-| ![La línea muestra los totales mensuales del periodo y las barras los del anterior, en orden.](docs/evolucion.svg) | ![Se iluminan los hitos alcanzados. Los días activos no tienen que ser consecutivos.](docs/logros.svg)     |
+| [Evolución](https://dev-readme-contributions.vercel.app/generador?user=alvar3zjos3&layout=evolucion&theme=marea-carbon) | [Logros](https://dev-readme-contributions.vercel.app/generador?user=alvar3zjos3&layout=logros&theme=otono) |
+| ----------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------- |
+| ![La línea muestra los totales mensuales del periodo y las barras los del anterior, en orden.](docs/evolucion.svg)      | ![Se iluminan los hitos alcanzados. Los días activos no tienen que ser consecutivos.](docs/logros.svg)     |
 
-| [Galaxia](https://dev-readme-contributions.vercel.app/generador?user=alvar3zjos3&layout=galaxia&theme=violeta-grafito) | [Ondas](https://dev-readme-contributions.vercel.app/generador?user=alvar3zjos3&layout=ondas&theme=rosa)       |
-| ---------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------- |
-| ![Cada estrella representa un día activo. Las más altas tienen más aportes.](docs/galaxia.svg)                         | ![Amplitud proporcional al total de cada intervalo, en hasta 56 grupos de días consecutivos.](docs/ondas.svg) |
+| [Galaxia](https://dev-readme-contributions.vercel.app/generador?user=alvar3zjos3&layout=galaxia&theme=tinta) | [Ondas](https://dev-readme-contributions.vercel.app/generador?user=alvar3zjos3&layout=ondas&theme=coral-carbon) |
+| ------------------------------------------------------------------------------------------------------------ | --------------------------------------------------------------------------------------------------------------- |
+| ![Cada estrella representa un día activo. Las más altas tienen más aportes.](docs/galaxia.svg)               | ![Amplitud proporcional al total de cada intervalo, en hasta 56 grupos de días consecutivos.](docs/ondas.svg)   |
 
-| [Reloj](https://dev-readme-contributions.vercel.app/generador?user=alvar3zjos3&layout=reloj&theme=tinta)     | [Resumen](https://dev-readme-contributions.vercel.app/generador?user=alvar3zjos3&layout=resumen&theme=nube)  |
+| [Reloj](https://dev-readme-contributions.vercel.app/generador?user=alvar3zjos3&layout=reloj&theme=plata)     | [Resumen](https://dev-readme-contributions.vercel.app/generador?user=alvar3zjos3&layout=resumen&theme=acero) |
 | ------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------ |
 | ![Totales por día de la semana. El lunes está arriba y los días avanzan en sentido horario.](docs/reloj.svg) | ![Días activos, constancia, promedio, máximo diario, periodo anterior y estimación anual.](docs/resumen.svg) |
 
-| [Bosque](https://dev-readme-contributions.vercel.app/generador?user=alvar3zjos3&layout=bosque&theme=marea-carbon) | [Historial](https://dev-readme-contributions.vercel.app/generador?user=alvar3zjos3&layout=historial&theme=ocaso) |
-| ----------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------- |
-| ![Un árbol por mes y una hoja por cada día con actividad.](docs/bosque.svg)                                       | ![Máximo de días activos consecutivos dentro de cada mes, sin contar descansos.](docs/historial.svg)             |
+| [Bosque](https://dev-readme-contributions.vercel.app/generador?user=alvar3zjos3&layout=bosque&theme=glaciar-noche) | [Historial](https://dev-readme-contributions.vercel.app/generador?user=alvar3zjos3&layout=historial&theme=papel) |
+| ------------------------------------------------------------------------------------------------------------------ | ---------------------------------------------------------------------------------------------------------------- |
+| ![Un árbol por mes y una hoja por cada día con actividad.](docs/bosque.svg)                                        | ![Máximo de días activos consecutivos dentro de cada mes, sin contar descansos.](docs/historial.svg)             |
 
-| [Circular](https://dev-readme-contributions.vercel.app/generador?user=alvar3zjos3&layout=circular&theme=violeta-grafito) | [Sistema solar](https://dev-readme-contributions.vercel.app/generador?user=alvar3zjos3&layout=solar&theme=ocaso) |
-| ------------------------------------------------------------------------------------------------------------------------ | ---------------------------------------------------------------------------------------------------------------- |
-| ![Días agrupados por mes en un círculo](docs/circular.svg)                                                               | ![Un planeta por mes](docs/solar.svg)                                                                            |
+| [Circular](https://dev-readme-contributions.vercel.app/generador?user=alvar3zjos3&layout=circular&theme=pizarra-noche) | [Sistema solar](https://dev-readme-contributions.vercel.app/generador?user=alvar3zjos3&layout=solar&theme=azafran-carbon) |
+| ---------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------- |
+| ![Días agrupados por mes en un círculo](docs/circular.svg)                                                             | ![Un planeta por mes](docs/solar.svg)                                                                                     |
 
-| [Montañas](https://dev-readme-contributions.vercel.app/generador?user=alvar3zjos3&layout=montanas&theme=cobalto) | [Píxeles](https://dev-readme-contributions.vercel.app/generador?user=alvar3zjos3&layout=pixeles&theme=papel) |
-| ---------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------ |
-| ![Semanas de este periodo y el anterior](docs/montanas.svg)                                                      | ![Un mosaico por mes](docs/pixeles.svg)                                                                      |
+| [Montañas](https://dev-readme-contributions.vercel.app/generador?user=alvar3zjos3&layout=montanas&theme=cobalto) | [Píxeles](https://dev-readme-contributions.vercel.app/generador?user=alvar3zjos3&layout=pixeles&theme=granate-sombra) |
+| ---------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------- |
+| ![Semanas de este periodo y el anterior](docs/montanas.svg)                                                      | ![Un mosaico por mes](docs/pixeles.svg)                                                                               |
 
 #### Escenas
 
 Cada escena adapta la firma y las métricas a la ilustración. Los intervalos se leen en orden cronológico. Las escenas usan los últimos 365 días de forma predeterminada. [Cómo leer las ilustraciones](docs/estudio.md#escenas).
 
-| [Universo](https://dev-readme-contributions.vercel.app/generador?user=alvar3zjos3&layout=universo&theme=violeta-grafito) | [ADN](https://dev-readme-contributions.vercel.app/generador?user=alvar3zjos3&layout=adn&theme=cobalto) |
-| ------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------ |
-| ![Cada día ocupa un lugar en los brazos de una galaxia. Los puntos crecen con los aportes.](docs/universo.svg)           | ![Doble hélice con una conexión por intervalo y más intensidad en los tramos activos.](docs/adn.svg)   |
+| [Universo](https://dev-readme-contributions.vercel.app/generador?user=alvar3zjos3&layout=universo&theme=iris-tormenta) | [ADN](https://dev-readme-contributions.vercel.app/generador?user=alvar3zjos3&layout=adn&theme=arrecife-carbon) |
+| ---------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------- |
+| ![Cada día ocupa un lugar en los brazos de una galaxia. Los puntos crecen con los aportes.](docs/universo.svg)         | ![Doble hélice con una conexión por intervalo y más intensidad en los tramos activos.](docs/adn.svg)           |
 
-| [Océano](https://dev-readme-contributions.vercel.app/generador?user=alvar3zjos3&layout=oceano&theme=zafiro-carbon) | [Arquitectura](https://dev-readme-contributions.vercel.app/generador?user=alvar3zjos3&layout=arquitectura&theme=tinta) |
-| ------------------------------------------------------------------------------------------------------------------ | ---------------------------------------------------------------------------------------------------------------------- |
-| ![Tres olas siguen los aportes de los tramos recientes.](docs/oceano.svg)                                          | ![Cada torre representa un tramo. Su altura refleja la actividad.](docs/arquitectura.svg)                              |
+| [Océano](https://dev-readme-contributions.vercel.app/generador?user=alvar3zjos3&layout=oceano&theme=verano) | [Arquitectura](https://dev-readme-contributions.vercel.app/generador?user=alvar3zjos3&layout=arquitectura&theme=titanio-carbon) |
+| ----------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------- |
+| ![Tres olas siguen los aportes de los tramos recientes.](docs/oceano.svg)                                   | ![Cada torre representa un tramo. Su altura refleja la actividad.](docs/arquitectura.svg)                                       |
 
-| [Circuito](https://dev-readme-contributions.vercel.app/generador?user=alvar3zjos3&layout=circuito&theme=marea-carbon) | [Vitral](https://dev-readme-contributions.vercel.app/generador?user=alvar3zjos3&layout=vitral&theme=ocaso) |
-| --------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------- |
-| ![La actividad ilumina las pistas hacia el procesador.](docs/circuito.svg)                                            | ![Facetas coloreadas según el volumen de cada tramo.](docs/vitral.svg)                                     |
+| [Circuito](https://dev-readme-contributions.vercel.app/generador?user=alvar3zjos3&layout=circuito&theme=glaciar-eclipse) | [Vitral](https://dev-readme-contributions.vercel.app/generador?user=alvar3zjos3&layout=vitral&theme=coral-sombra) |
+| ------------------------------------------------------------------------------------------------------------------------ | ----------------------------------------------------------------------------------------------------------------- |
+| ![La actividad ilumina las pistas hacia el procesador.](docs/circuito.svg)                                               | ![Facetas coloreadas según el volumen de cada tramo.](docs/vitral.svg)                                            |
 
-| [Aurora](https://dev-readme-contributions.vercel.app/generador?user=alvar3zjos3&layout=aurora&theme=iris-prisma) | [Metro](https://dev-readme-contributions.vercel.app/generador?user=alvar3zjos3&layout=metro&theme=papel) |
-| ---------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------- |
-| ![Cortinas de luz que siguen la evolución de las contribuciones.](docs/aurora.svg)                               | ![Una estación por mes. Las estaciones con mayor actividad son más grandes.](docs/metro.svg)             |
+| [Aurora](https://dev-readme-contributions.vercel.app/generador?user=alvar3zjos3&layout=aurora&theme=cristal-aurora) | [Metro](https://dev-readme-contributions.vercel.app/generador?user=alvar3zjos3&layout=metro&theme=papel) |
+| ------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------- |
+| ![Cortinas de luz que siguen la evolución de las contribuciones.](docs/aurora.svg)                                  | ![Una estación por mes. Las estaciones con mayor actividad son más grandes.](docs/metro.svg)             |
 
-| [Espiral](https://dev-readme-contributions.vercel.app/generador?user=alvar3zjos3&layout=espiral&theme=lirio) | [Isla](https://dev-readme-contributions.vercel.app/generador?user=alvar3zjos3&layout=isla&theme=nube) |
-| ------------------------------------------------------------------------------------------------------------ | ----------------------------------------------------------------------------------------------------- |
-| ![Desde el centro hacia fuera, cada punto representa un día.](docs/espiral.svg)                              | ![El relieve de la isla muestra la actividad por intervalos.](docs/isla.svg)                          |
+| [Espiral](https://dev-readme-contributions.vercel.app/generador?user=alvar3zjos3&layout=espiral&theme=cometa-carbon) | [Isla](https://dev-readme-contributions.vercel.app/generador?user=alvar3zjos3&layout=isla&theme=marea-noche) |
+| -------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------ |
+| ![Desde el centro hacia fuera, cada punto representa un día.](docs/espiral.svg)                                      | ![El relieve de la isla muestra la actividad por intervalos.](docs/isla.svg)                                 |
 
-| [Constelaciones](https://dev-readme-contributions.vercel.app/generador?user=alvar3zjos3&layout=constelaciones&theme=orbita) | [Ecualizador](https://dev-readme-contributions.vercel.app/generador?user=alvar3zjos3&layout=ecualizador&theme=pulso) |
-| --------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------- |
-| ![Las estrellas de los días consecutivos con actividad se unen por trazos.](docs/constelaciones.svg)                        | ![Cada barra muestra la intensidad relativa de un intervalo.](docs/ecualizador.svg)                                  |
+| [Constelaciones](https://dev-readme-contributions.vercel.app/generador?user=alvar3zjos3&layout=constelaciones&theme=tinta) | [Ecualizador](https://dev-readme-contributions.vercel.app/generador?user=alvar3zjos3&layout=ecualizador&theme=lava-carbon) |
+| -------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------- |
+| ![Las estrellas de los días consecutivos con actividad se unen por trazos.](docs/constelaciones.svg)                       | ![Cada barra muestra la intensidad relativa de un intervalo.](docs/ecualizador.svg)                                        |
 
 | [Cascada](https://dev-readme-contributions.vercel.app/generador?user=alvar3zjos3&layout=cascada&theme=cobalto) | [Prisma](https://dev-readme-contributions.vercel.app/generador?user=alvar3zjos3&layout=prisma&theme=rosa) |
 | -------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------- |
 | ![Los caudales verticales crecen según los aportes por tramo.](docs/cascada.svg)                               | ![Los prismas muestran los totales de cada mes.](docs/prisma.svg)                                         |
 
-| [Velocímetro](https://dev-readme-contributions.vercel.app/generador?user=alvar3zjos3&layout=velocimetro&theme=cobre) | [Pixel City](https://dev-readme-contributions.vercel.app/generador?user=alvar3zjos3&layout=pixel-city&theme=violeta-grafito) |
-| -------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------- |
-| ![La aguja indica el porcentaje alcanzado de tu objetivo.](docs/velocimetro.svg)                                     | ![Cada edificio de píxeles resume un tramo de actividad.](docs/pixel-city.svg)                                               |
+| [Velocímetro](https://dev-readme-contributions.vercel.app/generador?user=alvar3zjos3&layout=velocimetro&theme=mandarina-carbon) | [Pixel City](https://dev-readme-contributions.vercel.app/generador?user=alvar3zjos3&layout=pixel-city&theme=azafran-tormenta) |
+| ------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------- |
+| ![La aguja indica el porcentaje alcanzado de tu objetivo.](docs/velocimetro.svg)                                                | ![Cada edificio de píxeles resume un tramo de actividad.](docs/pixel-city.svg)                                                |
 
 #### Diseños clásicos y creativos
 
-**Panorama** con el tema **Órbita** es la vista inicial. La curva muestra los últimos 28 días. Cada punto indica que hubo contribuciones ese día. Puedes [abrir Panorama](https://dev-readme-contributions.vercel.app/generador?user=alvar3zjos3) o elegir otro diseño.
+**Panorama** con el tema **Carbón** es la vista inicial del editor. Las tarjetas sin tema usan **Carbón**. Para conservar la paleta anterior, añade `&theme=orbita`. La curva muestra los últimos 28 días. Cada punto indica que hubo contribuciones ese día. Puedes [abrir Panorama](https://dev-readme-contributions.vercel.app/generador?user=alvar3zjos3&theme=carbon) o elegir otro diseño.
 
-| [Mosaico · Nube](https://dev-readme-contributions.vercel.app/generador?user=alvar3zjos3&layout=mosaico&theme=nube) | [Lista · Ocaso](https://dev-readme-contributions.vercel.app/generador?user=alvar3zjos3&layout=lista&theme=ocaso) |
-| ------------------------------------------------------------------------------------------------------------------ | ---------------------------------------------------------------------------------------------------------------- |
-| ![Los últimos 28 días en una cuadrícula](docs/mosaico.svg)                                                         | ![Las métricas junto a sus fechas](docs/lista.svg)                                                               |
+| [Mosaico · Glaciar Carbón](https://dev-readme-contributions.vercel.app/generador?user=alvar3zjos3&layout=mosaico&theme=glaciar-carbon) | [Lista · Positivo](https://dev-readme-contributions.vercel.app/generador?user=alvar3zjos3&layout=lista&theme=positivo) |
+| -------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------- |
+| ![Los últimos 28 días en una cuadrícula](docs/mosaico.svg)                                                                             | ![Las métricas junto a sus fechas](docs/lista.svg)                                                                     |
 
-[**Compacta · Violeta Grafito**](https://dev-readme-contributions.vercel.app/generador?user=alvar3zjos3&layout=compacta&theme=violeta-grafito) reúne las cifras en 112 píxeles de alto.
+[**Compacta · Acero**](https://dev-readme-contributions.vercel.app/generador?user=alvar3zjos3&layout=compacta&theme=acero) reúne las cifras en 112 píxeles de alto.
 
 ![Vista compacta de las contribuciones](docs/compacta.svg)
 
-| [Anillo · Lirio](https://dev-readme-contributions.vercel.app/generador?user=alvar3zjos3&layout=anillo&theme=lirio)         | [Horizonte · Cobalto](https://dev-readme-contributions.vercel.app/generador?user=alvar3zjos3&layout=horizonte&theme=cobalto) |
-| -------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------- |
-| ![La racha actual respecto a la mejor marca](docs/anillo.svg)                                                              | ![Las contribuciones diarias en barras](docs/horizonte.svg)                                                                  |
-| [**Terminal · Tinta**](https://dev-readme-contributions.vercel.app/generador?user=alvar3zjos3&layout=terminal&theme=tinta) | [**Relieve · Órbita**](https://dev-readme-contributions.vercel.app/generador?user=alvar3zjos3&layout=relieve)                |
-| ![Métricas con aspecto de consola](docs/terminal.svg)                                                                      | ![Cuatro filas de siete bloques de actividad](docs/relieve.svg)                                                              |
+| [Anillo · Lava Carbón](https://dev-readme-contributions.vercel.app/generador?user=alvar3zjos3&layout=anillo&theme=lava-carbon)   | [Horizonte · Cobalto](https://dev-readme-contributions.vercel.app/generador?user=alvar3zjos3&layout=horizonte&theme=cobalto) |
+| -------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------- |
+| ![La racha actual respecto a la mejor marca](docs/anillo.svg)                                                                    | ![Las contribuciones diarias en barras](docs/horizonte.svg)                                                                  |
+| [**Terminal · Negativo**](https://dev-readme-contributions.vercel.app/generador?user=alvar3zjos3&layout=terminal&theme=negativo) | [**Relieve · Carbón**](https://dev-readme-contributions.vercel.app/generador?user=alvar3zjos3&layout=relieve)                |
+| ![Métricas con aspecto de consola](docs/terminal.svg)                                                                            | ![Cuatro filas de siete bloques de actividad](docs/relieve.svg)                                                              |
 
 **¿Qué quieres destacar?** Con Radar puedes ver qué días de la semana concentran más contribuciones. Fases muestra la constancia y Balance permite comparar los últimos 14 días con los 14 anteriores. [Aprende a leer cada gráfico](docs/faq.md#cómo-leo-el-gráfico).
 
-| [**Radar · Cobalto**](https://dev-readme-contributions.vercel.app/generador?user=alvar3zjos3&layout=radar&theme=cobalto)   | [**Fases · Órbita**](https://dev-readme-contributions.vercel.app/generador?user=alvar3zjos3&layout=fases)                                    |
-| -------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------- |
-| ![Contribuciones agrupadas de lunes a domingo](docs/radar.svg)                                                             | ![Cuatro lunas con los días activos de cada semana](docs/fases.svg)                                                                          |
-| [**Ruta · Nube**](https://dev-readme-contributions.vercel.app/generador?user=alvar3zjos3&layout=ruta&theme=nube)           | [**Ascenso · Ocaso**](https://dev-readme-contributions.vercel.app/generador?user=alvar3zjos3&layout=ascenso&theme=ocaso)                     |
-| ![Recorrido de 28 días hasta el círculo de hoy](docs/ruta.svg)                                                             | ![Contribuciones acumuladas en escalones](docs/ascenso.svg)                                                                                  |
-| [**Billete · Cobre**](https://dev-readme-contributions.vercel.app/generador?user=alvar3zjos3&layout=billete&theme=cobre)   | [**Panel · Tinta**](https://dev-readme-contributions.vercel.app/generador?user=alvar3zjos3&layout=panel&theme=tinta)                         |
-| ![Entrada con una barra por día y la racha destacada](docs/billete.svg)                                                    | ![Marcador de cifras con pestañas mecánicas](docs/panel.svg)                                                                                 |
-| [**Medallas · Lirio**](https://dev-readme-contributions.vercel.app/generador?user=alvar3zjos3&layout=medallas&theme=lirio) | [**Balance · Violeta Grafito**](https://dev-readme-contributions.vercel.app/generador?user=alvar3zjos3&layout=balance&theme=violeta-grafito) |
-| ![Insignias para las contribuciones y las dos rachas](docs/medallas.svg)                                                   | ![Comparación de dos periodos de 14 días](docs/balance.svg)                                                                                  |
+| [**Radar · Verano**](https://dev-readme-contributions.vercel.app/generador?user=alvar3zjos3&layout=radar&theme=verano)                 | [**Fases · Carbón**](https://dev-readme-contributions.vercel.app/generador?user=alvar3zjos3&layout=fases)                                  |
+| -------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------ |
+| ![Contribuciones agrupadas de lunes a domingo](docs/radar.svg)                                                                         | ![Cuatro lunas con los días activos de cada semana](docs/fases.svg)                                                                        |
+| [**Ruta · Marea Carbón**](https://dev-readme-contributions.vercel.app/generador?user=alvar3zjos3&layout=ruta&theme=marea-carbon)       | [**Ascenso · Otoño**](https://dev-readme-contributions.vercel.app/generador?user=alvar3zjos3&layout=ascenso&theme=otono)                   |
+| ![Recorrido de 28 días hasta el círculo de hoy](docs/ruta.svg)                                                                         | ![Contribuciones acumuladas en escalones](docs/ascenso.svg)                                                                                |
+| [**Billete · Papel**](https://dev-readme-contributions.vercel.app/generador?user=alvar3zjos3&layout=billete&theme=papel)               | [**Panel · Plata**](https://dev-readme-contributions.vercel.app/generador?user=alvar3zjos3&layout=panel&theme=plata)                       |
+| ![Entrada con una barra por día y la racha destacada](docs/billete.svg)                                                                | ![Marcador de cifras con pestañas mecánicas](docs/panel.svg)                                                                               |
+| [**Medallas · Miel Carbón**](https://dev-readme-contributions.vercel.app/generador?user=alvar3zjos3&layout=medallas&theme=miel-carbon) | [**Balance · Arrecife Noche**](https://dev-readme-contributions.vercel.app/generador?user=alvar3zjos3&layout=balance&theme=arrecife-noche) |
+| ![Insignias para las contribuciones y las dos rachas](docs/medallas.svg)                                                               | ![Comparación de dos periodos de 14 días](docs/balance.svg)                                                                                |
 
-Las 16 tarjetas clásicas y creativas usan el historial completo de `@alvar3zjos3` hasta la fecha indicada en la portada. Puedes combinarlas con cualquiera de los [529 temas](docs/themes.md). Filtra por fondo oscuro, claro, degradado o transparente. Prueba [Iris Prisma](https://dev-readme-contributions.vercel.app/generador?user=alvar3zjos3&theme=iris-prisma) o [Zafiro Porcelana](https://dev-readme-contributions.vercel.app/generador?user=alvar3zjos3&theme=zafiro-porcelana).
+Las 16 tarjetas clásicas y creativas usan el historial completo de `@alvar3zjos3` hasta la fecha indicada en la portada. Puedes combinarlas con cualquiera de los [534 temas](docs/themes.md). Filtra por fondo oscuro, claro, degradado o transparente. Prueba [Iris Prisma](https://dev-readme-contributions.vercel.app/generador?user=alvar3zjos3&theme=iris-prisma) o [Zafiro Porcelana](https://dev-readme-contributions.vercel.app/generador?user=alvar3zjos3&theme=zafiro-porcelana).
 
 Los enlaces anteriores siguen funcionando con colores renovados. Puedes buscar el identificador antiguo en el editor para ver su equivalente. Los colores que hayas indicado manualmente tienen prioridad.
 
