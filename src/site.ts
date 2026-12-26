@@ -1,7 +1,5 @@
 // El dominio canónico es público y fijo. Nunca se construye a partir del Host de la petición.
 export const site = "https://dev-readme-contributions.vercel.app"
-// El identificador de Search Console es público y pertenece solo a este dominio.
-export const googleVerification = "xHWj-beqRbfax5xdM9zll1G19mpmZRqMU5AGQZUsUwo"
 const brand = "Dev Readme Contributions"
 export const pages = new Map<string, readonly [string, string]>([
   [
@@ -69,7 +67,7 @@ export const pages = new Map<string, readonly [string, string]>([
   ],
 ])
 
-export function pageHtml(template: string, path: string, host?: string) {
+export function pageHtml(template: string, path: string) {
   const data = pages.get(path)
   if (!data) throw Error("Página desconocida.")
   const [name, description] = data
@@ -106,12 +104,7 @@ export function pageHtml(template: string, path: string, host?: string) {
         : []),
     ],
   }).replaceAll("<", "\\u003c")
-  const verification =
-    path === "/" && host?.toLowerCase() === "dev-readme-contributions.vercel.app"
-      ? `<meta name="google-site-verification" content="${googleVerification}">`
-      : ""
   const metadata = `<title>${title}</title>
-    ${verification}
     <link rel="canonical" href="${canonical}">
     <meta name="description" content="${description}">
     <meta name="robots" content="${path === "/estado" ? "noindex,follow" : "index,follow,max-image-preview:large"}">
