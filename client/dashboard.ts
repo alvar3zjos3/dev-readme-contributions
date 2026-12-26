@@ -21,7 +21,7 @@ const message = (value: string) => {
   el("panel-message").textContent = value
 }
 const storage = "contributions.panel.v2"
-const address = (item: Component) => location.origin + "/api/v2/card?" + item.value
+const address = (item: Component) => location.origin + "/api/v3/card?" + item.value
 const options = (item: Component) =>
   JSON.stringify({
     version: 1,
@@ -258,7 +258,7 @@ export function dashboard(editor: ReturnType<typeof studio>, login: HTMLInputEle
         if (!manual && before && Date.now() - Date.parse(before.synced) < 15000) continue
         try {
           const next = await refresh(
-            "/api/v2/card?" + query,
+            "/api/v3/card?" + query,
             before,
             AbortSignal.any([ctrl.signal, AbortSignal.timeout(18000)]),
             fetch,

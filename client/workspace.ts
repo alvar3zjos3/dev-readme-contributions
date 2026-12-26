@@ -68,7 +68,7 @@ export function markup(board: Board, origin: string) {
   }
   for (const item of board.items) {
     if (item.kind === "card") {
-      const src = origin + "/api/v2/card?" + item.value
+      const src = origin + "/api/v3/card?" + item.value
       group.push(
         `<img src="${html(src)}" alt="Actividad de ${html(description(item))}" width="${board.columns === 2 ? 48 : 100}%">`,
       )
@@ -176,7 +176,7 @@ export function timeline(initial: Board) {
 export function panelLink(board: Board, origin: string) {
   if (!board.items.length || board.items.length > 6 || board.items.some((i) => i.kind !== "card"))
     return { message: "Admite entre una y seis tarjetas, sin textos intercalados." }
-  const path = new URL("/api/v2/panel.svg", origin)
+  const path = new URL("/api/v3/panel.svg", origin)
   path.searchParams.set("columns", String(board.columns))
   const users = new Set<string>(),
     dates = new Set<string>()

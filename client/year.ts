@@ -39,7 +39,7 @@ export function year(form: HTMLFormElement) {
     if (goal.value && !goal.disabled && goal.validity.valid) params.set("goal", goal.value)
     if ((form.elements.namedItem("disable_animations") as HTMLInputElement).checked)
       params.set("disable_animations", "true")
-    const source = new URL("/api/v1/card", location.origin)
+    const source = new URL("/api/v3/card", location.origin)
     source.search = params.toString()
     status.textContent = "Preparando el resumen…"
     const controller = new AbortController()
@@ -83,12 +83,12 @@ export function year(form: HTMLFormElement) {
     const user = login.value.trim()
     hint.textContent = "Cargando años…"
     try {
-      const response = await fetch(
-        "/api/v1/card?" + new URLSearchParams({ user, type: "json", insights: "true" }),
-        { signal: AbortSignal.any([controller.signal, AbortSignal.timeout(18000)]), cache: "no-store" },
-      )
+      const response = await fetch("/api/v3/activity?" + new URLSearchParams({ user }), {
+        signal: AbortSignal.any([controller.signal, AbortSignal.timeout(18000)]),
+        cache: "no-store",
+      })
       if (!response.ok || response.headers.get("x-data-status") !== "actual") throw new Error()
-      const annual: { year: string; total: number }[] = (await response.json()).insights.years
+      const annual: { year: string; total: number }[] = (await response.json()).data.insights.years
       controller.signal.throwIfAborted()
       const peak = Math.max(1, ...annual.map((y) => y.total))
       const animate =

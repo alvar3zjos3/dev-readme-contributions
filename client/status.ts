@@ -5,7 +5,7 @@ async function check() {
   if (button.disabled) return
   button.disabled = true
   try {
-    const response = await fetch("/api/v1/status", { cache: "no-store", signal: AbortSignal.timeout(8000) })
+    const response = await fetch("/api/v3/status", { cache: "no-store", signal: AbortSignal.timeout(8000) })
     if (!response.ok) throw new Error()
     const data = await response.json()
     void samples()
@@ -37,7 +37,7 @@ setInterval(() => {
 async function samples() {
   const message = field("latest")
   try {
-    const response = await fetch("/api/v1/history", { cache: "no-store", signal: AbortSignal.timeout(6000) })
+    const response = await fetch("/api/v3/history", { cache: "no-store", signal: AbortSignal.timeout(6000) })
     if (!response.ok) throw new Error()
     const data = await response.json()
     message.textContent = !data.available

@@ -452,7 +452,7 @@ export function studio(form: HTMLFormElement, update: () => void) {
     filterHistory()
     const info = el("release-state")
     try {
-      const response = await fetch("/api/v1/versions", {
+      const response = await fetch("/api/v3/versions", {
         signal: AbortSignal.timeout(6000),
         cache: "no-store",
       })

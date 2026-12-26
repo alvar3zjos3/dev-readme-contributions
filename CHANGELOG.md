@@ -2,6 +2,8 @@
 
 ## v4.5.0 · Colecciones y sincronización de favoritos
 
+- La verificación recorre los archivos de Git y los recursos desplegables. La galería deja un enlace de revisión manual cuando GitHub impide a Actions abrir PR.
+- El editor, las estadísticas y el monitor de actividad utilizan la API v3. Los enlaces anteriores siguen funcionando en v1 y v2.
 - Organiza diseños de la galería en colecciones personales y filtra tus favoritos. Puedes transferir la biblioteca en JSON sin iniciar sesión.
 - Recupera o envía colecciones, diseños favoritos y temas destacados a tu repositorio privado de GitHub con control de revisiones.
 - Comprueba desde Mis proyectos la conexión con GitHub y el acceso al repositorio de sincronización. Consulta la revisión de funcionalidades desde la primera versión.

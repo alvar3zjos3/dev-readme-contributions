@@ -17,6 +17,12 @@ La interfaz utiliza negro, blanco y grises. El selector muestra las 64 composici
 
 Las pruebas de escritura en GitHub usan respuestas simuladas. El [estado del servicio](https://dev-readme-contributions.vercel.app/estado) indica si está habilitada la integración opcional. Guardar y exportar proyectos en el dispositivo funciona sin ella. Para activar la sincronización remota, consulta la [configuración de la aplicación de GitHub](arquitectura.md#conexión-opcional-a-github).
 
+## Inventario de archivos y vinculación
+
+En la raíz del clon, ejecuta `npm run build` y después `npm run check:files`. El [inventario](../scripts/inventario.ts) enumera los archivos registrados por Git, comprueba los nombres entre sistemas de archivos, detecta referencias locales sin destino y revisa el contenido según el formato. Para cada recurso estático generado coteja las cabeceras de Vercel y los bytes devueltos por el servidor local. El flujo de calidad repite la comprobación dentro de `npm run check`. El inventario estructural complementa las pruebas funcionales y visuales.
+
+`git remote get-url origin` identifica la copia remota. `git ls-remote --symref origin HEAD` permite comprobar la rama predeterminada. Para la producción oficial, la rama es `main` del [repositorio](https://github.com/alvar3zjos3/dev-readme-contributions). Tras cada integración compara el commit de GitHub con el despliegue de Vercel, la versión de [estado](https://dev-readme-contributions.vercel.app/api/v3/status) y la etiqueta publicada. El acceso personal por OAuth se valida por separado desde **Mis proyectos**.
+
 ## Revisión desde la primera versión
 
 La [matriz por versión](hoja-de-ruta.md) cubre el historial funcional desde la v1.0.0. Cada fila remite a una prueba, flujo o guía reproducible. Se contrasta el estado actual con las notas, sin ejecutar de nuevo los binarios antiguos.

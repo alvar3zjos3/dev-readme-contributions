@@ -102,7 +102,7 @@ Para compartir el límite de 120 consultas de tarjetas por minuto entre instanci
 
 [Estado](https://dev-readme-contributions.vercel.app/estado) muestra las últimas 28 sondas por orden temporal, el último fallo y las interrupciones consecutivas observadas. Pasadas nueve horas sin una sonda reciente, se avisa de la falta de datos. Una sonda fallida representa una observación puntual. El tiempo de espera de GitHub, los respaldos servidos, las ediciones reutilizadas y las solicitudes simultáneas agrupadas se cuentan por instancia.
 
-Cada lunes a las 07:41 UTC, el [flujo de galería](../.github/workflows/galeria.yml) obtiene el perfil público de producción, valida las imágenes y genera referencias PNG para las tarjetas, las colecciones y el resumen anual. Guarda un parche durante siete días y propone un PR para revisión si no existe uno abierto. La apertura automática depende del permiso de GitHub Actions para crear PR en el repositorio. Si falta, el resumen del flujo incluye un enlace a la rama para revisar los cambios. La integración queda en manos de quien revisa el PR.
+Cada lunes a las 07:41 UTC, el [flujo de galería](../.github/workflows/galeria.yml) obtiene el perfil público de producción, valida las imágenes y genera referencias PNG para las tarjetas, las colecciones y el resumen anual. Guarda un parche durante siete días y propone un PR para revisión si no existe uno abierto. La apertura automática depende del permiso de GitHub Actions para crear PR en el repositorio. Si GitHub rechaza expresamente ese permiso, el flujo emite una advertencia y el resumen enlaza la rama validada para abrir el PR manualmente. Otros errores de creación detienen el flujo. La integración queda en manos de quien revisa el PR.
 
 ## API v2 y aplicación instalable
 
@@ -165,6 +165,8 @@ El botón **Conectar GitHub** inicia OAuth con la misma GitHub App. Usa **Client
 El flujo comprueba el origen de cada POST, el estado de un solo inicio y PKCE. La cookie cifrada y autenticada es segura, HttpOnly y SameSite=Lax. El inicio caduca a los diez minutos y la sesión a los treinta. El servidor no envía el token a los scripts ni sigue redirecciones de la API. Una escritura solo acepta al propietario autenticado y la revisión leída. Una creación sin revisión falla si el archivo ya existe. Al rotar el secreto de sesión se invalidan las sesiones anteriores. [Pruebas del flujo](../tests/account.test.ts).
 
 ## API pública v3
+
+La web usa v3 para las consultas con versión explícita y conserva la URL corta `/?user=…` para insertar imágenes. Las tres rutas comparten cálculo y validación. Cada una identifica su versión en `X-Api-Version`. Los clientes que leían `report` o `insights` en la raíz de la respuesta v1 deben leer `data.report` o `data.insights` al pasar a v3. El editor admite la importación de enlaces de las tres versiones.
 
 La raíz de producción es `https://dev-readme-contributions.vercel.app/api/v3`. Se admiten GET y HEAD sin enviar credenciales. Las rutas anteriores de v1 y v2 conservan sus contratos. La cabecera `X-Api-Version: 3` indica la revisión del contrato y `X-Project-Version` identifica la aplicación.
 

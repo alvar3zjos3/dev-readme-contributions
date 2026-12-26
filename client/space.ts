@@ -171,7 +171,7 @@ export function explore(host: HTMLElement, user: string, data: Timeline) {
     return node
   }
   const url = (archive: string, png = false) =>
-    "/api/v2/card?" + new URLSearchParams({ user, archive, ...(png ? { type: "png" } : {}) })
+    "/api/v3/card?" + new URLSearchParams({ user, archive, ...(png ? { type: "png" } : {}) })
   const select = create("select")
   select.setAttribute("aria-label", "Vista histórica")
   for (const name of ["Todos los años", "Anillos", ...modes]) select.add(new Option(name))

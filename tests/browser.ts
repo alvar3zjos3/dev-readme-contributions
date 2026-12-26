@@ -993,7 +993,7 @@ test("Portada, guía, búsqueda sin tildes y recuperación de un borrador local"
   page.setDefaultTimeout(5000)
   const errors: string[] = []
   page.on("pageerror", (e) => errors.push(e.message))
-  await page.route("**/api/v1/versions", (route) => route.fulfill({ json: [] }))
+  await page.route("**/api/v3/versions", (route) => route.fulfill({ json: [] }))
   await page.goto(base)
   assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth))
   for (const [name, layout] of [
