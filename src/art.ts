@@ -184,7 +184,7 @@ export function sequenceCss(o: Options) {
       return `${row[0]}%{transform:${transform};opacity:${opacity}}`
     })
     .join("")
-  return `@media (prefers-reduced-motion:no-preference){.trayecto{transform-origin:center;animation:recorrer ${duration}s ${easing} ${o.delay}s ${loop} both}@keyframes recorrer{${steps}}}`
+  return `@media (prefers-reduced-motion:no-preference){.trayecto{transform-origin:center;animation:trayectoStudio ${duration}s ${easing} ${o.delay}s ${loop} both}@keyframes trayectoStudio{${steps}}}`
 }
 export function decorate(body: string, o: Options, h: number, moving: boolean, width = 495, won = false) {
   const fit = (s: string) => (width === 495 || !s ? s : `<g transform="scale(${width / 495} 1)">${s}</g>`)
