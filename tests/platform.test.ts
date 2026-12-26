@@ -2,13 +2,16 @@ import assert from "node:assert/strict"
 import { spawn } from "node:child_process"
 import { once } from "node:events"
 import { existsSync, readdirSync, readFileSync } from "node:fs"
+import { get } from "node:http"
 import { createServer } from "node:net"
 import { join, resolve } from "node:path"
+import { text } from "node:stream/consumers"
 import { test } from "node:test"
 import { pathToFileURL } from "node:url"
 import { runInNewContext } from "node:vm"
 import type { handler } from "../src/http.ts"
 import { layoutIds } from "../src/options.ts"
+import { googleVerification } from "../src/site.ts"
 import { clock, listen, mock } from "./fixture.ts"
 
 const output = resolve(".vercel/output")
@@ -235,6 +238,27 @@ test("Solo una ventana del mismo origen puede pedir la activación del nuevo ser
   message(event)
   assert.equal(activations, 1)
   assert.equal(waits, 1)
+})
+
+test("Solo la portada del dominio oficial acredita la propiedad en Google Search Console", async (t) => {
+  const runtime: { handler: typeof handler } = await import(pathToFileURL(join(fn, "src/http.js")).href)
+  const api = await listen(runtime.handler({ token: "privado", clock, transport: mock() }))
+  t.after(api.close)
+  const host = "dev-readme-contributions.vercel.app"
+  async function html(path: string, domain: string) {
+    const request = get(api.base + path, { headers: { Host: domain } })
+    const [response] = await once(request, "response")
+    assert.equal(response.statusCode, 200)
+    return text(response)
+  }
+  assert.match(googleVerification, /^[a-zA-Z0-9_-]+$/)
+  const home = await html("/", host)
+  const head = home.split("</head>")[0]
+  assert.ok(head.includes(`<meta name="google-site-verification" content="${googleVerification}">`))
+  assert.equal(home.match(/google-site-verification/g)?.length, 1)
+  assert.doesNotMatch(await html("/", host + ".example.org"), /google-site-verification/)
+  assert.doesNotMatch(await html("/generador", host), /google-site-verification/)
+  assert.doesNotMatch(await html("/?user=ana", host), /google-site-verification/)
 })
 
 test("Páginas públicas con metadatos propios, mapa del sitio y privacidad de la API", async (t) => {
