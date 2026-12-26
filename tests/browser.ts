@@ -838,6 +838,9 @@ test("Estudio anual, configuración local, versión y estado del servicio en mó
   await has("user=luz")
   await page.goto(`${base}/estado`)
   await page.getByText("API disponible").waitFor()
+  // El estado inicia dos lecturas independientes. Verifica ambas antes de cerrar el servidor.
+  await page.locator("#probes tr").first().waitFor()
+  await page.locator("#studio-status").filter({ hasText: "Integración con GitHub desactivada" }).waitFor()
   assert.deepEqual(errors, [])
 })
 
