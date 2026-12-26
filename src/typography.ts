@@ -16,7 +16,7 @@ export const jakarta = fontCss
 
 // Coincidencias exactas con la paleta predeterminada. Se respetan los demás colores personalizados.
 const light = new Map<string, string>()
-for (const key of Object.keys(themes.orbita) as (keyof typeof themes.orbita)[]) {
-  if (key !== "background") light.set(themes.orbita[key], themes.nube[key])
+for (const key of Object.keys(themes.carbon) as (keyof typeof themes.carbon)[]) {
+  if (key !== "background") light.set(themes.carbon[key], themes.positivo[key])
 }
-export const automaticCss = `@media (prefers-color-scheme:light){[fill="url(#degradado)"]{fill:${themes.nube.background}}${[...light].map(([dark, day]) => ["fill", "color", "stroke", "stop-color"].map((attr) => `[${attr}="${dark}"]{${attr}:${day}}`).join("")).join("")}}`
+export const automaticCss = `@media (prefers-color-scheme:light){[fill="${themes.carbon.background}"]{fill:${themes.positivo.background}}${[...light].map(([dark, day]) => ["fill", "color", "stroke", "stop-color"].map((attr) => `[${attr}="${dark}"]{${attr}:${day}}`).join("")).join("")}}`

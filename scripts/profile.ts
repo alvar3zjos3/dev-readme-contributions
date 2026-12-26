@@ -87,9 +87,9 @@ try {
       return route.fulfill({ response })
     })
     for (const [name, layout, theme] of [
-      ["generador", "calendario", "orbita"],
-      ["constructor", "libre", "orbita"],
-      ["movil", "ciudad", "iris-prisma"],
+      ["generador", "calendario", "carbon"],
+      ["constructor", "libre", "carbon"],
+      ["movil", "ciudad", "carbon"],
     ]) {
       if (name === "movil") await page.setViewportSize({ width: 375, height: 840 })
       const params = new URLSearchParams({ user, layout, theme })

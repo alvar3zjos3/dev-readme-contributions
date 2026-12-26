@@ -1,350 +1,253 @@
 import { isEdition, isScene, layoutIds } from "../src/options.ts"
 
-// Motivo de celdas compartido con la portada. No representa métricas de una cuenta.
-export function spectrum() {
-  const tiles = Array.from({ length: 34 }, (_, i) => {
-    const h = Math.round(4 + 2 * Math.sin(i / 4) + 1.5 * Math.cos(i / 2))
-    const color = i === 5 || i === 20 ? "#ffab98" : i % 3 === 0 ? "#879bff" : "#b9b7ff"
-    return Array.from(
-      { length: h },
-      (_, j) =>
-        `<rect x="${i * 10}" y="${73 - j * 10}" rx="1.5" width="7" height="7" fill="${color}" opacity="${(0.13 + (0.74 * (j + 1)) / h).toFixed(2)}"/>`,
-    ).join("")
-  }).join("")
-  return `<svg class="spectrum" aria-hidden="true" viewBox="0 0 340 80">${tiles}</svg>`
+// Ilustración de portada. La silueta es decorativa e independiente del calendario del perfil.
+export function relief() {
+  const tiles = []
+  const bodies = []
+  const tones = [
+    ["#242424", "#161616", "#101010"],
+    ["#393939", "#232323", "#171717"],
+    ["#525252", "#333333", "#222222"],
+    ["#5c5c5c", "#3a3a3a", "#242424"],
+    ["#878787", "#626262", "#3e3e3e"],
+    ["#aaaaaa", "#8a8a8a", "#585858"],
+    ["#c7c7c7", "#a0a0a0", "#717171"],
+    ["#e4e4e4", "#bebebe", "#8e8e8e"],
+  ]
+  const sizes = [4, 9, 16, 24, 38, 53, 70, 94, 119, 150, 182]
+  for (const [level, height] of sizes.entries()) {
+    for (const [tone, [top, left, right]] of tones.entries()) {
+      if ((level > 4 && tone < 3) || (level < 2 && tone > 4)) continue
+      const edge = tone >= 4 ? "#e3e3e3" : "#b8b8b8"
+      bodies.push(
+        `<g id="block-${level}-${tone}" stroke-linejoin="round"><path fill="${left}" d="M-18 0 0 9v${height}l-18-9Z"/><path fill="${right}" d="M18 0 0 9v${height}l18-9Z"/><path fill="url(#shade)" d="M-18 0 0 9 18 0v${height}l-18 9-18-9Z"/><path fill="${top}" stroke="${edge}" stroke-opacity="${tone >= 4 ? 0.55 : 0.18}" stroke-width=".85" d="M0-9 18 0 0 9-18 0Z"/></g>`,
+      )
+    }
+  }
+  const noise = (x: number, y: number) => {
+    const n = Math.sin(52.137 * x + 19.2 * y + 3.1) * 14396.68
+    return n - Math.floor(n)
+  }
+  for (let row = 0; row < 28; row++)
+    for (let i = 0; i < 17; i++) {
+      const j = row - i
+      if (j < 0 || j >= 12) continue
+      const x = 339 + (i - j - 2.5) * 20
+      const y = 114 + row * 10
+      const r = noise(i, j),
+        s = noise(j + 4, i)
+      const peak = (a: number, b: number, w: number) => Math.exp(-((i - a) ** 2 + (j - b) ** 2) / w)
+      const signal = peak(7, 4, 10) + 0.9 * peak(12, 6, 6) + 0.76 * peak(4, 8, 5) + 0.6 * peak(14, 2, 4)
+      if (signal < 0.16 && r < 0.19) continue
+      const hot = signal > 0.44 + (r - 0.55) * 0.76 || s > 0.96
+      const level = hot
+        ? Math.min(10, Math.max(2, Math.round(signal * (3.5 + 7 * s))))
+        : Math.round(s * s * 3 + signal)
+      const tone = hot ? Math.min(7, 3 + Math.round(level * 0.32 + r * 1.35)) : Math.floor(r * 2.35)
+      tiles.push(`<use href="#block-${level}-${tone}" x="${x}" y="${y - sizes[level]}"/>`)
+    }
+  return `<svg viewBox="0 0 680 436" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+  <linearGradient id="shade" x2="0" y2="1"><stop stop-color="#090909" stop-opacity="0"/><stop offset="1" stop-color="#090909" stop-opacity=".46"/></linearGradient>
+  <pattern id="grid" width="40" height="20" patternUnits="userSpaceOnUse" x="9" y="4"><path d="M0 10 20 0 40 10 20 20Z" stroke="#7c7c7c" stroke-opacity=".38" stroke-width=".75"/><circle cx="20" r="1.5" fill="#a7a7a7"/></pattern>
+  <radialGradient id="fade"><stop stop-color="white"/><stop offset="1" stop-color="white" stop-opacity="0"/></radialGradient>
+  <mask id="faded"><ellipse cx="340" cy="252" rx="356" ry="180" fill="url(#fade)"/></mask>
+  ${bodies.join("")}</defs>
+  <path mask="url(#faded)" fill="url(#grid)" d="M0 0h680v436H0z"/>
+  <g stroke="#8a8a8a" stroke-dasharray="2 6" opacity=".6"><path d="M99 270V133M489 204V45M309 225V30M589 234V135"/></g>
+  <g fill="#adadad"><circle cx="99" cy="133" r="2"/><circle cx="489" cy="45" r="2"/><circle cx="309" cy="30" r="2"/><circle cx="589" cy="135" r="2"/></g>
+  ${tiles.join("")}</svg>`
 }
+
+export function header(version: string, editor = false) {
+  const links =
+    '<a href="/generador">Editor</a><a href="/galeria">Galería</a><a href="/estadisticas">Estadísticas</a><a href="/temas">Temas</a><a href="/documentacion">Guía</a>'
+  const badge = editor
+    ? `<button type="button" class="version" id="releases" aria-haspopup="dialog" aria-label="Versiones del proyecto, v${version}">v${version}</button>`
+    : `<a class="version" href="/versiones">v${version}</a>`
+  return `<a class="skip" href="#contenido">Saltar al contenido</a><header><nav aria-label="Principal">
+  <a class="brand" translate="no" href="/"><img src="/icon.svg" width="36" height="36" alt="">Dev Readme <span>Contributions</span></a>
+  ${badge}<div class="nav-links">${links}</div>
+  <a class="repo" href="https://github.com/alvar3zjos3/dev-readme-contributions" aria-label="Repositorio de GitHub"><!-- i:repositorio --><span>GitHub</span><!-- i:salir --></a>
+  <button class="menu-button" aria-label="Abrir navegación" popovertarget="navigation"><svg width="22" height="22" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M2 5h18M2 11h18M2 17h18"/></svg></button>
+  <div id="navigation" popover>${links}<a href="/versiones">Versiones</a><a href="/estado">Estado del servicio</a></div>
+  </nav></header>`
+}
+
 export function layouts() {
-  const designs: Record<(typeof layoutIds)[number], [string, string, string]> = {
-    atlas: [
-      "Atlas",
-      "Curvas de nivel a partir de las aportaciones por tramo.",
-      '<path d="M5 22Q1 8 19 5T38 18Q35 28 20 24T5 22ZM11 17Q18 7 28 12T26 20Z"/>',
-    ],
-    neon: [
-      "Neón",
-      "Letrero luminoso y perfil eléctrico del periodo.",
-      '<path d="M5 17H15L20 6L25 22L30 12H39M5 22H13"/>',
-    ],
-    vinilo: [
-      "Vinilo",
-      "Cada pista del disco muestra la intensidad de un tramo.",
-      '<path d="M22 3a11 11 0 1 1-1 0ZM22 11a3 3 0 1 1-1 0ZM15 13Q16 8 20 8"/>',
-    ],
-    pasaporte: [
-      "Pasaporte",
-      "Sellos de los cinco logros del periodo.",
-      '<path d="M9 3H34V25H9ZM21 7a6 6 0 1 1-1 0ZM17 22H26"/>',
-    ],
-    polaroid: [
-      "Polaroid",
-      "Paisaje instantáneo de máximos y mínimos de actividad.",
-      '<path d="M11 3L35 6L32 26L8 23ZM9 18L33 21M15 14L21 9L25 13"/>',
-    ],
-    tinta: [
-      "Tinta",
-      "Grabado monocromo de actividad por intervalos.",
-      '<path d="M5 21Q11 2 22 17T39 10M5 25Q11 6 21 21T39 15"/>',
-    ],
-    nave: [
-      "Nave",
-      "Panel de vuelo con telemetría diaria.",
-      '<path d="M5 21L11 7H33L39 21ZM22 9V17M15 14H29"/>',
-    ],
-    bonsai: [
-      "Bonsái",
-      "La copa crece con las contribuciones y el tronco con los días activos.",
-      '<path d="M16 24H28L30 21H14ZM22 21Q17 15 24 11M13 16Q4 14 15 9Q13 1 27 5Q38 5 31 12H25"/>',
-    ],
-    futbol: [
-      "Fútbol",
-      "Marcador con los meses de la temporada y sus aportes.",
-      '<path d="M4 5H40V23H4ZM22 5V23M4 10H10V18H4M40 10H34V18H40"/>',
-    ],
-    arcade: [
-      "Arcade",
-      "Una recreativa con una fila de invasores por nivel de actividad.",
-      '<path d="M10 19V11H15V7H29V11H34V19M15 16H29M18 7V4M26 7V4M13 22H17M27 22H31"/>',
-    ],
-    "reloj-arena": [
-      "Reloj de arena",
-      "Arena de la primera mitad arriba y de la segunda abajo.",
-      '<path d="M11 3H33M11 25H33M14 4C14 17 30 10 30 24M30 4C30 17 14 10 14 24"/>',
-    ],
-    cristal: [
-      "Cristal",
-      "Prismas superpuestos con alturas proporcionales a los aportes.",
-      '<path d="M7 11L17 4L32 8L37 19L22 25L8 21ZM7 11L22 15L32 8M22 15V25"/>',
-    ],
-    periodico: [
-      "Periódico",
-      "Portada con la actividad destacada en columnas.",
-      '<path d="M5 4H39V24H5ZM10 9H34M10 14H21V19H10ZM26 14H34M26 19H34"/>',
-    ],
+  const designs: Record<(typeof layoutIds)[number], [string, string]> = {
+    atlas: ["Atlas", "Curvas de nivel a partir de las aportaciones por tramo."],
+    neon: ["Neón", "Letrero luminoso y perfil eléctrico del periodo."],
+    vinilo: ["Vinilo", "Cada pista del disco muestra la intensidad de un tramo."],
+    pasaporte: ["Pasaporte", "Sellos de los cinco logros del periodo."],
+    polaroid: ["Polaroid", "Paisaje instantáneo de máximos y mínimos de actividad."],
+    tinta: ["Tinta", "Grabado monocromo de actividad por intervalos."],
+    nave: ["Nave", "Panel de vuelo con telemetría diaria."],
+    bonsai: ["Bonsái", "La copa crece con las contribuciones y el tronco con los días activos."],
+    futbol: ["Fútbol", "Marcador con los meses de la temporada y sus aportes."],
+    arcade: ["Arcade", "Una recreativa con una fila de invasores por nivel de actividad."],
+    "reloj-arena": ["Reloj de arena", "Arena de la primera mitad arriba y de la segunda abajo."],
+    cristal: ["Cristal", "Prismas superpuestos con alturas proporcionales a los aportes."],
+    periodico: ["Periódico", "Portada con la actividad destacada en columnas."],
     mariposa: [
       "Mariposa",
       "Actividad anterior en el ala izquierda y actual en la derecha, con escala común.",
-      '<path d="M22 14C0-12 1 36 22 16C43 36 44-12 22 14ZM22 8V21"/>',
     ],
-    expedicion: [
-      "Expedición",
-      "Ruta de avance hacia la meta, con cuatro campamentos.",
-      '<path d="M3 23L14 10L20 17L29 6L41 23ZM29 6V2H36"/>',
-    ],
-    museo: [
-      "Museo",
-      "Colección de trofeos iluminada por tus logros.",
-      '<path d="M5 10L22 3L39 10ZM10 14V21M22 14V21M34 14V21M6 24H38"/>',
-    ],
+    expedicion: ["Expedición", "Ruta de avance hacia la meta, con cuatro campamentos."],
+    museo: ["Museo", "Colección de trofeos iluminada por tus logros."],
     universo: [
       "Universo",
       "Cada día ocupa un lugar en los brazos de una galaxia. Los puntos crecen con los aportes.",
-      '<path d="M4 23C2 4 38 -2 31 12C26 22 9 14 17 10C29 5 48 15 31 25"/>',
     ],
-    adn: [
-      "ADN",
-      "Doble hélice con una conexión por intervalo y más intensidad en los tramos activos.",
-      '<path d="M3 4C16 4 25 24 40 24M3 24C16 24 25 4 40 4M8 6V22M33 6V22"/>',
-    ],
-    oceano: [
-      "Océano",
-      "Tres olas siguen los aportes de los tramos recientes.",
-      '<path d="M2 10Q11 3 19 10T38 10M2 19Q11 12 19 19T38 19"/>',
-    ],
-    arquitectura: [
-      "Arquitectura",
-      "Cada torre representa un tramo. Su altura refleja la actividad.",
-      '<path d="M3 25V15H12V25M16 25V4H26V25M30 25V10H40V25"/>',
-    ],
-    circuito: [
-      "Circuito",
-      "La actividad ilumina las pistas hacia el procesador.",
-      '<path d="M15 7H29V21H15ZM2 3H8L15 10M2 18H15M29 12L37 4H42M29 18H42"/>',
-    ],
-    vitral: [
-      "Vitral",
-      "Facetas coloreadas según el volumen de cada tramo.",
-      '<path d="M4 3H39V25H4ZM4 3L30 25L39 3L4 25Z"/>',
-    ],
-    aurora: [
-      "Aurora",
-      "Cortinas de luz que siguen la evolución de las contribuciones.",
-      '<path d="M2 20Q11 -3 25 15T41 4M2 26Q11 3 25 21T41 10"/>',
-    ],
-    metro: [
-      "Metro",
-      "Una estación por mes. Las estaciones con mayor actividad son más grandes.",
-      '<path d="M2 8H14L26 20H41M2 20H15L27 8H41M6 4V12M36 16V24"/>',
-    ],
-    espiral: [
-      "Espiral",
-      "Desde el centro hacia fuera, cada punto representa un día.",
-      '<path d="M20 14C20 8 31 10 29 16C25 28 8 20 12 10C19 -2 40 6 36 20"/>',
-    ],
-    isla: [
-      "Isla",
-      "El relieve de la isla muestra la actividad por intervalos.",
-      '<path d="M3 16L21 5L40 16L21 26ZM13 10V4L21 1L29 4V10"/>',
-    ],
+    adn: ["ADN", "Doble hélice con una conexión por intervalo y más intensidad en los tramos activos."],
+    oceano: ["Océano", "Tres olas siguen los aportes de los tramos recientes."],
+    arquitectura: ["Arquitectura", "Cada torre representa un tramo. Su altura refleja la actividad."],
+    circuito: ["Circuito", "La actividad ilumina las pistas hacia el procesador."],
+    vitral: ["Vitral", "Facetas coloreadas según el volumen de cada tramo."],
+    aurora: ["Aurora", "Cortinas de luz que siguen la evolución de las contribuciones."],
+    metro: ["Metro", "Una estación por mes. Las estaciones con mayor actividad son más grandes."],
+    espiral: ["Espiral", "Desde el centro hacia fuera, cada punto representa un día."],
+    isla: ["Isla", "El relieve de la isla muestra la actividad por intervalos."],
     constelaciones: [
       "Constelaciones",
       "Las estrellas de los días consecutivos con actividad se unen por trazos.",
-      '<path d="M3 6L10 19L22 11L31 24L39 5M8 19H12M29 24H33"/>',
     ],
-    ecualizador: [
-      "Ecualizador",
-      "Cada barra muestra la intensidad relativa de un intervalo.",
-      '<path d="M3 10V18M11 5V24M20 12V16M28 2V26M37 9V20"/>',
-    ],
-    cascada: [
-      "Cascada",
-      "Los caudales verticales crecen según los aportes por tramo.",
-      '<path d="M3 5H17V15H26V24H41M8 2V14M21 7V22M33 15V26"/>',
-    ],
-    prisma: [
-      "Prisma",
-      "Los prismas muestran los totales de cada mes.",
-      '<path d="M2 23L13 7L22 23ZM18 17L29 3L40 23H22M29 3V23"/>',
-    ],
-    velocimetro: [
-      "Velocímetro",
-      "La aguja indica el porcentaje alcanzado de tu objetivo.",
-      '<path d="M4 24A17 17 0 0 1 38 24M21 23L30 10M20 21H22"/>',
-    ],
-    "pixel-city": [
-      "Pixel City",
-      "Cada edificio de píxeles resume un tramo de actividad.",
-      '<path d="M3 25V14H11V8H18V3H26V14H33V9H40V25M17 15H20M24 20H28"/>',
-    ],
+    ecualizador: ["Ecualizador", "Cada barra muestra la intensidad relativa de un intervalo."],
+    cascada: ["Cascada", "Los caudales verticales crecen según los aportes por tramo."],
+    prisma: ["Prisma", "Los prismas muestran los totales de cada mes."],
+    velocimetro: ["Velocímetro", "La aguja indica el porcentaje alcanzado de tu objetivo."],
+    "pixel-city": ["Pixel City", "Cada edificio de píxeles resume un tramo de actividad."],
     calendario: [
       "Calendario",
       "Un cuadro por día, de lunes a domingo. La intensidad indica cuántas contribuciones hubo.",
-      '<path d="M4 4h36M4 11h36M4 18h36M4 25h36" stroke-dasharray="2 5" stroke-width="3.5"/>',
     ],
-    ciudad: [
-      "Ciudad 3D",
-      "Una torre por día. La altura crece con la actividad de cada fecha.",
-      '<path d="M4 18l7-4 7 4v6H4ZM18 18V5l6-3 6 3v17M18 5l6 3 6-3M24 8v17M30 14l6-3 5 3v10H30"/>',
-    ],
+    ciudad: ["Ciudad 3D", "Una torre por día. La altura crece con la actividad de cada fecha."],
     torres: [
       "Torres 3D",
       "Totales por mes en columnas tridimensionales. El primer y el último mes pueden ser parciales.",
-      '<path d="M5 24V12l4-2 4 2v12H5M18 24V5l4-2 4 2v19ZM31 24v-8l4-2 4 2v8Z"/>',
     ],
-    objetivos: [
-      "Objetivos",
-      "Progreso hacia la meta de contribuciones del periodo.",
-      '<circle cx="21" cy="14" r="11"/><circle cx="21" cy="14" r="6"/><path d="M21 14 33 2h5m-6 0v5"/>',
-    ],
+    objetivos: ["Objetivos", "Progreso hacia la meta de contribuciones del periodo."],
     evolucion: [
       "Evolución",
       "La línea muestra los totales mensuales del periodo y las barras los del anterior, en orden.",
-      '<path d="M5 24V13M16 24V10M27 24v-4M38 24V8M5 10l10-6 12 9 12-10"/>',
     ],
-    logros: [
-      "Logros",
-      "Se iluminan los hitos alcanzados. Los días activos no tienen que ser consecutivos.",
-      '<path d="m22 2 4 8 10 1-7 6 2 9-9-5-9 5 2-9-7-6 10-1Z"/>',
-    ],
-    galaxia: [
-      "Galaxia",
-      "Cada estrella representa un día activo. Las más altas tienen más aportes.",
-      '<path d="m6 22 8-16 12 11 12-9"/><circle cx="6" cy="22" r="2"/><circle cx="14" cy="6" r="2"/><circle cx="26" cy="17" r="2"/><circle cx="38" cy="8" r="2"/>',
-    ],
+    logros: ["Logros", "Se iluminan los hitos alcanzados. Los días activos no tienen que ser consecutivos."],
+    galaxia: ["Galaxia", "Cada estrella representa un día activo. Las más altas tienen más aportes."],
     ondas: [
       "Ondas",
       "Amplitud proporcional al total de cada intervalo, en hasta 56 grupos de días consecutivos.",
-      '<path d="M4 12v4m6-10v16m6-12v8m6-16v24m6-16v8m6-12v16m6-10v4"/>',
     ],
     reloj: [
       "Reloj",
       "Totales por día de la semana. El lunes está arriba y los días avanzan en sentido horario.",
-      '<circle cx="22" cy="14" r="11"/><path d="M22 6v8l6 3M5 5l4-3m26 0 4 3"/>',
     ],
     resumen: [
       "Resumen",
       "Días activos, constancia, promedio, máximo diario, periodo anterior y estimación anual.",
-      '<rect x="3" y="3" width="38" height="22" rx="3"/><path d="M10 19v-5m6 5V8m6 11v-8m6-1h6m-6 6h6"/>',
     ],
-    bosque: [
-      "Bosque",
-      "Un árbol por mes y una hoja por cada día con actividad.",
-      '<path d="M22 26V9M22 16Q6 16 6 4Q22 4 22 16M22 23Q22 9 38 9Q38 23 22 23Z"/>',
-    ],
-    historial: [
-      "Historial",
-      "Máximo de días activos consecutivos dentro de cada mes, sin contar descansos.",
-      '<path d="M5 25h34M10 25V11m12 14V6m12 19v-8"/><circle cx="10" cy="8" r="3"/><circle cx="22" cy="4" r="3"/><circle cx="34" cy="14" r="3"/>',
-    ],
-    circular: [
-      "Circular",
-      "Los meses siguen el sentido horario desde arriba. Cada punto representa un día.",
-      '<circle cx="22" cy="14" r="11" stroke-dasharray="2 3"/><circle cx="22" cy="14" r="6"/>',
-    ],
-    solar: [
-      "Sistema solar",
-      "Cada planeta representa un mes. Su tamaño indica la actividad.",
-      '<ellipse cx="22" cy="14" rx="18" ry="8" transform="rotate(-20 22 14)"/><circle cx="22" cy="14" r="5"/><circle cx="34" cy="5" r="3"/>',
-    ],
+    bosque: ["Bosque", "Un árbol por mes y una hoja por cada día con actividad."],
+    historial: ["Historial", "Máximo de días activos consecutivos dentro de cada mes, sin contar descansos."],
+    circular: ["Circular", "Los meses siguen el sentido horario desde arriba. Cada punto representa un día."],
+    solar: ["Sistema solar", "Cada planeta representa un mes. Su tamaño indica la actividad."],
     montanas: [
       "Montañas",
       "Altura según los aportes de cada bloque de siete días. La silueta tenue corresponde al periodo anterior.",
-      '<path d="M2 24L15 7L22 15L29 3L42 24Z M10 14L16 17L19 12"/>',
     ],
     pixeles: [
       "Píxeles",
       "Los días se agrupan por mes. Cada columna de píxeles empieza el día 1 y termina el 31.",
-      '<path stroke-dasharray="4 3" stroke-width="5" d="M3 5H42 M3 13H31 M3 21H39"/>',
     ],
-    libre: [
-      "Libre",
-      "Abre el constructor para colocar textos, métricas y gráficos sobre el lienzo.",
-      '<rect x="3" y="3" width="38" height="22" rx="3"/><path d="M16 3V25M16 14H41M24 8H34M25 19H31"/>',
-    ],
-    panorama: [
-      "Panorama",
-      "Curva de contribuciones de los últimos 28 días.",
-      '<path d="M4 10h10M4 16h6M18 16l7-7 6 4 9-9M4 23h36"/>',
-    ],
-    mosaico: [
-      "Mosaico",
-      "Un cuadro por día, de izquierda a derecha.",
-      '<path d="M3 9h11M3 16h7M3 23h38"/><path stroke-width="4" stroke-dasharray=".1 7" d="M20 6h22M20 14h22"/>',
-    ],
-    lista: [
-      "Lista",
-      "Cada cifra con sus fechas en una fila.",
-      '<path d="M4 6h2m5 0h28M4 14h2m5 0h28M4 22h2m5 0h28"/>',
-    ],
-    compacta: [
-      "Compacta",
-      "Solo los títulos y las cifras en 112 píxeles de alto.",
-      '<rect x="2" y="6" width="40" height="16" rx="3"/><path d="M9 14h3m8 0h3m8 0h3"/>',
-    ],
-    anillo: [
-      "Anillo",
-      "Progreso de la racha actual respecto a la mejor.",
-      '<circle cx="22" cy="14" r="11" stroke-dasharray="55 15"/><circle cx="22" cy="14" r="5" stroke-dasharray="17 15"/>',
-    ],
-    horizonte: [
-      "Horizonte",
-      "Una barra por cada uno de los últimos 28 días.",
-      '<path d="M4 23v-6m6 6V12m6 11V4m6 19V9m6 14v-8m6 8V7m6 16v-9"/>',
-    ],
-    terminal: [
-      "Terminal",
-      "Tus estadísticas en una consola de comandos.",
-      '<rect x="2" y="2" width="40" height="24" rx="4"/><path d="m9 9 5 5-5 5m10 0h9"/>',
-    ],
-    relieve: [
-      "Relieve",
-      "Bloques en perspectiva con la actividad de cada día.",
-      '<path d="m3 10 19-8 19 8-19 8ZM3 17l19 8 19-8M22 18v7M13 6l18 8m-18 0 17-8"/>',
-    ],
-    radar: [
-      "Radar",
-      "Actividad por día de la semana durante los últimos 28 días.",
-      '<path d="M22 2l10 5 2 11-7 8H17l-7-8 2-11ZM22 14 32 7m-10 7-5 12m5-12-10-7"/><circle cx="22" cy="14" r="2"/>',
-    ],
-    fases: [
-      "Fases",
-      "Cada luna se ilumina según los días activos de esa semana.",
-      '<path d="M11 5a10 10 0 1 0 3 17A12 12 0 0 1 11 5Z"/><circle cx="31" cy="14" r="10"/><path d="M31 4v20"/>',
-    ],
-    ruta: [
-      "Ruta",
-      "Sigue los puntos hasta el círculo que marca hoy.",
-      '<path d="M10 6h23a8 8 0 0 1 0 16H10"/><circle cx="7" cy="6" r="3"/><circle cx="7" cy="22" r="3"/><path d="m20 3 3 3-3 3m4 10-3 3 3 3"/>',
-    ],
-    ascenso: [
-      "Ascenso",
-      "Suma acumulada de los últimos 28 días.",
-      '<path d="M3 22h9v-6h10V9h10V4h8M3 4v21h37"/>',
-    ],
-    billete: [
-      "Billete",
-      "Una entrada con una barra por cada día.",
-      '<path d="M3 4h38v6a4 4 0 0 0 0 8v6H3v-6a4 4 0 0 0 0-8ZM29 5v3m0 5v2m0 5v3M12 10v8m5-8v8m5-8v8"/>',
-    ],
-    panel: [
-      "Panel",
-      "Cifras en un marcador mecánico con fechas.",
-      '<rect x="3" y="4" width="17" height="20" rx="3"/><rect x="24" y="4" width="17" height="20" rx="3"/><path d="M3 14h17m4 0h17M11 9v10m21-10v10"/>',
-    ],
-    medallas: [
-      "Medallas",
-      "Cada métrica tiene su propia insignia.",
-      '<path d="m11 2 5 9m17-9-5 9M17 2l5 8 5-8"/><circle cx="22" cy="18" r="8"/><path d="m20 18 2 2 3-4"/>',
-    ],
-    balance: [
-      "Balance",
-      "Compara las contribuciones de dos periodos de 14 días.",
-      '<path d="M4 7h30l-5-5m5 5-5 5m11 9H10l5 5m-5-5 5-5"/>',
-    ],
+    libre: ["Libre", "Abre el constructor para colocar textos, métricas y gráficos sobre el lienzo."],
+    panorama: ["Panorama", "Curva de contribuciones de los últimos 28 días."],
+    mosaico: ["Mosaico", "Un cuadro por día, de izquierda a derecha."],
+    lista: ["Lista", "Cada cifra con sus fechas en una fila."],
+    compacta: ["Compacta", "Solo los títulos y las cifras en 112 píxeles de alto."],
+    anillo: ["Anillo", "Progreso de la racha actual respecto a la mejor."],
+    horizonte: ["Horizonte", "Una barra por cada uno de los últimos 28 días."],
+    terminal: ["Terminal", "Tus estadísticas en una consola de comandos."],
+    relieve: ["Relieve", "Bloques en perspectiva con la actividad de cada día."],
+    radar: ["Radar", "Actividad por día de la semana durante los últimos 28 días."],
+    fases: ["Fases", "Cada luna se ilumina según los días activos de esa semana."],
+    ruta: ["Ruta", "Sigue los puntos hasta el círculo que marca hoy."],
+    ascenso: ["Ascenso", "Suma acumulada de los últimos 28 días."],
+    billete: ["Billete", "Una entrada con una barra por cada día."],
+    panel: ["Panel", "Cifras en un marcador mecánico con fechas."],
+    medallas: ["Medallas", "Cada métrica tiene su propia insignia."],
+    balance: ["Balance", "Compara las contribuciones de dos periodos de 14 días."],
   }
   return layoutIds
     .map((value, i) => {
-      const [name, description, graphic] = designs[value]
-      return `<label data-group="${i < 8 ? "clasicos" : i < 16 ? "creativos" : isEdition(value) ? "autor" : isScene(value) ? "escenas" : "anuales"}"><input name="layout" type="radio" value="${value}" data-tip="${description}"${i === 0 ? " checked" : ""}><svg aria-hidden="true" viewBox="0 0 44 28" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">${graphic}</svg>${name}</label>`
+      const [name, description] = designs[value]
+      return `<label data-group="${i < 8 ? "clasicos" : i < 16 ? "creativos" : isEdition(value) ? "autor" : isScene(value) ? "escenas" : "anuales"}"><input name="layout" type="radio" value="${value}" data-theme="${gallery[value]}" data-tip="${description}"${i === 0 ? " checked" : ""}><span aria-hidden="true" class="sample"></span>${name}</label>`
     })
     .join("")
+}
+
+// La guía y el selector comparten la misma paleta de muestra por composición.
+export const gallery: Record<(typeof layoutIds)[number], string> = {
+  libre: "carbon",
+  atlas: "marea-carbon",
+  neon: "pulso",
+  vinilo: "granate-eclipse",
+  pasaporte: "papel",
+  polaroid: "duna-marfil",
+  tinta: "positivo",
+  nave: "verano",
+  bonsai: "otono",
+  futbol: "marea-tormenta",
+  arcade: "azafran-carbon",
+  "reloj-arena": "cobre",
+  cristal: "glaciar-tormenta",
+  periodico: "positivo",
+  mariposa: "algodon-eclipse",
+  expedicion: "duna-noche",
+  museo: "miel-carbon",
+  universo: "iris-tormenta",
+  adn: "arrecife-carbon",
+  oceano: "verano",
+  arquitectura: "titanio-carbon",
+  circuito: "glaciar-eclipse",
+  vitral: "coral-sombra",
+  aurora: "cristal-aurora",
+  metro: "papel",
+  espiral: "cometa-carbon",
+  isla: "marea-noche",
+  constelaciones: "tinta",
+  ecualizador: "lava-carbon",
+  cascada: "cobalto",
+  prisma: "rosa",
+  velocimetro: "mandarina-carbon",
+  "pixel-city": "azafran-tormenta",
+  calendario: "carbon",
+  ciudad: "carbon",
+  circular: "pizarra-noche",
+  solar: "azafran-carbon",
+  montanas: "cobalto",
+  pixeles: "granate-sombra",
+  torres: "cobre",
+  objetivos: "miel-eclipse",
+  evolucion: "marea-carbon",
+  logros: "otono",
+  galaxia: "tinta",
+  ondas: "coral-carbon",
+  reloj: "plata",
+  resumen: "acero",
+  bosque: "glaciar-noche",
+  historial: "papel",
+  panorama: "carbon",
+  mosaico: "glaciar-carbon",
+  lista: "positivo",
+  compacta: "acero",
+  anillo: "lava-carbon",
+  horizonte: "cobalto",
+  terminal: "negativo",
+  relieve: "cobre",
+  radar: "verano",
+  fases: "tinta",
+  ruta: "marea-carbon",
+  ascenso: "otono",
+  billete: "papel",
+  panel: "plata",
+  medallas: "miel-carbon",
+  balance: "arrecife-noche",
 }

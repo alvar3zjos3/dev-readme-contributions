@@ -83,14 +83,16 @@ export function storyCard(c: Calendar, other: Calendar | undefined, o: Options, 
       label + " · " + value,
       254,
       stamp ? 58 : 36,
-      `<rect x="139" width="115" height="36" rx="8" fill="${accent}" opacity=".18"/>` +
-        center(String(label), 69, 23, ink, 13, 125, 700) +
-        center(String(value), 196, 23, accent, 14, 100, 700) +
+      `<path d="M143 0H245Q254 0 254 9V27Q254 36 245 36H131Z" fill="${accent}" opacity=".15"/><path d="M132 4l-9 28m14-28-9 28" stroke="${accent}" opacity=".75"/>` +
+        center(String(label), 64, 23, ink, 13, 108, 700) +
+        center(String(value), 196, 24, accent, 17, 100, 700) +
         (stamp ? center(synced, 127, 51, muted, 11, 240) : ""),
     )
   }
   const head = (label: string) =>
-    text(label, 22, 32, ink, 18, 332, 700) + center(synced, 465, 31, muted, 12, 212)
+    `<path d="M22 14V33M28 14V33" stroke="${accent}" stroke-width="3"/><path d="M22 43H570" stroke="${p.stroke}"/>` +
+    text(label, 42, 32, ink, 20, 309, 700) +
+    `<g text-anchor="end">${text(synced, 570, 31, muted, 12, 212)}</g>`
   function bars(
     values: number[],
     max: number,
@@ -111,7 +113,7 @@ export function storyCard(c: Calendar, other: Calendar | undefined, o: Options, 
   if (other) {
     const b = profile(other, o)
     const peak = Math.max(1, ...a.recent, ...b.recent)
-    let panel = head("Perfiles · últimos 28 días")
+    let panel = head("Perfiles · últimos 28 días") + `<path d="M294 55V226" stroke="${p.stroke}"/>`
     for (const [i, s] of [a, b].entries()) {
       const x = 22 + 292 * i,
         color = i ? mark : accent
@@ -133,7 +135,7 @@ export function storyCard(c: Calendar, other: Calendar | undefined, o: Options, 
     )
     content +=
       text("Mes en curso · " + o.today.slice(0, 7), 22, 69, accent, 16, 249, 700) +
-      text(a.month + " aportes", 22, 113, ink, 29, 235, 700) +
+      text(a.month + " aportes", 22, 113, ink, 36, 235, 700) +
       text(a.monthDays + " días activos", 22, 143, muted, 15, 222) +
       bars(values, Math.max(1, a.peak), 257, 146, 313, 84, accent)
     content += text(
@@ -152,6 +154,7 @@ export function storyCard(c: Calendar, other: Calendar | undefined, o: Options, 
     const label = a.age
       ? a.age + (a.age === 1 ? " año" : " años")
       : length + (length === 1 ? " día" : " días")
+    content += `<circle cx="121" cy="136" r="66" fill="${accent}" opacity=".09"/>`
     for (let i = 0; i < 32; i++) {
       const t = (i * Math.PI) / 16
       content += `<circle cx="${Math.round(121 + Math.cos(t) * 76)}" cy="${Math.round(136 + Math.sin(t) * 76)}" r="${i % 4 ? 2 : 5}" fill="${i % 4 ? accent : mark}"/>`
@@ -160,7 +163,7 @@ export function storyCard(c: Calendar, other: Calendar | undefined, o: Options, 
       center(label, 121, 136, ink, 24, 124, 700) +
       center("en GitHub", 121, 158, accent, 13, 127) +
       text("Desde " + a.start, 244, 86, muted, 16, 317) +
-      text(a.total + " aportes", 244, 131, ink, 28, 318, 700) +
+      text(a.total + " aportes", 244, 131, ink, 36, 318, 700) +
       text(a.active + " días activos", 244, 163, accent, 17, 316) +
       text("Mejor racha · " + a.record, 244, 192, mark, 15, 316)
     return frame("Aniversario de GitHub", 592, 238, content)
@@ -177,7 +180,7 @@ export function storyCard(c: Calendar, other: Calendar | undefined, o: Options, 
     text("Aportes acumulados por mes", 22, 66, muted, 14, 324) +
     center(String(a.total), 502, 66, ink, 22, 136, 700)
   content +=
-    `<path d="${line}V181H22Z" fill="${accent}" opacity=".08"/><path class="history" d="${line}" fill="none" stroke="${accent}" stroke-width="4" stroke-linejoin="round" pathLength="1000" stroke-dasharray="1000"/>` +
+    `<path d="M22 110H568M22 145H568M22 180H568" stroke="${p.stroke}" stroke-dasharray="2 4"/><path d="${line}V181H22Z" fill="${accent}" opacity=".08"/><path class="history" d="${line}" fill="none" stroke="${accent}" stroke-width="4" stroke-linejoin="round" pathLength="1000" stroke-dasharray="1000"/>` +
     text(a.start, 22, 207, muted, 13, 161) +
     center(o.today, 517, 207, muted, 13, 110)
   return frame("Evolución de la actividad", 592, 227, content)

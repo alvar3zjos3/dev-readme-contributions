@@ -9,6 +9,7 @@ async function check() {
     if (!response.ok) throw new Error()
     const data = await response.json()
     void samples()
+    void checkStudio()
     state.textContent = "API disponible"
     state.dataset.kind = "ok"
     field("github").textContent = data.configurado ? data.github : "sin configurar"
@@ -82,5 +83,22 @@ async function samples() {
     field("probes").replaceChildren(...rows)
   } catch {
     message.textContent = "No se pudo actualizar el historial."
+  }
+}
+
+async function checkStudio() {
+  const hint = field("studio-status")
+  try {
+    const response = await fetch("/api/studio/session", {
+      cache: "no-store",
+      signal: AbortSignal.timeout(6000),
+    })
+    if (!response.ok) throw Error()
+    const { enabled } = await response.json()
+    hint.textContent = enabled
+      ? "Integración con GitHub configurada. La sincronización y la publicación requieren autorización."
+      : "Integración con GitHub desactivada. Puedes guardar proyectos en tu dispositivo y exportarlos en JSON."
+  } catch {
+    hint.textContent = "No se pudo consultar la configuración de GitHub."
   }
 }

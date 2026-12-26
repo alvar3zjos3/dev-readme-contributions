@@ -78,7 +78,7 @@ function tower(x: number, y: number, w: number, h: number, ink: string, index: n
   const top = round(y - h)
   return `<g transform="translate(${round(x)} ${top})" fill="${ink}">
  <path d="M0 0h${w}v${h}H0Z"/><path d="M${w} 0l${side} -${rise}v${h}l-${side} ${rise}Z"/>
- <path fill="#060824" opacity=".37" d="M${w} 0l${side} -${rise}v${h}l-${side} ${rise}Z"/>
+ <path fill="#0c0c0c" opacity=".37" d="M${w} 0l${side} -${rise}v${h}l-${side} ${rise}Z"/>
  <path d="M0 0l${side} -${rise}h${w}L${w} 0Z"/><path class="techo d${index % 10}" fill="#fff" opacity=".36" d="M0 0l${side} -${rise}h${w}L${w} 0Z"/></g>`
 }
 // Cada parcela se proyecta en dos ejes y se pinta de atrás hacia delante.
@@ -108,7 +108,7 @@ function city(r: Report, o: Options) {
         b = ((i + offset) % 7) - 3
       const depth = a * s + b * c
       const x = 247.5 + (448 / districts) * (district + 0.5 - districts / 2) + step * (a * c - b * s)
-      const y = 82 + height / 2 + step * depth * z
+      const y = 79 + height / 2 + step * depth * z
       return { x, y, n, depth }
     })
     .sort((a, b) => a.depth - b.depth)
@@ -129,9 +129,22 @@ function city(r: Report, o: Options) {
       `M${round(x)} ${round(y)}l${a} ${b}v${h}l${-a} ${-b}Z`
     const front = face(c > 0 ? -v : 0, c > 0 ? w : 0, u, d)
     const side = face(s > 0 ? u : 0, s > 0 ? d : 0, -v, w)
-    towers += `<g fill="${n === r.peak ? p.ring : p.fire}" transform="translate(${px} ${round(py - h)})"><path d="${front}${side}M0 0${roof}"/><path d="${side}" fill="#150e36" opacity=".46"/><path class="techo d${Math.round(depth + 15) % 10}" fill="#fff" opacity=".44" d="M0 0${roof}"/></g>`
+    towers += `<g fill="${n === r.peak ? p.ring : p.fire}" transform="translate(${px} ${round(py - h)})"><path d="${front}${side}M0 0${roof}"/><path d="${side}" fill="#141414" opacity=".46"/><path class="techo d${Math.round(depth + 15) % 10}" fill="#fff" opacity=".44" d="M0 0${roof}"/></g>`
   }
-  return path(floor, p.ring, 0.18) + towers
+  const legend = Array.from({ length: districts }, (_, i) => {
+    const start = Math.max(0, i * cols * 7 - offset)
+    const end = (i + 1) * cols * 7 - offset
+    return center(
+      String(r.values.slice(start, end).reduce((sum, n) => sum + n, 0)),
+      247.5 + (448 / districts) * (i + 0.5 - districts / 2),
+      124,
+      p.dates,
+      10,
+      62,
+      600,
+    )
+  }).join("")
+  return path(floor, p.ring, 0.18) + towers + legend
 }
 function landscape(r: Report, o: Options) {
   const p = o.palette
@@ -435,39 +448,65 @@ export function annual(layout: Layout, metrics: Metric[], r: Report, o: Options,
   if (layout === "libre") return compose(metrics, r, o)
   const shown = !o.hidden[0]
   const w = 453 / metrics.length
-  const y = shown ? 150 : 92
+  // Los gráficos con rótulos de meses conservan todo el ancho. Las series sin eje
+  // de texto pueden crecer verticalmente junto a una columna de cifras.
+  const sidebar = ["galaxia", "ondas", "montanas", "ciudad"].includes(layout)
+  const left = layout === "ondas" || layout === "ciudad"
+  const first = ["calendario", "evolucion", "bosque", "logros"].includes(layout)
+  const invert = ["solar", "historial", "pixeles", "resumen"].includes(layout)
   const row = metrics
     .map((m, i) => {
       const x = 22 + w * i
-      if (shown && ["circular", "reloj", "evolucion", "torres", "historial"].includes(layout)) {
+      if (!shown)
         return (
-          (i ? line(`M${x} 141v36`, p.stroke) : "") +
-          center(m.number, x + w / 2, 158, m.ink, 22, w - 14, 700) +
-          center(m.label, x + w / 2, 175, m.title, 11, w - 15, 600)
+          center(m.number, x + w / 2, 104, m.ink, 40, w - 16, 700) +
+          center(m.label, x + w / 2, 132, m.title, 13, w - 15, 600) +
+          center(m.detail, x + w / 2, 154, p.dates, 11, w - 10)
+        )
+      if (sidebar) {
+        const col = left ? 20 : 340,
+          cy = 40 + ((i + 0.5) * 141) / metrics.length
+        return (
+          (i ? line(`M${col} ${cy - 70.5 / metrics.length}h133`, p.stroke) : "") +
+          text(m.number, col, cy + 4, m.ink, 28, 102, 700) +
+          text(m.label, col, cy + 18, m.title, 10, 131, 600) +
+          symbol(m.mark, col + 109, cy - 12, m.hue, 18)
         )
       }
-      if (shown && ["solar", "galaxia", "ondas", "logros", "bosque", "pixeles"].includes(layout)) {
+      if (invert)
         return (
-          `<rect x="${x}" y="138" width="${w - 6}" height="44" rx="9" fill="${m.hue}" opacity=".1"/>` +
-          text(m.label, x + 10, 155, m.title, 10, w - 25, 600) +
-          text(m.number, x + 10, 174, m.ink, 18, w - 47, 700) +
-          symbol(m.mark, x + w - 37, 150, m.hue, 19)
+          (i ? line(`M${x} 143v33`, p.stroke) : "") +
+          center(m.number, x + w / 2, 160, m.ink, 28, w - 10, 700) +
+          center(m.label, x + w / 2, 178, m.title, 11, w - 13, 500)
         )
-      }
+      const y = first ? 40 : 135
+      if (layout === "torres" || layout === "reloj" || layout === "circular")
+        return (
+          symbol(m.mark, x, y + 12, m.hue, 23) +
+          text(m.number, x + 32, y + 24, m.ink, 26, w - 38, 700) +
+          text(m.label, x + 32, y + 41, m.title, 10.5, w - 38, 600)
+        )
       return (
-        symbol(m.mark, x, y - 12, m.hue, 15) +
-        text(m.label, x + 20, y, m.title, 11, w - 25, 600) +
-        text(m.number, x, y + 25, m.ink, 21, w - 18, 700) +
-        (shown ? "" : text(m.detail, x, y + 47, p.dates, 10, w - 8))
+        text(m.label, x, y + 12, m.title, 11, w - 23, 600) +
+        text(m.number, x - 1, y + 42, m.ink, 30, w - 21, 700) +
+        symbol(m.mark, x + w - 32, y + 22, m.hue, 17)
       )
     })
     .join("")
   if (!shown) return { svg: row }
-  const svg =
-    graphic(layout, r, o) +
-    line("M22 129H473", p.stroke) +
-    `<g class="recorrido">${light(line("M22 129h49", p.ring, 2.5))}</g>` +
-    row
+  const chart = graphic(layout, r, o)
+  const guide =
+    line("M22 129H473", p.stroke) + `<g class="recorrido">${light(line("M22 129h49", p.ring, 2.5))}</g>`
+  let svg: string
+  if (sidebar) {
+    const shift = left ? 155 : 5
+    svg =
+      path(`M${left ? 10 : 328} 36h156v149H${left ? 10 : 328}Z`, p.sideLabels, 0.05) +
+      `<g transform="translate(${shift} ${layout === "ciudad" ? 10 : -18}) scale(.67 ${layout === "ciudad" ? 1.3 : 1.53})">${chart}${guide}</g>` +
+      row
+  } else if (first)
+    svg = row + `<g transform="translate(0 53)">${chart}</g><g transform="translate(0 -38)">${guide}</g>`
+  else svg = chart + guide + row
   const summary = `${r.from} – ${r.to} · ${r.active}/${r.days} · ${r.consistency}%`
   return { svg, summary: layout === "objetivos" ? `${summary} · ${r.total}/${r.goal}` : summary }
 }

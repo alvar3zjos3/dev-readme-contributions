@@ -5,8 +5,8 @@
     "author": "alvar3zjos3",
     "options": {
       "layout": "ciudad",
-      "theme": "iris-prisma",
-      "style": "espacio"
+      "theme": "carbon",
+      "style": "minimalista"
     }
   },
   {
@@ -15,7 +15,7 @@
     "author": "alvar3zjos3",
     "options": {
       "layout": "isla",
-      "theme": "nube",
+      "theme": "marea-noche",
       "style": "minimalista"
     }
   },
@@ -25,7 +25,7 @@
     "author": "alvar3zjos3",
     "options": {
       "layout": "pixel-city",
-      "theme": "tinta",
+      "theme": "azafran-tormenta",
       "style": "arcade"
     }
   },
@@ -35,7 +35,7 @@
     "author": "alvar3zjos3",
     "options": {
       "layout": "universo",
-      "theme": "violeta-grafito",
+      "theme": "iris-tormenta",
       "style": "galaxia"
     }
   },
@@ -45,8 +45,8 @@
     "author": "alvar3zjos3",
     "options": {
       "layout": "solar",
-      "theme": "ocaso",
-      "style": "nebulosa"
+      "theme": "azafran-carbon",
+      "style": "minimalista"
     }
   },
   {
@@ -55,7 +55,7 @@
     "author": "alvar3zjos3",
     "options": {
       "layout": "constelaciones",
-      "theme": "orbita",
+      "theme": "tinta",
       "style": "espacio"
     }
   },
@@ -75,8 +75,8 @@
     "author": "alvar3zjos3",
     "options": {
       "layout": "ecualizador",
-      "theme": "pulso",
-      "style": "cyberpunk"
+      "theme": "lava-carbon",
+      "style": "minimalista"
     }
   },
   {
@@ -85,7 +85,7 @@
     "author": "alvar3zjos3",
     "options": {
       "layout": "ondas",
-      "theme": "rosa",
+      "theme": "coral-carbon",
       "style": "liquido"
     }
   },
@@ -95,7 +95,7 @@
     "author": "alvar3zjos3",
     "options": {
       "layout": "resumen",
-      "theme": "cobalto",
+      "theme": "acero",
       "style": "blueprint"
     }
   },
@@ -105,7 +105,7 @@
     "author": "alvar3zjos3",
     "options": {
       "layout": "logros",
-      "theme": "cobre",
+      "theme": "otono",
       "style": "glass"
     }
   },
@@ -115,7 +115,7 @@
     "author": "alvar3zjos3",
     "options": {
       "layout": "velocimetro",
-      "theme": "marea-carbon",
+      "theme": "mandarina-carbon",
       "style": "holograma"
     }
   },
@@ -136,7 +136,7 @@
     "author": "alvar3zjos3",
     "options": {
       "layout": "montanas",
-      "theme": "nube",
+      "theme": "cobalto",
       "style": "minimalista",
       "font": "serif"
     }
@@ -147,7 +147,7 @@
     "author": "alvar3zjos3",
     "options": {
       "layout": "arquitectura",
-      "theme": "papel",
+      "theme": "titanio-carbon",
       "style": "blueprint",
       "font": "mono"
     }
@@ -158,7 +158,7 @@
     "author": "alvar3zjos3",
     "options": {
       "layout": "aurora",
-      "theme": "iris-prisma",
+      "theme": "cristal-aurora",
       "style": "aurora",
       "font": "jakarta"
     }
@@ -169,7 +169,7 @@
     "author": "alvar3zjos3",
     "options": {
       "layout": "vitral",
-      "theme": "ocaso",
+      "theme": "coral-sombra",
       "style": "glass",
       "font": "serif"
     }
@@ -180,7 +180,7 @@
     "author": "alvar3zjos3",
     "options": {
       "layout": "prisma",
-      "theme": "cobalto",
+      "theme": "rosa",
       "style": "holograma",
       "font": "jakarta"
     }

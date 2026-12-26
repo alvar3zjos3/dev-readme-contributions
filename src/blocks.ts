@@ -30,7 +30,7 @@ export type Kind = keyof typeof kinds
 // Opacidad, sombra, segundo color, grupo, bloqueo y visibilidad.
 // Giro, máscara, recorte porcentual, grosor, borde y luz de la segunda capa.
 export type Finish = [number, "rect" | "round" | "ellipse" | "diamond", number, number, string, string]
-export const finish = (b: Block): Finish => b[8]?.[6] ?? [0, "rect", 0, 0, "bcafff", ""]
+export const finish = (b: Block): Finish => b[8]?.[6] ?? [0, "rect", 0, 0, "ffffff", ""]
 export type Layer = [number, boolean, string, number, boolean, boolean, Finish?]
 export type Block = [Kind, number, number, number, number, string, string, string, Layer?]
 export const layer = (b: Block): Layer => b[8] ?? [100, false, "", 0, false, false]
@@ -51,13 +51,13 @@ export function translate(list: Block[], active: Block, x: number, y: number) {
   }
 }
 export const initial: Block[] = [
-  ["fondo", 0, 0, 8, 8, "", "", ""],
-  ["icono", 3, 0, 2, 2, "", "latido", "actividad"],
-  ["racha", 1, 2, 6, 3, "", "", ""],
-  ["insignia", 1, 5, 6, 2, "", "brillo", ""],
-  ["calendario", 9, 0, 15, 4, "", "", ""],
-  ["total", 9, 4, 7, 4, "", "", ""],
-  ["mejor", 16, 4, 8, 4, "", "", ""],
+  ["fondo", 0, 0, 15, 8, "", "", ""],
+  ["icono", 16, 0, 2, 2, "", "latido", "actividad"],
+  ["racha", 18, 0, 6, 3, "", "", ""],
+  ["insignia", 16, 6, 8, 2, "", "brillo", ""],
+  ["calendario", 1, 4, 13, 4, "", "", ""],
+  ["total", 1, 0, 13, 4, "", "", ""],
+  ["mejor", 16, 3, 8, 3, "", "", ""],
 ]
 export function blocks(raw: string): Block[] {
   if (!raw) return structuredClone(initial)

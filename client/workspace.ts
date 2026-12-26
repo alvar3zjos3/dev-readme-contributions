@@ -50,7 +50,7 @@ export function readBoard(raw: string): Board {
 export function description(item: Component) {
   if (item.kind !== "card") return item.value
   const q = new URLSearchParams(item.value)
-  return `@${q.get("user")} · ${q.get("layout") ?? "panorama"} · ${q.get("theme") ?? "orbita"}`
+  return `@${q.get("user")} · ${q.get("layout") ?? "panorama"} · ${q.get("theme") ?? "carbon"}`
 }
 export function markup(board: Board, origin: string) {
   const html = (s: string) =>
@@ -89,10 +89,10 @@ export const presets = [
     description: "Calendario, Universo, Metro y Logros",
     columns: 2,
     entries: [
-      ["calendario", "orbita"],
-      ["universo", "violeta-grafito"],
-      ["metro", "papel"],
-      ["logros", "pulso"],
+      ["calendario", "carbon"],
+      ["universo", "acero"],
+      ["metro", "plata"],
+      ["logros", "carbon"],
     ],
   },
   {
@@ -100,8 +100,8 @@ export const presets = [
     description: "Resumen y Compacta",
     columns: 1,
     entries: [
-      ["resumen", "tinta"],
-      ["compacta", "nube"],
+      ["resumen", "plata"],
+      ["compacta", "negativo"],
     ],
   },
   {
@@ -109,8 +109,8 @@ export const presets = [
     description: "Sistema solar y Constelaciones",
     columns: 2,
     entries: [
-      ["solar", "ocaso"],
-      ["constelaciones", "violeta-grafito"],
+      ["solar", "carbon"],
+      ["constelaciones", "acero"],
     ],
   },
   {
@@ -118,9 +118,9 @@ export const presets = [
     description: "Ciudad 3D, Isla y Ondas",
     columns: 1,
     entries: [
-      ["ciudad", "iris-prisma"],
-      ["isla", "nube"],
-      ["ondas", "tinta"],
+      ["ciudad", "acero"],
+      ["isla", "negativo"],
+      ["ondas", "plata"],
     ],
   },
 ] as const

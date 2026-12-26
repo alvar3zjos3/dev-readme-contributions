@@ -4,11 +4,12 @@ import { aliases } from "../src/aliases.ts"
 import { cssColors } from "../src/colors.ts"
 import { type Icon, icon } from "../src/icons.ts"
 import { languages } from "../src/language.ts"
-import { colorNames, effects, fonts, marks, paletteFor, styles } from "../src/options.ts"
+import { colorNames, effects, fonts, layoutIds, marks, paletteFor, styles } from "../src/options.ts"
+import { place } from "../src/panel.ts"
 import { png } from "../src/png.ts"
 import { family, names as highlights, themeName, themes } from "../src/themes.ts"
 import { catalogue } from "./comunidad.ts"
-import { layouts, spectrum } from "./design.ts"
+import { gallery, header, layouts, relief } from "./design.ts"
 import { historyHtml } from "./historial.ts"
 
 const version: string = JSON.parse(readFileSync("package.json", "utf8")).version
@@ -33,7 +34,7 @@ json(join(output, "config.json"), {
       continue: true,
     },
     {
-      src: "^/(manifest[.]webmanifest|icon-192[.]png|icon-512[.]png|app[.]js|portada[.]js|guide[.]js|embed[.]js|palette[.]js|rhythm[.]js|calendar[.]js|workspace[.]js|dashboard[.]js|year[.]js|community[.]js|live[.]js|studio[.]js|builder[.]js|src/blocks[.]js|editor[.]js|media[.]js|gifenc[.]js|gifenc[.]txt|web-vitals[.]js|web-vitals[.]txt|insights[.]js|projects[.]js|assist[.]js|space[.]js|marked[.]js|marked[.]txt|status[.]js|src/fields[.]js|comunidad[.]json|app[.]css|icon[.]svg|portada[.]svg|solar[.]svg|frecuencia[.]svg|fuente[.]woff2|fuente[.]txt)$",
+      src: "^/(manifest[.]webmanifest|muestras[.]png|icon-192[.]png|icon-512[.]png|app[.]js|portada[.]js|guide[.]js|embed[.]js|palette[.]js|rhythm[.]js|calendar[.]js|workspace[.]js|dashboard[.]js|year[.]js|community[.]js|live[.]js|studio[.]js|builder[.]js|src/blocks[.]js|editor[.]js|media[.]js|gifenc[.]js|gifenc[.]txt|web-vitals[.]js|web-vitals[.]txt|insights[.]js|projects[.]js|assist[.]js|space[.]js|marked[.]js|marked[.]txt|status[.]js|src/fields[.]js|comunidad[.]json|app[.]css|icon[.]svg|portada[.]svg|solar[.]svg|frecuencia[.]svg|fuente[.]woff2|fuente[.]txt)$",
       headers: {
         "X-Content-Type-Options": "nosniff",
         "Cache-Control": "public, max-age=0, must-revalidate",
@@ -100,7 +101,7 @@ writeFileSync(
   join(assets, "sw.js"),
   readFileSync("public/sw.js", "utf8").replaceAll("VERSION_ACTUAL", version),
 )
-for (const file of ["app.css", "icon.svg", "manifest.webmanifest"])
+for (const file of ["icon.svg", "manifest.webmanifest"])
   copyFileSync(join("public", file), join(assets, file))
 copyFileSync("LICENSE", join(fn, "LICENSE"))
 mkdirSync(join(fn, "licenses"))
@@ -164,6 +165,44 @@ const indicators = ["total", "current", "longest"].map((id, i) => {
   const name = ["Total", "Racha", "Mejor"][i]
   return `<div draggable="true" data-id="${i}"><span>⠿ ${name}</span><select name="${id}_icon" aria-label="Icono de ${name}">${iconOptions}</select><button type="button" class="square" aria-label="Subir ${name}">↑</button><button type="button" class="square" aria-label="Bajar ${name}">↓</button></div>`
 })
+// Una lámina estática para todo el selector, sin peticiones al perfil al cambiar de familia.
+const columns = 5,
+  rows = Math.ceil(layoutIds.length / columns)
+const samples = layoutIds.map((layout) => ({
+  title: layout,
+  author: "alvar3zjos3",
+  group: "Diseños",
+  options: { layout, theme: gallery[layout] },
+}))
+const pictures = catalogue(samples)
+const sheet = pictures
+  .map(({ image }, i) =>
+    place(
+      image,
+      i,
+      (i % columns) * 495,
+      Math.floor(i / columns) * 195 + (layoutIds[i] === "compacta" ? 41 : 0),
+    ),
+  )
+  .join("")
+const rules = layoutIds
+  .map(
+    (id, i) =>
+      `.layouts [value="${id}"]+.sample{background-position:${(100 * (i % columns)) / (columns - 1)}% ${(100 * Math.floor(i / columns)) / (rows - 1)}%}`,
+  )
+  .join("")
+writeFileSync(
+  join(assets, "muestras.png"),
+  await png(
+    `<svg xmlns="http://www.w3.org/2000/svg" width="${columns * 231}" height="${rows * 91}" viewBox="0 0 ${495 * columns} ${195 * rows}">${sheet}</svg>`,
+  ),
+)
+writeFileSync(
+  join(assets, "app.css"),
+  readFileSync("public/app.css", "utf8") +
+    `.layouts .sample{background-size:${columns * 100}% ${rows * 100}%}` +
+    rules,
+)
 const community = catalogue(JSON.parse(readFileSync("scripts/comunidad.json", "utf8")))
 json(join(assets, "comunidad.json"), community)
 const cover = community.find((item) => item.options.layout === "ciudad")
@@ -183,18 +222,14 @@ const selector = covers
     return `<button type="button" data-image="/${asset}.svg" data-query="${query}" aria-pressed="${i === 0}">${label}</button>`
   })
   .join("")
-// Dos ondas de celdas dibujan el marco de las muestras, sin reutilizar los datos del perfil.
-const waves = Array.from({ length: 64 }, (_, i) => {
-  const h = Math.round(4 + 2 * Math.sin(i / 4) + 1.5 * Math.cos(i / 2))
-  return Array.from({ length: h }, (_, j) => `M${10 * i} ${10 * j}h7v7h-7z`).join("")
-}).join("")
 writeFileSync(
   join(fn, "src", "portada.html"),
   readFileSync("public/portada.html", "utf8")
     .replaceAll("VERSION_ACTUAL", version)
     .replace("DATE_ACTUAL", cover.date)
     .replace("SELECTOR_PORTADA", selector)
-    .replaceAll("ONDA_PORTADA", waves)
+    .replace("<!-- RELIEVE -->", relief())
+    .replace("<!-- NAVEGACION -->", header(version))
     .replace(
       "OPCIONES_PORTADA",
       new URLSearchParams({ user: "alvar3zjos3", ...cover.options }).toString().replaceAll("&", "&amp;"),
@@ -202,6 +237,7 @@ writeFileSync(
     .replace(/<!-- i:(\w+) -->/g, (_, name) => icon(name as Icon, 18)),
 )
 const html = readFileSync("public/index.html", "utf8")
+  .replace("<!-- NAVEGACION -->", header(version, true))
   .replaceAll("VERSION_ACTUAL", version)
   .replace(/<!-- i:(\w+) -->/g, (_, name) => icon(name as Icon, 18))
   .replace("<!-- HISTORIAL -->", () => historyHtml(readFileSync("CHANGELOG.md", "utf8"), version))
@@ -245,7 +281,6 @@ const html = readFileSync("public/index.html", "utf8")
     ]),
   )
   .replace("<!-- METRICAS -->", indicators.join(""))
-  .replace("<!-- ESPECTRO -->", spectrum())
   .replace("NOMBRES_CSS", [...cssColors].join(" "))
   .replace("<!-- DISENOS -->", layouts())
   .replace("<!-- PALETAS -->", paletas.join(""))
@@ -275,7 +310,10 @@ const html = readFileSync("public/index.html", "utf8")
   )
 writeFileSync(
   join(fn, "src", "estado.html"),
-  readFileSync("public/estado.html", "utf8").replaceAll("VERSION_ACTUAL", version),
+  readFileSync("public/estado.html", "utf8")
+    .replaceAll("VERSION_ACTUAL", version)
+    .replace("<!-- NAVEGACION -->", header(version))
+    .replace(/<!-- i:(\w+) -->/g, (_, name) => icon(name as Icon, 18)),
 )
 writeFileSync(join(fn, "src", "index.html"), html)
 console.log("Paquete de producción generado en .vercel/output.")

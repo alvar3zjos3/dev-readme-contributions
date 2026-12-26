@@ -241,7 +241,7 @@ test("API v3, catálogo público, historial detallado y compatibilidad v1 y v2",
   const get = (path: string) => fetch(api.base + "/api/v3/" + path)
   const catalog = await (await get("catalog")).json()
   assert.equal(catalog.schemaVersion, 3)
-  assert.equal(catalog.themes.length, 529)
+  assert.equal(catalog.themes.length, 534)
   assert.equal(catalog.layouts.length, 65)
   assert.ok(catalog.locales.includes("es"))
   assert.equal((await get("catalog?user=ana")).status, 400)

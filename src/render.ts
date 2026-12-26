@@ -98,19 +98,21 @@ export function render(s: Stats, o: Options, previous?: string) {
   const numberColor = (i: number) => (i === 1 ? p.currStreakNum : p.sideNums)
   const line = (x: number, y: number, x2: number, y2: number) =>
     `<path stroke="${p.stroke}" stroke-width="1" opacity=".8" d="M${x} ${y}L${x2} ${y2}"/>`
+  const rightValue = (n: string, x: number, y: number, color: string, size: number, w: number) =>
+    `<g text-anchor="end">${text(n, x, y, color, size, w, 700)}</g>`
   const badge = (i: number, x: number, y: number) => symbol(mark(i), x, y, hue(i), 18)
   if (o.layout === "compacta") {
     const step = 457 / selected.length
-    body += line(21, 43, 474, 43)
+    body += `<path d="M14 43H481V101H14Z" fill="${p.sideNums}" opacity=".052"/>`
     if (moving)
       body += `<path class="guia" d="M21 43H474" pathLength="100" stroke="${p.ring}" stroke-width="3" stroke-linecap="round" stroke-dasharray="22 116"/>`
     selected.forEach(({ i, label, value }, index) => {
       const x = 22 + step * index
       if (index) body += line(x - 9, 58, x - 9, 94)
       body +=
-        symbol(mark(i), x, 55, hue(i), 17) +
-        text(label, x + 23, 68, labelColor(i), 11, step - 35, 600) +
-        text(format.format(value), x, 95, numberColor(i), 23, step - 16, 700)
+        symbol(mark(i), x + 2, 64, hue(i), 19) +
+        text(label, x + 29, 64, labelColor(i), 10, step - 40, 600) +
+        text(format.format(value), x + 28, 91, numberColor(i), 25, step - 40, 700)
     })
   } else if (o.layout === "lista") {
     const step = 139 / selected.length
@@ -121,27 +123,32 @@ export function render(s: Stats, o: Options, previous?: string) {
         body += `<rect class="fila f${index}" x="14" y="${top + 2}" width="467" height="${step - 4}" rx="7" opacity="0" fill="${hue(i)}"/>`
       body +=
         line(22, top, 473, top) +
-        symbol(mark(i), 22, y - 10, hue(i)) +
-        text(label, 52, y + 4, labelColor(i), 13, 146, 600) +
-        text(format.format(value), 211, y + 6, numberColor(i), 19, 70, 700) +
-        text(detail, 295, y + 4, p.dates, 11, 175)
+        text(`0${index + 1}`, 22, y + 3, p.dates, 10, 18, 600) +
+        symbol(mark(i), 55, y - 9, hue(i), 17) +
+        text(label, 84, y + 4, labelColor(i), 13, 137, 600) +
+        rightValue(format.format(value), 470, y + 8, numberColor(i), 26, 83) +
+        text(detail, 229, y + 4, p.dates, 11, 148)
     })
   } else if (o.layout === "terminal") {
-    body += line(0, 42, 495, 42)
+    body +=
+      `<path d="M1 42H494V1H1Z M1 42H47V194H1Z" opacity=".065" fill="${p.sideNums}"/>` +
+      line(0, 42, 495, 42) +
+      line(47, 42, 47, 194)
     body += '<g font-family="DejaVu Sans Mono,ui-monospace,monospace">'
     const step = 110 / selected.length
     selected.forEach(({ i, label, value, detail }, index) => {
       const y = 49 + step * (index + 0.5)
       body +=
-        text("❯", 22, y + 4, hue(i), 14, 15, 700) +
-        text(label, 46, y + 4, labelColor(i), 13, 164, 600) +
+        text(`0${index + 1}`, 16, y + 4, p.dates, 11, 20) +
+        text("❯", 59, y + 4, hue(i), 14, 15, 700) +
+        text(label, 81, y + 4, labelColor(i), 13, 131, 600) +
         text("=", 220, y + 4, p.dates, 13, 14) +
         text(format.format(value), 245, y + 5, numberColor(i), 16, 72, 700) +
         text(detail, 330, y + 4, p.dates, 11, 143)
     })
     body +=
-      text("❯", 22, 178, p.ring, 14, 15, 700) +
-      `<rect class="cursor" x="46" y="166" width="10" height="14" fill="${p.fire}"/></g>`
+      text("❯", 59, 178, p.ring, 14, 15, 700) +
+      `<rect class="cursor" x="82" y="166" width="10" height="14" fill="${p.fire}"/></g>`
   } else if (o.layout === "anillo") {
     const main = selected.find((row) => row.i === 1) ?? selected[0]
     const rest = selected.filter((m) => m !== main)
@@ -151,6 +158,7 @@ export function render(s: Stats, o: Options, previous?: string) {
         ? s.currentStreak.length / s.longestStreak.length
         : undefined
     body +=
+      `<g transform="translate(${x} 111)" stroke="${p.dates}" opacity=".63">${Array.from({ length: 60 }, (_, i) => `<path transform="rotate(${i * 6})" d="M0 -70v${i % 5 ? 2 : 6}"/>`).join("")}</g>` +
       dial(x, 111, ratio, p) +
       badge(main.i, x - 9, 74) +
       center(format.format(main.value), x, 122, numberColor(main.i), 28, 80, 700) +
@@ -162,7 +170,7 @@ export function render(s: Stats, o: Options, previous?: string) {
         badge(i, 192, y - 19) +
         text(label, 218, y - 5, labelColor(i), 13, 165, 600) +
         text(detail, 218, y + 15, p.dates, 11, 167) +
-        center(format.format(value), 429, y + 8, numberColor(i), 25, 82, 700)
+        center(format.format(value), 429, y + 10, numberColor(i), 31, 82, 700)
     })
   } else if (o.layout === "horizonte") {
     const step = 452 / selected.length
@@ -170,9 +178,10 @@ export function render(s: Stats, o: Options, previous?: string) {
       const x = 22 + index * step
       const y = o.hidden[0] ? 92 : 57
       body +=
+        line(x + step - 13, y - 12, x + step - 13, y + 32) +
         badge(i, x, y - 14) +
         text(label, x + 23, y, labelColor(i), 11, step - 33, 600) +
-        text(format.format(value), x, y + 30, numberColor(i), 25, step - 12, 700)
+        text(format.format(value), x, y + 32, numberColor(i), 30, step - 12, 700)
       if (o.hidden[0]) body += text(detail, x, y + 52, p.dates, 11, step - 15)
     })
     if (!o.hidden[0])
@@ -183,6 +192,10 @@ export function render(s: Stats, o: Options, previous?: string) {
   } else if (o.layout === "relieve" || o.layout === "mosaico") {
     const left = o.layout === "mosaico"
     const x = o.hidden[0] ? 110 : left ? 242 : 22
+    if (!o.hidden[0])
+      body += left
+        ? `<path fill="${p.fire}" opacity=".07" d="M11 40H224V182H11Z"/>`
+        : `<path fill="${p.ring}" opacity=".07" d="M252 39H482V187H252Z"/>`
     const step = 138 / selected.length
     selected.forEach(({ i, label, value, detail }, index) => {
       const y = 43 + step * (index + 0.5)
@@ -192,7 +205,7 @@ export function render(s: Stats, o: Options, previous?: string) {
         badge(i, x, y - 10) +
         text(label, x + 25, y - 3, labelColor(i), 11.5, width - 95, 600) +
         text(detail, x + 25, y + 13, p.dates, 10, width - 90) +
-        center(format.format(value), x + width - 30, y + 6, numberColor(i), 18, 63, 700)
+        center(format.format(value), x + width - 30, y + 6, numberColor(i), 24, 63, 700)
     })
     if (!o.hidden[0]) {
       body += left ? mosaic(s.recent, p) : relief(s.recent, p)
@@ -205,31 +218,27 @@ export function render(s: Stats, o: Options, previous?: string) {
   } else if (o.layout === "panorama") {
     if (!o.hidden[0]) {
       const t = rows[0]
-      if (selected.length === 1) body += '<g transform="translate(0 29)">'
+      const single = selected.length === 1
       body +=
-        text(t.label, 22, 57, p.sideLabels, 12, 175, 500) +
-        text(format.format(t.value), 20, 92, p.sideNums, 35, 172, 700) +
-        text(t.detail, 22, 110, p.dates, 10.5, 176)
-      body += panorama(s.recent, p, moving)
-      body += text(span, 207, 110, p.dates, 10.5, 166) + text(recentTotal, 424, 110, p.ring, 11, 42, 700)
-      if (selected.length === 1) body += "</g>"
+        `<g transform="translate(0 ${single ? 28 : 0})">` +
+        text(t.label, 21, 55, p.dates, 11, 166, 600) +
+        text(format.format(t.value), 18, 99, p.sideNums, 49, 171, 700) +
+        text(t.detail, 21, 116, p.dates, 10, 170) +
+        `<g transform="translate(0 6)">${panorama(s.recent, p, moving)}</g>` +
+        text(span, 207, 116, p.dates, 10, 176) +
+        rightValue(recentTotal, 469, 116, p.ring, 12, 68) +
+        "</g>"
     }
     const streaks = selected.filter((m) => m.i !== 0)
-    const top = o.hidden[0] ? 48 : 124
-    if (streaks.length) body += line(22, top, 473, top)
     streaks.forEach(({ i, label, value, detail }, index) => {
-      const x = 22 + index * 237,
-        y = o.hidden[0] ? 107 : 159
-      if (index) body += line(245, y - 20, 245, y + 20)
+      const x = 20 + index * 235,
+        y = o.hidden[0] ? 110 : 158
       body +=
-        `<rect x="${x}" y="${y - 20}" width="39" height="39" rx="12" fill="${hue(i)}" opacity=".135"/>` +
-        symbol(mark(i), x + 8, y - 12, hue(i), 23) +
-        text(label, x + 49, y - 5, labelColor(i), 12, 153, 600)
-      const n = format.format(value)
-      const offset = Math.min(67, Math.max(21, n.length * 13 + 7))
-      body +=
-        text(n, x + 49, y + 17, numberColor(i), 18, offset - 6, 700) +
-        text(detail, x + 49 + offset, y + 16, p.dates, 10, 162 - offset)
+        `<path d="M${x} ${y - 28}h220" stroke="${p.stroke}"/><path d="M${x} ${y - 28}h31" stroke="${hue(i)}" stroke-width="2"/>` +
+        symbol(mark(i), x, y - 12, hue(i), 17) +
+        text(label, x + 24, y + 1, labelColor(i), 12, 127, 600) +
+        text(detail, x, y + 19, p.dates, 10, 145) +
+        rightValue(format.format(value), x + 218, y + 14, numberColor(i), 35, 64)
     })
   } else {
     const metrics = selected.map(({ i, label, value, detail }) => ({
@@ -267,7 +276,13 @@ export function render(s: Stats, o: Options, previous?: string) {
       "relieve",
       "balance",
     ].includes(o.layout)
-    if (bottom) {
+    if (o.layout === "panorama") {
+      body =
+        `<path d="M21 15v15m6-15v15m6-15v15" stroke="${p.fire}" stroke-width="3"/>` +
+        sign(44, 28, 219, 16) +
+        right(calendar(472, 27)) +
+        body
+    } else if (bottom) {
       const flip = ["horizonte", "circular", "balance"].includes(o.layout)
       body =
         `<g transform="translate(0 -31)">${body}</g>` +
@@ -290,7 +305,7 @@ export function render(s: Stats, o: Options, previous?: string) {
       body = center(name, 247, 20, p.sideLabels, 14, 314, 700) + center(when, 247, 34, p.dates, 9, 306) + body
     } else if (["compacta", "ciudad", "pixeles", "billete"].includes(o.layout)) {
       body =
-        `<rect x="14" y="9" width="226" height="27" rx="${o.layout === "billete" ? 2 : 13}" fill="${p.ring}" opacity=".13"/>` +
+        `<path d="M15 14v16m5-16v16" stroke="${p.ring}" stroke-width="2"/>` +
         sign(26, 27, 201, 13) +
         right(calendar(474, 27)) +
         body
@@ -307,7 +322,10 @@ export function render(s: Stats, o: Options, previous?: string) {
     height = (badge ? 52 : 64) + rest
     const width = badge ? 300 : 360 / visible.length
     body =
-      (badge ? "" : center("@" + o.user, 69, 34, p.sideLabels, 14, 122, 700)) +
+      (badge
+        ? `<path d="M198 5v42" stroke="${p.stroke}"/>`
+        : `<path d="M131 10V54" stroke="${p.stroke}"/>` +
+          center("@" + o.user, 69, 34, p.sideLabels, 14, 122, 700)) +
       visible
         .map(({ i, label, value }, index) => {
           const x = (badge ? 0 : 135) + width * index
@@ -319,7 +337,7 @@ export function render(s: Stats, o: Options, previous?: string) {
               badge ? 204 : x + 28,
               badge ? 34 : 42,
               numberColor(i),
-              21,
+              badge ? 29 : 23,
               badge ? 82 : width - 32,
               700,
             ) +
@@ -350,7 +368,7 @@ export function render(s: Stats, o: Options, previous?: string) {
             y = top + step * (j + 0.5)
           const size = stacked ? 32 : 17
           return (
-            `<rect x="${x}" y="${y - step / 2 + 3}" width="${width - 28}" height="${step - 6}" rx="9" fill="${hue(i)}" opacity=".1"/>` +
+            `<rect x="${x}" y="${y - step / 2 + 3}" width="${width - 28}" height="${step - 6}" rx="2" fill="${hue(i)}" opacity=".065"/><path d="M${x} ${y - step * 0.32}v${step * 0.64}" stroke="${hue(i)}" stroke-width="2"/>` +
             symbol(mark(i), x + 9, y - size / 2, hue(i), size) +
             text(
               label,

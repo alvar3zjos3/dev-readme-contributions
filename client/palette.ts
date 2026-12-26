@@ -44,8 +44,8 @@ export function readable(ink: string, bg: string[], target = 4.5) {
 export function design(seed: string, mode: string) {
   if (!/^#[a-f\d]{6}$/i.test(seed)) throw new Error("Color de partida no válido.")
   const day = ["day", "light"].includes(mode)
-  const paper = day ? "#ffffff" : "#0b0b17"
-  const ink = day ? "#101120" : "#ffffff"
+  const paper = day ? "#ffffff" : "#0c0c0c"
+  const ink = day ? "#121212" : "#ffffff"
   const base = mix(paper, seed, 0.065),
     tint = mix(paper, seed, 0.205)
   const stops = ["day", "night"].includes(mode) ? [base] : [base, tint]

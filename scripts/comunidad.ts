@@ -1,6 +1,6 @@
 import assert from "node:assert/strict"
 import { readFileSync } from "node:fs"
-import { parse } from "../src/options.ts"
+import { layoutIds, parse } from "../src/options.ts"
 import { render } from "../src/render.ts"
 import { calculate, type Stats } from "../src/streak.ts"
 
@@ -11,7 +11,7 @@ export function catalogue(list: Entry[]) {
   const date = new Date(profile.synced)
   const used = new Set<string>()
   const designs = new Set<string>()
-  assert.ok(Array.isArray(list) && list.length > 0 && list.length <= 64)
+  assert.ok(Array.isArray(list) && list.length > 0 && list.length <= layoutIds.length)
   const calendar = new Map(Object.entries(profile.counts))
   return list.map((entry) => {
     assert.deepEqual(Object.keys(entry).sort(), ["author", "group", "options", "title"])

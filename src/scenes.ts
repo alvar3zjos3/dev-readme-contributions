@@ -13,13 +13,124 @@ const dot = (x: number, y: number, r: number, c: string, a = 1) =>
 const rect = (x: number, y: number, w: number, h: number, c: string, a = 1, rx = 0) =>
   `<rect x="${round(x)}" y="${round(y)}" width="${round(w)}" height="${round(h)}" rx="${rx}" fill="${c}" opacity="${a}"/>`
 const lit = (i: number, svg: string) => `<g class="luz d${i % 10}">${svg}</g>`
-const polar = (t: number, d: number, x = 150, y = 80) => [
+const polar = (t: number, d: number, x = 150, y = 80): [number, number] => [
   round(x + d * Math.cos(t)),
   round(y + d * Math.sin(t)),
 ]
 const pi = Math.PI
 const gradient = (id: string, a: string, b: string) =>
   `<defs><linearGradient id="${id}" x2="0" y2="1"><stop stop-color="${a}"/><stop offset="1" stop-color="${b}"/></linearGradient></defs>`
+// Planos secundarios en las coordenadas del dibujo. El primer plano siempre se calcula con el informe.
+function backdrop(key: Scene, { palette: p }: Options) {
+  const a = p.ring,
+    b = p.fire,
+    c = p.sideLabels
+  const grid = (w: number, h: number) =>
+    line(
+      times(Math.floor(300 / w), (i) => `M${w * i} 0v160`) +
+        times(Math.floor(160 / h), (i) => `M0 ${i * h}h300`),
+      c,
+      0.7,
+      0.14,
+    )
+  const ellipse = (rx: number, ry: number, y: number, alpha: number) =>
+    `<ellipse cx="150" cy="${y}" rx="${rx}" ry="${ry}" fill="none" stroke="${a}" opacity="${alpha}"/>`
+  switch (key) {
+    case "universo":
+      return (
+        `<g transform="rotate(-18 150 80)">${times(8, (i) => ellipse(64 + i * 10, 8 + i * 3, 80, 0.11 + i * 0.024))}</g>` +
+        dot(150, 80, 48, a, 0.06)
+      )
+    case "adn":
+      return (
+        line("M3 80H297", a, 1, 0.28) +
+        line(
+          times(57, (i) => `M${10 + i * 5} 8v${i % 4 ? 5 : 12}m0 ${i % 4 ? 134 : 120}v${i % 4 ? 5 : 12}`),
+          c,
+          0.7,
+          0.45,
+        )
+      )
+    case "oceano":
+      return (
+        times(12, (i) => line(`M${200 - i * 3} ${11 + i * 6}h${44 + i * 4}`, b, 1, 0.24)) +
+        path("M0 104L34 54L55 70L82 39L116 72L140 62L184 111Z", c, 0.17) +
+        line("M97 29q4-6 10-1q4-8 9-5M113 36q3-4 7-1q4-6 7-4", a, 1.4)
+      )
+    case "arquitectura":
+      return grid(20, 20) + line("M8 16h184m-183 -4v8m182-8v8M243 30h43v90", a, 1, 0.5)
+    case "pixel-city":
+      return (
+        times(12, (i) => path(`M${i * 25} 145v-${24 + ((i * 29) % 64)}h23V145Z`, a, 0.12)) +
+        times(8, (i) => line(`M0 ${5 + i * 19}h300`, a, 0.6, 0.18))
+      )
+    case "circuito":
+      return (
+        grid(12, 12) +
+        times(4, (i) =>
+          line(`M${98 + i * 3} ${16 + i * 4}h${104 - i * 6}v${128 - i * 8}H${98 + i * 3}Z`, b, 1, 0.29),
+        )
+      )
+    case "vitral":
+      return (
+        times(8, (i) => dot(150, 80, 14 + i * 17, a, 0.031)) +
+        line("M6 80H294M150 0V160M6 8L294 152M6 152L294 8", b, 2, 0.4)
+      )
+    case "aurora":
+      return (
+        dot(228, 84, 29, c, 0.32) +
+        dot(228, 84, 39, c, 0.12) +
+        times(12, (i) => line(`M0 ${82 + i * 3}Q92 ${8 + i * 3} 300 ${118 - i * 6}`, a, 1, 0.18))
+      )
+    case "metro":
+      return path("M0 145L50 95L187 130L300 5V34L197 150L55 114L0 160Z", b, 0.16) + grid(20, 20)
+    case "espiral":
+      return (
+        times(60, (i) =>
+          line(
+            "M" + polar((i * pi) / 30, 70).join(" ") + "L" + polar((i * pi) / 30, i % 5 ? 73 : 78).join(" "),
+            a,
+            1,
+            0.58,
+          ),
+        ) + times(5, (i) => ellipse(15 + i * 11, 15 + i * 11, 80, 0.15))
+      )
+    case "isla":
+      return (
+        times(9, (i) => ellipse(75 + i * 9, 25 + i * 3, 103, 0.38 - i * 0.038)) +
+        path("M225 33l13 -5 19 6-14 6ZM35 121l9-4 16 6-9 5Z", b, 0.32)
+      )
+    case "constelaciones":
+      return (
+        times(12, (i) => line(`M${i * 36 - 57} 0q-50 80 0 160`, b, 0.6, 0.26)) +
+        times(5, (i) => line(`M0 ${i * 36}q150 38 300 0`, b, 1, 0.23))
+      )
+    case "ecualizador":
+      return (
+        times(5, (i) => line(`M8 ${20 + 30 * i}h284`, a, 0.8, 0.29)) +
+        times(32, (i) => dot(i * 9 + 10, 151, i % 4 ? 1 : 2, c, 0.6))
+      )
+    case "cascada":
+      return (
+        times(17, (i) => line(`M${4 + 17 * i} 4v120`, c, 1, 0.13)) +
+        times(5, (i) => line(`M0 ${140 + i * 4}Q95 ${127 + i * 5} 300 ${154 - i}`, a, 1, 0.3))
+      )
+    case "prisma":
+      return (
+        times(10, (i) => line(`M0 ${50 + i * 3}L159 ${61 + i}L300 ${i * 16}`, a, 1, 0.32)) +
+        line("M53 125L159 9L236 139Z", c, 1, 0.62)
+      )
+    case "velocimetro":
+      return (
+        times(4, (i) =>
+          line(`M${70 + i * 11} 126a${80 - i * 11} ${80 - i * 11} 0 0 1 ${160 - i * 22} 0`, c, 1, 0.23),
+        ) +
+        times(5, (i) =>
+          center(String(i * 25), ...polar(pi + (i * pi) / 4, 120, 150, 129), p.dates, 10, 26, 600),
+        )
+      )
+  }
+}
 function plot(key: Scene, r: Report, o: Options) {
   const { ring: a, fire: b, sideLabels: c, dates: d, stroke: s } = o.palette
   const bins = (n: number) => {
@@ -319,17 +430,27 @@ export function illustration(key: Scene, metrics: Metric[], r: Report, o: Option
   const range = stamp || `${r.from} – ${r.to}`
   const main = metrics[0]
   const art = (x: number, y: number, w: number, h: number) =>
-    `<svg x="${x}" y="${y}" width="${w}" height="${h}" viewBox="0 0 300 160" preserveAspectRatio="none"><title>${key}</title>${plot(key, r, o)}</svg>`
+    `<svg x="${x}" y="${y}" width="${w}" height="${h}" viewBox="0 0 300 160" preserveAspectRatio="none"><title>${key}</title>${backdrop(key, o)}${plot(key, r, o)}</svg>`
   const by = (x: number, y: number, limit: number, size = 15) =>
     text(name, x, y, p.sideLabels, size, limit, 700)
   const under = (x: number, y: number, limit: number) => text(range, x, y, p.dates, 10, limit)
-  const panel = (x: number, y: number, w: number, h: number) => rect(x, y, w, h, p.ring, 0.09, 13)
+  const panel = (x: number, y: number, w: number, h: number) =>
+    rect(x, y, w, h, p.ring, 0.06, 2) + line(`M${x} ${y}h22M${x + w} ${y + h}h-22`, p.ring, 2)
   const row = (x: number, y: number, w: number) =>
     metrics
       .map((m, i) => {
-        const centerX = x + ((i + 0.5) * w) / metrics.length
+        const step = w / metrics.length,
+          centerX = x + (i + 0.5) * step
+        if (["metro", "pixel-city", "adn"].includes(key)) {
+          const start = x + i * step + 12
+          return (
+            symbol(m.mark, start, y - 10, m.hue, 18) +
+            text(m.number, start + 26, y + 1, m.ink, 27, step - 44, 700) +
+            text(m.label, start + 26, y + 17, m.title, 10, step - 44, 600)
+          )
+        }
         return (
-          center(m.number, centerX, y, m.ink, 23, w / metrics.length - 10, 700) +
+          center(m.number, centerX, y, m.ink, 28, w / metrics.length - 10, 700) +
           center(m.label, centerX, y + 17, m.title, 10, w / metrics.length - 10, 600)
         )
       })
@@ -338,10 +459,16 @@ export function illustration(key: Scene, metrics: Metric[], r: Report, o: Option
     metrics
       .map((m, i) => {
         const top = y + i * step
+        if (["universo", "ecualizador", "cascada", "velocimetro"].includes(key))
+          return (
+            (i ? line(`M${x} ${top - 17}h${w}`, p.stroke) : "") +
+            text(m.label, x, top + 9, m.title, 11, w - 64, 600) +
+            `<g text-anchor="end">${text(m.number, x + w, top + 12, m.ink, 24, 60, 700)}</g>`
+          )
         return (
           symbol(m.mark, x, top - 10, m.hue, 14) +
           text(m.label, x + 20, top, m.title, 10, w - 20, 600) +
-          text(m.number, x + 19, top + 22, m.ink, 21, w - 20, 700)
+          text(m.number, x + 19, top + 22, m.ink, 23, w - 20, 700)
         )
       })
       .join("")
@@ -373,7 +500,7 @@ export function illustration(key: Scene, metrics: Metric[], r: Report, o: Option
         break
       case "oceano":
         svg =
-          art(0, 86, 495, 109) +
+          art(0, 93, 495, 102) +
           rect(0, 0, 495, 96, p.stroke, 0.11) +
           row(10, 38, 475) +
           by(20, 88, 228) +
@@ -398,18 +525,19 @@ export function illustration(key: Scene, metrics: Metric[], r: Report, o: Option
         break
       case "vitral":
         svg =
-          art(0, 0, 233, 195) +
+          art(0, 0, 234, 195) +
           by(252, 33, 216, 18) +
           under(252, 51, 218) +
-          lead(252, 77, 215) +
+          line("M252 62H469", p.stroke) +
+          lead(252, 81, 215) +
           tail(252, 145, 215)
         break
       case "aurora":
         svg =
           art(0, 0, 495, 133) +
-          rect(0, 0, 495, 45, "#111024", 0.78) +
+          rect(0, 0, 495, 45, "#121212", 0.78) +
           center(name, 248, 20, "#ffffff", 15, 370, 700) +
-          center(range, 248, 36, "#deddf2", 10, 365) +
+          center(range, 248, 36, "#dfdfdf", 10, 365) +
           row(0, 157, 495)
         break
       case "metro":
@@ -422,7 +550,7 @@ export function illustration(key: Scene, metrics: Metric[], r: Report, o: Option
         break
       case "espiral":
         svg =
-          art(0, 5, 280, 185) +
+          art(0, 5, 268, 185) +
           lead(270, 32, 205) +
           tail(270, 106, 197) +
           by(270, 159, 205, 16) +
@@ -477,5 +605,9 @@ export function illustration(key: Scene, metrics: Metric[], r: Report, o: Option
           row(3, 154, 489)
         break
     }
+  if (o.font === "sans" && ["vitral", "oceano", "prisma", "constelaciones"].includes(key))
+    svg = `<g font-family="DejaVu Serif,serif">${svg}</g>`
+  if (o.font === "sans" && ["circuito", "ecualizador", "velocimetro", "pixel-city"].includes(key))
+    svg = `<g font-family="DejaVu Sans Mono,monospace">${svg}</g>`
   return { svg, summary: o.hidden[0] ? range : `${r.from} – ${r.to} · ${r.active}/${r.days}` }
 }

@@ -32,7 +32,7 @@ const app = createServer((req, res) => {
    document.querySelector("#browse").click()
    const loaded=document.documentElement.lang==="es" &&
       document.querySelector("[name=layout]:checked").value==="ciudad" &&
-      document.querySelectorAll("dialog[open] #choices button").length>=529
+      document.querySelectorAll("dialog[open] #choices button").length>=534
    document.querySelector("dialog[open]").close()
    document.querySelector("#open-builder").click()
    document.querySelector("#blank").click()

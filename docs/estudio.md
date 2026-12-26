@@ -64,7 +64,7 @@ Sustituye el usuario de cada enlace por el tuyo. La [respuesta JSON](https://dev
 - **Orden e iconos** permite arrastrar cada métrica o usar las flechas. Algunos diseños reservan un lugar para la métrica principal o prescinden de iconos. Ocultar el total oculta también el gráfico en las vistas anuales.
 - **Colores y diseño** separa los títulos de sus colores. Para un degradado selecciona dos colores y un ángulo. En el campo de fondo puedes combinar hasta cinco colores.
 - **Deshacer** y **Rehacer** recorren hasta 60 estados durante la sesión. En **Guardar y recuperar**, exporta o importa un archivo JSON de ajustes de hasta 12 000 bytes. Incluye el nombre de usuario. Los favoritos se guardan por separado. El archivo usa el esquema `version: 1` y no contiene credenciales ni el historial de contribuciones.
-- **Adaptar al tema claro u oscuro de GitHub** genera un bloque HTML `<picture>` para pegar en Markdown o HTML. Alterna entre Órbita y Nube. Puedes revisar ambas variantes cambiando el fondo de la vista previa. Los colores personalizados pueden afectar al contraste.
+- **Adaptar al tema claro u oscuro de GitHub** genera un bloque HTML `<picture>` para pegar en Markdown o HTML. Alterna entre Carbón y Positivo. Puedes revisar ambas variantes cambiando el fondo de la vista previa. Los colores personalizados pueden afectar al contraste.
 
 ### Paleta a medida
 
@@ -89,7 +89,7 @@ Usa los siguientes valores junto a las [opciones generales](../README.md#opcione
 | `animation_speed`                            | `0.5`, `1`, `1.5` o `2`. El valor predeterminado es `1`.                                                                                                                                                                                         |
 | `animation_duration`                         | `auto` o `2`, `4`, `6` y `8` segundos antes de aplicar la velocidad.                                                                                                                                                                             |
 | `animation_intensity`                        | `low`, `normal` o `high`. Modula el énfasis del movimiento.                                                                                                                                                                                      |
-| `theme=auto`                                 | Enlace SVG con detección del esquema de color del visor. En PNG utiliza Órbita. Para GitHub se recomienda el bloque adaptable del editor.                                                                                                        |
+| `theme=auto`                                 | Enlace SVG con detección del esquema de color del visor. En PNG utiliza Carbón. Para GitHub se recomienda el bloque adaptable del editor.                                                                                                        |
 
 ## Versiones y servicio
 

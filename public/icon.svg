@@ -1,13 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40">
 <title>Dev Readme Contributions</title>
-<rect width="40" height="40" rx="11" fill="#222b4d"/>
-<g fill="#c6ceff">
-<rect x="12" y="6" width="7" height="7" rx="2"/>
-<rect x="21" y="6" width="7" height="7" rx="2"/>
-<rect x="6" y="15" width="7" height="10" rx="2"/>
-<rect x="12" y="27" width="7" height="7" rx="2"/>
-<rect x="21" y="27" width="7" height="7" rx="2"/>
-</g>
-<rect x="16" y="17" width="6" height="6" rx="1.5" fill="#8496f9"/>
-<rect x="26" y="15" width="9" height="10" rx="2" fill="#ffb5a2"/>
+<path fill="#dddddd" d="M2 17 10 13v15l-8 4zm11-8 8-4v23l-8 4zm11 7 8-4v16l-8 4z"/>
+<path fill="#ffffff" d="m2 17 8-4 5 2.5L7 19.5zm11-8 8-4 5 2.5L18 11.5zm11 7 8-4 5 2.5-8 4z"/>
+<path fill="#656565" d="m2 17 5 2.5v15L2 32zm11-8 5 2.5v23L13 32zm11 7 5 2.5v16L24 32z"/>
+<path fill="#bcbcbc" d="m7 19.5 8-4v15l-8 4zm11-8 8-4v23l-8 4zm11 7 8-4v16l-8 4z"/>
 </svg>

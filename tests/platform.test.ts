@@ -27,10 +27,7 @@ test("Paquete de Vercel v3, recursos, rutas y función ejecutable", async (t) =>
   const html = await (await fetch(`${api.base}/`)).text()
   assert.match(html, /lang="es"/)
   assert.match(html, /Crear mi tarjeta/)
-  assert.match(
-    html,
-    /\/generador\?user=alvar3zjos3&amp;layout=ciudad&amp;theme=iris-prisma&amp;style=espacio/,
-  )
+  assert.match(html, /\/generador\?user=alvar3zjos3&amp;layout=ciudad&amp;theme=carbon&amp;style=minimalista/)
   assert.match(read(join(output, "static", "portada.svg")), /@alvar3zjos3/)
   for (const path of [
     "/panel",
@@ -80,12 +77,31 @@ test("Paquete de Vercel v3, recursos, rutas y función ejecutable", async (t) =>
     "studio.js",
     "status.js",
     "src/fields.js",
+    "muestras.png",
     "icon.svg",
     "app.css",
     "fuente.woff2",
     "fuente.txt",
   ])
     assert.ok(existsSync(join(output, "static", name)))
+})
+test("El estudio es monocromo y cada miniatura ofrece su propia paleta de tarjeta", () => {
+  for (const name of ["app.css", "icon.svg", "manifest.webmanifest"]) {
+    for (const [, r, g, b] of read(join(output, "static", name)).matchAll(
+      /#([\da-f]{2})([\da-f]{2})([\da-f]{2})(?:[\da-f]{2})?\b/gi,
+    )) {
+      assert.equal(r, g, name)
+      assert.equal(g, b, name)
+    }
+  }
+  const html = read(join(fn, "src/index.html"))
+  const themes = new Set<string>()
+  for (const id of layoutIds) {
+    const swatch = html.match(new RegExp(`name="layout" type="radio" value="${id}" data-theme="([a-z-]+)"`))
+    assert.ok(swatch, id)
+    themes.add(swatch[1])
+  }
+  assert.ok(themes.size > 20)
 })
 test("Arranque de producción con el Procfile, puerto dinámico y cierre", async (t) => {
   assert.equal(read("Procfile").trim(), "web: node scripts/serve.ts")

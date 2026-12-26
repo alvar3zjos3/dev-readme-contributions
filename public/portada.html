@@ -4,54 +4,95 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="color-scheme" content="dark" />
-    <meta name="theme-color" content="#0d1018" />
+    <meta name="theme-color" content="#000000" />
     <title>Dev Readme Contributions · Tu actividad en GitHub</title>
     <meta
       name="description"
       content="Convierte el calendario de GitHub en tarjetas y paneles para tu README. Personaliza el diseño y copia el código para tu perfil."
     />
     <link rel="icon" href="/icon.svg" />
+    <link
+      rel="preload"
+      as="font"
+      type="font/woff2"
+      href="/fuente.woff2"
+      crossorigin
+    />
     <link rel="stylesheet" href="/app.css" />
     <script type="module" src="/portada.js"></script>
   </head>
   <body class="cover">
-    <header>
-      <nav>
-        <a class="brand" href="/"
-          ><img src="/icon.svg" width="36" height="36" alt="" />Dev Readme
-          <span>Contributions</span></a
-        >
-        <a class="version" href="/versiones">vVERSION_ACTUAL</a>
-        <a class="guide" href="/documentacion">Guía</a
-        ><a
-          class="repo"
-          href="https://github.com/alvar3zjos3/dev-readme-contributions"
-          aria-label="Repositorio de GitHub"
-          ><!-- i:repositorio --><span>GitHub</span></a
-        >
-      </nav>
-    </header>
-    <main>
-      <section class="story">
-        <div>
-          <p class="eyebrow"><!-- i:actividad -->Tarjetas para tu README</p>
-          <h1>Tu GitHub,<br /><em>a tu estilo.</em></h1>
+    <!-- NAVEGACION -->
+    <main id="contenido">
+      <section class="story" aria-labelledby="headline">
+        <div class="hero-copy">
+          <p class="eyebrow">
+            <span aria-hidden="true"></span>Tarjetas para tu README
+          </p>
+          <h1 id="headline">Tu GitHub,<br /><em>a tu estilo.</em></h1>
           <p>
-            Convierte tus contribuciones y rachas en una tarjeta que se
-            actualiza con tu actividad.
+            Convierte tus contribuciones, rachas y logros en tarjetas que se
+            actualizan con tu actividad.
           </p>
           <div class="start">
             <a href="/generador"
               >Crear mi tarjeta
-              <!-- i:salir --></a
-            ><a href="/galeria">Ver diseños</a>
+              <svg
+                viewBox="0 0 24 24"
+                width="20"
+                height="20"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                aria-hidden="true"
+              >
+                <path d="M3 12h17m-7-7 7 7-7 7" /></svg></a
+            ><a href="/galeria"
+              ><svg
+                aria-hidden="true"
+                viewBox="0 0 20 20"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.5"
+                width="17"
+                height="17"
+              >
+                <path
+                  d="M2 2h6v6H2zM12 2h6v6h-6zM2 12h6v6H2zM12 12h6v6h-6z"
+                /></svg
+              >Ver diseños</a
+            >
           </div>
         </div>
-        <figure>
+        <div class="relief" aria-hidden="true"><!-- RELIEVE --></div>
+        <figure class="tryout" aria-labelledby="try-head">
+          <figcaption>
+            <h2 id="try-head">Prueba un diseño</h2>
+            <fieldset id="samples" aria-label="Probar un diseño" hidden>
+              SELECTOR_PORTADA
+            </fieldset>
+            <form id="try-card" hidden>
+              <label for="try-user">Usuario de GitHub</label>
+              <div>
+                <span aria-hidden="true">@</span
+                ><input
+                  id="try-user"
+                  name="user"
+                  required
+                  maxlength="40"
+                  autocapitalize="off"
+                  autocomplete="off"
+                  placeholder="Tu usuario…"
+                  spellcheck="false"
+                /><button type="submit">
+                  Usar diseño
+                  <!-- i:salir -->
+                </button>
+              </div>
+              <small id="try-error" role="status"></small>
+            </form>
+          </figcaption>
           <div class="showcase">
-            <svg class="wave" aria-hidden="true" viewBox="0 0 640 80">
-              <path d="ONDA_PORTADA" />
-            </svg>
             <a
               href="/generador?OPCIONES_PORTADA"
               aria-label="Probar el diseño Ciudad 3D"
@@ -61,33 +102,8 @@
                 alt="Actividad de @alvar3zjos3 · Ciudad 3D"
                 src="/portada.svg"
             /></a>
-            <svg class="wave" aria-hidden="true" viewBox="0 0 640 80">
-              <path d="ONDA_PORTADA" />
-            </svg>
+            <span>Ejemplo de @alvar3zjos3 · DATE_ACTUAL UTC</span>
           </div>
-          <figcaption>
-            <fieldset id="samples" aria-label="Probar un diseño" hidden>
-              SELECTOR_PORTADA
-            </fieldset>
-            <span>@alvar3zjos3 · DATE_ACTUAL UTC</span>
-            <form id="try-card" hidden>
-              <label for="try-user">Ver con mi usuario de GitHub</label>
-              <div>
-                <span aria-hidden="true">@</span
-                ><input
-                  id="try-user"
-                  required
-                  maxlength="40"
-                  autocapitalize="off"
-                  placeholder="Tu usuario"
-                  spellcheck="false"
-                /><button type="submit">
-                  Usar diseño
-                  <!-- i:salir -->
-                </button>
-              </div>
-            </form>
-          </figcaption>
         </figure>
       </section>
       <section class="paths">
@@ -98,12 +114,12 @@
             o dos columnas.</a
           >
           <a href="/estadisticas"
-            ><!-- i:actividad --><strong>Estadísticas</strong>Compara periodos,
+            ><!-- i:calendario --><strong>Estadísticas</strong>Compara periodos,
             perfiles y récords.</a
           >
           <a href="/temas"
-            ><!-- i:paleta --><strong>Temas</strong>Busca colores claros,
-            oscuros o degradados.</a
+            ><!-- i:paleta --><strong>Temas</strong>Encuentra una paleta o crea
+            la tuya.</a
           >
           <a href="/generador?layout=libre#constructor"
             ><!-- i:ajustes --><strong>Constructor</strong>Coloca cada elemento
