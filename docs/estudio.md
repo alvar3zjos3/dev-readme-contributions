@@ -15,7 +15,7 @@ Pulsa el nombre del diseño bajo la imagen para abrir la lista completa sin sali
 ## Explora tu actividad
 
 1. En **Anuales y 3D**, elige **Calendario**. Cada columna empieza en lunes. El tono se intensifica con la actividad de ese día respecto al máximo del periodo. Los días fuera del periodo se dejan en blanco.
-2. Selecciona **Año natural** para revisar desde enero o indica un año anterior para verlo completo. **Comparar** deja fija la tarjeta actual. Prueba **Ciudad 3D** o cambia de año. Vuelve a pulsar el botón para soltarla.
+2. Selecciona **Año natural** para revisar desde enero o indica un año anterior para verlo completo. **Comparar** fija la primera tarjeta. Cambia el diseño o los colores y pulsa **Fijar actual** hasta reunir tres capturas junto a la vista en edición. Pulsa el nombre de una captura para recuperar sus ajustes. **Quitar** libera un espacio. **Terminar** o cambiar de usuario vacía la comparación. Prueba **Ciudad 3D** o cambia de año. Vuelve a pulsar el botón para soltarla.
 3. En **Objetivos** o **Logros**, elige una meta. Los hitos se activan al alcanzar un aporte, siete días activos, cien aportes, treinta días activos y la meta. Los días activos pueden estar separados.
 4. Consulta las estadísticas bajo la tarjeta. Prueba **Perfil** para hacerte una idea del resultado. Copia el código en tu README o descarga la tarjeta. Una imagen descargada conserva los datos de ese momento.
 
@@ -226,7 +226,7 @@ El análisis histórico calcula el nivel durante toda la vida del perfil. Desde 
 
 ## Galería de la comunidad
 
-Usa **Fijar** en dos tarjetas para compararlas. La selección se mantiene al filtrar y mientras la página siga abierta. En móvil se apilan para que las cifras sean legibles. **Papel** reúne composiciones claras y **Luz** explora transparencias, auroras y prismas. El comparador usa las mismas imágenes de muestra y no solicita datos a GitHub.
+Usa **Fijar** en hasta cuatro tarjetas para compararlas. La selección se mantiene al filtrar y mientras la página siga abierta. En móvil se apilan para que las cifras sean legibles. **Papel** reúne composiciones claras y **Luz** explora transparencias, auroras y prismas. El comparador usa las mismas imágenes de muestra y no solicita datos a GitHub.
 
 Busca por título, autor, diseño o tema. Filtra por colección o pulsa la estrella para crear una selección local de favoritos. Elige **Usar con mi usuario** para conservar tu cuenta al cambiar el diseño. La fecha de las miniaturas corresponde a la muestra pública del proyecto. La tarjeta aplicada solicita la actividad de la cuenta que escribiste.
 

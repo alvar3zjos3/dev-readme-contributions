@@ -356,23 +356,73 @@ export function studio(form: HTMLFormElement, update: () => void) {
     restore(saved)
   }
   const stage = el("stage"),
-    pinned = el<HTMLImageElement>("pinned"),
+    pinned = el("pinned"),
     image = el<HTMLImageElement>("card")
-  const compare = button("compare")
+  const compare = button("compare"),
+    more = button("pin-next")
+  const fixed = new Set<string>()
+  let displayed: { key: string; state: Settings; label: string } | undefined
+  function comparing() {
+    const on = fixed.size > 0
+    compare.setAttribute("aria-pressed", String(on))
+    stage.classList.toggle("comparing", on)
+    el("compare-hint").hidden = pinned.hidden = !on
+    el("compare-count").textContent = `${fixed.size} de 3 fijas y una en edición`
+    more.disabled = !displayed || fixed.size >= 3 || fixed.has(displayed.key)
+  }
+  function rendered(key: string) {
+    displayed = {
+      key,
+      state: snapshot(),
+      label: el("layout-name").textContent + " · " + el("theme-name").textContent,
+    }
+    comparing()
+  }
   function unpin() {
-    compare.setAttribute("aria-pressed", "false")
-    stage.classList.remove("comparing")
-    el("compare-hint").hidden = pinned.hidden = true
-    pinned.removeAttribute("src")
+    fixed.clear()
+    pinned.replaceChildren()
+    displayed = undefined
+    comparing()
   }
-  compare.onclick = () => {
-    if (!pinned.hidden) return unpin()
-    if (image.hidden) return
-    pinned.src = image.src
-    compare.setAttribute("aria-pressed", "true")
-    stage.classList.add("comparing")
-    el("compare-hint").hidden = pinned.hidden = false
+  function pin() {
+    if (!displayed || more.disabled || image.hidden) return
+    const { key, state, label } = displayed
+    const cell = document.createElement("figure"),
+      caption = document.createElement("figcaption"),
+      copy = new Image()
+    copy.src = image.src
+    copy.alt = label
+    const use = document.createElement("button"),
+      remove = document.createElement("button")
+    use.type = remove.type = "button"
+    use.className = remove.className = "link"
+    use.textContent = label
+    use.setAttribute("aria-label", "Editar " + label)
+    use.onclick = () => restore(state)
+    remove.textContent = "Quitar"
+    remove.setAttribute("aria-label", "Quitar " + label)
+    remove.onclick = () => {
+      fixed.delete(key)
+      cell.remove()
+      comparing()
+      compare.focus()
+    }
+    caption.append(use, remove)
+    cell.append(copy, caption)
+    pinned.append(cell)
+    fixed.add(key)
+    comparing()
   }
+  function closeComparison() {
+    const last = displayed
+    unpin()
+    displayed = last
+    comparing()
+    compare.focus()
+  }
+  compare.onclick = () => (fixed.size ? closeComparison() : pin())
+  more.onclick = pin
+  button("end-compare").onclick = closeComparison
   button("profile").onclick = () => {
     const on = stage.classList.toggle("profile")
     button("profile").setAttribute("aria-pressed", String(on))
@@ -516,7 +566,7 @@ export function studio(form: HTMLFormElement, update: () => void) {
     compare.disabled = Boolean(image.hidden)
     el("profile-name").textContent = `@${input("user").value}`
   }
-  return { sync, unpin, snapshot, applySaved, validateSaved, forgetHistory, project, importProject }
+  return { sync, rendered, unpin, snapshot, applySaved, validateSaved, forgetHistory, project, importProject }
 }
 
 export function showReport(summary?: string) {

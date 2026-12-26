@@ -82,7 +82,7 @@ export function community(login: HTMLInputElement, editor: ReturnType<typeof stu
     pinned.replaceChildren()
     selection.hidden = picks.size === 0
     compare.disabled = !picks.size
-    compare.textContent = "Comparar · " + picks.size + "/2"
+    compare.textContent = "Comparar · " + picks.size + "/4"
     for (const entry of picks) {
       const item = document.createElement("article")
       const title = document.createElement("h4")
@@ -150,13 +150,13 @@ export function community(login: HTMLInputElement, editor: ReturnType<typeof stu
       pin.setAttribute("aria-label", action)
       pin.onclick = () => {
         if (picks.has(entry)) picks.delete(entry)
-        else if (picks.size === 2) {
-          status.textContent = "Ya hay dos diseños. Quita uno para fijar otro."
+        else if (picks.size === 4) {
+          status.textContent = "Ya hay cuatro diseños. Quita uno para fijar otro."
           compare.focus()
           return
         } else picks.add(entry)
         draw()
-        if (picks.size === 2) compare.click()
+        if (picks.size === 4) compare.click()
         else
           grid
             .querySelector<HTMLButtonElement>('[aria-label="' + action + '"]')
