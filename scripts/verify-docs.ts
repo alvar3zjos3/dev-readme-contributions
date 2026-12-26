@@ -81,6 +81,13 @@ assert.ok(
     .some((line) => line.split(" · ")[0] === `## v${version}`),
   "Falta la versión del proyecto en el historial.",
 )
+const milestones = [...read("CHANGELOG.md").matchAll(/^## v(\d+\.\d+\.\d+) · /gm)].map((m) => m[1])
+const matrix = [...read("docs/hoja-de-ruta.md").matchAll(/^\| (\d+\.\d+(?:\.\d+)?)\s*\| (.+)$/gm)]
+const covered = matrix.map(([, label, evidence]) => {
+  assert.match(evidence, /\]\(\S+\)/, `Añade una comprobación para la versión ${label}.`)
+  return label.split(".").length === 2 ? label + ".0" : label
+})
+assert.deepEqual(covered, milestones.reverse(), "Actualiza la matriz de funciones y pruebas por versión.")
 const notices = (file: string) => read(file).match(/^Copyright .+$/gm)
 assert.deepEqual(notices("LICENCIA.md"), notices("LICENSE"), "Los avisos de autoría deben coincidir.")
 for (const id of layoutIds) {

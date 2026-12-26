@@ -1,5 +1,6 @@
 import { createCipheriv, createDecipheriv, createHash, randomBytes } from "node:crypto"
 import type { IncomingMessage, ServerResponse } from "node:http"
+import { collectionFile } from "./fields.ts"
 
 export type StudioAuth = {
   origin?: string
@@ -154,7 +155,8 @@ export async function account(req: IncomingMessage, res: ServerResponse, config:
     const { user, token } = state
     if (!user || !token) return fail(401, "Vuelve a conectar tu cuenta de GitHub.")
     const publication = action === "readme"
-    if (!publication && action !== "project") return fail(404, "Operación desconocida.")
+    const gallery = action === "gallery"
+    if (!publication && !gallery && action !== "project") return fail(404, "Operación desconocida.")
     let input: Record<string, unknown>
     try {
       input = await body(req)
@@ -162,15 +164,26 @@ export async function account(req: IncomingMessage, res: ServerResponse, config:
       return fail(400, "Archivo no válido o demasiado grande.")
     }
     const { operation, revision, content, confirm } = input ?? {}
-    const id = publication ? "readme" : input?.id
+    const id =
+      action === "project" && operation === "check"
+        ? "acceso"
+        : publication
+          ? "readme"
+          : gallery
+            ? "galeria"
+            : input?.id
     if (typeof id !== "string" || !/^[a-z0-9][a-z0-9-]{0,47}$/.test(id))
       return fail(400, "Revisa el identificador de proyecto.")
     const repo = publication ? user : "dev-readme-studio",
-      path = publication ? "README.md" : "proyectos/" + id + ".json"
+      path = publication ? "README.md" : gallery ? "biblioteca/galeria.json" : "proyectos/" + id + ".json"
     const root = `/repos/${user}/${repo}`
     const info = await api(root, token)
     if (info.status === 429 || info.headers.get("x-ratelimit-remaining") === "0")
       return fail(429, "Límite de GitHub. Espera antes de volver a intentarlo.")
+    if (info.status === 401)
+      return fail(401, "La autorización caducó. Cierra la sesión y conecta GitHub de nuevo.")
+    if (info.status >= 500)
+      return fail(502, "GitHub no está disponible. Conserva la copia local y vuelve a intentarlo.")
     const meta = info.ok && (await info.json())
     if (meta?.private !== !publication || meta.owner?.login !== user || meta.name !== repo || meta.fork)
       return fail(
@@ -179,8 +192,22 @@ export async function account(req: IncomingMessage, res: ServerResponse, config:
           ? "Autoriza la aplicación en el repositorio público de tu perfil."
           : "Instala la aplicación en tu repositorio privado dev-readme-studio, sin bifurcación y con una rama inicial.",
       )
+    if (!publication && !gallery && operation === "check") {
+      if (input.confirm !== user) return fail(409, "La sesión cambió. Vuelve a abrir Mis proyectos.")
+      const branch = meta.default_branch
+      if (typeof branch !== "string" || !branch)
+        return fail(422, "Inicializa dev-readme-studio con un README.")
+      const ref = await api(root + "/commits/" + encodeURIComponent(branch), token)
+      if (!ref.ok)
+        return fail(
+          422,
+          "Comprueba que dev-readme-studio tenga un commit y que la aplicación pueda leer el contenido.",
+        )
+      return reply(200, { readable: true })
+    }
     const target = root + "/contents/" + path
     const propose = publication && operation === "propose"
+    if (gallery && confirm !== user) return fail(409, "La sesión cambió. Vuelve a conectar tu cuenta.")
     if (operation === "read") {
       const file = await api(publication ? root + "/readme" : target, token)
       if (file.status === 404) return reply(200, { revision: null, content: null })
@@ -217,9 +244,10 @@ export async function account(req: IncomingMessage, res: ServerResponse, config:
         return fail(400, "Revisa la longitud, los marcadores y los caracteres del README.")
     } else
       try {
-        if (JSON.parse(content).format !== 1) throw Error()
+        if (gallery) collectionFile(content)
+        else if (JSON.parse(content).format !== 1) throw Error()
       } catch {
-        return fail(400, "Proyecto no válido.")
+        return fail(400, gallery ? "Biblioteca no válida." : "Proyecto no válido.")
       }
     let branch = ""
     if (propose) {
@@ -254,7 +282,11 @@ export async function account(req: IncomingMessage, res: ServerResponse, config:
     try {
       const result = await api(target, token, {
         ...(propose ? { branch } : {}),
-        message: publication ? "Actualizar el README del perfil desde Studio" : "Actualizar proyecto " + id,
+        message: publication
+          ? "Actualizar el README del perfil desde Studio"
+          : gallery
+            ? "Actualizar colecciones y favoritos"
+            : "Actualizar proyecto " + id,
         content: Buffer.from(content).toString("base64"),
         ...(revision ? { sha: revision } : {}),
       })

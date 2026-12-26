@@ -8,7 +8,7 @@ Muestra tus contribuciones, tu racha actual y tu mejor marca en el README de tu 
 
 [![Pruebas](https://github.com/alvar3zjos3/dev-readme-contributions/actions/workflows/ci.yml/badge.svg)](https://github.com/alvar3zjos3/dev-readme-contributions/actions/workflows/ci.yml)
 [![Última publicación](https://img.shields.io/github/v/release/alvar3zjos3/dev-readme-contributions?label=publicada&color=303030)](https://github.com/alvar3zjos3/dev-readme-contributions/releases/latest)
-[![Versión del proyecto](https://img.shields.io/badge/versi%C3%B3n-v4.4.0-424242)](CHANGELOG.md)
+[![Versión del proyecto](https://img.shields.io/badge/versi%C3%B3n-v4.5.0-424242)](CHANGELOG.md)
 [![Licencia MIT en español](https://img.shields.io/badge/licencia-MIT-303030)](LICENCIA.md)
 
 ![Tarjeta de actividad de alvar3zjos3](docs/tarjeta.svg)
@@ -23,7 +23,7 @@ Muestra tus contribuciones, tu racha actual y tu mejor marca en el README de tu 
 
 [Abre Studio](https://dev-readme-contributions.vercel.app/generador) para diseñar una tarjeta, combinar hasta seis en una sola imagen o escribir tu README. En **Mis proyectos** puedes recuperar versiones y compartirlas por enlace o archivo. El editor funciona sin cuenta.
 
-[Constructor del README](docs/estudio.md#constructor-del-readme) · [Mis proyectos](docs/estudio.md#mis-proyectos) · [API v3](docs/arquitectura.md#api-pública-v3) · [Historial de entregas](docs/hoja-de-ruta.md)
+[Constructor del README](docs/estudio.md#constructor-del-readme) · [Mis proyectos](docs/estudio.md#mis-proyectos) · [API v3](docs/arquitectura.md#api-pública-v3) · [Funciones y pruebas por versión](docs/hoja-de-ruta.md) · [Colecciones personales](docs/estudio.md#colecciones-personales)
 
 ## Usar la tarjeta
 

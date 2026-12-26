@@ -99,7 +99,7 @@ test("Rutas de Vercel, manifiesto instalable y recursos sin conexión", () => {
   const routes = JSON.parse(readFileSync(out + "config.json", "utf8")).routes
   for (const path of ["card", "dashboard", "status", "versions", "history"])
     assert.match("/api/v2/" + path, new RegExp(routes.at(-1).src))
-  for (const path of ["session", "connect", "callback", "project", "logout", "readme"])
+  for (const path of ["session", "connect", "callback", "project", "logout", "readme", "gallery"])
     assert.match("/api/studio/" + path, new RegExp(routes.at(-1).src))
   assert.match("/api/v2/panel.svg", new RegExp(routes.at(-1).src))
   for (const name of [

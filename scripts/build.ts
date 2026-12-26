@@ -44,7 +44,7 @@ json(join(output, "config.json"), {
     },
     { handle: "filesystem" },
     {
-      src: "^/(?:index[.]php|generador|panel|galeria|estadisticas|temas|documentacion|versiones|estado|api/v[12]/(?:card|status|versions|history)|api/v[23]/(?:dashboard|panel[.]svg)|api/v3/(?:card|status|versions|history|activity|catalog)|api/studio/(?:session|connect|callback|project|logout|readme)|healthz?)?$",
+      src: "^/(?:index[.]php|generador|panel|galeria|estadisticas|temas|documentacion|versiones|estado|api/v[12]/(?:card|status|versions|history)|api/v[23]/(?:dashboard|panel[.]svg)|api/v3/(?:card|status|versions|history|activity|catalog)|api/studio/(?:session|connect|callback|project|logout|readme|gallery)|healthz?)?$",
       dest: "/index",
     },
   ],

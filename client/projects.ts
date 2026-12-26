@@ -251,6 +251,10 @@ export function library(editor: ReturnType<typeof studio>, panel: ReturnType<typ
   async function session() {
     try {
       const result = await call("session")
+      if (user !== result.user) {
+        revision = null
+        remote = ""
+      }
       user = result.user ?? ""
       button("connect").hidden = !result.enabled || Boolean(user)
       el("cloud-tools").hidden = !user
@@ -284,6 +288,13 @@ export function library(editor: ReturnType<typeof studio>, panel: ReturnType<typ
       if (destination.origin !== "https://github.com" || destination.pathname !== "/login/oauth/authorize")
         throw Error()
       location.assign(destination)
+    })
+  button("check-repo").onclick = () =>
+    run(async () => {
+      note.textContent = "Comprobando el acceso de lectura…"
+      const result = await call("project", { operation: "check", confirm: user })
+      if (!result.readable) throw Error()
+      note.textContent = `Puedes leer ${user}/dev-readme-studio. El permiso de escritura se comprobará al enviar una versión.`
     })
   button("logout").onclick = () =>
     run(async () => {

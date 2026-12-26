@@ -568,7 +568,32 @@ export function studio(form: HTMLFormElement, update: () => void) {
     compare.disabled = Boolean(image.hidden)
     el("profile-name").textContent = `@${input("user").value}`
   }
-  return { sync, rendered, unpin, snapshot, applySaved, validateSaved, forgetHistory, project, importProject }
+  function setThemes(ids: string[]) {
+    const available = new Set([...theme.options].map((opt) => opt.value))
+    if (ids.some((id) => !available.has(id))) throw Error()
+    stars.clear()
+    for (const id of ids) stars.add(id)
+    favoriteLabel()
+    try {
+      localStorage.setItem(favoritesStorage, JSON.stringify(ids))
+    } catch {
+      return false
+    }
+    return true
+  }
+  return {
+    starred: () => [...stars],
+    setThemes,
+    sync,
+    rendered,
+    unpin,
+    snapshot,
+    applySaved,
+    validateSaved,
+    forgetHistory,
+    project,
+    importProject,
+  }
 }
 
 export function showReport(summary?: string) {

@@ -17,6 +17,15 @@ La interfaz utiliza negro, blanco y grises. El selector muestra las 64 composici
 
 Las pruebas de escritura en GitHub usan respuestas simuladas. El [estado del servicio](https://dev-readme-contributions.vercel.app/estado) indica si está habilitada la integración opcional. Guardar y exportar proyectos en el dispositivo funciona sin ella. Para activar la sincronización remota, consulta la [configuración de la aplicación de GitHub](arquitectura.md#conexión-opcional-a-github).
 
+## Revisión desde la primera versión
+
+La [matriz por versión](hoja-de-ruta.md) cubre el historial funcional desde la v1.0.0. Cada fila remite a una prueba, flujo o guía reproducible. Se contrasta el estado actual con las notas, sin ejecutar de nuevo los binarios antiguos.
+
+- **Datos y disponibilidad.** La [integración HTTP](../tests/integration.test.ts) cubre cambios, años retirados, paginación, desconexiones, respuestas parciales, errores de cuota, 304 y recuperación. En producción, [la prueba del dominio](../scripts/produccion.ts) verifica el servicio desplegado. La actualización del editor y la caché de imágenes de GitHub tienen ritmos distintos.
+- **Interfaz.** El recorrido móvil prueba las cuatro vistas, la revisión del README, las cuatro tarjetas, la edición de fotogramas, las colecciones y la recuperación de copias. Las comparaciones visuales y las pruebas de navegación se complementan. Las experiencias WebGL dependen del dispositivo.
+- **GitHub.** La [prueba del servidor](../tests/account.test.ts) simula OAuth, la instalación, las revisiones y el permiso para abrir PR. La [prueba de navegador](../tests/browser.ts) intercepta las solicitudes de escritura. Para validar una instalación real sigue el [procedimiento de conexión](arquitectura.md#conexión-opcional-a-github). La sincronización privada y la publicación pública tienen destinos diferentes y requieren consentimiento independiente.
+- **Publicación.** Las comprobaciones del PR preceden a la integración. Tras verificar la versión de producción y las pruebas de la rama principal se crea la etiqueta. El flujo valida el paquete y adjunta el inventario y los resúmenes SHA-256. El [monitor](../.github/workflows/monitor.yml) consulta el calendario cada seis horas según la programación de GitHub.
+
 ## Compatibilidad funcional
 
 | Elemento                                                                                                        | Estado y decisión                                                                                                                                                                                                                               |

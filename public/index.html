@@ -764,6 +764,9 @@
               /></label>
               <details id="cloud">
                 <summary>Sincronizar con GitHub</summary>
+                <p>
+                  <a href="https://github.com/alvar3zjos3/dev-readme-contributions/blob/main/docs/arquitectura.md#conexión-opcional-a-github" target="_blank" rel="noopener noreferrer">Configurar la GitHub App</a>
+                </p>
                 <p id="cloud-state">Comprobando disponibilidad…</p>
                 <button class="repo" hidden type="button" id="connect">
                   Conectar GitHub
@@ -775,6 +778,7 @@
                     recuperar otra copia.
                   </p>
                   <div class="row">
+                    <button class="repo" type="button" id="check-repo">Comprobar acceso</button>
                     <button class="link" type="button" id="pull-project">
                       Recuperar copia</button
                     ><button class="link" type="button" id="push-project">
@@ -1770,6 +1774,36 @@
             >Proponer diseño</a
           >
         </div>
+        <details id="my-shelves">
+          <summary>Mis colecciones<!-- i:flecha --></summary>
+          <fieldset id="shelf-tools">
+            <p>Fija hasta cuatro diseños y añádelos a una colección. Puedes repetirlo para añadir más.</p>
+            <div class="pair">
+              <label>Colección personal<select id="shelf-select"></select></label>
+              <label>Nombre<input type="text" maxlength="40" id="shelf-name" placeholder="Mi selección" /></label>
+            </div>
+            <div class="row">
+              <button type="button" class="repo" id="shelf-new">Crear</button>
+              <button type="button" class="link" id="shelf-rename">Renombrar</button>
+              <button type="button" class="link" id="shelf-delete">Eliminar</button>
+            </div>
+            <div class="row">
+              <button type="button" class="repo" id="shelf-add">Añadir fijados</button>
+              <button type="button" class="link" id="shelf-show">Ver colección</button>
+            </div>
+            <p>La biblioteca incluye colecciones, diseños favoritos y temas favoritos de este navegador.</p>
+            <div class="row">
+              <button type="button" class="link" id="shelf-export">Descargar JSON</button>
+              <button type="button" class="link" id="shelf-import">Importar JSON</button>
+              <input type="file" hidden id="shelf-file" aria-label="Archivo de colecciones" accept=".json,application/json" />
+            </div>
+            <div class="row">
+              <button type="button" class="repo" id="shelf-pull">Recuperar de GitHub</button>
+              <button type="button" class="repo" id="shelf-push">Enviar a GitHub</button>
+            </div>
+          </fieldset>
+          <output id="shelf-note"></output>
+        </details>
         <div class="gallery-strip">
           <p id="catalogue-status" role="status"></p>
           <button type="button" class="repo" id="compare-picks" disabled>

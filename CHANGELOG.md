@@ -1,5 +1,11 @@
 # Historial de cambios
 
+## v4.5.0 · Colecciones y sincronización de favoritos
+
+- Organiza diseños de la galería en colecciones personales y filtra tus favoritos. Puedes transferir la biblioteca en JSON sin iniciar sesión.
+- Recupera o envía colecciones, diseños favoritos y temas destacados a tu repositorio privado de GitHub con control de revisiones.
+- Comprueba desde Mis proyectos la conexión con GitHub y el acceso al repositorio de sincronización. Consulta la revisión de funcionalidades desde la primera versión.
+
 ## v4.4.0 · Línea de tiempo para tarjetas SVG
 
 - Edita hasta ocho fotogramas con posición, escala, giro y opacidad. Recorre la secuencia o reproduce un ciclo en el editor.
