@@ -401,6 +401,27 @@ test("Estudio anual, configuración local, versión y estado del servicio en mó
   await page.locator("#paper table").waitFor()
   await page.locator("#review-profile").click()
   await page.getByText("Publicación desactivada en este dominio. Puedes descargar el README.").waitFor()
+  await page.route("**/api/studio/session", (route) =>
+    route.fulfill({ json: { enabled: true, user: "ana" } }),
+  )
+  const operations: string[] = []
+  await page.route("**/api/studio/readme", (route) => {
+    const data = route.request().postDataJSON()
+    operations.push(data.operation)
+    return route.fulfill({
+      json:
+        data.operation === "read" ? { content: "<b>Anterior</b>", revision: "1".repeat(40) } : { number: 7 },
+    })
+  })
+  await page.locator("#review-profile").click()
+  await page.locator("#doc-diff").waitFor()
+  assert.match(await page.locator("#doc-diff").innerText(), /− <b>Anterior/)
+  assert.equal(await page.locator("#doc-diff b").count(), 0)
+  await page.locator("#propose-doc").click()
+  await page.locator('#doc-note a[href="https://github.com/ana/ana/pull/7"]').waitFor()
+  assert.deepEqual(operations, ["read", "propose"])
+  await page.unroute("**/api/studio/session")
+  await page.unroute("**/api/studio/readme")
   const doc = page.waitForEvent("download")
   await page.locator("#download-doc").click()
   assert.ok((await readFile(await (await doc).path(), "utf8")).includes(fragment))

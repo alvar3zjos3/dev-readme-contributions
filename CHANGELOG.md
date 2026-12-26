@@ -1,5 +1,11 @@
 # Historial de cambios
 
+## v4.3.0 · Revisión del README mediante PR
+
+- Compara el texto del perfil con tu propuesta y consulta el bloque modificado antes de decidir.
+- Abre un PR en una rama independiente de tu perfil. El editor verifica la revisión y deja la fusión en tus manos.
+- La publicación directa exige una segunda confirmación. Ambas opciones requieren configurar la GitHub App.
+
 ## v4.2.0 · Comparador de cuatro tarjetas
 
 - Fija hasta tres capturas en el editor, recupera sus ajustes y compáralas con la tarjeta en edición.

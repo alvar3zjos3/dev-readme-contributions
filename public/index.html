@@ -1851,12 +1851,17 @@
             </label>
           </div>
           <p>
-            Se sustituirá todo el archivo en la rama predeterminada. Revisa los
-            enlaces y los datos antes de publicar.
+            <strong id="diff-summary"></strong>
+          </p>
+          <pre id="doc-diff" dir="ltr"></pre>
+          <p>
+            Abrir un PR crea una rama pública para revisar el archivo en GitHub.
+            Publicar directamente sustituye todo el README en la rama predeterminada.
           </p>
           <div class="row">
-            <button id="publish-doc" class="repo" type="button">
-              Confirmar publicación</button
+            <button id="propose-doc" class="repo" type="button">Abrir PR en GitHub</button>
+            <button id="publish-doc" class="link" type="button">
+              Publicar directamente</button
             ><button id="stop-publish" class="link" type="button">
               Cancelar
             </button>
