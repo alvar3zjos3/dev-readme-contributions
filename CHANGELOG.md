@@ -3,6 +3,7 @@
 ## v4.4.0 · Línea de tiempo para tarjetas SVG
 
 - Edita hasta ocho fotogramas con posición, escala, giro y opacidad. Recorre la secuencia o reproduce un ciclo en el editor.
+- Los gráficos de Panorama y Compacta conservan el trazado propio al añadir fotogramas.
 - Guarda el movimiento en el enlace o proyecto y combínalo con los efectos de cada diseño. La tarjeta respeta la reducción de movimiento.
 
 ## v4.3.0 · Revisión del README mediante PR
