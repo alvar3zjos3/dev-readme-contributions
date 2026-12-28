@@ -1,15 +1,15 @@
 {
   "user": "alvar3zjos3",
-  "synced": "2026-12-26T11:41:02.346Z",
+  "synced": "2026-12-28T18:12:51.157Z",
   "history": {
-    "recent": [0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 2, 7, 3, 17, 26, 1, 1, 0, 0, 17],
+    "recent": [1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 2, 7, 3, 17, 26, 1, 1, 0, 0, 35, 21, 13],
     "mode": "daily",
-    "totalContributions": 629,
+    "totalContributions": 681,
     "firstContribution": "2025-07-30",
     "currentStreak": {
       "start": "2026-12-26",
-      "end": "2026-12-26",
-      "length": 1
+      "end": "2026-12-28",
+      "length": 3
     },
     "longestStreak": {
       "start": "2026-06-15",
@@ -75,12 +75,14 @@
     "2026-12-21": 26,
     "2026-12-22": 1,
     "2026-12-23": 1,
-    "2026-12-26": 17
+    "2026-12-26": 35,
+    "2026-12-27": 21,
+    "2026-12-28": 13
   },
   "captures": {
-    "docs/generador.png": "7ef69e9eac99c993852ac2f6ed934fdd226436dff5dcfe9ae32a37b1e7664ca6",
-    "docs/constructor.png": "239e2452e61a22b588a60db639e924de5708dfb4075ddb1c5876c5e3d171fb1f",
-    "docs/movil.png": "11ab070298f644e2031900de1f1475881d540f5880bf5204b3dda182ac409380",
-    "docs/panel-editor.png": "5adb545e099a8f916e9a2e39d93c393bab92f241874946bf06e83b4692462d2f"
+    "docs/generador.png": "59bf319be06a244932244011adcce88b2b4aa2f5fe7cca0072e57508c4b9a473",
+    "docs/constructor.png": "88178ccce899e7c5a6e5976744a1d172888bebf8d9ff63f158e2d1fd81bfd34b",
+    "docs/movil.png": "b8cf7387d104d35a129ab74fbba5a1c1cfe9df73f9b5503d71fac49be5528f56",
+    "docs/panel-editor.png": "0c6fe21d3890ab69bf8ee4c3cf721b0f7731b669efd73a9e6f094300ee1f41c4"
   }
 }
